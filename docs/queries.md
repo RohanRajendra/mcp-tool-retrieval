@@ -63,14 +63,14 @@ Steps:
 
 ### q03: Scan this repo’s history for leaked API keys or passwords
 
-The user wants to check every past commit in their repository for secrets committed by mistake, such as API keys or passwords, even ones deleted later. No tool in this starter collection scans for secrets directly. (GitHub's server has secret-scanning tools, but they are off by default, so they were not collected.) The closest tools show the content of past commits, so the agent must search that output for key-like patterns itself. Searching only the current files misses secrets that were removed in later commits.
+The user wants to check every past commit in their repository for secrets committed by mistake, such as API keys or passwords, even ones deleted later. A tool that lists the leaked secrets the code host's own secret scanning has found in the repository is fully relevant. Tools that show the content of past commits also help, but the agent must search that output for key-like patterns itself. Searching only the current files misses secrets that were removed in later commits.
 
 Steps:
 1. search every past commit for API keys or passwords
 
 ### q04: Look up the Terraform getting-started docs
 
-The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given, and this starter collection has no docs-lookup or web search tool, so no tool does this directly. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.
+The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given. A tool that looks up current documentation for a library or product by topic is fully relevant; finding the product's ID in the docs service first is a helper step. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.
 
 Steps:
 1. find and read the Terraform getting-started guide
@@ -350,3 +350,7 @@ Steps:
 1. open the homepage in a browser
 2. resize the window to a phone screen size
 3. take a screenshot
+
+## Changes
+
+- 2026-12-10: q03 and q04 narratives corrected; they said no secret-scanning or docs tool exists, but both were added at the collection freeze (`data/FREEZE.md`).

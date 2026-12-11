@@ -129,7 +129,7 @@
   - There was no docs-lookup server, so "look up the Terraform docs" had no fully relevant tool; we added Context7. [data/SELECTION.md]
 - **Uneven server sizes.** One Docker server (L337-org) has 154 of 388 tools (40%); the reference fetch server has 1. A few large servers could dominate results, so we also report scores by category. [data/SUMMARY.md; docs/grade_contract.md §3]
 - **Misleading descriptions.** GitHub's `search_issues` says it takes natural language, but its code also passes GitHub search filters such as `mentions:` through. Judges grade from the description and must say when a grade depends on unstated behavior. [docs/grade_contract.md §3; prompts/judge_rubric.md]
-- **Judging needs judgment calls.** Helper tools were graded unevenly: `get_me` (the user's GitHub login) got grade 2 in q08, q09, q12 and q26 but not in other GitHub queries. Two old narratives (q03, q04) still say "no secret-scanning tool" and "no docs tool", written before those tools were added; the judges graded from the tools. Descriptions are often unclear, e.g. whether `get_secret_scanning_alert` returns the file and commit (q30). [data/judgments/JUDGING.md]
+- **Judging needs judgment calls.** Helper tools were graded unevenly: `get_me` (the user's GitHub login) got grade 2 in q08, q09, q12 and q26 but not in other GitHub queries. Two narratives (q03, q04) said "no secret-scanning tool" and "no docs tool", written before those tools were added; they were corrected on 2026-12-10. [docs/queries.md, "Changes"] Descriptions are often unclear, e.g. whether `get_secret_scanning_alert` returns the file and commit (q30). [data/judgments/JUDGING.md]
 - **LLM judging and its checks.** Claude is the main judge; Gemini (another company) re-grades the whole pool for weighted kappa; a human grades 50 pairs blind. Judges never see which system ranked a tool, and packets are shuffled. [.agents/00_overview.md; .agents/phase2a_judging.md; docs/grade_contract.md §2]
 - **API budget limits.** Gemini is on a paid tier with $5 of credits. All calls go through one gateway with a $3.00 spending cap, a 150-request backstop, a cost check before each call, a usage ledger, and dry runs first. Tool expansion cost $0.23 for 13 requests; query rewriting cost $0.006 for 1 request. Gemini second-judging all 1,802 pool pairs cost $0.77 for 40 requests. Total Gemini spend: **$1.00 of the $3.00 cap** (54 requests). [.agents/00_overview.md, "Gemini budget rules"; data/llm_raw/usage.jsonl; .agents/status/rewrites_ready]
 - **Leakage controls.**
@@ -140,6 +140,8 @@
   [.agents/00_overview.md, "Rules for every agent"]
 
 ## 6. Results
+
+> **TO BE REFRESHED.** Every number in this section comes from the first results run (`results_ready`). The results will be rerun after a small re-grade, so these numbers may change. Do not use them for slides until this section is refreshed from `results_v2_ready`. Numbers in sections 7 and 8 that come from this section are also to be refreshed.
 
 All scores use Claude's grades, averaged over the 40 queries. Every tool in every system's top 10 was judged (unjudged@10 = 0). p-values: two-sided paired randomization test, 10,000 sign flips, seed 13. [results/summary.md; results/significance.md]
 
@@ -204,16 +206,20 @@ Step coverage@10:
 
 ## 7. Takeaways and next steps
 
+> **TO BE REFRESHED:** the numbers below come from section 6.
+
 - **Takeaway 1:** for an agent searching tools, letting an LLM rewrite the request into steps and expanding tools with example requests beats classic retrieval by a wide margin (nDCG@10 +0.178 over hybrid). [results/summary.md; results/significance.md]
 - **Takeaway 2:** duplicate removal by text similarity doesn't work here: similar-looking tools are often the useful equivalents. A reranker would need to know which job each tool does, not just how alike their texts are. [results/error_analysis.md]
 - **Takeaway 3:** two LLM judges from different companies agree well (kappa 0.79), so LLM judging is a usable start, but it still needs a human check. [results/kappa_llm.md]
 - **Left for the report (due Dec 15):** [.agents/00_overview.md; results/KEY_FINDINGS.md]
   - Human check: grade the 50-pair blind sheet, then compute human-vs-LLM kappa (pending).
   - Fuller error analysis (the contract asks for at least 10 queries where the reranker changes the top 10; `error_analysis.md` covers 11 reranker queries plus 5 rewriting/expansion queries).
-  - Note the two out-of-date narratives (q03, q04) and the uneven helper-tool grades. [data/judgments/JUDGING.md]
+  - Note the q03/q04 narrative fix (2026-12-10) and the uneven helper-tool grades. [docs/queries.md; data/judgments/JUDGING.md]
   - Fix the one collection gap (no tool creates a GitHub release) or report it.
 
 ## 8. Suggested slide flow
+
+> **TO BE REFRESHED:** the numbers below come from section 6.
 
 A suggestion only; the slides agent decides.
 
