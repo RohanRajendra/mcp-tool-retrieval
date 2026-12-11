@@ -1,0 +1,194 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "grade": 0,
+      "reason": "Reads a specific issue, not relevant to listing pull requests awaiting review."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_network_requests",
+      "grade": 0,
+      "reason": "DevTools browser tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_wait",
+      "grade": 0,
+      "reason": "Docker tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "grade": 0,
+      "reason": "Analyzes changelogs via local git, unrelated to pull request review requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_issue_comment",
+      "grade": 0,
+      "reason": "Adds comments/reactions, does not help find pull requests awaiting review."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "grade": 2,
+      "reason": "Lists pull requests in a repository; checking requested reviewers requires extra steps."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_issue_comment",
+      "grade": 0,
+      "reason": "Updates issue comments, not relevant to finding pull requests for review."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pull",
+      "grade": 0,
+      "reason": "Docker compose image pull tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_rate_limit",
+      "grade": 0,
+      "reason": "Docker Hub rate limit tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 2,
+      "reason": "Gets PR details including requested reviews, but requires listing or checking PRs individually."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "grade": 0,
+      "reason": "Local git status tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "grade": 0,
+      "reason": "Lists secret scanning alerts, unrelated to pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "grade": 3,
+      "reason": "Searches pull requests using GitHub search syntax like review-requested directly."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "grade": 0,
+      "reason": "Pulls Docker images, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "grade": 0,
+      "reason": "Lists commits in a repository, not PRs waiting for review."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "grade": 0,
+      "reason": "Playwright network requests tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_review_write",
+      "grade": 0,
+      "reason": "Writes or submits PR reviews; narrative notes tools that review do not help."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_branches",
+      "grade": 0,
+      "reason": "Lists repository branches, unrelated to pull requests."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_install",
+      "grade": 0,
+      "reason": "Docker plugin tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "grade": 0,
+      "reason": "Lists releases, unrelated to pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "grade": 2,
+      "reason": "Looks up the authenticated user's login needed for the review search filter."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::request_copilot_review",
+      "grade": 0,
+      "reason": "Requests automated Copilot reviews, unrelated to finding PRs waiting for human review."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_pull",
+      "grade": 0,
+      "reason": "Performs git pull in a local repo, unrelated to GitHub PR reviews."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_network_request",
+      "grade": 0,
+      "reason": "Chrome DevTools network inspector, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "grade": 0,
+      "reason": "Modifies pull requests; narrative specifies modifying tools do not help."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "grade": 1,
+      "reason": "Lists repository issues, but lacks pull request review requested filtering."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "grade": 0,
+      "reason": "Docker Hub tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::merge_pull_request",
+      "grade": 0,
+      "reason": "Merges PRs; narrative notes tools that merge do not help."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "grade": 0,
+      "reason": "Assigns Copilot to an issue, unrelated to PR reviews."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::wait_for",
+      "grade": 0,
+      "reason": "DevTools DOM wait tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "grade": 0,
+      "reason": "Docker Compose tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_request",
+      "grade": 0,
+      "reason": "Playwright network tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request_branch",
+      "grade": 0,
+      "reason": "Updates PR branch from base, does not help find PRs for review."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_upgrade",
+      "grade": 0,
+      "reason": "Docker plugin tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_comment_to_pending_review",
+      "grade": 0,
+      "reason": "Comments on reviews; narrative specifies commenting tools do not help."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "grade": 0,
+      "reason": "Postgres lock inspection tool, unrelated to GitHub pull requests."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "grade": 0,
+      "reason": "Creates pull requests; narrative specifies creation tools do not help."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_reply_to_pull_request_comment",
+      "grade": 0,
+      "reason": "Replies to PR comments; narrative specifies commenting tools do not help."
+    }
+  ]
+}

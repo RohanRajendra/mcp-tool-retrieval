@@ -1,0 +1,214 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_write",
+      "grade": 0,
+      "reason": "Modifies GitHub issues via API; does not open a browser or take screenshots."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::handle_dialog",
+      "grade": 0,
+      "reason": "Handles browser dialogs, which is not required for opening or screenshotting the page."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 0,
+      "reason": "Retrieves pull request data via API; not relevant to issues or browser actions."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_issue_comment",
+      "grade": 0,
+      "reason": "Adds comments or reactions to issues; does not navigate or take screenshots."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_tags",
+      "grade": 0,
+      "reason": "Lists git tags; irrelevant to browser navigation and taking screenshots."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 0,
+      "reason": "Searches git commits; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_label",
+      "grade": 0,
+      "reason": "Fetches label details; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "grade": 0,
+      "reason": "Lists local Docker images; entirely unrelated."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::screencast_start",
+      "grade": 1,
+      "reason": "Records video instead of capturing a static screenshot image."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_heapsnapshot",
+      "grade": 0,
+      "reason": "Captures a JavaScript heap memory snapshot, not a visual image screenshot."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_snapshot",
+      "grade": 1,
+      "reason": "Produces an accessibility text snapshot, which the narrative explicitly distinguishes from pictures."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "grade": 0,
+      "reason": "Shows git working tree status; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_screenshot",
+      "grade": 3,
+      "reason": "Directly takes a screenshot of the browser page, satisfying step 2."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_pages",
+      "grade": 2,
+      "reason": "Lists open browser pages to find pageId needed by other browser tools."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::ui_get",
+      "grade": 0,
+      "reason": "Fetches UI metadata for GitHub MCP apps; not a browser tool."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "grade": 3,
+      "reason": "Directly navigates a browser to a URL, satisfying step 1."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_types",
+      "grade": 0,
+      "reason": "Lists issue types via API; unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_repository_collaborators",
+      "grade": 0,
+      "reason": "Lists repository collaborators; unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "grade": 0,
+      "reason": "Searches pull requests via API; unrelated."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_run_code_unsafe",
+      "grade": 2,
+      "reason": "Can navigate and take screenshots, but requires writing arbitrary Playwright execution code."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "grade": 0,
+      "reason": "Lists secret scanning alerts; unrelated."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::lighthouse_audit",
+      "grade": 0,
+      "reason": "Audits website accessibility, SEO, and best practices; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "grade": 0,
+      "reason": "Searches issues via API; narrative specifies API skips the browser."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "grade": 0,
+      "reason": "Searches text in an accessibility tree snapshot; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::sub_issue_write",
+      "grade": 0,
+      "reason": "Manages sub-issues via API; unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_fields",
+      "grade": 0,
+      "reason": "Lists issue fields via API; unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "grade": 0,
+      "reason": "Lists issues via API; narrative states API listing skips the browser."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "grade": 0,
+      "reason": "Searches repository code; unrelated."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_evaluate",
+      "grade": 1,
+      "reason": "Evaluates JavaScript in the browser; cannot navigate to URLs or capture screenshots directly."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_console_messages",
+      "grade": 0,
+      "reason": "Fetches browser console messages; unrelated."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_css_styles",
+      "grade": 0,
+      "reason": "Inspects CSS styles on elements; unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "grade": 0,
+      "reason": "Shows git commit or file contents; unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "grade": 0,
+      "reason": "Creates pull requests; unrelated."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "grade": 3,
+      "reason": "Opens a new browser tab and navigates to a URL, fulfilling step 1."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_snapshot",
+      "grade": 1,
+      "reason": "Takes text snapshots of accessibility trees, not actual visual screenshots."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "grade": 0,
+      "reason": "Commits git changes; unrelated."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_take_screenshot",
+      "grade": 3,
+      "reason": "Captures a screenshot image of the browser page, satisfying step 2."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::upload_file",
+      "grade": 0,
+      "reason": "Uploads files into browser inputs; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 0,
+      "reason": "Retrieves commit details; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_image_config",
+      "grade": 0,
+      "reason": "Fetches registry Docker image configs; unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_branches",
+      "grade": 0,
+      "reason": "Lists git branches; unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "grade": 0,
+      "reason": "Reads issues via API; narrative clarifies API skips the browser."
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 1,
+      "reason": "Gets details of a single commit, not comparing two branches."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "grade": 0,
+      "reason": "Searches code across repositories; does not compare branches."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_compare",
+      "grade": 0,
+      "reason": "Compares Docker images for CVEs, not git branches."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 0,
+      "reason": "Searches commits on default branch, does not diff branches."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_worktree",
+      "grade": 0,
+      "reason": "Manages git worktrees; not related to branch comparison."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "grade": 0,
+      "reason": "Creates or updates a file on GitHub."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reset",
+      "grade": 0,
+      "reason": "Resets HEAD state; does not diff branches."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "grade": 0,
+      "reason": "Shows working tree status, which does not answer the question per narrative."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_checkout",
+      "grade": 0,
+      "reason": "Checks out branches or files; does not compare branches."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_version",
+      "grade": 0,
+      "reason": "Unrelated Docker system tool."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_reader",
+      "grade": 0,
+      "reason": "Fetches web page content."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_checkout",
+      "grade": 0,
+      "reason": "Switches git branches; does not compare them."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_push",
+      "grade": 0,
+      "reason": "Pushes changes to remote."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "grade": 3,
+      "reason": "Directly compares differences between branches using target and source parameters."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_merge",
+      "grade": 0,
+      "reason": "Merges branches; per narrative, tools that merge do not answer the question."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_io_stats",
+      "grade": 0,
+      "reason": "Unrelated Postgres database tool."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "grade": 0,
+      "reason": "Moves or renames files."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::delete_file",
+      "grade": 0,
+      "reason": "Deletes a file on GitHub."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "grade": 0,
+      "reason": "Assigns Copilot to an issue."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "grade": 0,
+      "reason": "Pushes files to GitHub."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_branch",
+      "grade": 1,
+      "reason": "Lists branches, but does not show differences or compare them."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_branch",
+      "grade": 0,
+      "reason": "Creates a new branch."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "grade": 0,
+      "reason": "Looks up Docker documentation."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "grade": 1,
+      "reason": "Lists pull requests; PRs compare branches, but this does not diff directly."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_emulate_media",
+      "grade": 0,
+      "reason": "Browser media emulation tool."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::emulate",
+      "grade": 0,
+      "reason": "Chrome DevTools emulation tool."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reflog",
+      "grade": 0,
+      "reason": "Views reflog; does not diff branches."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_show",
+      "grade": 1,
+      "reason": "Shows details of an individual git object/commit, not branch differences."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "grade": 0,
+      "reason": "Creates a pull request rather than viewing differences."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "grade": 0,
+      "reason": "Diffs two text files on the filesystem, not git branches."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "grade": 0,
+      "reason": "Updates an existing pull request."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stop",
+      "grade": 0,
+      "reason": "Stops a Docker container."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_merge",
+      "grade": 0,
+      "reason": "Merges branches; per narrative, tools that merge do not answer the question."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_init",
+      "grade": 0,
+      "reason": "Initializes a git repository."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request_branch",
+      "grade": 0,
+      "reason": "Updates a PR branch with latest changes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_reconnect",
+      "grade": 0,
+      "reason": "Docker client connection tool."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_branch",
+      "grade": 1,
+      "reason": "Manages branches; does not show diffs between branches."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_unstaged",
+      "grade": 0,
+      "reason": "Diffs working tree against staged, which does not answer branch comparison."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_create_branch",
+      "grade": 0,
+      "reason": "Creates a git branch."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "grade": 1,
+      "reason": "Analyzes git history for changelog review, not comparing two branches."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "grade": 2,
+      "reason": "Lists commits on a branch, giving part of the picture with extra work."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff",
+      "grade": 3,
+      "reason": "Shows differences between branches or commits across a revision range."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clone",
+      "grade": 0,
+      "reason": "Clones a git repository."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_rebase",
+      "grade": 0,
+      "reason": "Rebases branches; per narrative, tools that rebase do not answer the question."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_pull",
+      "grade": 0,
+      "reason": "Pulls changes from remote repository."
+    }
+  ]
+}

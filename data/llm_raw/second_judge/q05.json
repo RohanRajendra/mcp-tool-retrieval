@@ -1,0 +1,229 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_tables",
+      "grade": 0,
+      "reason": "Lists PostgreSQL database tables, completely irrelevant to fetching a webpage."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "grade": 0,
+      "reason": "Shows PostgreSQL table privileges, irrelevant to fetching web pages."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_console_messages",
+      "grade": 0,
+      "reason": "Lists console messages, not relevant for extracting webpage pricing content."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::describe_table",
+      "grade": 0,
+      "reason": "Describes database tables, completely irrelevant to web scraping."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_options",
+      "grade": 0,
+      "reason": "Sends HTTP OPTIONS requests, does not fetch page content."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_describe_table",
+      "grade": 0,
+      "reason": "Describes relational database schema, not relevant to fetching web content."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_get",
+      "grade": 3,
+      "reason": "Downloads the page via GET and returns readable content containing the prices."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_remote",
+      "grade": 0,
+      "reason": "Git remote tool, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "grade": 0,
+      "reason": "Looks up Docker documentation, irrelevant to the request."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_pages",
+      "grade": 0,
+      "reason": "Lists open browser tabs, cannot fetch or extract the pricing URL content."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::navigate_page",
+      "grade": 2,
+      "reason": "Navigates browser to the URL; extra step needed to read page contents."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 0,
+      "reason": "GitHub tool, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_robots",
+      "grade": 0,
+      "reason": "Checks robots.txt crawler rules, which cannot get the prices."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_markdown",
+      "grade": 3,
+      "reason": "Fetches page content and converts it to markdown, allowing extraction of prices."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_meta",
+      "grade": 0,
+      "reason": "Returns only head metadata, which does not contain the page pricing table."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "grade": 2,
+      "reason": "Opens page URL in browser; requires another step to extract page text."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_release_by_tag",
+      "grade": 0,
+      "reason": "GitHub tool, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "grade": 0,
+      "reason": "Database index advisor, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_post",
+      "grade": 0,
+      "reason": "Sends HTTP POST requests, not suitable for fetching standard pricing web pages."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_bloat",
+      "grade": 0,
+      "reason": "Postgres maintenance tool, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "grade": 0,
+      "reason": "GitHub tool, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_put",
+      "grade": 0,
+      "reason": "Sends HTTP PUT requests, not used for fetching webpage content."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_css_styles",
+      "grade": 0,
+      "reason": "Inspects CSS styles, cannot fetch URL or extract pricing text."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "grade": 0,
+      "reason": "Executes SQL queries, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 0,
+      "reason": "GitHub tool, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::evaluate_script",
+      "grade": 2,
+      "reason": "Can extract page text via JavaScript, but requires a prior navigation step."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_delete",
+      "grade": 0,
+      "reason": "Sends HTTP DELETE requests, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_head",
+      "grade": 0,
+      "reason": "Sends HEAD request returning only headers, no body or prices."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "grade": 0,
+      "reason": "Explains SQL query plans, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_remote",
+      "grade": 0,
+      "reason": "Git tool, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_tables",
+      "grade": 0,
+      "reason": "Database tool, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_console_message",
+      "grade": 0,
+      "reason": "Console message tool, completely irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_file",
+      "grade": 0,
+      "reason": "Reads local files, not a remote URL."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_text",
+      "grade": 3,
+      "reason": "Fetches page and returns readable text containing prices for the table."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_fetch",
+      "grade": 0,
+      "reason": "Git tool, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_network_requests",
+      "grade": 0,
+      "reason": "Lists network requests, not suitable for extracting webpage content."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_start_trace",
+      "grade": 0,
+      "reason": "Performance tracing tool, completely irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/fetch::fetch",
+      "grade": 3,
+      "reason": "Fetches a URL and extracts its contents as markdown to extract prices."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::ui_get",
+      "grade": 0,
+      "reason": "GitHub tool, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::select_page",
+      "grade": 0,
+      "reason": "Selects existing page context, does not open URL or get content."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_links",
+      "grade": 0,
+      "reason": "Extracts outbound links only, cannot extract page prices."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "grade": 2,
+      "reason": "Opens page in browser; requires an additional step to read contents."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_feed",
+      "grade": 0,
+      "reason": "Fetches RSS/Atom feeds, not standard HTML pricing pages."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_sitemap",
+      "grade": 0,
+      "reason": "Parses sitemaps, does not extract content from the pricing page."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_reader",
+      "grade": 3,
+      "reason": "Fetches the URL, extracts body content as clean markdown to obtain prices."
+    }
+  ]
+}

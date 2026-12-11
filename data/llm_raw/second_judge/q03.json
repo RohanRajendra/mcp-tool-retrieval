@@ -1,0 +1,239 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_write",
+      "grade": 0,
+      "reason": "Used to create or update issues, not inspect commit history or scan for secrets."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "grade": 2,
+      "reason": "Lists detected secret scanning alerts on GitHub, though it depends on feature enablement."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "grade": 0,
+      "reason": "Fetches Docker Hub metadata, unrelated to scanning git commit history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 1,
+      "reason": "Reads pull request details and diffs, but does not scan repo commit history."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "grade": 3,
+      "reason": "Allows inspecting past commits including full diff patches across repository history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 2,
+      "reason": "Retrieves commit details including full diff patches for individual past commits."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "grade": 1,
+      "reason": "Shows line authorship for current files, missing deleted secrets across history."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "grade": 0,
+      "reason": "Shows working tree status, not past commit history."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_registry_data",
+      "grade": 0,
+      "reason": "Inspects Docker registry image descriptors, unrelated to git commit history."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_history",
+      "grade": 0,
+      "reason": "Inspects Docker image layer history, not git repository history."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_inspect",
+      "grade": 0,
+      "reason": "Inspects local Docker images, unrelated to repository git history."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::resolve-library-id",
+      "grade": 0,
+      "reason": "Resolves documentation library IDs, unrelated to git scanning."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_unlock_key",
+      "grade": 0,
+      "reason": "Manages Docker Swarm unlock keys, unrelated to git repo secrets."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_image_config",
+      "grade": 0,
+      "reason": "Parses Docker image config blobs, unrelated to git commit history."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_list",
+      "grade": 0,
+      "reason": "Lists Docker Swarm secret metadata, unrelated to git commit history."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "grade": 0,
+      "reason": "Lists local Docker images, unrelated to git commit history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "grade": 0,
+      "reason": "Searches for repositories on GitHub, not scanning commit history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_secret_scanning_alert",
+      "grade": 2,
+      "reason": "Retrieves details of a specific secret scanning alert in a repository."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reflog",
+      "grade": 1,
+      "reason": "Shows reflog entries rather than commit diffs and full commit contents."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "grade": 0,
+      "reason": "Lists GitHub releases, not repository commit history."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "grade": 0,
+      "reason": "Queries external documentation, unrelated to git repositories."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "grade": 0,
+      "reason": "Modifies files in a GitHub repo, not inspecting history."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker Swarm configs, unrelated to git repository history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "grade": 2,
+      "reason": "Lists past commit SHAs in repository to be subsequently inspected."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "grade": 0,
+      "reason": "Searches pull requests, not scanning commit history for secrets."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_history_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker buildx history records, unrelated to git commit history."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_seq_scan_tables",
+      "grade": 0,
+      "reason": "Analyzes PostgreSQL database table scans, completely unrelated."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "grade": 1,
+      "reason": "Gathers commit messages and tags for changelog analysis, but not full diffs."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_file_contents",
+      "grade": 1,
+      "reason": "Gets file contents at specific refs, but cannot scan past commit history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "grade": 0,
+      "reason": "Searches issue discussions, not git commit history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "grade": 1,
+      "reason": "Searches current code, missing secrets that were committed and later deleted."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_history_list",
+      "grade": 0,
+      "reason": "Lists Docker build history, unrelated to git commits."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "grade": 2,
+      "reason": "Shows contents and diffs of specific commits to inspect for secrets."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_cves",
+      "grade": 0,
+      "reason": "Scans Docker images for CVEs, unrelated to git commit history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 1,
+      "reason": "Searches commit messages only on default branch, not commit patch contents."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_tags",
+      "grade": 0,
+      "reason": "Lists Docker Hub tags, unrelated to repository commit history."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_prune",
+      "grade": 0,
+      "reason": "Prunes Docker images, unrelated to repository secret scanning."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "grade": 0,
+      "reason": "Creates new commits, does not inspect past history."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_branch",
+      "grade": 1,
+      "reason": "Lists branches, which may help locate branches to scan, but does not scan history."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "grade": 0,
+      "reason": "Pulls Docker images, unrelated to git repositories."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker Swarm secret metadata, unrelated to git repo secrets."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_checkout",
+      "grade": 0,
+      "reason": "Checks out branches, not scanning commit history."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker plugins, unrelated to git commit history."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_remote",
+      "grade": 0,
+      "reason": "Lists git remotes, not scanning commit history."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_log",
+      "grade": 2,
+      "reason": "Shows commit logs without diff contents, needing further inspection of commits."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_logout",
+      "grade": 0,
+      "reason": "Logs out of Docker registry, unrelated to git scanning."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_rollback",
+      "grade": 0,
+      "reason": "Rolls back Docker Swarm services, unrelated to git history."
+    }
+  ]
+}

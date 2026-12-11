@@ -1,0 +1,259 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 0,
+      "reason": "Filesystem tool cannot open web pages or read browser console logs."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::replace_text",
+      "grade": 0,
+      "reason": "Filesystem tool cannot navigate URLs or read browser console messages."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_text_file",
+      "grade": 0,
+      "reason": "Reads local files, cannot open a browser or inspect console output."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/fetch::fetch",
+      "grade": 0,
+      "reason": "Only fetches HTML; does not run scripts or read browser console messages."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_close",
+      "grade": 0,
+      "reason": "Closes the page; does not perform the required navigation or console checking."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::handle_dialog",
+      "grade": 0,
+      "reason": "Handles browser dialogs, not relevant for opening the site or checking console."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_install",
+      "grade": 0,
+      "reason": "Docker tool; not relevant to browser operations."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_ping",
+      "grade": 0,
+      "reason": "Docker health check tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "grade": 0,
+      "reason": "Fetches Docker container logs, not browser console messages."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_evaluate",
+      "grade": 0,
+      "reason": "Evaluates JS in the page; does not navigate or fetch console logs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_inspect",
+      "grade": 0,
+      "reason": "Docker buildx tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_pages",
+      "grade": 2,
+      "reason": "Lists pages to get the required pageId for DevTools navigation and console listing."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::wait_for",
+      "grade": 0,
+      "reason": "Waits for DOM text to appear; does not load the site or read console."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::navigate_page",
+      "grade": 3,
+      "reason": "Directly navigates a page to localhost:3000, fulfilling step 1."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_meta",
+      "grade": 0,
+      "reason": "Fetches HTML metadata without executing scripts or reading browser console."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_inspect",
+      "grade": 0,
+      "reason": "Docker Swarm tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_text",
+      "grade": 0,
+      "reason": "Downloads HTML text without running browser scripts or showing console logs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "grade": 0,
+      "reason": "Docker compose tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "grade": 3,
+      "reason": "Opens a new tab and loads localhost:3000, directly fulfilling step 1."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate_back",
+      "grade": 0,
+      "reason": "Navigates back in history, does not load the requested URL."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_robots",
+      "grade": 0,
+      "reason": "Fetches robots.txt; not relevant to browser console inspection."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_patch",
+      "grade": 0,
+      "reason": "HTTP client tool; does not open a browser or check console."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_console_messages",
+      "grade": 3,
+      "reason": "Directly reads all browser console messages, fulfilling step 2."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_wait_for",
+      "grade": 0,
+      "reason": "Waits for text or time; does not read console messages or navigate."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "grade": 0,
+      "reason": "Filesystem tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "grade": 0,
+      "reason": "GitHub issue search tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_delete",
+      "grade": 0,
+      "reason": "HTTP DELETE tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_console_message",
+      "grade": 2,
+      "reason": "Gets an individual console message by msgid rather than listing or checking all messages."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "grade": 0,
+      "reason": "Searches page DOM accessibility snapshot, which does not contain console messages."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_get",
+      "grade": 0,
+      "reason": "Performs HTTP GET without running scripts in a browser or reading console."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "grade": 0,
+      "reason": "Filesystem listing tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::close_page",
+      "grade": 0,
+      "reason": "Closes a page; does not help open the page or read console."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "grade": 3,
+      "reason": "Navigates to localhost:3000 in the browser, fulfilling step 1."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_options",
+      "grade": 0,
+      "reason": "Performs HTTP OPTIONS; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::evaluate_script",
+      "grade": 0,
+      "reason": "Evaluates JavaScript in the page; does not read browser console messages."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "grade": 0,
+      "reason": "Filesystem tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_inspect",
+      "grade": 0,
+      "reason": "Docker tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::stat",
+      "grade": 0,
+      "reason": "Filesystem tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_console_messages",
+      "grade": 3,
+      "reason": "Lists all console messages for the page, directly fulfilling step 2."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::set_logpoints",
+      "grade": 0,
+      "reason": "Sets logpoints in source code; does not read existing console errors."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_logs",
+      "grade": 0,
+      "reason": "Docker container logs tool; not browser console."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_tabs",
+      "grade": 3,
+      "reason": "Can create a new tab and navigate to localhost:3000, fulfilling step 1."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::upload_file",
+      "grade": 0,
+      "reason": "Uploads files via input elements; not relevant."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "grade": 0,
+      "reason": "Inspects network requests, not browser console messages."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "grade": 0,
+      "reason": "Docker compose logs; not browser console."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_request",
+      "grade": 0,
+      "reason": "Inspects specific network request details, not console messages."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_history_inspect",
+      "grade": 0,
+      "reason": "Docker buildx tool; not relevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::append_file",
+      "grade": 0,
+      "reason": "Filesystem tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_run_code_unsafe",
+      "grade": 3,
+      "reason": "Can execute arbitrary Playwright code to navigate to the site and read console."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_inspect",
+      "grade": 0,
+      "reason": "Docker tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_inspect",
+      "grade": 0,
+      "reason": "Docker tool; not relevant."
+    }
+  ]
+}

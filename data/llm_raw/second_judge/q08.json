@@ -1,0 +1,184 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request_branch",
+      "grade": 0,
+      "reason": "Updates an existing PR branch with base changes; not creating a PR or branch."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 0,
+      "reason": "Searches commits on GitHub; does not create branches, commit, or open PRs."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::merge_pull_request",
+      "grade": 0,
+      "reason": "Merges an existing pull request; not part of creating branch, committing, or opening PR."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_pull",
+      "grade": 0,
+      "reason": "Pulls changes from remote; not needed for the requested workflow."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_checkout",
+      "grade": 3,
+      "reason": "Can create and switch to a new branch using the createBranch parameter."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_checkout",
+      "grade": 2,
+      "reason": "Switches branches, but cannot create a new branch by itself."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_merge",
+      "grade": 0,
+      "reason": "Merges branches locally; not requested."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "grade": 3,
+      "reason": "Directly performs step 2 by recording/committing changes to the repository."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "grade": 2,
+      "reason": "Pushes files to GitHub directly, but does not push local git commits/branches."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 0,
+      "reason": "Reads details of an existing pull request; cannot open a PR."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "grade": 0,
+      "reason": "Updates an existing pull request rather than opening a new one."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_reply_to_pull_request_comment",
+      "grade": 0,
+      "reason": "Replies to a PR review comment; not relevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_rebase",
+      "grade": 0,
+      "reason": "Rebases commits onto another branch; not requested."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_repository",
+      "grade": 0,
+      "reason": "Creates a new GitHub repository; not requested."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_branch",
+      "grade": 2,
+      "reason": "Creates a branch, but does not switch to it."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_create_branch",
+      "grade": 2,
+      "reason": "Creates a branch, but does not switch to it."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "grade": 0,
+      "reason": "Views commit history; not relevant to creating branches, committing, or opening PRs."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_issue_comment",
+      "grade": 0,
+      "reason": "Updates issue/PR conversation comments; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::request_copilot_review",
+      "grade": 0,
+      "reason": "Requests review for an existing PR; not relevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_worktree",
+      "grade": 1,
+      "reason": "Can create a branch in a separate worktree, but does not switch current branch."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "grade": 0,
+      "reason": "Docker container snapshot tool; unrelated to Git/GitHub."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_branch",
+      "grade": 0,
+      "reason": "Lists Git branches; does not create a branch."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_commit",
+      "grade": 3,
+      "reason": "Directly creates a commit with staged changes or filesToStage."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "grade": 0,
+      "reason": "Creates or updates a single remote file on GitHub; not committing local changes."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "grade": 0,
+      "reason": "Analyzes changelogs; not relevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_cherry_pick",
+      "grade": 0,
+      "reason": "Cherry-picks commits; not relevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clone",
+      "grade": 0,
+      "reason": "Clones a repository; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_review_write",
+      "grade": 0,
+      "reason": "Reviews pull requests; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "grade": 0,
+      "reason": "Lists pull requests; cannot open a pull request."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_init",
+      "grade": 0,
+      "reason": "Initializes a repository; repo already exists."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "grade": 0,
+      "reason": "Searches pull requests; cannot open a pull request."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_merge",
+      "grade": 0,
+      "reason": "Merges branches locally; not requested."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_comment_to_pending_review",
+      "grade": 0,
+      "reason": "Adds comment to pending review; not relevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_push",
+      "grade": 3,
+      "reason": "Directly pushes local commits/branches to the remote repository."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "grade": 3,
+      "reason": "Directly opens a new pull request in a GitHub repository."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_branch",
+      "grade": 1,
+      "reason": "Creates a remote GitHub branch, not a local branch for local changes."
+    }
+  ]
+}

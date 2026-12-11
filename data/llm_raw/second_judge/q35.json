@@ -1,0 +1,204 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_kill",
+      "grade": 0,
+      "reason": "Kills compose containers rather than removing stopped containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "grade": 0,
+      "reason": "Looks up documentation; does not remove containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_restart",
+      "grade": 0,
+      "reason": "Restarts a container instead of deleting stopped ones."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::stop_container",
+      "grade": 0,
+      "reason": "Stops a container rather than removing stopped containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_prune",
+      "grade": 0,
+      "reason": "Prunes unused networks, not stopped containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "grade": 0,
+      "reason": "Fetches container logs, does not delete containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_create",
+      "grade": 0,
+      "reason": "Creates containers instead of deleting them."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_search",
+      "grade": 0,
+      "reason": "Searches Docker Hub images, irrelevant to removing containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_stop",
+      "grade": 0,
+      "reason": "Stops compose containers; does not remove them."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pause",
+      "grade": 0,
+      "reason": "Pauses compose containers; does not delete containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "grade": 0,
+      "reason": "Restarts compose containers; does not delete them."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::start_container",
+      "grade": 0,
+      "reason": "Starts stopped containers instead of deleting them."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_df",
+      "grade": 1,
+      "reason": "Shows Docker disk usage categories, related to cleanup but cannot delete containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_disable",
+      "grade": 0,
+      "reason": "Disables plugins; not relevant to container removal."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_prune",
+      "grade": 0,
+      "reason": "Removes unused volumes, not containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_remove",
+      "grade": 0,
+      "reason": "Removes volumes, not containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_prune",
+      "grade": 0,
+      "reason": "Removes unused images, not containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_list",
+      "grade": 0,
+      "reason": "Lists compose projects; does not list or remove all stopped containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_close",
+      "grade": 0,
+      "reason": "Closes Docker client connections; completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_list",
+      "grade": 0,
+      "reason": "Lists volumes, not containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_list",
+      "grade": 0,
+      "reason": "Lists networks, not containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_unpause",
+      "grade": 0,
+      "reason": "Unpauses containers; does not remove them."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "grade": 0,
+      "reason": "Lists images, not containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_info",
+      "grade": 0,
+      "reason": "Returns system-wide Docker information; does not remove containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_prune",
+      "grade": 3,
+      "reason": "Directly removes all stopped containers in a single call."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_down",
+      "grade": 1,
+      "reason": "Stops and removes containers only for a specific compose project."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::list_containers",
+      "grade": 2,
+      "reason": "Lists stopped containers (with all=true) to identify IDs for subsequent removal."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_remove",
+      "grade": 0,
+      "reason": "Removes images, not containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_start",
+      "grade": 0,
+      "reason": "Starts compose containers; does not delete them."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_remove",
+      "grade": 0,
+      "reason": "Removes networks, not containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "grade": 0,
+      "reason": "Starts stopped containers instead of removing them."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "grade": 0,
+      "reason": "Lists compose containers only, cannot remove stopped containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_unpause",
+      "grade": 0,
+      "reason": "Unpauses compose containers; does not delete containers."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::remove_image",
+      "grade": 0,
+      "reason": "Removes images, not containers."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::remove_container",
+      "grade": 2,
+      "reason": "Removes a container one at a time; requires listing stopped containers first."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "grade": 0,
+      "reason": "Brings up compose projects; does not delete stopped containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_remove",
+      "grade": 2,
+      "reason": "Removes a container one at a time; requires listing stopped containers first."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "grade": 2,
+      "reason": "Lists stopped containers (with all=True) to identify which ones to remove."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stop",
+      "grade": 0,
+      "reason": "Stops running containers; does not remove stopped containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "grade": 0,
+      "reason": "Runs new containers; does not delete stopped containers."
+    }
+  ]
+}

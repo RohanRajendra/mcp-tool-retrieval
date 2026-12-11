@@ -1,0 +1,194 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_branch",
+      "grade": 0,
+      "reason": "Creates a new branch, which is irrelevant to listing commits."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "grade": 0,
+      "reason": "Docker tool for container snapshots, not git commits."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_fetch",
+      "grade": 0,
+      "reason": "Fetches remote references, does not list commits."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_pull",
+      "grade": 0,
+      "reason": "Pulls changes into the current branch, does not list commits."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reflog",
+      "grade": 1,
+      "reason": "Views reflog entries for branch tips rather than repository commit history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_branches",
+      "grade": 0,
+      "reason": "Lists branches, not commits."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff",
+      "grade": 0,
+      "reason": "Shows diffs between revisions, not a list of commits filtered by date."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "grade": 0,
+      "reason": "Docker Hub repository information, not a git repository."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "grade": 0,
+      "reason": "Lists local Docker images, entirely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::request_copilot_review",
+      "grade": 0,
+      "reason": "Requests pull request review; unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "grade": 0,
+      "reason": "Shows working tree status, not commit history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_tags",
+      "grade": 0,
+      "reason": "Lists repository tags, not commit history."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "grade": 0,
+      "reason": "Creates a commit, does not list commits."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "grade": 1,
+      "reason": "Analyzes changelog context and fetches commits, but lacks date filtering."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_latest_release",
+      "grade": 0,
+      "reason": "Gets latest GitHub release, not commit history."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "grade": 0,
+      "reason": "Shows details of an individual commit or object."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 3,
+      "reason": "Searches repository commits with committer-date and author-date range filters."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 0,
+      "reason": "Retrieves a single commit by SHA, not a date-filtered list."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_cherry_pick",
+      "grade": 0,
+      "reason": "Cherry-picks commits, modifying history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "grade": 3,
+      "reason": "Lists repository commits with 'since' and 'until' date filters."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_wrapup_instructions",
+      "grade": 0,
+      "reason": "Returns wrap-up instructions and checklist, not filtered commit history."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_checkout",
+      "grade": 0,
+      "reason": "Switches branches, does not view commit history."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_push",
+      "grade": 0,
+      "reason": "Pushes changes to remote repository."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "grade": 0,
+      "reason": "Fetches Docker compose logs, not git commits."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_staged",
+      "grade": 0,
+      "reason": "Shows staged changes diff, not commit history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "grade": 0,
+      "reason": "Gets tag details, not commit history."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_branch",
+      "grade": 0,
+      "reason": "Manages git branches, not commit history."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 0,
+      "reason": "Reads pull request details, not repository commit history."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_show",
+      "grade": 0,
+      "reason": "Shows single commit or git object details, not commit history."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 0,
+      "reason": "Shows Docker container filesystem diff, completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_history",
+      "grade": 0,
+      "reason": "Shows Docker image layer history, not git commits."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_log",
+      "grade": 3,
+      "reason": "Lists commit logs with start_timestamp and end_timestamp filters."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_unstaged",
+      "grade": 0,
+      "reason": "Shows unstaged diffs, not commit history."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "grade": 0,
+      "reason": "Shows differences between revisions or working tree."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_rebase",
+      "grade": 0,
+      "reason": "Rebases commits, modifying repository history."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "grade": 3,
+      "reason": "Lists commit history with since and until date range parameters."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_status",
+      "grade": 0,
+      "reason": "Shows working tree status, not commit history."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_set_working_dir",
+      "grade": 1,
+      "reason": "Returns recent commits during setup but cannot filter commits by date."
+    }
+  ]
+}

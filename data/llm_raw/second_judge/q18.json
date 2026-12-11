@@ -1,0 +1,214 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "grade": 0,
+      "reason": "Inspects lock contention, not table column schema or nullability."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::fill",
+      "grade": 0,
+      "reason": "Browser automation tool for form inputs, unrelated to database tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_replication_status",
+      "grade": 0,
+      "reason": "Shows replication status, not table schema or nullability."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_advisor",
+      "grade": 0,
+      "reason": "Performs DBA lint checks, not table column inspection."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "grade": 2,
+      "reason": "Runs arbitrary read-only SQL, allowing manual queries against information_schema for column details."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_seq_scan_tables",
+      "grade": 0,
+      "reason": "Reports sequential scan performance metrics, not table schema."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_health",
+      "grade": 0,
+      "reason": "Reports database health and activity metrics, not table schema."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_prune",
+      "grade": 0,
+      "reason": "Docker volume pruning tool, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::wait_for",
+      "grade": 0,
+      "reason": "Browser automation tool, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "grade": 0,
+      "reason": "Docker compose management tool, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "grade": 0,
+      "reason": "Filesystem tool for writing files, unrelated to the task."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::directory_tree",
+      "grade": 0,
+      "reason": "Filesystem directory tree tool, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "grade": 0,
+      "reason": "Docker compose tool for viewing container processes, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_css_styles",
+      "grade": 0,
+      "reason": "Browser tool for CSS styles, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_unused_indexes",
+      "grade": 0,
+      "reason": "Finds unused indexes, not column schema or nullability."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_tables",
+      "grade": 1,
+      "reason": "Lists table names only, without column names, types, or nullability."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_schemas",
+      "grade": 0,
+      "reason": "Lists database schemas, not table columns."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_views",
+      "grade": 0,
+      "reason": "Lists views and definitions, not table schema or nullability."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "grade": 0,
+      "reason": "Audits table privileges, not column definitions or nullability."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::query",
+      "grade": 2,
+      "reason": "Executes read-only SQL, enabling custom queries against system catalogs to inspect columns."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_query",
+      "grade": 2,
+      "reason": "Executes arbitrary SQL queries, requiring the agent to query information_schema for columns."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::fill_form",
+      "grade": 0,
+      "reason": "Browser automation tool for forms, unrelated to database columns."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_bloat",
+      "grade": 0,
+      "reason": "Estimates table bloat, not column schema or nullability."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_schemas",
+      "grade": 0,
+      "reason": "Lists database schemas, not table columns."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_top_queries",
+      "grade": 0,
+      "reason": "Shows top slow queries, unrelated to table structure."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_functions",
+      "grade": 0,
+      "reason": "Lists database functions, not table columns."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_tables",
+      "grade": 1,
+      "reason": "Lists table names and row counts, but lacks column details."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_search_columns",
+      "grade": 1,
+      "reason": "Searches for columns by name, but does not describe a table's structure."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::execute",
+      "grade": 0,
+      "reason": "Disabled write/DDL tool; cannot be used to inspect table columns."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::describe_table",
+      "grade": 3,
+      "reason": "Directly returns table columns, data types, and nullability."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::emulate",
+      "grade": 0,
+      "reason": "Browser emulation tool, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "grade": 0,
+      "reason": "Documentation search tool, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_describe_table",
+      "grade": 3,
+      "reason": "Directly returns relation column names, types, and nullability."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::set_logpoints",
+      "grade": 0,
+      "reason": "Browser debugging tool, unrelated to database structure."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_top",
+      "grade": 0,
+      "reason": "Docker tool for container processes, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 0,
+      "reason": "Filesystem file editing tool, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "grade": 0,
+      "reason": "Filesystem diff tool, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "grade": 0,
+      "reason": "Docker server discovery tool, unrelated to the task."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "grade": 0,
+      "reason": "Explains SQL query execution plans, not table structure."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_put",
+      "grade": 0,
+      "reason": "HTTP PUT tool, unrelated to database schema queries."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_io_stats",
+      "grade": 0,
+      "reason": "Database I/O statistics tool, unrelated to table structure."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "grade": 0,
+      "reason": "Recommends indexes for workloads, not table column descriptions."
+    }
+  ]
+}

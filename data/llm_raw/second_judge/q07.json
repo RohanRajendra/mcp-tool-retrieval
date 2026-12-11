@@ -1,0 +1,224 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::search_text",
+      "grade": 1,
+      "reason": "Searches file contents, but prompt asks to find files by name."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_drop",
+      "grade": 0,
+      "reason": "Browser automation tool; unrelated to managing local files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_df",
+      "grade": 0,
+      "reason": "Inspects Docker disk usage, unrelated to local filesystem operations."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "grade": 0,
+      "reason": "Browser snapshot search tool; unrelated to finding local files."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::find_files",
+      "grade": 3,
+      "reason": "Directly handles step 1 by finding files matching a pattern."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::move",
+      "grade": 3,
+      "reason": "Directly handles step 3 by moving files, and creates missing parent folders."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "grade": 0,
+      "reason": "Compares text files; not relevant to finding, creating, or moving files."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_add",
+      "grade": 0,
+      "reason": "Stages git files; not part of the requested steps."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clean",
+      "grade": 0,
+      "reason": "Removes untracked git files; does not create folders or move files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_create",
+      "grade": 0,
+      "reason": "Creates Docker volumes, not local filesystem directories."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "grade": 0,
+      "reason": "PostgreSQL query plan tool; completely unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory_with_sizes",
+      "grade": 2,
+      "reason": "Browsing directories can locate files, but requires extra manual steps."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::sub_issue_write",
+      "grade": 0,
+      "reason": "GitHub issue management tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_stash",
+      "grade": 0,
+      "reason": "Git stashing tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "grade": 0,
+      "reason": "Pushes files to GitHub repository; unrelated to local filesystem moves."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_unused_indexes",
+      "grade": 0,
+      "reason": "PostgreSQL database tool; completely unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_allowed_directories",
+      "grade": 2,
+      "reason": "Looks up accessible directories needed for performing filesystem operations."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::replace_text",
+      "grade": 0,
+      "reason": "Searches and replaces text inside files; does not move files."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "grade": 2,
+      "reason": "Browsing folders can find files, but requires extra work."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "grade": 0,
+      "reason": "Reverts filesystem modifications; not part of the requested actions."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory",
+      "grade": 2,
+      "reason": "Browsing folders can find files, but requires extra work."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list_roots",
+      "grade": 2,
+      "reason": "Looks up workspace roots required to browse or target files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_join_tokens",
+      "grade": 0,
+      "reason": "Docker swarm management tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::stat",
+      "grade": 0,
+      "reason": "Gets metadata for known paths; does not find or move files."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "grade": 0,
+      "reason": "Edits file contents; does not move or find files."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::lighthouse_audit",
+      "grade": 0,
+      "reason": "Web audit tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::delete",
+      "grade": 0,
+      "reason": "Deletes files; does not move them or create expenditure directory."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 0,
+      "reason": "Edits text in files; does not move or find files."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "grade": 0,
+      "reason": "Reads file contents; does not move or find files."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::directory_tree",
+      "grade": 2,
+      "reason": "Can locate files by browsing recursively, but requires manual extra steps."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::append_file",
+      "grade": 0,
+      "reason": "Appends text to a file; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 0,
+      "reason": "Docker container inspection tool; completely unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::write_file",
+      "grade": 0,
+      "reason": "Writes file content; does not create directories or move existing files."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_status",
+      "grade": 0,
+      "reason": "Shows git repository status; does not move or find arbitrary files."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::create_directory",
+      "grade": 3,
+      "reason": "Directly accomplishes step 2: creating the new folder named expenditure."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "grade": 0,
+      "reason": "Lists Docker MCP tools; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_add",
+      "grade": 0,
+      "reason": "Stages git files; not relevant to moving files in filesystem."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::search_files",
+      "grade": 3,
+      "reason": "Directly accomplishes step 1: searching and finding files by name."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "grade": 3,
+      "reason": "Directly accomplishes step 3: moving files into the new directory."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_checkout",
+      "grade": 0,
+      "reason": "Git checkout tool; unrelated to moving files."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_worktree",
+      "grade": 0,
+      "reason": "Git worktree tool; unrelated to moving files."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clear_working_dir",
+      "grade": 0,
+      "reason": "Clears git working directory session state; not relevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "grade": 3,
+      "reason": "Directly accomplishes step 2: creating the directory named expenditure."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "grade": 0,
+      "reason": "Searches code across GitHub repositories, not local project files."
+    }
+  ]
+}

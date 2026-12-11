@@ -1,0 +1,199 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "grade": 0,
+      "reason": "Lists pull requests, not repository files or README contents."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "grade": 0,
+      "reason": "Docker tool unrelated to retrieving GitHub repository content."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 0,
+      "reason": "Gets commit details, not the repo's README file."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_latest_release",
+      "grade": 0,
+      "reason": "Gets release information, not repository README content."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_secret_scanning_alert",
+      "grade": 0,
+      "reason": "Relates to secret scanning alerts, not repository files."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 0,
+      "reason": "Reads pull requests, not repository files."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "grade": 0,
+      "reason": "Updates pull requests, completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "grade": 0,
+      "reason": "Fetches Docker Hub metadata, not GitHub repositories."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_fetch",
+      "grade": 1,
+      "reason": "Fetches local Git updates; requires a cloned repo first."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 0,
+      "reason": "Searches commits, not repository README files."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_remote",
+      "grade": 0,
+      "reason": "Lists Git remotes on a local repository."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "grade": 2,
+      "reason": "Can search code within the repository to locate and view README content."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_users",
+      "grade": 0,
+      "reason": "Searches GitHub users, completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "grade": 0,
+      "reason": "Creates or updates files rather than reading them."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "grade": 0,
+      "reason": "Pushes files to GitHub; does not read files."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_add",
+      "grade": 0,
+      "reason": "Stages local git changes; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "grade": 0,
+      "reason": "Searches pull requests, not repository files."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_repository_collaborators",
+      "grade": 0,
+      "reason": "Lists collaborators, not repository files."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "grade": 1,
+      "reason": "Confirms repository existence but does not retrieve the README file."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_tags",
+      "grade": 0,
+      "reason": "Lists git tags, not repository files."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "grade": 0,
+      "reason": "Lists commits, not the contents of a file."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "grade": 0,
+      "reason": "Lists releases, not README file contents."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_markdown",
+      "grade": 3,
+      "reason": "Can fetch the README directly from its web address and convert to markdown."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "grade": 0,
+      "reason": "Gets authenticated user details, not repository files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_list",
+      "grade": 0,
+      "reason": "Docker Compose tool unrelated to GitHub."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "grade": 0,
+      "reason": "Lists browser network requests, cannot read the page content itself."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "grade": 0,
+      "reason": "Lists secret scanning alerts, not repository content."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_wrapup_instructions",
+      "grade": 0,
+      "reason": "Returns wrap-up protocols for git sessions; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::request_copilot_review",
+      "grade": 0,
+      "reason": "Requests PR code reviews, not related to reading README."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "grade": 0,
+      "reason": "Reads issues, not repository files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "grade": 0,
+      "reason": "Shows Docker container processes; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "grade": 0,
+      "reason": "Creates pull requests, not related to reading files."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_text_file",
+      "grade": 1,
+      "reason": "Reads local filesystem files; requires cloning the repository first."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::get_file_info",
+      "grade": 0,
+      "reason": "Inspects local file metadata, cannot fetch GitHub repository content."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_repository",
+      "grade": 0,
+      "reason": "Creates a repository, does not read existing repositories."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_release_by_tag",
+      "grade": 0,
+      "reason": "Gets release information, not repository README content."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_file_contents",
+      "grade": 3,
+      "reason": "Directly retrieves the README file content from the GitHub repository."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_branches",
+      "grade": 0,
+      "reason": "Lists branches, does not read repository files."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "grade": 0,
+      "reason": "Gets details about git tags, not file contents."
+    }
+  ]
+}

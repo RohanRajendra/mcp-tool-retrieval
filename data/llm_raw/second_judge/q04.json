@@ -1,0 +1,274 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_create",
+      "grade": 0,
+      "reason": "Docker volume creation is unrelated to reading Terraform documentation."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::stack_deploy",
+      "grade": 0,
+      "reason": "Deploying Docker stacks is unrelated to reading Terraform documentation."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::search_files",
+      "grade": 0,
+      "reason": "Searches local filenames; cannot search for online Terraform documentation."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_wait",
+      "grade": 0,
+      "reason": "Waits on Docker resources; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_wrapup_instructions",
+      "grade": 0,
+      "reason": "Git wrap-up protocol instructions are unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_inspect",
+      "grade": 0,
+      "reason": "Inspects image manifests; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "grade": 0,
+      "reason": "Specifically looks up Docker documentation, not Terraform documentation."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "grade": 0,
+      "reason": "Fetches Docker Hub repo metadata; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "grade": 0,
+      "reason": "Lists Docker MCP server tools; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_commit",
+      "grade": 0,
+      "reason": "Commits Git changes; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_list",
+      "grade": 0,
+      "reason": "Lists Docker swarm configs; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_port",
+      "grade": 0,
+      "reason": "Resolves Docker compose ports; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_create",
+      "grade": 0,
+      "reason": "Creates Docker swarm configs; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pull",
+      "grade": 0,
+      "reason": "Pulls Docker compose images; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_search",
+      "grade": 0,
+      "reason": "Searches Docker Hub images; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker context; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_import",
+      "grade": 0,
+      "reason": "Imports rootfs tarballs to Docker; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_restart",
+      "grade": 0,
+      "reason": "Restarts Docker containers; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "grade": 0,
+      "reason": "Restarts Docker compose services; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "grade": 0,
+      "reason": "Lists local directory contents; unrelated to finding online Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker swarm nodes; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "grade": 0,
+      "reason": "Searches code in GitHub repos, not official Terraform documentation."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "grade": 0,
+      "reason": "Assigns Copilot to GitHub issues; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_registry_data",
+      "grade": 0,
+      "reason": "Inspects Docker registry data; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_users",
+      "grade": 0,
+      "reason": "Searches GitHub users; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_label",
+      "grade": 0,
+      "reason": "Gets GitHub repo labels; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_ps",
+      "grade": 0,
+      "reason": "Lists Docker swarm tasks; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_create",
+      "grade": 0,
+      "reason": "Creates Docker swarm services; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_connect",
+      "grade": 0,
+      "reason": "Connects containers to networks; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "grade": 0,
+      "reason": "Explains PostgreSQL queries; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_create",
+      "grade": 0,
+      "reason": "Creates Docker manifest lists; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 0,
+      "reason": "Edits local files; unrelated to reading Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "grade": 0,
+      "reason": "Starts Docker containers; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "grade": 2,
+      "reason": "Can open and load the Terraform getting-started docs URL once known."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::start_container",
+      "grade": 0,
+      "reason": "Starts a Docker container; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_recommendations",
+      "grade": 0,
+      "reason": "Provides Docker base image recommendations; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_start_trace",
+      "grade": 0,
+      "reason": "Traces browser performance; does not fetch or display documentation."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::resolve-library-id",
+      "grade": 2,
+      "reason": "Looks up the Context7 library ID for Terraform needed to query its documentation."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_create",
+      "grade": 0,
+      "reason": "Creates Docker containers; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_head",
+      "grade": 1,
+      "reason": "Sends HTTP HEAD requests without returning the response body/content."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_config",
+      "grade": 0,
+      "reason": "Renders Docker compose configurations; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_start",
+      "grade": 0,
+      "reason": "Starts Docker compose containers; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "grade": 0,
+      "reason": "Reverts local filesystem operations; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::search_text",
+      "grade": 0,
+      "reason": "Searches local file content; unrelated to Terraform documentation."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "grade": 0,
+      "reason": "Reads local files; unrelated to fetching online Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "grade": 0,
+      "reason": "Starts Docker compose services; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "grade": 0,
+      "reason": "Searches GitHub pull requests; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 0,
+      "reason": "Inspects container filesystem diffs; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "grade": 0,
+      "reason": "Searches GitHub issues; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker swarm config; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "grade": 2,
+      "reason": "Retrieves documentation for libraries/tools like Terraform once library ID is resolved."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "grade": 1,
+      "reason": "Searches GitHub repositories; might find the Terraform repo but not the getting-started guide."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_create",
+      "grade": 0,
+      "reason": "Creates Docker contexts; unrelated to Terraform docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "grade": 0,
+      "reason": "Runs Docker containers; unrelated to Terraform docs."
+    }
+  ]
+}

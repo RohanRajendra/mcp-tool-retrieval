@@ -1,0 +1,209 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_cherry_pick",
+      "grade": 0,
+      "reason": "Cherry-pick applies commits to a branch; it cannot undo the last commit."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "grade": 1,
+      "reason": "Shows commit contents, which is related to inspecting commits but does not undo anything."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "grade": 0,
+      "reason": "Docker tool for container images, entirely unrelated to git commits."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::move",
+      "grade": 0,
+      "reason": "Filesystem tool for moving files; unrelated to git commit history."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_show",
+      "grade": 1,
+      "reason": "Shows git object details; related to examining commits but does not undo commits."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "grade": 0,
+      "reason": "Edits file contents; does not manipulate git commit history."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_commit",
+      "grade": 0,
+      "reason": "Creates new commits; cannot undo the last commit while keeping file changes."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_reset",
+      "grade": 1,
+      "reason": "Only unstages changes without options to reset HEAD back one commit."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "grade": 0,
+      "reason": "Shows line authorship; does not help undo commits."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 0,
+      "reason": "Filesystem tool for editing text files; unrelated to git history."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_merge",
+      "grade": 0,
+      "reason": "Merges branches; cannot reset or undo a commit."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_branch",
+      "grade": 0,
+      "reason": "Manages branch creation/deletion/renaming; cannot reset current HEAD commit."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_remove",
+      "grade": 0,
+      "reason": "Docker tool for removing swarm services; completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_push",
+      "grade": 0,
+      "reason": "Pushes commits to a remote repository; does not undo local commits."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_add",
+      "grade": 0,
+      "reason": "Stages files for commit; cannot undo commits."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 1,
+      "reason": "Fetches remote commit details on GitHub; does not modify local repository."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "grade": 0,
+      "reason": "Pushes files to GitHub; cannot undo local commits."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "grade": 0,
+      "reason": "Filesystem creation tool; unrelated to git commits."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "grade": 0,
+      "reason": "Creates commits; cannot undo commits."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_status",
+      "grade": 1,
+      "reason": "Shows working tree status; does not undo the commit or move the branch."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 0,
+      "reason": "Docker tool for container filesystem diffs; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 0,
+      "reason": "Searches remote commits on GitHub; cannot undo local commits."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "grade": 0,
+      "reason": "Reverts filesystem operations performed by that specific server, not git commits."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::delete",
+      "grade": 0,
+      "reason": "Deletes filesystem paths; unrelated to git."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reset",
+      "grade": 3,
+      "reason": "Supports soft or mixed reset to HEAD~1, undoing commit while preserving changes."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_stash",
+      "grade": 1,
+      "reason": "Manages stashing working changes; cannot reset or undo a commit."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::replace_text",
+      "grade": 0,
+      "reason": "Finds and replaces text across files; unrelated to git commits."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::patch",
+      "grade": 0,
+      "reason": "Applies a unified diff to a file; unrelated to git commit history."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_remove",
+      "grade": 0,
+      "reason": "Docker builder management tool; completely irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_staged",
+      "grade": 1,
+      "reason": "Shows staged diffs; does not undo the commit."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "grade": 0,
+      "reason": "Creates/updates files on GitHub remotely; irrelevant to local git resets."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "grade": 1,
+      "reason": "Shows diffs; does not perform any commit reset."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_rollback",
+      "grade": 0,
+      "reason": "Rolls back Docker swarm services; completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "grade": 0,
+      "reason": "Analyzes changelogs and git history; cannot undo commits."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_log",
+      "grade": 2,
+      "reason": "Shows commit history, helping identify the previous commit to reset to."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_unstaged",
+      "grade": 1,
+      "reason": "Shows unstaged changes; does not undo the commit."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_checkout",
+      "grade": 1,
+      "reason": "Can checkout branches or restore files, but does not move the current branch back."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "grade": 2,
+      "reason": "Shows commit history to look up the previous commit target."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clean",
+      "grade": 0,
+      "reason": "Removes untracked files from working tree; cannot undo commits."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reflog",
+      "grade": 2,
+      "reason": "Shows reflog entries to identify the previous commit SHA."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_pull",
+      "grade": 0,
+      "reason": "Pulls changes from remote repository; does not undo local commits."
+    }
+  ]
+}

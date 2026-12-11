@@ -1,0 +1,249 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "grade": 0,
+      "reason": "Irrelevant to interacting with or submitting a web form on a page."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "grade": 0,
+      "reason": "Irrelevant to filling out and submitting a web form."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::wait_for",
+      "grade": 1,
+      "reason": "Can wait for text on a page, but does not fill or submit the form."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_select_option",
+      "grade": 2,
+      "reason": "Fills a single dropdown element, requiring multiple calls to complete the form."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_rate_limit",
+      "grade": 0,
+      "reason": "Docker Hub utility; irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::fill_form",
+      "grade": 3,
+      "reason": "Directly fills multiple form elements at once with test data, fulfilling step 1."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "grade": 0,
+      "reason": "Irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_create",
+      "grade": 0,
+      "reason": "Irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_evaluate",
+      "grade": 2,
+      "reason": "Can execute custom JavaScript to manipulate or submit form fields."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "grade": 0,
+      "reason": "Irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "grade": 0,
+      "reason": "Documentation search tool; irrelevant to web automation tasks."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_post",
+      "grade": 1,
+      "reason": "Sends an HTTP POST directly, but cannot interact with the already open browser page."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_start_trace",
+      "grade": 0,
+      "reason": "Performance profiling tool; irrelevant to form filling."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "grade": 0,
+      "reason": "Opens a new page, but the user already has the signup page open."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::type_text",
+      "grade": 2,
+      "reason": "Types text into a focused input, requiring multiple calls for the full form."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 0,
+      "reason": "Irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_put",
+      "grade": 0,
+      "reason": "Docker tool; irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_stop_trace",
+      "grade": 0,
+      "reason": "Performance profiling tool; irrelevant to form filling."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "grade": 2,
+      "reason": "Finds elements in the accessibility snapshot needed prior to filling form fields."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_put",
+      "grade": 0,
+      "reason": "HTTP client tool; irrelevant to interacting with an open browser form."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_write",
+      "grade": 0,
+      "reason": "Irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_drop",
+      "grade": 0,
+      "reason": "Drag-and-drop tool; not suitable for filling typical signup form fields."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_handle_dialog",
+      "grade": 1,
+      "reason": "Handles browser dialogs, which is not part of the standard form steps."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_review_write",
+      "grade": 0,
+      "reason": "Irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::fill",
+      "grade": 2,
+      "reason": "Fills a single form element; requires multiple extra calls to complete the form."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_file_upload",
+      "grade": 1,
+      "reason": "Uploads files; not standard for typical text-based signup forms."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "grade": 0,
+      "reason": "Irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::click",
+      "grade": 3,
+      "reason": "Clicks the submit button on the page, fulfilling the submit step."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_tag",
+      "grade": 0,
+      "reason": "Docker tool; irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_reader",
+      "grade": 0,
+      "reason": "Article reading tool; irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "grade": 0,
+      "reason": "Irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_fill_form",
+      "grade": 3,
+      "reason": "Directly fills multiple form fields at once, fully completing step 1."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "grade": 0,
+      "reason": "Irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::evaluate_script",
+      "grade": 2,
+      "reason": "Can execute custom JavaScript in the page to populate or submit forms."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_type",
+      "grade": 2,
+      "reason": "Types into a single editable element; requires multiple calls to fill the form."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "grade": 0,
+      "reason": "Docker tool; irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_click",
+      "grade": 3,
+      "reason": "Clicks the submit button on the page, fulfilling the submit step."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::handle_dialog",
+      "grade": 1,
+      "reason": "Handles browser dialogs, which is not a required form submission step."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::press_key",
+      "grade": 2,
+      "reason": "Can press Enter to submit, but requires extra navigation/focus steps."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_run_code_unsafe",
+      "grade": 2,
+      "reason": "Allows executing custom Playwright code to fill and submit the form."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "grade": 0,
+      "reason": "Navigates to a URL, but the user is already on the signup page."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::screencast_start",
+      "grade": 0,
+      "reason": "Records screencast video; irrelevant to filling and submitting forms."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_inspect",
+      "grade": 0,
+      "reason": "Docker tool; irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_hover",
+      "grade": 1,
+      "reason": "Hovers over elements; does not fill inputs or submit forms."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::upload_file",
+      "grade": 1,
+      "reason": "Uploads files, which is not part of standard signup form fields."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_tabs",
+      "grade": 0,
+      "reason": "Tab management tool; irrelevant to filling the current page's form."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_press_key",
+      "grade": 2,
+      "reason": "Can press Enter to submit after focus, requiring additional steps."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_import",
+      "grade": 0,
+      "reason": "Docker tool; irrelevant to filling web forms."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_exec",
+      "grade": 0,
+      "reason": "Docker tool; irrelevant to filling web forms."
+    }
+  ]
+}

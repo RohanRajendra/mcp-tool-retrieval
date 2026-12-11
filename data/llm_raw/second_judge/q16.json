@@ -1,0 +1,219 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "grade": 0,
+      "reason": "Compares two specific files on disk, not git repository changes since last commit."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_console_messages",
+      "grade": 0,
+      "reason": "Browser console inspection tool; unrelated to git changes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 0,
+      "reason": "Audits container filesystem changes, not local git changes."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "grade": 0,
+      "reason": "Inspects browser network requests; unrelated to git changes."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 0,
+      "reason": "Fetches details of an existing remote commit, not uncommitted local changes."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 0,
+      "reason": "Inspects GitHub pull requests, not local uncommitted working tree changes."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_show",
+      "grade": 0,
+      "reason": "Shows committed objects/tags/commits, not uncommitted working tree changes."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "grade": 2,
+      "reason": "Lists changed files in the working tree, partially fulfilling the request without diffs."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_branch",
+      "grade": 0,
+      "reason": "Manages git branches; does not show uncommitted changes."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_health",
+      "grade": 0,
+      "reason": "Postgres database health snapshot; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_seq_scan_tables",
+      "grade": 0,
+      "reason": "Postgres sequential scan tool; completely unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_unstaged",
+      "grade": 2,
+      "reason": "Shows unstaged working tree changes, covering only part of uncommitted work."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_push",
+      "grade": 0,
+      "reason": "Pushes commits to a remote repository; unrelated to viewing diffs."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_cherry_pick",
+      "grade": 0,
+      "reason": "Applies commits from other branches; does not view local changes."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "grade": 0,
+      "reason": "Views commit history; narrative notes history does not answer the question."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_unused_indexes",
+      "grade": 0,
+      "reason": "Database index analysis tool; completely unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff",
+      "grade": 2,
+      "reason": "Can compare HEAD against working tree/commit target, but requires specific parameters."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 0,
+      "reason": "Searches remote GitHub commit messages; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "grade": 0,
+      "reason": "Lists remote GitHub commits; does not show uncommitted local changes."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "grade": 0,
+      "reason": "Reverts filesystem server actions; does not show git diffs."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_staged",
+      "grade": 2,
+      "reason": "Shows staged changes only, partially covering uncommitted work."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::merge_pull_request",
+      "grade": 0,
+      "reason": "Merges GitHub PRs; unrelated to viewing local uncommitted changes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "grade": 0,
+      "reason": "Snapshots Docker containers; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::patch",
+      "grade": 0,
+      "reason": "Applies a diff to a file; does not inspect git changes."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_create_branch",
+      "grade": 0,
+      "reason": "Creates branches; does not show changes since last commit."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_console_messages",
+      "grade": 0,
+      "reason": "Inspects DevTools console messages; unrelated to git."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reset",
+      "grade": 0,
+      "reason": "Resets HEAD state; does not display diff of changes."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_status",
+      "grade": 2,
+      "reason": "Lists modified/untracked files; covers part of the request per narrative."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "grade": 0,
+      "reason": "Pushes files to GitHub; does not show local uncommitted changes."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "grade": 0,
+      "reason": "Creates a commit; does not display changes."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_branch",
+      "grade": 0,
+      "reason": "Lists branches; does not show uncommitted changes."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_network_requests",
+      "grade": 0,
+      "reason": "Inspects browser network requests; unrelated to git."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "grade": 0,
+      "reason": "Shows contents of committed objects, not working directory changes."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_commit",
+      "grade": 0,
+      "reason": "Creates a git commit; does not show diff of changes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_update",
+      "grade": 0,
+      "reason": "Updates Docker swarm nodes; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_add",
+      "grade": 0,
+      "reason": "Stages files for commit; does not display uncommitted changes."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_reset",
+      "grade": 0,
+      "reason": "Unstages changes; does not show what changed."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_log",
+      "grade": 0,
+      "reason": "Shows commit logs; excluded by narrative."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "grade": 0,
+      "reason": "Shows line-by-line file authorship, not uncommitted changes."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "grade": 3,
+      "reason": "Shows diff of changes between working tree and commit/HEAD."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "grade": 0,
+      "reason": "Analyzes commit history for changelogs; does not show uncommitted diffs."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reflog",
+      "grade": 0,
+      "reason": "Views reflog; does not show uncommitted changes."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_merge",
+      "grade": 0,
+      "reason": "Merges branches; does not show uncommitted diffs."
+    }
+  ]
+}

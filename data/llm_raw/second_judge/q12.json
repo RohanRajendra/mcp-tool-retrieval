@@ -1,0 +1,234 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_write",
+      "grade": 3,
+      "reason": "Directly updates the issue's labels and assignees in a single call."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "grade": 1,
+      "reason": "Lists issues in a repository, but cannot update or assign labels."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_create",
+      "grade": 0,
+      "reason": "Docker image tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::merge_pull_request",
+      "grade": 0,
+      "reason": "Merges pull requests, not related to updating issue labels or assignees."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "grade": 1,
+      "reason": "Assigns Copilot to an issue, not the user, and doesn't add labels."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "grade": 2,
+      "reason": "Retrieves the authenticated user's login needed to assign the issue to 'me'."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_issue_comment",
+      "grade": 1,
+      "reason": "Adds a comment to an issue, cannot update labels or assignees."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_create_branch",
+      "grade": 0,
+      "reason": "Creates a Git branch; unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_list",
+      "grade": 0,
+      "reason": "Docker swarm tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_import",
+      "grade": 0,
+      "reason": "Docker image import tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "grade": 0,
+      "reason": "Docker tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_issue_comment",
+      "grade": 0,
+      "reason": "Updates an issue comment, not issue labels or assignees."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_checkout",
+      "grade": 0,
+      "reason": "Git checkout tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_ps",
+      "grade": 0,
+      "reason": "Docker swarm tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_update",
+      "grade": 0,
+      "reason": "Docker swarm tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_tag",
+      "grade": 0,
+      "reason": "Docker image tagging tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::sub_issue_write",
+      "grade": 1,
+      "reason": "Modifies issue hierarchy, not labels or assignees."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "grade": 1,
+      "reason": "Reads issue details but cannot update labels or assignees."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "grade": 0,
+      "reason": "Creates pull requests, not related to updating issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_types",
+      "grade": 0,
+      "reason": "Lists issue types, cannot update labels or assignees."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::ui_get",
+      "grade": 1,
+      "reason": "Fetches UI metadata; does not update issues or resolve 'me'."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_label",
+      "grade": 1,
+      "reason": "Gets label details from a repository but does not apply them."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::set_logpoints",
+      "grade": 0,
+      "reason": "Chrome DevTools tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_fields",
+      "grade": 1,
+      "reason": "Lists custom issue fields, cannot apply labels or assignees."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "grade": 1,
+      "reason": "Searches issues, cannot update or assign issue 42."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::click",
+      "grade": 0,
+      "reason": "Chrome DevTools tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_comment_to_pending_review",
+      "grade": 0,
+      "reason": "Adds review comments on PRs, unrelated to issue triage."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_reply_to_pull_request_comment",
+      "grade": 0,
+      "reason": "Replies to PR comments, unrelated to issue triage."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "grade": 0,
+      "reason": "Gets git tag info, unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 0,
+      "reason": "Searches git commits, unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_review_write",
+      "grade": 0,
+      "reason": "Manages PR reviews, unrelated to issue triage."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::drag",
+      "grade": 0,
+      "reason": "Chrome DevTools tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "grade": 0,
+      "reason": "Git commit tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::stack_ps",
+      "grade": 0,
+      "reason": "Docker tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::request_copilot_review",
+      "grade": 0,
+      "reason": "Requests Copilot review on PRs, unrelated to issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_list",
+      "grade": 0,
+      "reason": "Docker tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_connect",
+      "grade": 0,
+      "reason": "Docker networking tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 0,
+      "reason": "Filesystem editing tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "grade": 0,
+      "reason": "Updates pull requests, not GitHub issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_update",
+      "grade": 0,
+      "reason": "Docker swarm tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::stack_services",
+      "grade": 0,
+      "reason": "Docker tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request_branch",
+      "grade": 0,
+      "reason": "Updates PR branches, unrelated to issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_list",
+      "grade": 0,
+      "reason": "Docker tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_add",
+      "grade": 0,
+      "reason": "Git staging tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_cherry_pick",
+      "grade": 0,
+      "reason": "Git cherry-pick tool unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_add",
+      "grade": 0,
+      "reason": "Git staging tool unrelated to GitHub issues."
+    }
+  ]
+}

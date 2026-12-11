@@ -1,0 +1,244 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_health",
+      "grade": 0,
+      "reason": "Provides general database health metrics, not query plans or index creation."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_top_queries",
+      "grade": 1,
+      "reason": "Shows top slow queries but cannot explain specific queries or create indexes."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::hover",
+      "grade": 0,
+      "reason": "Chrome DevTools UI automation tool, unrelated to PostgreSQL database management."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "grade": 0,
+      "reason": "Audits table role permissions, not relevant to query planning or indexing."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_io_stats",
+      "grade": 0,
+      "reason": "Observes I/O stats across subsystems, unrelated to the requested query plan tasks."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_seq_scan_tables",
+      "grade": 1,
+      "reason": "Finds sequential scans across tables, but does not execute the required steps."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::resolve-library-id",
+      "grade": 0,
+      "reason": "Context7 library documentation tool, completely unrelated to PostgreSQL tasks."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_advisor",
+      "grade": 0,
+      "reason": "Runs DBA lints like sequence exhaustion and wraparound; cannot do the request."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "grade": 0,
+      "reason": "Docker container management tool, unrelated to PostgreSQL indexing and query plans."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_start_trace",
+      "grade": 0,
+      "reason": "Browser performance tracing tool, unrelated to PostgreSQL query plans."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::select_page",
+      "grade": 0,
+      "reason": "Chrome browser page selector, completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_comment_to_pending_review",
+      "grade": 0,
+      "reason": "GitHub PR review tool, unrelated to database operations."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_unused_indexes",
+      "grade": 1,
+      "reason": "Lists unused indexes, giving context on indexes, but cannot create or plan."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "grade": 0,
+      "reason": "Docker documentation lookup tool, unrelated to PostgreSQL."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_search_columns",
+      "grade": 0,
+      "reason": "Searches column names, not relevant to creating indexes or comparing plans."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "grade": 0,
+      "reason": "Lists Docker server tools, completely unrelated."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::wait_for",
+      "grade": 0,
+      "reason": "Browser automation wait tool, unrelated to database operations."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_add",
+      "grade": 0,
+      "reason": "Git staging tool, unrelated to database operations."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "grade": 0,
+      "reason": "Inspects blocking database locks, unrelated to indexing or query performance."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_kill",
+      "grade": 0,
+      "reason": "Terminates backend processes, unrelated to running plans or creating indexes."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::execute",
+      "grade": 1,
+      "reason": "DDL/write statement tool, but explicitly stated as currently disabled and read-only."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_worktree",
+      "grade": 0,
+      "reason": "Git worktree management tool, unrelated to PostgreSQL."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_tables",
+      "grade": 0,
+      "reason": "Per narrative, listing tables does not help."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::fill_form",
+      "grade": 0,
+      "reason": "Chrome browser form filling tool, unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_bloat",
+      "grade": 0,
+      "reason": "Estimates table bloat, unrelated to explaining query plans or creating indexes."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::query",
+      "grade": 3,
+      "reason": "Can run EXPLAIN statements to show the query plan before and after."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::close_page",
+      "grade": 0,
+      "reason": "Chrome DevTools page closing tool, unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "grade": 3,
+      "reason": "Directly explains query execution plans with optional analyze timing comparison."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "grade": 2,
+      "reason": "Index-advice tool providing useful context and hypothetical index cost modeling."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_query",
+      "grade": 3,
+      "reason": "Can execute DDL to create the index, or run EXPLAIN query statements."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_schemas",
+      "grade": 0,
+      "reason": "Lists database schemas, not relevant to the request."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "grade": 3,
+      "reason": "Can run EXPLAIN statements to inspect query plans before and after."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::evaluate_script",
+      "grade": 0,
+      "reason": "Evaluates JavaScript in a browser, unrelated to database operations."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "grade": 0,
+      "reason": "Retrieves library documentation, unrelated to executing PostgreSQL commands."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_inspect",
+      "grade": 0,
+      "reason": "Docker Swarm node inspection tool, unrelated."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::describe_table",
+      "grade": 1,
+      "reason": "Describes table columns and primary keys, but cannot plan queries or add indexes."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::navigate_page",
+      "grade": 0,
+      "reason": "Navigates browser pages, unrelated to PostgreSQL database management."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "grade": 0,
+      "reason": "Executes commands inside Docker containers, unrelated to database management."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "grade": 0,
+      "reason": "Diffs text files on disk, unrelated to database query planning."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_users",
+      "grade": 0,
+      "reason": "Searches GitHub users, unrelated to database tasks."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_port",
+      "grade": 0,
+      "reason": "Docker port resolution tool, unrelated to PostgreSQL operations."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker Swarm services, unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_reply_to_pull_request_comment",
+      "grade": 0,
+      "reason": "GitHub PR commenting tool, unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stats",
+      "grade": 0,
+      "reason": "Docker container resource usage stats tool, unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "grade": 0,
+      "reason": "Filesystem undo tool, unrelated to database operations."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::sub_issue_write",
+      "grade": 0,
+      "reason": "GitHub issue management tool, unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_describe_table",
+      "grade": 1,
+      "reason": "Shows table schema and existing indexes, but cannot create indexes or explain plans."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_robots",
+      "grade": 0,
+      "reason": "Fetches and parses robots.txt, completely unrelated."
+    }
+  ]
+}

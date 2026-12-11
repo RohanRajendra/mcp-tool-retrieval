@@ -1,0 +1,214 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_release_by_tag",
+      "grade": 0,
+      "reason": "Irrelevant for listing or inspecting secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_tags",
+      "grade": 0,
+      "reason": "Docker Hub tool; irrelevant to GitHub secret scanning."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "grade": 0,
+      "reason": "Deals with pull requests, not secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_repository",
+      "grade": 0,
+      "reason": "Creates a repository, does not check secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "grade": 0,
+      "reason": "Secret scanning alerts are distinct from standard GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_repository_collaborators",
+      "grade": 0,
+      "reason": "Lists repository collaborators, not secret alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_latest_release",
+      "grade": 0,
+      "reason": "Fetches releases, not secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "grade": 0,
+      "reason": "Modifies files, not secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_list",
+      "grade": 0,
+      "reason": "Lists Docker Swarm secrets, not GitHub secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_remove",
+      "grade": 0,
+      "reason": "Removes Docker Swarm secrets, completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_users",
+      "grade": 0,
+      "reason": "Searches GitHub users, irrelevant to repo secret scanning."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "grade": 0,
+      "reason": "Shows local working tree status, not GitHub secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_inspect",
+      "grade": 0,
+      "reason": "Docker Swarm inspection tool, completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_tags",
+      "grade": 0,
+      "reason": "Lists OCI registry tags, irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 0,
+      "reason": "Reads PR details, not secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "grade": 0,
+      "reason": "Searches pull requests, not secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_teams",
+      "grade": 0,
+      "reason": "Fetches user team memberships, irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_branches",
+      "grade": 0,
+      "reason": "Lists git branches, not secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_tags",
+      "grade": 0,
+      "reason": "Lists git tags, not secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "grade": 0,
+      "reason": "Searches repositories, not secret scanning alerts within a repo."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "grade": 0,
+      "reason": "Lists commits, cannot list GitHub secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "grade": 0,
+      "reason": "Pulls Docker images, completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "grade": 3,
+      "reason": "Directly lists a repository's secret scanning alerts, supporting filtering by state."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 0,
+      "reason": "Searches commit messages, not GitHub's secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::merge_pull_request",
+      "grade": 0,
+      "reason": "Merges pull requests, irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "grade": 0,
+      "reason": "Gets tag details, irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "grade": 0,
+      "reason": "Reads standard issue details, not secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "grade": 0,
+      "reason": "Lists releases, irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "grade": 0,
+      "reason": "Searches code manually, but the narrative specifies GitHub alerts are needed."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::request_copilot_review",
+      "grade": 0,
+      "reason": "Requests Copilot code review on a PR, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "grade": 0,
+      "reason": "Docker Hub tool, irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_remote",
+      "grade": 2,
+      "reason": "Can look up repository owner and name needed for the secret scanning alert call."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::fork_repository",
+      "grade": 0,
+      "reason": "Forks repository, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_inspect",
+      "grade": 0,
+      "reason": "Docker Swarm secret inspection, unrelated to GitHub secret scanning."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_join_tokens",
+      "grade": 0,
+      "reason": "Docker Swarm tokens, unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_unstaged",
+      "grade": 0,
+      "reason": "Git diff tool, irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "grade": 0,
+      "reason": "Updates pull requests, irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_branch",
+      "grade": 0,
+      "reason": "Creates git branches, irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 0,
+      "reason": "Gets commit details, irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "grade": 0,
+      "reason": "Creates pull requests, irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_secret_scanning_alert",
+      "grade": 1,
+      "reason": "Gets details of a specific alert by number, but cannot list repo-wide alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "grade": 2,
+      "reason": "Can look up the authenticated user/owner needed for the secret scanning query."
+    }
+  ]
+}

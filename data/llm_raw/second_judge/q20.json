@@ -1,0 +1,189 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_request",
+      "grade": 0,
+      "reason": "Not relevant to reading GitHub pull request reviews or comments."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_review_write",
+      "grade": 0,
+      "reason": "Writes or modifies reviews; narrative states tools that write comments do not help."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_file_contents",
+      "grade": 0,
+      "reason": "Retrieves file contents, not PR reviews or review comments."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_post",
+      "grade": 0,
+      "reason": "Generic HTTP POST tool; does not perform the request."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_rate_limit",
+      "grade": 0,
+      "reason": "Docker Hub tool; unrelated to GitHub PR reviews."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pull",
+      "grade": 0,
+      "reason": "Docker Compose tool; unrelated to GitHub PR reviews."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "grade": 1,
+      "reason": "Lists pull requests generally; PR 128 is already specified."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request_branch",
+      "grade": 0,
+      "reason": "Updates PR branch; narrative excludes write/merge tools."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_tag",
+      "grade": 0,
+      "reason": "Git tag management tool; unrelated to PR reviews."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "grade": 1,
+      "reason": "Reads issue details/comments; does not read pull request reviews or inline review comments."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_text",
+      "grade": 0,
+      "reason": "Generic HTML fetching tool; unrelated to GitHub PR reviews."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::resolve-library-id",
+      "grade": 0,
+      "reason": "Context7 library ID resolver; unrelated to GitHub PRs."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::ui_get",
+      "grade": 1,
+      "reason": "Fetches general UI data like reviewer lists, not reviews or comments."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "grade": 0,
+      "reason": "Changelog analysis tool; unrelated to PR reviews."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "grade": 1,
+      "reason": "Searches pull requests; does not fetch reviews or review comments."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::merge_pull_request",
+      "grade": 0,
+      "reason": "Merges a pull request; modifying tools are not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "grade": 0,
+      "reason": "Assigns Copilot to an issue; unrelated to reading PR reviews."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_get",
+      "grade": 0,
+      "reason": "Generic HTTP GET tool; does not directly handle GitHub PR reviews."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 0,
+      "reason": "Fetches commit details, not PR reviews or inline comments."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 3,
+      "reason": "Can fetch both reviews (get_reviews) and inline review comments (get_review_comments)."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_fetch",
+      "grade": 0,
+      "reason": "Fetches git commits/refs; unrelated to GitHub PR reviews."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_network_request",
+      "grade": 0,
+      "reason": "DevTools network inspection tool; unrelated to GitHub PR reviews."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_issue_comment",
+      "grade": 0,
+      "reason": "Updates issue comments; modifying tools do not help."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::request_copilot_review",
+      "grade": 0,
+      "reason": "Requests automated review; narrative excludes write/review request actions."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_markdown",
+      "grade": 0,
+      "reason": "Fetches and converts HTML to markdown; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_issue_comment",
+      "grade": 0,
+      "reason": "Adds issue comments; modifying tools do not help."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_update",
+      "grade": 0,
+      "reason": "Docker tool; unrelated to GitHub PR reviews."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "grade": 0,
+      "reason": "Docker Hub tool; unrelated to GitHub PR reviews."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "grade": 0,
+      "reason": "Docker image pull tool; unrelated to GitHub PR reviews."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "grade": 2,
+      "reason": "Finds authenticated user login, which may be needed to determine repository owner."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "grade": 0,
+      "reason": "Creates a pull request; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "grade": 0,
+      "reason": "Updates a pull request; modifying tools do not help."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_patch",
+      "grade": 0,
+      "reason": "Generic HTTP PATCH tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_pull",
+      "grade": 0,
+      "reason": "Local git pull command; unrelated to reading GitHub PR reviews."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "grade": 0,
+      "reason": "Postgres database optimization tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_reply_to_pull_request_comment",
+      "grade": 0,
+      "reason": "Adds replies to PR comments; write tools do not help."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_comment_to_pending_review",
+      "grade": 0,
+      "reason": "Adds comments to pending reviews; write tools do not help."
+    }
+  ]
+}
