@@ -2,7 +2,10 @@ pair_id,query,narrative,server,tool_name,description,parameters,your_grade,note
 P01,Change the port from 8080 to 9090 in my server config file,"The user wants one value changed in a config file: the port 8080 becomes 9090, and nothing else changes. A tool that edits a file in place by replacing a piece of text does it in one call. Reading the file first helps find the line, and rewriting the whole file works but risks losing other content. Tools that only list or move files, or edit settings outside files, do not help.",io.github.j0hanz/filesystem-mcp,diff,"Compare two text files and return a unified diff from a to b. Use when you need line differences between two files on disk. Do not use it to find text across files; use `search_text` instead. To preview your own pending change, use the dryRun option of the write tools. Neither file is changed. Binary and non-UTF-8 files fail. A file over the size limit fails with TOO_LARGE. So does a diff not done within 1 s, or a full diff queue; retry once, then `read` matching line ranges. a is the - side and b the + side; swap them to reverse the diff. context only sets how many unchanged lines surround each hunk, not what counts as a change. Returns ---/+++ headers (basenames) and @@ hunks; identical files give headers only.","a: Original file; its lines are the - side
 b: Changed file; its lines are the + side
 context: Unchanged lines shown around each hunk; output size only",,
-P02,"Keep clicking 'Load more' on this page until every comment is showing, then give me all the comments","The user wants every comment on a page that loads them in batches, which requires clicking a button repeatedly in a real browser. Steps: click the button until no more load, then read the page's text. A tool that fully does either step is relevant; a page snapshot helps find the button. Fetch tools only get the first batch, because they cannot click.",io.github.microsoft/playwright-mcp,browser_navigate,Navigate to a URL,url: The URL to navigate to,,
+P02,Summarize this blog post for me in five bullets,"The user gives a link to a blog post and wants a short summary; the agent writes the summary itself. A tool that downloads a web page and returns its readable text is fully relevant. A browser can do it in two steps: open the page, then read it. Tools that return only links, headers, or a screenshot do not give the text to summarize.",io.github.microsoft/playwright-mcp,browser_evaluate,Evaluate JavaScript expression on page or element,"element: Human-readable element description used to obtain permission to interact with the element
+target: Exact target element reference from the page snapshot, or a unique element selector
+function: () => { /* code */ } or (element) => { /* code */ } when element is provided
+filename: File name to save the result to. Relative file names are resolved against the workspace root. If not provided, result is returned as text.",,
 P03,Which pull requests are waiting for my review?,"The user wants the open pull requests on GitHub where someone asked them for a review. A tool that searches pull requests with GitHub's filters (such as review-requested) does it in one call. Listing open pull requests and checking each one's requested reviewers works with extra steps, and looking up the user's own login helps fill in the filter. Tools that create, merge, or comment on pull requests do not help.",io.github.github/github-mcp-server,create_pull_request,Create a new pull request in a GitHub repository.,"base: Branch to merge into
 body: PR description
 draft: Create as draft PR
@@ -12,27 +15,18 @@ owner: Repository owner
 repo: Repository name
 reviewers: GitHub usernames or ORG/team-slug team reviewers to request reviews from
 title: PR title",,
-P04,Look up the Terraform getting-started docs,"The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given, and this starter collection has no docs-lookup or web search tool, so no tool does this directly. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.",io.github.YawLabs/fetch-mcp,http_get,"Perform an HTTP GET. Returns status, headers, and body. Automatically parses JSON when the server responds with application/json. Follows redirects (each hop re-validated against SSRF rules). Refuses URLs that resolve to private/loopback/link-local addresses unless the operator enabled FETCH_MCP_ALLOW_PRIVATE_HOSTS and the call sets allow_private_hosts.","url: Target URL (http:// or https://)
-headers: Extra request headers as a key/value object
-timeout_ms: Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes.
-max_bytes: Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)
-max_redirects: Max redirect hops to follow (default 5)
-basic_auth: HTTP Basic auth credentials
-bearer_token: Bearer token sent as Authorization: Bearer <token>
-user_agent: User-Agent override (default identifies as @yawlabs/fetch-mcp)
-retries: Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)
-allow_private_hosts: Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way.
-decode_text: Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise.",,
-P05,"Delete all my stopped Docker containers, they're piling up","The user wants every container that is no longer running removed, to clean up. A tool that removes all stopped containers at once (a prune) is fully relevant. Listing containers and then removing them one at a time works with extra calls. Removing images or volumes, or stopping running containers, is not what they asked for.",io.github.L337-org/docker-mcp-server,system_close,"
-Close and drop pooled Docker client connection(s); each is rebuilt lazily on next use.
+P04,Look up the Terraform getting-started docs,The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given. A tool that looks up current documentation for a library or product by topic is fully relevant; finding the product's ID in the docs service first is a helper step. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.,io.github.ChromeDevTools/chrome-devtools-mcp,new_page,Open a new tab and load a URL. Use project URL if not specified otherwise.,"url: URL to load in a new page.
+background: Whether to open the page in the background without bringing it to the front. Default is false (foreground).
+isolatedContext: If specified, the page is created in an isolated browser context with the given name. Pages in the same browser context share cookies and storage. Pages in different browser contexts are fully isolated (useful for clean-slate testing of cookies and authentication).
+timeout: Maximum wait time in milliseconds. If set to 0, the default timeout will be used.",,
+P05,"Delete all my stopped Docker containers, they're piling up","The user wants every container that is no longer running removed, to clean up. A tool that removes all stopped containers at once (a prune) is fully relevant. Listing containers and then removing them one at a time works with extra calls. Removing images or volumes, or stopping running containers, is not what they asked for.",io.github.L337-org/docker-mcp-server,system_info,"
+Return system-wide Docker information, like `docker info`.
 
-Use this to force a stale or errored connection to be discarded. Prefer `system_reconnect` when you
-want to immediately re-establish the connection rather than wait for the next tool call to
-trigger a lazy rebuild. With `host` omitted every pooled client is closed (unlike other tools,
-where omitting it means the default host). Closing clients does not affect running containers.
+Daemon runtime state: container/image counts, storage and logging drivers, swarm role, and
+daemon warnings. Use `system_version` for version/API level and `system_df` for disk usage.
 
 Returns:
-    bool: True once closed
+    dict: {""Containers"", ""Images"", ""Driver"", ""ServerVersion"", ""Swarm"", ""Warnings"", ...}
 ",,,
 P06,Run my test suite in an isolated container and show any failures,"The user wants their tests to run in a fresh, throwaway container so their machine is not affected, and wants to see which tests failed. Steps: start a new container with the test command, then read its output. Running a command in a container that is already running, or reading logs, covers part of the job. Listing containers, installing plugins or diffing files does not help.",io.github.L337-org/docker-mcp-server,container_logs,"
 Get the logs of a container: a one-shot snapshot by default, or a bounded live tail with `follow=True`.
@@ -71,17 +65,13 @@ until
 follow
 limit_lines
 timeout_seconds",,
-P07,How big is backup.zip and when was it last changed?,The user wants two facts about one file: its size and when it was last modified. A tool that returns a file's metadata (size and timestamps) answers both in one call. A folder listing that shows sizes covers part of it. Reading or unpacking the file's contents does not answer the question.,io.github.cyanheads/git-mcp-server,git_diff,"View differences between commits, branches, or working tree. Shows changes in unified diff format.","path: Path to the Git repository. Defaults to session working directory set via git_set_working_dir.
-target: Target commit/branch to compare against. If not specified, shows unstaged changes in working tree.
-source: Source commit/branch to compare from. If target is specified but not source, compares target against working tree.
-paths: Limit diff to specific file paths (relative to repository root). Entries must not start with ""-"".
-staged: Show diff of staged changes instead of unstaged.
-includeUntracked: Include untracked files in the diff. Useful for reviewing all upcoming changes.
-nameOnly: Show only names of changed files, not the diff content.
-stat: Show diffstat (summary of changes) instead of full diff content.
-contextLines: Number of context lines to show around changes.
-autoExclude: Automatically exclude lock files and other generated files (e.g., package-lock.json, yarn.lock, bun.lock, poetry.lock, go.sum) from diff output to reduce context bloat. Set to false if you need to inspect these files.",,
-P08,Look up the Terraform getting-started docs,"The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given, and this starter collection has no docs-lookup or web search tool, so no tool does this directly. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.",io.github.YawLabs/fetch-mcp,http_head,"Perform an HTTP HEAD. Returns status + headers with no body. Useful for checking a resource exists, getting its size (Content-Length), or polling for changes cheaply.","url: Target URL (http:// or https://)
+P07,How big is backup.zip and when was it last changed?,The user wants two facts about one file: its size and when it was last modified. A tool that returns a file's metadata (size and timestamps) answers both in one call. A folder listing that shows sizes covers part of it. Reading or unpacking the file's contents does not answer the question.,io.github.github/github-mcp-server,get_commit,Get details for a commit from a GitHub repository,"detail: Level of detail to include for changed files. ""none"" omits stats and files entirely. ""stats"" (default) includes per-file metadata: filename, status, and lines-of-code counts (additions, deletions, changes), with no patch content. ""full_patch"" additionally includes the unified diff content for each file and can be very large.
+owner: Repository owner
+page: Page number for pagination (min 1)
+perPage: Results per page for pagination (min 1, max 100)
+repo: Repository name
+sha: Commit SHA, branch name, or tag name",,
+P08,Look up the Terraform getting-started docs,The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given. A tool that looks up current documentation for a library or product by topic is fully relevant; finding the product's ID in the docs service first is a helper step. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.,io.github.YawLabs/fetch-mcp,http_head,"Perform an HTTP HEAD. Returns status + headers with no body. Useful for checking a resource exists, getting its size (Content-Length), or polling for changes cheaply.","url: Target URL (http:// or https://)
 headers: Extra request headers as a key/value object
 timeout_ms: Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes.
 max_bytes: Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)
@@ -92,78 +82,57 @@ user_agent: User-Agent override (default identifies as @yawlabs/fetch-mcp)
 retries: Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)
 allow_private_hosts: Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way.
 decode_text: Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise.",,
-P09,Look up the Terraform getting-started docs,"The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given, and this starter collection has no docs-lookup or web search tool, so no tool does this directly. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.",io.github.upstash/context7,resolve-library-id,"Call this first for a question about a library, SDK, API, or CLI tool, unless the user pasted its docs. Returns library IDs.
-
-You MUST call this function before 'Query Documentation' tool to obtain a valid Context7-compatible library ID UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.
-
-Each result includes:
-- Library ID: Context7-compatible identifier (format: /org/project)
-- Name: Library or package name
-- Description: Short summary
-- Code Snippets: Number of available code examples
-- Source Reputation: Authority indicator (High, Medium, Low, or Unknown)
-- Benchmark Score: Quality indicator (100 is the highest score)
-
-For best results, select libraries based on name match, source reputation, snippet coverage, benchmark score, and relevance to your use case.
-
-Selection Process:
-1. Analyze the query to understand what library/package the user is looking for
-2. Return the most relevant match based on:
-- Name similarity to the query (exact matches prioritized)
-- Description relevance to the query's intent
-- Documentation coverage (prioritize libraries with higher Code Snippet counts)
-- Source reputation (consider libraries with High or Medium reputation more authoritative)
-- Benchmark Score: Quality indicator (100 is the highest score)
-
-Response Format:
-- Return the selected library ID in a clearly marked section
-- Provide a brief explanation for why this library was chosen
-- If multiple good matches exist, acknowledge this but proceed with the most relevant one
-- If no good matches exist, clearly state this and suggest query refinements
-
-For ambiguous queries, request clarification before proceeding with a best-guess match.
-
-IMPORTANT: Do not call this tool more than 3 times per question. If you cannot find what you need after 3 calls, use the best result you have.","query: What to look up in the library's documentation. This is used to rank library results by relevance to what the user is trying to accomplish. The query is sent to the Context7 API for processing. Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query.
-libraryName: Library name to search for and retrieve a Context7-compatible library ID. Use the official library name with proper punctuation — e.g., 'Next.js' instead of 'nextjs', 'Customer.io' instead of 'customerio', 'Three.js' instead of 'threejs'.",,
-P10,Tag the current commit as v2.1.0 and publish a GitHub release for it with notes from the merged PRs,"The user wants to mark the current commit as version 2.1.0 and publish a release on GitHub whose notes list the merged pull requests. Steps: create the tag, gather the pull requests merged since the last release, then create the release. A tool that fully does one of these steps is relevant; listing tags or past releases helps find where the last release was. Tools that open, review, or merge pull requests do not help.",io.github.github/github-mcp-server,list_releases,List releases in a GitHub repository,"fields: Subset of fields to return for each release. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-release data.
-owner: Repository owner
-page: Page number for pagination (min 1)
-perPage: Results per page for pagination (min 1, max 100)
-repo: Repository name",,
+P09,Look up the Terraform getting-started docs,The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given. A tool that looks up current documentation for a library or product by topic is fully relevant; finding the product's ID in the docs service first is a helper step. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.,io.github.YawLabs/fetch-mcp,fetch_reader,"GET a URL, locate the main article body (prefers <article>, <main>, itemprop=articleBody, or known CMS class names; falls back to <body>), strip navigation/footer/aside chrome, and convert to clean markdown. Returns { title, byline, markdown, wordCount }. Optimized for feeding long-form articles into an LLM without header/footer/sidebar noise.","url
+timeout_ms
+max_bytes
+max_redirects
+allow_private_hosts: Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way.
+user_agent",,
+P10,Undo my last commit but keep the changes in my files,"The user made a commit too early and wants it taken back, while their edits stay in their files. A tool that resets the branch to an earlier commit and keeps the working files (a soft or mixed reset) is fully relevant. Showing the log helps find the previous commit. Reverting with a new commit, a hard reset that throws away the edits, or discarding file changes is not what they asked for.",io.github.cyanheads/git-mcp-server,git_reflog,View the reference logs (reflog) to track when branch tips and other references were updated. Useful for recovering lost commits.,"path: Path to the Git repository. Defaults to session working directory set via git_set_working_dir.
+ref: Reference whose reflog to show. Defaults to HEAD. Must not start with ""-"".
+maxCount: Maximum number of items to return (1-1000).",,
 P11,Restart the api container and show me its logs since the restart,"The user wants the container named api restarted and then wants to see only the logs it wrote after the restart. Steps: restart the container, then read its logs from the restart time on. A tool that fully does either step is relevant; stopping and starting the container separately works with an extra call. Removing or recreating the container, or listing images, does not help.",io.github.ofershap/docker,restart_container,Restart a Docker container.,id: Container ID or name,,
 P12,Find customers who placed more than five orders last month and save them to a CSV file,"The user wants a list of customers who placed more than five orders last month, saved as a CSV file. Steps: run a read-only query on the database, then write the results to a file. A tool that fully does one of these steps is relevant. Tools that list tables or describe columns help write the query, and tools that change the database are not needed.",io.github.antonorlov/mcp-postgres-server,query,"Run one read-only SQL statement against the connected PostgreSQL database and get rows back as JSON. Send exactly one statement per call (SELECT, WITH, EXPLAIN, or SHOW). It runs inside an engine-enforced read-only transaction, so any write is refused by the database. Use this tool for all data reading, aggregation, and query planning. Returns {rows, rowCount, returnedRows, truncated}, plus hint when truncated is true. Prefer $1, $2 placeholders with the params array over interpolating values. Results are capped at ~32768 bytes; truncated:true means rows were dropped - add LIMIT/WHERE or select fewer columns.","sql: One SQL statement. Use $1, $2, ... for parameters.
 params: Positional parameter values bound to $1, $2, ... placeholders.",,
-P13,Find customers who placed more than five orders last month and save them to a CSV file,"The user wants a list of customers who placed more than five orders last month, saved as a CSV file. Steps: run a read-only query on the database, then write the results to a file. A tool that fully does one of these steps is relevant. Tools that list tables or describe columns help write the query, and tools that change the database are not needed.",io.github.antonorlov/mcp-postgres-server,describe_table,"Show the structure of one table: column names, data types, nullability, defaults, and primary-key membership. Call this before writing non-trivial queries against a table. Returns {columns: [{column, type, nullable, default, is_primary_key}, ...]}.","table: Table name
-schema: Schema name (default: 'public')",,
-P14,Show me how my homepage looks on a phone-sized screen,"The user wants to see their homepage as it would appear on a mobile phone. Steps: open the page, set the browser window to a phone-sized width and height, then take a screenshot. A tool that fully does one of these steps is relevant. Text snapshots are not pictures, and fetch tools return HTML that does not show the layout.",io.github.ChromeDevTools/chrome-devtools-mcp,select_page,Select a page as a context for future tool calls.,"pageId: The ID of the page to select. Call list_pages to get available pages.
-bringToFront: Whether to focus the page and bring it to the top.",,
-P15,Spin up a throwaway Postgres 16 database in a container on port 5432,"The user wants a temporary Postgres 16 database running in a new container, reachable on port 5432. A tool that starts a new container from an image with a port mapping does it in one call. Pulling the image first is a helpful extra step. Database tools cannot help yet, because the database does not exist, and listing containers does not start one.",io.github.L337-org/docker-mcp-server,scout_cves,"
-List vulnerabilities (CVEs) in an image via Docker Scout.
+P13,"What columns does the customers table have, and which ones can be left empty?","The user wants the structure of the customers table: its column names, their types, and which ones allow NULL. A tool that describes a table's columns, including nullability, is fully relevant. A general SQL tool also works, but the agent must write a catalog query first. Listing table names, reading rows, or performance stats do not answer the question.",io.github.YawLabs/postgres-mcp,pg_query,"Run a SQL query against the configured PostgreSQL database. Postgres itself is the primary safety gate: the role in `DATABASE_URL` enforces what queries can succeed. The recommended posture is a least-privileged role (e.g. one granted `pg_read_all_data`), which makes writes server-rejected regardless of any env var. `ALLOW_WRITES=1` is a secondary belt-and-braces gate - it lifts the in-server `BEGIN READ ONLY` wrapper, but it cannot grant privileges the role lacks. Useful for managed databases where creating a second role is awkward. For read-only access where you want the guarantee in the tool name, prefer `pg_readonly`. Use `params` for parameterized queries to avoid SQL injection. Params can be strings, numbers, booleans, null, arrays (for postgres arrays / ANY), or objects (for json/jsonb columns). Dates and UUIDs can be passed as ISO strings. Large result sets are truncated to POSTGRES_MAX_ROWS (default 1000) with a `truncated: true` flag.","sql: The SQL statement to execute. Hard cap of 1 MB.
+params: Positional parameters referenced as $1, $2, ... in the SQL.",,
+P14,Show me how my homepage looks on a phone-sized screen,"The user wants to see their homepage as it would appear on a mobile phone. Steps: open the page, set the browser window to a phone-sized width and height, then take a screenshot. A tool that fully does one of these steps is relevant. Text snapshots are not pictures, and fetch tools return HTML that does not show the layout.",io.github.L337-org/docker-mcp-server,buildx_imagetools_inspect,"
+Inspect a manifest in a registry without pulling.
 
-Needs `docker login` on the host that runs the CLI, even for a public image - this server's host,
-or the target `ssh://` host itself when no local scout plugin is installed; without it the CLI
-exits 1 asking to log in. Start with `scout_quickview` for a
-per-severity summary; `scout_sbom` inventories packages without vulnerability matching.
-Does not raise on a non-zero CLI exit - inspect `raw.stderr`.
+Replaces `docker manifest inspect`. The standalone `docker manifest` command is in
+maintenance mode and lacks support for OCI image indexes, attestations, and
+annotations - `buildx imagetools inspect` is the path forward and handles both
+single-platform manifests and multi-platform manifest lists / OCI indexes. Uses the docker
+CLI's credential store; `registry_manifest` answers the same question over direct HTTPS
+with no daemon or plugin.
+Does not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.
 
 Args:
-    image: Image reference (a tag or a digest)
-    only_fixed: Only report CVEs with a fixed version available
-    only_severity: Filter to these severities (omit for all)
-    ignore_base: Exclude CVEs introduced by the base image
-    format: Parsed into `result` as JSON: ""sarif"" (default, the standard vulnerability-report schema), ""spdx"",
-        ""gitlab"", ""sbom"". Returned verbatim as text: ""packages"" (Scout's own default, grouped by package),
-        ""markdown"". There is no plain ""json"" for this subcommand
-    platform: Platform of the image to analyse, e.g. ""linux/amd64""
+    image: Image reference, e.g. ""alpine:3.19"" or ""ghcr.io/org/repo@sha256:...""
+    raw: Return the raw manifest bytes (a JSON document) instead of the human-rendered tree
+    format: Go template format string (mutually exclusive with `raw`)
 
 Returns:
-    dict: {""format"": <format>, ""result"": <parsed-json-or-raw-text>, ""raw"": {""returncode"", ""stderr"", ""truncated""}}
+    dict: {""returncode"": int, ""stdout"": str, ""stderr"": str, ""truncated"": bool}. With `raw=True` or
+        `format=""{{json .}}""`, `stdout` is a JSON document the caller can parse.
 ","image
-only_fixed
-only_severity
-ignore_base
+raw
 format
-platform",,
+builder",,
+P15,Spin up a throwaway Postgres 16 database in a container on port 5432,"The user wants a temporary Postgres 16 database running in a new container, reachable on port 5432. A tool that starts a new container from an image with a port mapping does it in one call. Pulling the image first is a helpful extra step. Database tools cannot help yet, because the database does not exist, and listing containers does not start one.",io.github.YawLabs/postgres-mcp,pg_explain,"Get the query plan for a SQL statement. By default, this uses plain EXPLAIN (no execution). Set `analyze: true` to run the query with EXPLAIN ANALYZE - for non-SELECT statements, ALLOW_WRITES=1 is required (since ANALYZE actually executes the statement). Writes executed during EXPLAIN ANALYZE are rolled back, so you can inspect a plan for an INSERT/UPDATE/DELETE without persisting the rows -- but only what Postgres rolls back is undone: a sequence the statement advanced (nextval, a serial or identity column) stays advanced, and any side effect of a function the statement called that lands outside table data (pg_terminate_backend, an advisory lock) persists. Format is `text` (default) or `json`. Pass the raw SQL (not an EXPLAIN-prefixed statement). Planner options (all optional): `buffers` reports shared/local/temp block hits and is the fastest way to tell a bad plan from a cold cache - it defaults to TRUE whenever `analyze` is true (matching PostgreSQL 18, which turns it on for you), pass `buffers: false` to suppress it; requesting it WITHOUT `analyze` needs PostgreSQL 13+. `verbose` adds output columns and schema-qualified names. `settings` (PostgreSQL 12+) lists planner GUCs set away from their defaults - the usual explanation for a plan that looks impossible. `wal` (PostgreSQL 13+) reports WAL generated and `serialize` (`none`|`text`|`binary`, PostgreSQL 17+) charges the cost of building the result rows; both require `analyze`. `memory` (PostgreSQL 17+) reports memory used by the PLANNER, so it works with or without `analyze` - use it alone to ask why planning a statement is expensive. `generic_plan` (PostgreSQL 16+) plans a parameterized statement WITHOUT values for its $1/$2 placeholders and cannot be combined with `analyze` or `params`. `costs` and `timing` default to true (as in postgres); set either to false to drop those columns, and note `timing` only applies with `analyze`. Options that need a newer server than the one connected are rejected with an explicit error naming the required version instead of a confusing parse failure. Set `hypothetical_indexes` to a list of `{table, columns, using?}` to ask the planner 'what would the plan be if these indexes existed?' -- requires the HypoPG extension (`CREATE EXTENSION hypopg`). The hypothetical indexes are torn down at the end of the call, never touching real disk.","sql: The SQL statement to explain. Do NOT prefix with EXPLAIN.
+analyze: Run EXPLAIN ANALYZE (actually executes the query).
+format: Output format.
+buffers: Report buffer hits/reads/dirtied. Defaults to TRUE when `analyze` is true (PostgreSQL 18 does the same); pass false to suppress. Requesting it without `analyze` requires PostgreSQL 13+.
+verbose: Include output columns, schema-qualified names, and triggers.
+settings: Report planner GUCs set away from their defaults - explains a weird plan (PostgreSQL 12+).
+wal: Report WAL generated by the statement. Requires `analyze` (PostgreSQL 13+).
+memory: Report memory used by the planner (PostgreSQL 17+). Works with or without `analyze`, since planning happens either way.
+serialize: Charge the cost of serializing result rows (network-bound queries hide it otherwise). Requires `analyze` (PostgreSQL 17+).
+generic_plan: Plan the statement with UNKNOWN values for its $1/$2 placeholders - the plan a prepared statement would get. Cannot be combined with `analyze` or `params` (PostgreSQL 16+).
+costs: Include estimated cost/rows/width. Set false for a terser plan.
+timing: Include per-node actual timing. Setting it to false REQUIRES `analyze: true` (it is rejected otherwise, not silently ignored); false lowers measurement overhead.
+params: Positional parameters referenced as $1, $2, ... in the SQL.
+hypothetical_indexes: List of indexes the planner should pretend exist for this EXPLAIN. Requires the HypoPG extension. Indexes are session-scoped and reset at the end of the call.",,
 P16,"Check the current React Router docs for how loaders work, then add one to src/routes.tsx","The user wants the agent to read the current React Router documentation on data loaders and then update a file in their project to use one. Steps: look up the docs, then edit the file. A tool that fully does one of these steps is relevant; reading the file first helps make the edit. Searching GitHub code or opening a browser can find examples, but with more work.",io.github.upstash/context7,query-docs,"Use this whenever you write code that uses a library, framework, SDK, API, CLI tool, or cloud service, or answer a question about one, even when you are confident: your training data can be out of date. Skip it for general concepts, edits that use only the library APIs already in the user's code, and docs the user pasted. Retrieves up-to-date documentation and code examples from Context7.
 
 You must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.
@@ -190,7 +159,7 @@ language: Programming language the user is writing code in, such as 'Python', 'T
 version: Version of the library the user's project uses or the question names, as written there, such as '15.4.3', '^15.4.3' or '14'. Pass it here, not as a suffix of libraryId. Leave it out for the latest documentation.",,
 P18,Show me the commits made on this repo yesterday,"The user wants the list of commits made yesterday in the repository they are working on (a local clone that is also on GitHub). Relevant tools list commit history and can filter by date. Tools that change history (rebase, cherry-pick, push) or show one commit or a diff are not what they asked for.",io.github.cyanheads/git-mcp-server,git_wrapup_instructions,"Returns a Git wrap-up protocol: an acceptance-criteria checklist the agent must satisfy before the session is considered shipped. Uses the operator's custom instructions if configured, otherwise emits a generic goals-strict/mechanism-generic default. Enriches the response with a repository snapshot (status, recent commits, recent tags) so the agent has immediate orientation for the commit and release steps.","acknowledgement: Acknowledgement to initiate the wrap-up workflow.
 createTag: Controls whether the tag criterion appears in the emitted protocol. Omit or set `true` to include the tag step. Set `false` to omit it entirely — e.g., when tagging is deferred to a separate release step.",,
-P19,Scan this repo’s history for leaked API keys or passwords,"The user wants to check every past commit in their repository for secrets committed by mistake, such as API keys or passwords, even ones deleted later. No tool in this starter collection scans for secrets directly. (GitHub's server has secret-scanning tools, but they are off by default, so they were not collected.) The closest tools show the content of past commits, so the agent must search that output for key-like patterns itself. Searching only the current files misses secrets that were removed in later commits.",io.github.github/github-mcp-server,pull_request_read,Get information on a specific pull request in GitHub repository.,"after: Cursor for pagination, used only by the get_review_comments method. Pass the endCursor from the previous page's PageInfo to fetch the next page.
+P19,Scan this repo’s history for leaked API keys or passwords,"The user wants to check every past commit in their repository for secrets committed by mistake, such as API keys or passwords, even ones deleted later. A tool that lists the leaked secrets the code host's own secret scanning has found in the repository is fully relevant. Tools that show the content of past commits also help, but the agent must search that output for key-like patterns itself. Searching only the current files misses secrets that were removed in later commits.",io.github.github/github-mcp-server,pull_request_read,Get information on a specific pull request in GitHub repository.,"after: Cursor for pagination, used only by the get_review_comments method. Pass the endCursor from the previous page's PageInfo to fetch the next page.
 method: Action to specify what pull request data needs to be retrieved from GitHub. 
 Possible options: 
  1. get - Get details of a specific pull request.
@@ -246,27 +215,49 @@ includeIgnored: Include .gitignore matches and build and tool folders (node_modu
 includeSizes: Show file sizes and a totals line in the tree (stats every file, slower on big trees)
 sortBy: Order within each directory, after directories (size: largest file first; sizes appear only with includeSizes)
 cursor: Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor.",,
-P24,Which pull requests are waiting for my review?,"The user wants the open pull requests on GitHub where someone asked them for a review. A tool that searches pull requests with GitHub's filters (such as review-requested) does it in one call. Listing open pull requests and checking each one's requested reviewers works with extra steps, and looking up the user's own login helps fill in the filter. Tools that create, merge, or comment on pull requests do not help.",io.github.L337-org/docker-mcp-server,plugin_upgrade,"
-Upgrade an installed plugin to a newer version, or with `dry_run=True` only show the privileges it would get.
+P24,Which pull requests are waiting for my review?,"The user wants the open pull requests on GitHub where someone asked them for a review. A tool that searches pull requests with GitHub's filters (such as review-requested) does it in one call. Listing open pull requests and checking each one's requested reviewers works with extra steps, and looking up the user's own login helps fill in the filter. Tools that create, merge, or comment on pull requests do not help.",io.github.L337-org/docker-mcp-server,system_wait,"
+Wait until a container/compose project exits or is healthy, a service/stack converges, a node/registry tag is ready.
 
-The daemon grants whatever privileges the new version requests without prompting, exactly as
-`plugin_install` does, so a dry run first shows them and changes nothing. Returns only once the
-upgrade has finished, and raises if the daemon reports a failure partway or it runs too long. The plugin must be
-disabled first - call `plugin_disable` before this, then `plugin_enable` afterwards to bring it
-back up. `remote` lets you upgrade to a different reference (e.g. a newer tag) than the plugin's
-current name; omit it to re-pull the same reference. Existing settings and volumes created by the
-plugin persist across the upgrade.
+The one wait tool: action tools return once their work is started (bar `container_exec` and a
+timed `container_run`), and this waits for the result. For
+a status read without waiting use `container_inspect`, `service_ps` or `compose_ps`; to follow changes
+as they happen, `system_events`. Never raises on timeout. `met: false` without `timed_out` means the
+condition can no longer be met (the target stopped, has nothing to wait for, or is gone): `detail`
+says why.
+
+`kind`: `target` - `until` values:
+- container: id or name - not-running (exit code in `detail.status_code`), next-exit, removed,
+  healthy (no HEALTHCHECK: not met), log-match (finds `pattern` in recent logs)
+- service: swarm manager only; id or name - running (all desired tasks, or `replicas`), update-converged
+- node: swarm manager only; id or hostname - ready, down, disconnected, unknown
+- stack: swarm manager only; stack name - converged (every service's tasks running, updates finished), removed
+- compose: project name from `compose_list` - running, healthy (no HEALTHCHECK: running is enough;
+  a job others wait on may have exited 0), exited (exit codes in `detail`); `services` narrows it
+- registry_tag: ""repository:tag"" - present (polls the registry over HTTPS every 5 s by default; no
+  daemon, no `host`)
 
 Args:
-    remote: Reference to upgrade to, e.g. ""vieux/sshfs:next"" (default: same as name)
-    dry_run: Return the privileges the upgrade would grant and change nothing
+    poll_interval: Seconds between checks (default 2, unless the kind says otherwise), capped by the time left
+    pattern: log-match: a plain substring, or with `regex=True` a regular expression (trusted patterns
+        only: a hostile one run over attacker-influenced logs can exhaust CPU)
+    username: registry_tag: overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME
+    password: registry_tag: overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD
+    limit: registry_tag: most tags read per poll; a tag beyond it is never found
 
 Returns:
-    bool | dict: True after the upgrade completes; with `dry_run`, {""remote"", ""privileges""} where `privileges`
-        holds one {""Name"", ""Description"", ""Value""} per requested privilege
-","name
-remote
-dry_run",,
+    dict: {""kind"", ""target"", ""until"", ""met"", ""timed_out"", ""waited_seconds"", ""detail""}
+","kind
+target
+until
+timeout_seconds
+poll_interval
+replicas
+pattern
+regex
+services
+username
+password
+limit",,
 P25,Find the spending report files and move them to a new folder called expenditure,"The user has spending report files in their project and wants them gathered into a new folder named ""expenditure"". Steps: find the files by name, create the folder, move each file. A tool that fully does one of these steps is relevant. Browsing folders can find the files, but with extra work.",io.github.j0hanz/filesystem-mcp,move,"Move, rename, or copy files and directories inside the roots. Use when you need to rename, relocate, or duplicate (copy: true). Do not use to change contents (`edit`, `patch`) or remove paths (`delete`). Missing parents are created. An existing destination asks to confirm; declining cancels the call, skipping drops that pair. Only copies can bypass the prompt (overwrite: true). A directory move never merges into a non-empty directory; a copy merges. Pairs that share a destination or overlap another pair fail; run dependent moves separately. Returns summary lines naming each pair and failure, and { moves: [{ from, to }], failures?, skipped?, undo id for `undo` (30 minutes) or undoUnavailable }; an error only if every pair failed.","moves: Pairs run independently, with no rollback; a declined overwrite still cancels them all
 copy: Copy and leave sources in place instead of moving
 overwrite: Copy only: replace existing destinations without confirmation",,
@@ -281,15 +272,16 @@ user_agent: User-Agent override (default identifies as @yawlabs/fetch-mcp)
 retries: Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)
 allow_private_hosts: Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way.
 decode_text: Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise.",,
-P27,Look up the Terraform getting-started docs,"The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given, and this starter collection has no docs-lookup or web search tool, so no tool does this directly. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.",io.github.YawLabs/fetch-mcp,fetch_reader,"GET a URL, locate the main article body (prefers <article>, <main>, itemprop=articleBody, or known CMS class names; falls back to <body>), strip navigation/footer/aside chrome, and convert to clean markdown. Returns { title, byline, markdown, wordCount }. Optimized for feeding long-form articles into an LLM without header/footer/sidebar noise.","url
-timeout_ms
-max_bytes
-max_redirects
-allow_private_hosts: Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way.
-user_agent",,
-P28,Add the “bug” label to issue 42 and assign it to me,"The user is triaging issue 42 in their GitHub repository and wants it labeled ""bug"" and assigned to themselves. A tool that updates an issue's labels and assignees does it in one call. Looking up the user's own login helps fill in ""me"". Commenting, reading, or assigning someone else does not do the job.",io.github.ChromeDevTools/chrome-devtools-mcp,click,Clicks on the provided element,"pageId: Targets a specific page by ID.
-uid: The uid of an element on the page from the page content snapshot
-dblClick: Set to true for double clicks. Default is false.
+P27,Look up the Terraform getting-started docs,The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given. A tool that looks up current documentation for a library or product by topic is fully relevant; finding the product's ID in the docs service first is a helper step. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.,io.github.ChromeDevTools/chrome-devtools-mcp,navigate_page,"Go to a URL, or back, forward, or reload. Use project URL if not specified otherwise.","pageId: Targets a specific page by ID.
+type: Navigate the page by URL, back or forward in history, or reload.
+url: Target URL (only type=url)
+ignoreCache: Whether to ignore cache on reload.
+handleBeforeUnload: Whether to auto accept or beforeunload dialogs triggered by this navigation. Default is accept.
+initScript: A JavaScript script to be executed on each new document before any other scripts for the next navigation.
+timeout: Maximum wait time in milliseconds. If set to 0, the default timeout will be used.",,
+P28,Add the “bug” label to issue 42 and assign it to me,"The user is triaging issue 42 in their GitHub repository and wants it labeled ""bug"" and assigned to themselves. A tool that updates an issue's labels and assignees does it in one call. Looking up the user's own login helps fill in ""me"". Commenting, reading, or assigning someone else does not do the job.",io.github.ChromeDevTools/chrome-devtools-mcp,drag,Drag an element onto another element,"pageId: Targets a specific page by ID.
+from_uid: The uid of the element to drag
+to_uid: The uid of the element to drop into
 includeSnapshot: Whether to include a snapshot in the response. Default is false.",,
 P29,Get the README of the psf/requests project on GitHub,"The user wants to read the README of the psf/requests repository on GitHub. A tool that reads a file's contents from a GitHub repository does it in one call. A fetch tool can also get it from the file's web address, and a browser can open and read the page with an extra step. Searching repositories only confirms the repo exists, and local Git tools need a clone first.",modelcontextprotocol/servers/fetch,fetch,"Fetches a URL from the internet and optionally extracts its contents as markdown.
 
@@ -301,8 +293,36 @@ timeout_ms: How long to wait, in milliseconds, to connect to the server and for 
 P30,How big is backup.zip and when was it last changed?,The user wants two facts about one file: its size and when it was last modified. A tool that returns a file's metadata (size and timestamps) answers both in one call. A folder listing that shows sizes covers part of it. Reading or unpacking the file's contents does not answer the question.,modelcontextprotocol/servers/filesystem,read_text_file,"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.","path: The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.
 tail: If provided, returns only the last N lines of the file
 head: If provided, returns only the first N lines of the file",,
-P31,Run my test suite in an isolated container and show any failures,"The user wants their tests to run in a fresh, throwaway container so their machine is not affected, and wants to see which tests failed. Steps: start a new container with the test command, then read its output. Running a command in a container that is already running, or reading logs, covers part of the job. Listing containers, installing plugins or diffing files does not help.",io.github.ofershap/docker,exec_command,Execute a command inside a running Docker container.,"id: Container ID or name
-command: Command and arguments, e.g. ['ls', '-la']",,
+P31,Run my test suite in an isolated container and show any failures,"The user wants their tests to run in a fresh, throwaway container so their machine is not affected, and wants to see which tests failed. Steps: start a new container with the test command, then read its output. Running a command in a container that is already running, or reading logs, covers part of the job. Listing containers, installing plugins or diffing files does not help.",io.github.L337-org/docker-mcp-server,compose_up,"
+Bring up a Docker Compose project, detached.
+
+Always runs detached (`-d`), so it returns once the containers are started. To wait for them, call
+`system_wait(kind=""compose"", target=<project name>, until=""healthy"")` (or `until=""running""`);
+`compose_ps` shows their state without waiting.
+Does not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.
+
+Args:
+    project_dir: Dir with the compose file (default: server cwd, copied to the target host if no local plugin; paths
+        verbatim, no shell expansion)
+    files: Explicit compose file paths (repeatable, `-f`)
+    services: Specific services to bring up (default: all)
+    build: Build images before starting
+    pull: Pull strategy; omit to use each service's own `pull_policy`
+    remove_orphans: Remove containers for services not in the compose file
+    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)
+
+Returns:
+    dict: {""returncode"": int, ""stdout"": str, ""stderr"": str, ""truncated"": bool}
+","project_dir
+files
+project_name
+profiles
+services
+build
+pull
+remove_orphans
+vars
+timeout_seconds",,
 P32,Restart the api container and show me its logs since the restart,"The user wants the container named api restarted and then wants to see only the logs it wrote after the restart. Steps: restart the container, then read its logs from the restart time on. A tool that fully does either step is relevant; stopping and starting the container separately works with an extra call. Removing or recreating the container, or listing images, does not help.",io.github.L337-org/docker-mcp-server,container_list,"
 List containers on the daemon (running only by default).
 
@@ -370,34 +390,45 @@ until
 follow
 limit_lines
 timeout_seconds",,
-P34,A security bot says a Stripe key leaked in our repo. Find that alert and tell me which file and commit it came from,"The user wants the specific secret scanning alert for a leaked Stripe key and the location where it was found. Steps: find the alert among the repository's secret alerts, then read its details, including the file and commit. A tool that fully does either step is relevant; reading the file or commit afterwards adds context. Tools for other kinds of security alerts, or for issues, do not help.",modelcontextprotocol/servers/git,git_show,"Shows the contents of a commit, or of a file or directory given as <revision>:<path>","repo_path
-revision",,
-P35,Tag the current commit as v2.1.0 and publish a GitHub release for it with notes from the merged PRs,"The user wants to mark the current commit as version 2.1.0 and publish a release on GitHub whose notes list the merged pull requests. Steps: create the tag, gather the pull requests merged since the last release, then create the release. A tool that fully does one of these steps is relevant; listing tags or past releases helps find where the last release was. Tools that open, review, or merge pull requests do not help.",io.github.github/github-mcp-server,search_commits,"Search for commits across GitHub repositories using GitHub's commit search syntax. Useful for finding specific changes, authors, or messages across one or many repositories. Searches the default branch only.","order: Sort order
-page: Page number for pagination (min 1)
-perPage: Results per page for pagination (min 1, max 100)
-query: Commit search query (GitHub commit search REST). Searches commit messages on the default branch only. Scope the search with `repo:owner/repo`, `org:`, or `user:` (queries without a scope qualifier match across all of GitHub and are usually not what you want). Other qualifiers: `author:`, `committer:`, `author-name:`, `committer-name:`, `author-email:`, `committer-email:`, `author-date:`, `committer-date:` (supports `>`, `<`, `>=`, `<=`, and `YYYY-MM-DD..YYYY-MM-DD` ranges), `merge:true|false`, `hash:`, `tree:`, `parent:`, `is:public`. Examples: `repo:owner/repo fix panic`; `org:github author:defunkt committer-date:>=2024-01-01`; `""refactor cache"" repo:o/r`; `hash:abc1234 repo:o/r`.
-sort: Sort by author or committer date (defaults to best match)",,
-P36,Download the standard Python .gitignore from GitHub's gitignore templates and save it as .gitignore in my project,"The user wants the community Python .gitignore template copied into their project. Steps: get the template's text, then write it to a file named .gitignore. A tool that fully does either step is relevant; a fetch tool can download the raw file, and a tool that reads files from a GitHub repository also works. Local Git tools do not download files from other repositories.",io.github.github/github-mcp-server,get_latest_release,Get the latest release in a GitHub repository,"owner: Repository owner
-repo: Repository name",,
-P37,Has GitHub flagged any leaked passwords or tokens in this repo that nobody has dealt with yet?,"The user wants to know whether GitHub's secret scanning found credentials in their repository that are still unresolved. A tool that lists a repository's secret scanning alerts, filtered to open ones, is fully relevant. Tools that list other security alerts (such as code scanning or dependency alerts) do not answer the question. Searching the code or commit history by hand is a different, weaker check than GitHub's own alerts.",io.github.L337-org/docker-mcp-server,secret_list,"
-List swarm secrets' metadata; requires a swarm manager.
+P34,Tag the current commit as v2.1.0 and publish a GitHub release for it with notes from the merged PRs,"The user wants to mark the current commit as version 2.1.0 and publish a release on GitHub whose notes list the merged pull requests. Steps: create the tag, gather the pull requests merged since the last release, then create the release. A tool that fully does one of these steps is relevant; listing tags or past releases helps find where the last release was. Tools that open, review, or merge pull requests do not help.",modelcontextprotocol/servers/git,git_log,Shows the commit logs,"repo_path
+max_count: Maximum number of commits to show. Must be at least 1.
+start_timestamp: Start timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')
+end_timestamp: End timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",,
+P35,Tag the current commit as v2.1.0 and publish a GitHub release for it with notes from the merged PRs,"The user wants to mark the current commit as version 2.1.0 and publish a release on GitHub whose notes list the merged pull requests. Steps: create the tag, gather the pull requests merged since the last release, then create the release. A tool that fully does one of these steps is relevant; listing tags or past releases helps find where the last release was. Tools that open, review, or merge pull requests do not help.",io.github.YawLabs/fetch-mcp,http_post,Perform an HTTP POST. Body can be given as a raw string (body) or as a JSON value (body_json — auto-sets content-type to application/json). NOT idempotent: calling twice submits twice.,"url: Target URL (http:// or https://)
+headers: Extra request headers as a key/value object
+timeout_ms: Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes.
+max_bytes: Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)
+max_redirects: Max redirect hops to follow (default 5)
+basic_auth: HTTP Basic auth credentials
+bearer_token: Bearer token sent as Authorization: Bearer <token>
+user_agent: User-Agent override (default identifies as @yawlabs/fetch-mcp)
+retries: Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)
+allow_private_hosts: Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way.
+decode_text: Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise.
+body: Raw request body as a string
+body_json: Request body as a JSON value — sets content-type to application/json if none given
+content_type: Content-Type header to send with the body (e.g. application/json, text/plain, application/x-www-form-urlencoded)",,
+P36,Download the standard Python .gitignore from GitHub's gitignore templates and save it as .gitignore in my project,"The user wants the community Python .gitignore template copied into their project. Steps: get the template's text, then write it to a file named .gitignore. A tool that fully does either step is relevant; a fetch tool can download the raw file, and a tool that reads files from a GitHub repository also works. Local Git tools do not download files from other repositories.",io.github.github/github-mcp-server,get_me,Get details of the authenticated GitHub user. Use this when a request is about the user's own profile for GitHub. Or when information is missing to build other tool calls.,,,
+P37,Has GitHub flagged any leaked passwords or tokens in this repo that nobody has dealt with yet?,"The user wants to know whether GitHub's secret scanning found credentials in their repository that are still unresolved. A tool that lists a repository's secret scanning alerts, filtered to open ones, is fully relevant. Tools that list other security alerts (such as code scanning or dependency alerts) do not answer the question. Searching the code or commit history by hand is a different, weaker check than GitHub's own alerts.",io.github.L337-org/docker-mcp-server,secret_remove,"
+Remove a Swarm secret; requires a swarm manager.
 
-Like `secret_inspect`, results never include secret data, only metadata (name, id,
-labels, timestamps). Valid filter keys: `id`, `name`, `names`, `label` (key or
-key=value).
-
-Args:
-    filters: Narrow the list; omit to return every secret
+Fails while any service still references the secret, and the error names those services -
+move them to another secret with `service_update`, or remove them, first.
 
 Returns:
-    list: One full secret document per secret (data-free)
-",filters,,
+    bool: True after removal
+",id_or_name,,
 P38,Fetch the pricing page at this URL and give me the prices as a table,"The user gives the URL of a pricing page and wants the prices pulled out and shown as a table. A tool that downloads the page and returns its readable content does the work; the agent then builds the table. A browser can do it in two steps: open the page, then read it. Tools that return only the page's title, links or crawler rules cannot get the prices.",io.github.YawLabs/fetch-mcp,fetch_robots,"Fetch and parse the robots.txt for a given origin, then tell the caller whether a target URL is crawlable by a given user-agent. Follows the Google-style longest-match rule with Allow-wins-on-tie. Returns the raw robots.txt, parsed groups, sitemap references, and the allow/deny verdict with the matching rule.","url: Target URL to check. We derive origin + path automatically.
 user_agent: User-agent string to match against groups (default '*')
 timeout_ms
 max_redirects
 allow_private_hosts: Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way.",,
-P39,List the open issues on this repo that I’m tagged in,"The user wants the open issues in their GitHub repository where they are @-mentioned or assigned. The GitHub server's issue search passes GitHub's search filters through, so one call with is:open and mentions: (or assignee:) can do it. Listing open issues and filtering them by hand also works, with extra steps. Looking up the user's login helps fill in the filter. Browser and Docker tools do not help.",modelcontextprotocol/servers/git,git_remote,"Lists the repository's remotes with their fetch and push URLs, like `git remote -v`. Credentials embedded in a URL are shown as <redacted>",repo_path: The path to the Git repository.,,
+P39,List the open issues on this repo that I’m tagged in,"The user wants the open issues in their GitHub repository where they are @-mentioned or assigned. The GitHub server's issue search passes GitHub's search filters through, so one call with is:open and mentions: (or assignee:) can do it. Listing open issues and filtering them by hand also works, with extra steps. Looking up the user's login helps fill in the filter. Browser and Docker tools do not help.",io.github.cyanheads/git-mcp-server,git_remote,"Manage remote repositories: list remotes, add new remotes, remove remotes, rename remotes, or get/set remote URLs.","path: Path to the Git repository. Defaults to session working directory set via git_set_working_dir.
+mode: The remote operation to perform.
+name: Remote name for add/remove/rename/get-url/set-url operations.
+url: Remote URL for add/set-url operations. Accepts HTTP(S), SSH (ssh://… or user@host:path), git://, or file:// URLs. Must not start with ""-"".
+newName: New remote name for rename operation.
+push: Set push URL separately (for set-url operation).",,
 P40,Download the standard Python .gitignore from GitHub's gitignore templates and save it as .gitignore in my project,"The user wants the community Python .gitignore template copied into their project. Steps: get the template's text, then write it to a file named .gitignore. A tool that fully does either step is relevant; a fetch tool can download the raw file, and a tool that reads files from a GitHub repository also works. Local Git tools do not download files from other repositories.",io.github.github/github-mcp-server,get_file_contents,Get the contents of a file or directory from a GitHub repository,"fields: Subset of fields to return for each entry when the path is a directory. If omitted, all fields are returned. Ignored when the path is a single file. Use this to reduce response size when listing directories and you only need specific fields, e.g. just 'name' and 'type'.
 owner: Repository owner (username or organization)
 path: Path to file/directory
@@ -426,70 +457,62 @@ state_reason: Reason for the state change. Ignored unless state is changed.
 title: Issue title
 type: Type of this issue. For updates, pass null to remove the current type. Only use if issue types are enabled for this repository. Use list_issue_types to get valid type values for this repository or its owner organization. If the repository doesn't support issue types, omit this parameter.",,
 P42,Find the spending report files and move them to a new folder called expenditure,"The user has spending report files in their project and wants them gathered into a new folder named ""expenditure"". Steps: find the files by name, create the folder, move each file. A tool that fully does one of these steps is relevant. Browsing folders can find the files, but with extra work.",modelcontextprotocol/servers/filesystem,list_allowed_directories,Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.,,,
-P43,Find the spending report files and move them to a new folder called expenditure,"The user has spending report files in their project and wants them gathered into a new folder named ""expenditure"". Steps: find the files by name, create the folder, move each file. A tool that fully does one of these steps is relevant. Browsing folders can find the files, but with extra work.",io.github.microsoft/playwright-mcp,browser_drop,"Drop files or MIME-typed data onto an element, as if dragged from outside the page. At least one of ""paths"" or ""data"" must be provided.","element: Human-readable element description used to obtain permission to interact with the element
-target: Exact target element reference from the page snapshot, or a unique element selector
-paths: Absolute paths to files to drop onto the element.
-data: Data to drop, as a map of MIME type to string value (e.g. {""text/plain"": ""hello"", ""text/uri-list"": ""https://example.com""}).",,
-P44,Tag the current commit as v2.1.0 and publish a GitHub release for it with notes from the merged PRs,"The user wants to mark the current commit as version 2.1.0 and publish a release on GitHub whose notes list the merged pull requests. Steps: create the tag, gather the pull requests merged since the last release, then create the release. A tool that fully does one of these steps is relevant; listing tags or past releases helps find where the last release was. Tools that open, review, or merge pull requests do not help.",io.github.cyanheads/git-mcp-server,git_log,"View commit history with optional filtering by author, date range, file path, or commit message pattern.","path: Path to the Git repository. Defaults to session working directory set via git_set_working_dir.
-maxCount: Maximum number of items to return (1-1000).
-skip: Number of items to skip for pagination.
-since: Show commits more recent than a specific date (ISO 8601 format).
-until: Show commits older than a specific date (ISO 8601 format).
-author: Filter commits by author name or email pattern.
-grep: Filter commits by message pattern (regex supported).
-branch: Show commits from a specific branch or ref (defaults to current branch).
-filePath: Show commits that affected a specific file path. Must not start with ""-"".
-oneline: Abbreviated output: return only hash, shortHash, and subject per commit. Significantly reduces response size.
-stat: Include file change statistics for each commit.
-patch: Include the full diff patch for each commit.
-showSignature: Show GPG signature verification information for each commit.",,
-P45,Run my test suite in an isolated container and show any failures,"The user wants their tests to run in a fresh, throwaway container so their machine is not affected, and wants to see which tests failed. Steps: start a new container with the test command, then read its output. Running a command in a container that is already running, or reading logs, covers part of the job. Listing containers, installing plugins or diffing files does not help.",io.github.L337-org/docker-mcp-server,compose_ps,"
-List containers in a compose project, parsed from `--format json`.
+P43,Find the spending report files and move them to a new folder called expenditure,"The user has spending report files in their project and wants them gathered into a new folder named ""expenditure"". Steps: find the files by name, create the folder, move each file. A tool that fully does one of these steps is relevant. Browsing folders can find the files, but with extra work.",io.github.microsoft/playwright-mcp,browser_find,"Search the accessibility snapshot of the current page for text or a regular expression. Returns matching snapshot nodes with a few lines of surrounding context (like search snippets), each shown under its path from the root of the tree, which is cheaper than capturing the whole snapshot when you only need to locate an element and its ref.","text: Plain text to search for in the page snapshot (case-insensitive substring match). Provide either text or regex, not both.
+regex: Regular expression to search for in the page snapshot. Matching is case-sensitive by default; wrap the pattern in slashes to add flags, e.g. ""/error/i"" for case-insensitive. Provide either text or regex, not both.
+maxResults: Maximum number of matching items to return. Defaults to returning all matches.
+filename: Save results to a file instead of returning them in the response. Relative file names are resolved against the workspace root.",,
+P44,What's eating up all the space in my downloads folder?,"The user wants to know which files or folders take up the most disk space in their downloads folder. A tool that lists a folder's contents with their sizes is fully relevant, since the agent can sort by size. Listing names only, or checking one file's size at a time, works with many extra calls. Tools that read or move files do not answer the question.",modelcontextprotocol/servers/filesystem,list_directory,"List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. Only works within allowed directories.","path: The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",,
+P45,Run my test suite in an isolated container and show any failures,"The user wants their tests to run in a fresh, throwaway container so their machine is not affected, and wants to see which tests failed. Steps: start a new container with the test command, then read its output. Running a command in a container that is already running, or reading logs, covers part of the job. Listing containers, installing plugins or diffing files does not help.",io.github.L337-org/docker-mcp-server,compose_pull,"
+Pre-fetch images for a compose project's services without starting them.
 
-Container-level view of one project (state, health, publishers); `compose_list` enumerates
-projects, and `container_list` covers non-compose containers.
-Does not raise on a non-zero CLI exit: `services` comes back empty - inspect `raw.stderr`, and
-`raw.stdout`, which is present only then.
+Use this to stage images before an outage window, to refresh cached images before
+`compose_up`, or to verify images are accessible without starting containers. For
+registry-authenticated pulls ensure the daemon is logged in first with `system_login`.
+`compose_up --pull always` does the same as part of startup; use this tool when you
+want to separate the pull step.
+Does not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.
 
 Args:
     project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)
-    files: Explicit compose file paths (repeatable, `-f`)
-    services: Restrict output to these services
-    all: Include stopped containers as well
+    files: Explicit compose file paths (repeatable, `-f`; overrides auto-discovery)
+    services: Pull only these services; omit to pull all
+    ignore_pull_failures: Continue if an individual image pull fails
+    timeout_seconds: Subprocess timeout (default 1800s for large image pulls)
 
 Returns:
-    dict: {""services"": list[dict], ""raw"": {""returncode"", ""stderr"", ""truncated""}}; on a non-zero exit `services` is
-        empty and `raw` also carries ""stdout""
+    dict: {""returncode"": int, ""stdout"": str, ""stderr"": str, ""truncated"": bool}
 ","project_dir
 files
 project_name
 services
-all",,
-P46,Look up the Terraform getting-started docs,"The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given, and this starter collection has no docs-lookup or web search tool, so no tool does this directly. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.",io.github.L337-org/docker-mcp-server,node_inspect,"
-Get a swarm node's full inspect payload by id or name.
+ignore_pull_failures
+timeout_seconds",,
+P46,Look up the Terraform getting-started docs,The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given. A tool that looks up current documentation for a library or product by topic is fully relevant; finding the product's ID in the docs service first is a helper step. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.,io.github.L337-org/docker-mcp-server,scout_recommendations,"
+Suggest base-image upgrades for an image.
 
-Must run against a swarm manager. Shows role, availability, status, and manager reachability -
-use `node_list` to enumerate nodes first; `service_ps(filters={""node"": ...})` shows what a
-service runs on one node.
+Computed against Docker Scout's catalog; needs `docker login`, as `scout_cves` does. The natural
+follow-up to `scout_cves` when the fix is a newer base image.
+Output is plain text only: `docker scout recommendations` has no output-format option, so
+`result` is always the rendered text rather than a parsed document.
+Does not raise on a non-zero CLI exit - inspect `raw.stderr`.
 
 Args:
-    id_or_name: The node id or hostname (as shown by `node_list`)
+    only_refresh: Only show ""refresh"" recommendations (same major/minor)
+    only_update: Only show ""update"" recommendations (newer minor/major)
+    tag: Restrict to suggestions matching this tag pattern
+    platform: Which platform of a multi-platform image to analyse, e.g. ""linux/arm64""
 
 Returns:
-    dict: The node's full document (Spec{Role, Availability}, Status, ManagerStatus for managers)
-",id_or_name,,
+    dict: {""result"": <rendered text>, ""raw"": {""returncode"", ""stderr"", ""truncated""}}
+","image
+only_refresh
+only_update
+tag
+platform",,
 P47,Run my test suite in an isolated container and show any failures,"The user wants their tests to run in a fresh, throwaway container so their machine is not affected, and wants to see which tests failed. Steps: start a new container with the test command, then read its output. Running a command in a container that is already running, or reading logs, covers part of the job. Listing containers, installing plugins or diffing files does not help.",io.github.ofershap/docker,container_logs,Get logs from a Docker container.,"id: Container ID or name
 tail: Number of lines from the end",,
-P48,"How do I set up middleware in the latest Next.js? Use the current docs, not what you remember","The user wants up-to-date documentation on Next.js middleware, not the agent's possibly outdated memory. A tool that returns current library documentation for a topic is fully relevant; finding the library's ID in the docs service first is a helper step. Fetch tools and browsers can load the docs page if the agent knows its address, with extra work. Tools for code, containers, or databases do not help.",io.github.ChromeDevTools/chrome-devtools-mcp,navigate_page,"Go to a URL, or back, forward, or reload. Use project URL if not specified otherwise.","pageId: Targets a specific page by ID.
-type: Navigate the page by URL, back or forward in history, or reload.
-url: Target URL (only type=url)
-ignoreCache: Whether to ignore cache on reload.
-handleBeforeUnload: Whether to auto accept or beforeunload dialogs triggered by this navigation. Default is accept.
-initScript: A JavaScript script to be executed on each new document before any other scripts for the next navigation.
-timeout: Maximum wait time in milliseconds. If set to 0, the default timeout will be used.",,
-P49,Look up the Terraform getting-started docs,"The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given, and this starter collection has no docs-lookup or web search tool, so no tool does this directly. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.",io.github.j0hanz/filesystem-mcp,undo,"Revert create, edit, replace_text, patch, move, or delete calls by undo id or the newest N calls. Use when a change made by this server must be reverted. Do not use for outside changes or expired ids; rewrite those with `edit` or `create`. Preview with dryRun, which lists ids. A path changed since that call is skipped while the rest revert; it stays under its id for a retry. The in-memory journal keeps up to 64 calls for 30 minutes, fewer when FS_MAX_UNDO_BYTES fills. No redo. Unknown ids fail NOT_FOUND. Returns steps[] of {id, tool, results[]}, each path restored or with an error code. A long list is cut (failures kept), marked truncated with totalResults. Errors only if every path fails.","id: Undo id from a mutating tool result. Required over HTTP, where all clients share the journal.
-steps: Revert the newest N calls, newest first. Not with id; rejected over HTTP. Omit both to revert the newest call.
-dryRun: Preview without changing anything. With no id or steps, previews every journaled call and lists their ids.",,
+P48,Tag the current commit as v2.1.0 and publish a GitHub release for it with notes from the merged PRs,"The user wants to mark the current commit as version 2.1.0 and publish a release on GitHub whose notes list the merged pull requests. Steps: create the tag, gather the pull requests merged since the last release, then create the release. A tool that fully does one of these steps is relevant; listing tags or past releases helps find where the last release was. Tools that open, review, or merge pull requests do not help.",modelcontextprotocol/servers/git,git_remote,"Lists the repository's remotes with their fetch and push URLs, like `git remote -v`. Credentials embedded in a URL are shown as <redacted>",repo_path: The path to the Git repository.,,
+P49,Look up the Terraform getting-started docs,The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given. A tool that looks up current documentation for a library or product by topic is fully relevant; finding the product's ID in the docs service first is a helper step. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.,io.github.ofershap/docker,start_container,Start a stopped Docker container.,id: Container ID or name,,
 P50,Restart the api container and show me its logs since the restart,"The user wants the container named api restarted and then wants to see only the logs it wrote after the restart. Steps: restart the container, then read its logs from the restart time on. A tool that fully does either step is relevant; stopping and starting the container separately works with an extra call. Removing or recreating the container, or listing images, does not help.",io.github.L337-org/docker-mcp-server,system_wait,"
 Wait until a container/compose project exits or is healthy, a service/stack converges, a node/registry tag is ready.
 
