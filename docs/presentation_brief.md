@@ -141,29 +141,27 @@
 
 ## 6. Results
 
-> **TO BE REFRESHED.** Every number in this section comes from the first results run (`results_ready`). The results will be rerun after a small re-grade, so these numbers may change. Do not use them for slides until this section is refreshed from `results_v2_ready`. Numbers in sections 7 and 8 that come from this section are also to be refreshed.
-
-All scores use Claude's grades, averaged over the 40 queries. Every tool in every system's top 10 was judged (unjudged@10 = 0). p-values: two-sided paired randomization test, 10,000 sign flips, seed 13. [results/summary.md; results/significance.md]
+Results v2 (after a small re-grade of two helper tools, `git_remote` and `get_me`). All scores use Claude's v2 grades, 1,912 judged pairs, averaged over the 40 queries. Every tool in every system's top 10 was judged (unjudged@10 = 0). p-values: two-sided paired randomization test, 10,000 sign flips, seed 13. [results/summary.md; results/significance.md; results/KEY_FINDINGS.md]
 
 ### Main table [results/summary.md]
 
 | System | nDCG@10 | Recall@10 | α-nDCG@10 | redundancy@10 | step cov@10 |
 |---|---|---|---|---|---|
-| bm25 | 0.387 | 0.287 | 0.380 | 1.150 | 0.608 |
-| dense | 0.502 | 0.362 | 0.529 | 1.475 | 0.748 |
-| hybrid | 0.495 | 0.368 | 0.486 | 1.525 | 0.767 |
-| hybrid_rw | 0.602 | 0.423 | 0.609 | 1.875 | 0.827 |
-| hybrid_ex | 0.586 | 0.423 | 0.588 | 1.875 | 0.892 |
-| **hybrid_rw_ex** | **0.673** | **0.490** | **0.682** | 2.300 | **0.933** |
-| rerank_hybrid | 0.485 | 0.369 | 0.488 | 1.475 | 0.792 |
-| rerank_hybrid_rw_ex | 0.666 | 0.489 | 0.680 | 2.300 | 0.933 |
+| bm25 | 0.381 | 0.264 | 0.350 | 1.150 | 0.608 |
+| dense | 0.495 | 0.340 | 0.495 | 1.475 | 0.748 |
+| hybrid | 0.489 | 0.346 | 0.456 | 1.525 | 0.767 |
+| hybrid_rw | 0.597 | 0.401 | 0.578 | 1.875 | 0.827 |
+| hybrid_ex | 0.578 | 0.395 | 0.550 | 1.875 | 0.892 |
+| **hybrid_rw_ex** | **0.664** | **0.463** | **0.641** | 2.300 | **0.933** |
+| rerank_hybrid | 0.477 | 0.339 | 0.457 | 1.450 | 0.767 |
+| rerank_hybrid_rw_ex | 0.657 | 0.462 | 0.639 | 2.300 | 0.933 |
 
 ### Significant differences [results/significance.md; results/KEY_FINDINGS.md]
-- **Agent-style retrieval is the biggest win.** `hybrid_rw_ex` vs hybrid: nDCG@10 0.673 vs 0.495 (+0.178, p = 0.0001); Recall@10 0.490 vs 0.368 (p = 0.0005); α-nDCG@10 0.682 vs 0.486 (p = 0.0001); step coverage@10 0.933 vs 0.767 (p = 0.0010). It beats hybrid on nDCG@10 for 34 of 40 queries.
-- **Each upgrade helps on its own.** Rewriting (`hybrid_rw`): nDCG@10 0.602 (p = 0.0001). Expansion (`hybrid_ex`): 0.586 (p = 0.0007). Expansion helps step coverage most (0.892, p = 0.0090); rewriting's step-coverage gain (0.827) is not significant (p = 0.20).
-- **Dense beats BM25, but hybrid adds nothing over dense.** nDCG@10: BM25 0.387, dense 0.502 (p = 0.0024), hybrid 0.495; dense vs hybrid p = 0.78. Hybrid beats BM25 on all four metrics (p ≤ 0.0153).
-- **The duplicate-aware reranker does not help.** `rerank_hybrid` vs hybrid: α-nDCG@10 0.488 vs 0.486 (p = 0.85); nDCG@10 0.485 vs 0.495 (p = 0.079). Over `hybrid_rw_ex` it costs a little nDCG@10 (0.666 vs 0.673, p = 0.027) and leaves α-nDCG@10 unchanged (p = 0.40). Cross-validation picked λ = 0.8 in 8 of 10 folds, so it stays close to the base order. [results/rerank_cv.csv]
-- **Caveat:** 32 tests, no correction. The nDCG@10 gains of `hybrid_rw`, `hybrid_ex` and `hybrid_rw_ex` over hybrid (p ≤ 0.0007) still hold under Bonferroni (0.05 / 32 ≈ 0.0016). [results/KEY_FINDINGS.md]
+- **Agent-style retrieval is the biggest win.** `hybrid_rw_ex` vs hybrid: nDCG@10 0.664 vs 0.489 (+0.175, p = 0.0001); Recall@10 0.463 vs 0.346 (p = 0.0006); α-nDCG@10 0.641 vs 0.456 (p = 0.0001); step coverage@10 0.933 vs 0.767 (p = 0.0010). It beats hybrid on nDCG@10 for 34 of 40 queries.
+- **Each upgrade helps on its own.** Rewriting (`hybrid_rw`): nDCG@10 0.597 (p = 0.0001). Expansion (`hybrid_ex`): 0.578 (p = 0.0010). Expansion helps step coverage most (0.892, p = 0.0090); rewriting's step-coverage gain (0.827) is not significant (p = 0.20).
+- **Dense beats BM25, but hybrid adds nothing over dense.** nDCG@10: BM25 0.381, dense 0.495 (p = 0.0025), hybrid 0.489; dense vs hybrid p = 0.80. Hybrid beats BM25 on all four metrics (p ≤ 0.0153).
+- **The duplicate-aware reranker does not help.** `rerank_hybrid` vs hybrid: α-nDCG@10 0.457 vs 0.456 (p = 0.99); nDCG@10 0.477 vs 0.489 (p = 0.059). Over `hybrid_rw_ex` it costs a little nDCG@10 (0.657 vs 0.664, p = 0.029) and leaves α-nDCG@10 unchanged (p = 0.42). Cross-validation picked λ = 0.8 in 7 of 10 folds, so it stays close to the base order. [results/rerank_cv.csv]
+- **Caveat:** 32 tests, no correction. The nDCG@10 gains of `hybrid_rw`, `hybrid_ex` and `hybrid_rw_ex` over hybrid (p ≤ 0.0010) still hold under Bonferroni (0.05 / 32 ≈ 0.0016). [results/KEY_FINDINGS.md]
 
 ### Single-step vs multi-step [results/single_vs_multi.md]
 
@@ -177,27 +175,31 @@ Step coverage@10:
 | hybrid_rw_ex | 1.000 | 0.852 |
 
 - On one-step queries, hybrid already covers 0.909. The gap is on multi-step queries: 0.593 → 0.852 with rewriting + expansion.
-- nDCG@10 for `hybrid_rw_ex`: 0.663 (1-step) vs 0.686 (2+ steps).
+- nDCG@10 for `hybrid_rw_ex`: 0.651 (1-step) vs 0.681 (2+ steps).
 
 ### Redundancy [results/summary.md; results/KEY_FINDINGS.md]
 - **Better systems show more relevant duplicates, not fewer.** Redundancy@10: BM25 1.15, hybrid 1.53, `hybrid_rw_ex` 2.30. It counts only tools graded 2 or 3, so finding more relevant tools also means finding more equivalent ones.
-- The reranker removes few: hybrid 1.53 → 1.48; `hybrid_rw_ex` 2.30 → 2.30.
+- The reranker removes few: hybrid 1.53 → 1.45; `hybrid_rw_ex` 2.30 → 2.30.
 
 ### By category (nDCG@10, hybrid → hybrid_rw_ex) [results/by_category.md]
 - Biggest gains: filesystem 0.288 → 0.612 (9 queries); fetch 0.331 → 0.548 (5 queries). Plain hybrid often fills these top 10s with Docker tools that share words like "config", "port" or "space". [results/KEY_FINDINGS.md]
 - Categories have 2 to 11 queries each (docs and secret scanning have 2), so treat these as hints.
 
 ### LLM-vs-LLM agreement (Claude vs Gemini) [results/kappa_llm.md]
-- Weighted kappa (linear): **0.776** on the contract sample (100 pairs, 25 per Claude grade); **0.790** on all 1,802 pairs both graded.
+- Weighted kappa (linear): **0.792** on the contract sample (100 pairs, 25 per Claude grade); **0.789** on all 1,802 pairs both graded.
 - All pairs: exact match 84.9%, within ±1 99.3%.
 - Most disagreements: Claude 1, Gemini 0 (192 of 1,802 pairs). On grade 3 they agree almost fully (104 of 107 Claude-3 pairs got 3 from Gemini).
-- Human check: **pending** (50-pair blind sheet ready in `data/human_check/sheet.csv`).
+- Human check: **pending** (50-pair blind sheet in `data/human_check/sheet.csv`, redrawn from the v2 judgments). [results/KEY_FINDINGS.md]
 
 ### Two error-analysis examples [results/error_analysis.md]
 1. **Rewriting fixes a word trap: q39** ("Keep clicking 'Load more' on this page until every comment is showing, then give me all the comments"). Hybrid matched "comment" to GitHub: 7 of its top 10 are grade-0 GitHub comment tools. The rewrites name the steps in browser terms, which brought in `playwright::browser_click` (grade 3) and two grade-2 browser tools. nDCG@10 0.118 → 0.514 (`hybrid_rw`).
-2. **The reranker removes a useful duplicate: q17** ("What's different between my feature branch and main?"). Two servers each have a `git_diff` that does the job (grade 3, same group). The reranker moved the second one from rank 2 to rank 4, and grade-0/1 tools moved up. nDCG@10 0.711 → 0.625. Its similarity comes from tool-text embeddings, so it can't tell a useful equivalent tool from a useless one; it helps only when the base top 10 is mostly wrong (e.g. q14, where it let the only relevant tool into rank 10).
+2. **The reranker removes a useful duplicate: q17** ("What's different between my feature branch and main?"). Two servers each have a `git_diff` that does the job (grade 3, same group). The reranker moved the second one from rank 2 to rank 4, and grade-0/1 tools moved up. nDCG@10 0.661 → 0.581. Its similarity comes from tool-text embeddings, so it can't tell a useful equivalent tool from a useless one; it helps only when the base top 10 is mostly wrong (e.g. q14, where it let the only relevant tool into rank 10).
 
-### Figures (all exist)
+### What changed from v1 to v2 [results/KEY_FINDINGS.md, "v1 → v2"]
+- The re-grade changed 26 judgment rows (mostly `git_remote` now grade 2 on 11 GitHub queries). The runs did not change.
+- Every system scores slightly lower (nDCG@10 −0.005 to −0.009), because `git_remote` is now relevant but rarely retrieved. No conclusion changes.
+
+### Figures (all exist; regenerated for v2)
 - `results/figures/main_metrics.png`: nDCG@10, Recall@10, α-nDCG@10 and step coverage@10 for all 8 systems, with standard-error bars.
 - `results/figures/redundancy.png`: mean redundant tools in the top 10, per system; better systems show more relevant duplicates.
 - `results/figures/single_vs_multistep.png`: nDCG@10 and step coverage for 1-step vs multi-step queries (hybrid, hybrid_rw, hybrid_rw_ex).
@@ -206,29 +208,25 @@ Step coverage@10:
 
 ## 7. Takeaways and next steps
 
-> **TO BE REFRESHED:** the numbers below come from section 6.
-
-- **Takeaway 1:** for an agent searching tools, letting an LLM rewrite the request into steps and expanding tools with example requests beats classic retrieval by a wide margin (nDCG@10 +0.178 over hybrid). [results/summary.md; results/significance.md]
+- **Takeaway 1:** for an agent searching tools, letting an LLM rewrite the request into steps and expanding tools with example requests beats classic retrieval by a wide margin (nDCG@10 +0.175 over hybrid). [results/summary.md; results/significance.md]
 - **Takeaway 2:** duplicate removal by text similarity doesn't work here: similar-looking tools are often the useful equivalents. A reranker would need to know which job each tool does, not just how alike their texts are. [results/error_analysis.md]
 - **Takeaway 3:** two LLM judges from different companies agree well (kappa 0.79), so LLM judging is a usable start, but it still needs a human check. [results/kappa_llm.md]
 - **Left for the report (due Dec 15):** [.agents/00_overview.md; results/KEY_FINDINGS.md]
   - Human check: grade the 50-pair blind sheet, then compute human-vs-LLM kappa (pending).
   - Fuller error analysis (the contract asks for at least 10 queries where the reranker changes the top 10; `error_analysis.md` covers 11 reranker queries plus 5 rewriting/expansion queries).
-  - Note the q03/q04 narrative fix (2026-12-10) and the uneven helper-tool grades. [docs/queries.md; data/judgments/JUDGING.md]
+  - Note the q03/q04 narrative fix (2026-12-10) and the helper-tool re-grade (v1 → v2). [docs/queries.md; data/judgments/JUDGING.md]
   - Fix the one collection gap (no tool creates a GitHub release) or report it.
 
 ## 8. Suggested slide flow
-
-> **TO BE REFRESHED:** the numbers below come from section 6.
 
 A suggestion only; the slides agent decides.
 
 1. **Title:** Finding the right tool among 388 real MCP tools.
 2. **The problem:** agents connect to many MCP servers; vendors ship near-identical tools; you can't load them all.
 3. **Why it's not web search:** the agent writes the search, requests have several steps, descriptions don't match user words, duplicates waste context.
-4. **Data:** 14 live servers, 388 tools, 40 queries (18 multi-step), 0–3 grades with equivalence groups, 1,902 judged pairs.
+4. **Data:** 14 live servers, 388 tools, 40 queries (18 multi-step), 0–3 grades with equivalence groups, 1,912 judged pairs.
 5. **Systems:** BM25, dense, hybrid → + query rewriting, + tool expansion → duplicate-aware reranker (show the real rewrite and expansion examples).
-6. **Main result:** `hybrid_rw_ex` nDCG@10 0.673 vs hybrid 0.495 (main_metrics.png).
+6. **Main result:** `hybrid_rw_ex` nDCG@10 0.664 vs hybrid 0.489 (main_metrics.png).
 7. **Multi-step queries:** step coverage 0.593 → 0.852 (single_vs_multistep.png).
 8. **The reranker didn't help, and why:** q17 example; redundancy rises with quality (redundancy.png).
 9. **Can we trust the judges?** Claude vs Gemini kappa 0.79; human check pending.
