@@ -94,7 +94,7 @@ def main(argv=None) -> None:
     ax.set_xticks(range(len(systems)))
     ax.set_xticklabels(systems, rotation=30, ha="right")
     ax.set_ylabel("Redundant tools in top 10 (mean)")
-    ax.set_title("Repeated jobs in the top 10 (lower is better)")
+    ax.set_title("Relevant tools in the top 10 that repeat a job already shown")
     ax.spines[["top", "right"]].set_visible(False)
     save(fig, out / "redundancy.png")
 
@@ -116,14 +116,14 @@ def main(argv=None) -> None:
 
     # 4. Single vs multi-step.
     sm_sys = [s for s in ("hybrid", "hybrid_rw", "hybrid_rw_ex") if s in present]
-    fig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(14, 6))
     for ax, (m, label) in zip(axes, [("ndcg@10", "nDCG@10"), ("step_coverage@10", "Step coverage@10")]):
         buckets = {"1 step": lambda r: int(r["steps"]) == 1, "2+ steps": lambda r: int(r["steps"]) > 1}
         data = {(s, b): mean_se(vals(rows, s, m, f)) for s in sm_sys for b, f in buckets.items()}
         grouped_bars(ax, list(buckets), sm_sys, data, label + " (± 1 SE)")
         ax.set_title(label)
         ax.set_ylim(0, 1.05)
-    axes[0].legend(frameon=False, loc="lower left")
+    axes[0].legend(frameon=False, loc="upper left", ncol=3, fontsize=12)
     save(fig, out / "single_vs_multistep.png")
 
 
