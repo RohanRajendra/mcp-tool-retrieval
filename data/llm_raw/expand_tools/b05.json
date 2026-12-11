@@ -1,0 +1,404 @@
+{
+  "tools": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::stack_ps",
+      "examples": [
+        "Show all running tasks for the production stack",
+        "Why did tasks fail in the payment-service stack?",
+        "List every task and their node hostnames for stack analytics",
+        "Check where the tasks of my auth stack are currently scheduled",
+        "List tasks in the webapp stack filtered by desired-state running"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::stack_remove",
+      "examples": [
+        "Tear down the staging stack completely",
+        "Remove the monitoring and logging stacks from the cluster",
+        "Delete the myapp stack and all its services and networks",
+        "Destroy the demo-backend swarm stack",
+        "Clean up the legacy-api stack"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::stack_services",
+      "examples": [
+        "List the services and replica counts for stack frontend",
+        "Show running tasks versus desired replicas for stack myapp",
+        "Check published ports and update states of the api-gateway stack",
+        "View all services defined inside the backend stack",
+        "Check if services in the monitoring stack have any rolling updates"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_init",
+      "examples": [
+        "Initialize a new swarm cluster advertising on 192.168.1.50",
+        "Turn this node into a swarm manager with autolock enabled",
+        "Initialize a swarm named production-cluster on this host",
+        "Start a new swarm cluster with custom subnet size 24",
+        "Force create a single-node swarm cluster from current state"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_inspect",
+      "examples": [
+        "Show the current swarm cluster details and spec",
+        "Inspect the swarm configuration on this manager node",
+        "Get the swarm CA settings and cluster metadata",
+        "Inspect our swarm cluster settings",
+        "Check the swarm cluster spec and raft parameters"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_join",
+      "examples": [
+        "Join this host to the swarm at 10.0.0.10:2377 using the worker token",
+        "Connect this machine to the manager node at 192.168.1.15",
+        "Join the existing cluster as a worker node with token SWMTKN-1...",
+        "Attach this engine to remote manager 172.16.0.5 using the manager token",
+        "Join the swarm using advertise address 192.168.1.20 and the join token"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_join_tokens",
+      "examples": [
+        "Get the join tokens for both workers and managers",
+        "Retrieve the worker token so I can add new nodes",
+        "Fetch the current manager join token for our swarm",
+        "Display the swarm cluster join credentials",
+        "Show me the cluster's worker join token"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_leave",
+      "examples": [
+        "Make this node leave the swarm",
+        "Force leave the swarm cluster immediately",
+        "Disconnect this host from the swarm",
+        "Remove this engine from the current cluster",
+        "Leave the swarm and reschedule tasks to other nodes"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_unlock",
+      "examples": [
+        "Unlock this manager node using unlock key SWMKEY-1-...",
+        "Provide the swarm unlock key to restore scheduling",
+        "Unlock the restarted manager with key SWMKEY-XYZ",
+        "Pass the autolock key to make this node active again",
+        "Unlock this locked swarm daemon using our saved key"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_unlock_key",
+      "examples": [
+        "Get the current autolock unlock key for the swarm",
+        "Retrieve the swarm unlock key so we can back it up",
+        "Show me the cluster unlock key",
+        "Fetch the unlock key from this manager node",
+        "What is the active manager unlock key?"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_update",
+      "examples": [
+        "Rotate the worker join token for the swarm",
+        "Rotate both the worker and manager join tokens",
+        "Enable manager autolock across the swarm cluster",
+        "Rotate the manager unlock key for autolock",
+        "Update the cluster name to prod-swarm-east"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_close",
+      "examples": [
+        "Close all pooled Docker client connections",
+        "Drop the stale daemon client connection",
+        "Disconnect pooled engine clients so they rebuild lazily",
+        "Discard the cached connection to the daemon",
+        "Close the current docker connection pool"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_df",
+      "examples": [
+        "Check how much disk space Docker is currently using",
+        "Show Docker disk usage with detailed object breakdown",
+        "See reclaimable space across containers, images, and volumes",
+        "How much storage can be freed up from the daemon cache?",
+        "Check docker space consumption per category"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_events",
+      "examples": [
+        "Watch for the next container event with a 10 second timeout",
+        "Capture the next 5 events from the daemon",
+        "Listen for container health status change events",
+        "Stream engine events since timestamp 1690000000",
+        "Check for recent image push or pull events"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_info",
+      "examples": [
+        "Display overall Docker system information and container counts",
+        "Check current storage driver and daemon configuration",
+        "Inspect daemon runtime state, warnings, and swarm status",
+        "Show total image and container counts on this host",
+        "Fetch the server's logging driver and system stats"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_login",
+      "examples": [
+        "Log into ghcr.io with username user1 and token ghp_secret",
+        "Authenticate with Docker Hub using my credentials",
+        "Log in to private-registry.company.com with given user and password",
+        "Authenticate against registry.gitlab.com using deploy token",
+        "Log in to quay.io using robot account credentials"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_logout",
+      "examples": [
+        "Log out of docker.io and clear cached credentials",
+        "Clear all stored registry authentication from memory",
+        "Drop cached credentials for ghcr.io",
+        "Clear authentication tokens for registry.gitlab.com",
+        "Purge the cached registry session"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_ping",
+      "examples": [
+        "Check if the Docker daemon is responsive",
+        "Ping the docker server to verify connectivity",
+        "Is the engine daemon alive and reachable?",
+        "Perform a quick health check ping against docker",
+        "Confirm whether the docker background process is responding"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_reconnect",
+      "examples": [
+        "Reconnect the wedged Docker client connection immediately",
+        "Rebuild the pooled daemon connection",
+        "Recover the stuck connection to the engine",
+        "Re-establish the default Docker client connection",
+        "Refresh and revalidate our client connection to docker"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_version",
+      "examples": [
+        "What version of Docker Engine is running?",
+        "Check the daemon API version and architecture",
+        "Show Docker version details and min supported API version",
+        "Check OS and architecture of the engine daemon",
+        "Display installed Docker server components and version"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_wait",
+      "examples": [
+        "Wait until container redis-cache stops running",
+        "Wait for container web-app to report healthy",
+        "Block until the staging stack has fully converged",
+        "Wait until node worker-1 status becomes ready",
+        "Wait for compose project frontend to become healthy"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "examples": [
+        "Find tools related to pruning build cache",
+        "List all destructive tools available on this server",
+        "Find tools matching keyword container network",
+        "Show me available tools in the swarm domain",
+        "Search tools that can inspect volumes"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_create",
+      "examples": [
+        "Create a persistent volume named db_data",
+        "Make a new volume called app_logs with driver local",
+        "Create an anonymous storage volume",
+        "Create volume shared_data with label env=prod",
+        "Set up a named volume called redis_backup"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_inspect",
+      "examples": [
+        "Inspect the volume db_data to see its mountpoint",
+        "Check on-disk location and driver for volume redis_cache",
+        "Get the full metadata payload for volume app_storage",
+        "Inspect options and labels for volume backup_vol",
+        "Show where volume postgres_data is stored on disk"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_list",
+      "examples": [
+        "List all Docker volumes on the system",
+        "Show dangling volumes not attached to any container",
+        "Find volumes filtered by name prefix db_",
+        "List only volumes created by this server",
+        "Display all existing volumes and their drivers"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_prune",
+      "examples": [
+        "Delete all unused anonymous volumes",
+        "Prune all unused volumes including named ones",
+        "Clean up dangling volumes to free space",
+        "Remove all volumes not attached to any container",
+        "Prune volumes matching label temporary=true"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_remove",
+      "examples": [
+        "Delete the volume named obsolete_cache",
+        "Remove volume test_db_volume",
+        "Delete volume old_logs permanently",
+        "Force remove the record for volume stale_data",
+        "Remove the unneeded volume my_temp_data"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_feed",
+      "examples": [
+        "Fetch and parse the RSS feed from https://example.com/rss.xml",
+        "Read the latest 5 posts from the Atom feed at https://blog.example.com/atom.xml",
+        "Parse entries and metadata from https://news.ycombinator.com/rss",
+        "Fetch the latest articles from podcast feed at https://show.com/feed",
+        "Retrieve the newest items from the RSS feed at https://dev.to/feed"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_markdown",
+      "examples": [
+        "Fetch https://docs.example.com/api and convert it to clean markdown",
+        "Turn the webpage at https://example.com/about into markdown format",
+        "Download https://blog.example.com/post-1 and give me the markdown",
+        "Convert the HTML page https://github.com/features to markdown",
+        "Fetch the developer docs at https://stripe.com/docs as markdown"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_text",
+      "examples": [
+        "Get the plain text reading content from https://example.com/terms",
+        "Fetch https://en.wikipedia.org/wiki/Docker and convert HTML to text",
+        "Strip HTML tags and get pure text from https://news.example.com/item1",
+        "Extract raw text content from webpage https://example.org/privacy",
+        "Download https://example.com/article and output as plain text"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_links",
+      "examples": [
+        "Extract all outbound links from https://example.com",
+        "Get every hyperlink on the page https://news.ycombinator.com",
+        "List all external URLs referenced on https://docs.python.org",
+        "Find all links on https://blog.example.com and deduplicate them",
+        "Extract links from https://example.com/resources with anchor text"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_meta",
+      "examples": [
+        "Extract Open Graph metadata and title from https://example.com/article",
+        "Preview head metadata and Twitter card tags for https://github.com",
+        "Get meta description, icons, and canonical link from https://stripe.com",
+        "Fetch JSON-LD schema blocks from https://recipes.com/soup",
+        "Check robots directives and meta tags of https://example.org"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_reader",
+      "examples": [
+        "Extract the main article body from https://nytimes.com/sample-story without ads",
+        "Read the blog post at https://example.com/blog/clean-architecture in reader mode",
+        "Get clean article content and word count from https://medium.com/post-123",
+        "Extract long-form text from https://theatlantic.com/magazine/article stripped of nav",
+        "Fetch the primary article markdown from https://techcrunch.com/new-feature"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_robots",
+      "examples": [
+        "Check if user-agent Googlebot is allowed to crawl https://example.com/private",
+        "Parse robots.txt for https://github.com and test URL /settings",
+        "Fetch the robots.txt rules for https://news.ycombinator.com",
+        "Verify whether our bot can crawl https://example.org/docs",
+        "Inspect robots.txt directives and sitemap links for https://stripe.com"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_sitemap",
+      "examples": [
+        "Parse the sitemap at https://example.com/sitemap.xml",
+        "Fetch all URLs listed in https://docs.example.com/sitemap_index.xml",
+        "Extract URL lastmod timestamps from https://mysite.com/sitemap.xml.gz",
+        "Download sitemap at https://blog.example.com/sitemap.xml up to 100 urls",
+        "List all indexed site pages from https://shop.com/sitemap-products.xml"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_delete",
+      "examples": [
+        "Send an HTTP DELETE request to https://api.example.com/items/42",
+        "Delete resource at https://api.example.com/users/10 with auth header",
+        "Perform a DELETE call on https://httpbin.org/delete",
+        "Delete the session at https://auth.example.com/tokens/xyz with bearer token",
+        "Make an HTTP DELETE to https://api.github.com/repos/test/repo"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_get",
+      "examples": [
+        "Send an HTTP GET request to https://api.github.com/users/octocat",
+        "Fetch JSON data from https://jsonplaceholder.typicode.com/todos/1",
+        "Make a GET call to https://httpbin.org/get with custom headers",
+        "Call GET on https://api.weather.com/v1/forecast with bearer token",
+        "Query the REST endpoint at https://api.example.com/status"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_head",
+      "examples": [
+        "Send an HTTP HEAD request to https://example.com/large-file.zip",
+        "Check Content-Length header for https://example.com/download.iso",
+        "Perform a HEAD request on https://api.example.com/health",
+        "Verify if https://example.com/image.png exists without downloading body",
+        "Check HTTP headers of https://httpbin.org/head"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_options",
+      "examples": [
+        "Perform an HTTP OPTIONS request on https://api.example.com/users",
+        "Check allowed methods and CORS configuration for https://api.service.io/v1",
+        "Discover supported HTTP verbs on https://httpbin.org/anything",
+        "Send an OPTIONS preflight probe to https://auth.example.com/login",
+        "Query server CORS headers via OPTIONS on https://api.github.com"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_patch",
+      "examples": [
+        "Send a PATCH request to https://api.example.com/users/5 with JSON body",
+        "Update the status field via HTTP PATCH at https://api.example.com/tasks/12",
+        "Perform an HTTP PATCH on https://httpbin.org/patch with payload",
+        "Partially update user settings at https://api.service.com/profile with bearer token",
+        "Send PATCH to https://api.github.com/repos/me/repo to rename description"
+      ]
+    }
+  ]
+}

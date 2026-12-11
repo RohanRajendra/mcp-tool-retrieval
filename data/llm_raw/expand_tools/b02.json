@@ -1,0 +1,404 @@
+{
+  "tools": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_inspect",
+      "examples": [
+        "Inspect the remote manifest for alpine:3.19 without pulling the image.",
+        "Check supported platforms in the registry manifest for ghcr.io/org/repo:latest.",
+        "Get the raw JSON manifest for image python:3.11-slim directly from Docker Hub.",
+        "Look up multi-platform manifest entries and digests for redis:7-alpine.",
+        "Show the remote OCI image index for nginx:stable using buildx."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_inspect",
+      "examples": [
+        "Show details and status for the current active builder.",
+        "Inspect builder my-builder and start it if it isn't running.",
+        "Check supported architectures and driver settings for builder named 'remote-builder'.",
+        "Inspect our custom buildx builder instance to see its endpoint configuration.",
+        "Bootstrap and inspect the builder named arm-builder."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_list",
+      "examples": [
+        "List all available buildx builders.",
+        "Show me all configured builder instances and their statuses.",
+        "Enumerate all Docker builders currently defined.",
+        "Get a list of all buildx instances on this system.",
+        "Check what builders are registered in Docker."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_prune",
+      "examples": [
+        "Clear the BuildKit build cache to free up disk space.",
+        "Prune builder cache keeping at least 5GB of free space.",
+        "Remove all build cache entries including internal and frontend images.",
+        "Free up build cache older than 24 hours.",
+        "Prune BuildKit cache to ensure cache usage is capped under 10GB."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_remove",
+      "examples": [
+        "Delete the builder instance named old-builder.",
+        "Remove all inactive buildx builders.",
+        "Force delete the builder named test-builder.",
+        "Delete builder my-builder but keep its state volume.",
+        "Remove builder node-builder and terminate its daemon."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_use",
+      "examples": [
+        "Switch the active builder to multiarch-builder.",
+        "Set custom-builder as the default active builder for subsequent builds.",
+        "Use builder node-arm64 as the global default builder across contexts.",
+        "Make my-builder the currently selected builder.",
+        "Set builder production-builder as the active default."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_build",
+      "examples": [
+        "Build the images for the compose project in ./backend.",
+        "Run a build for only the web service in docker-compose.yml.",
+        "Rebuild all compose services without using any cache.",
+        "Build compose services while pulling updated base images.",
+        "Build the compose project specified in docker-compose.prod.yml."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_config",
+      "examples": [
+        "Validate and print the resolved docker-compose configuration.",
+        "Render the canonical compose config as JSON for ./deploy.",
+        "Show the parsed compose config with the 'staging' profile activated.",
+        "List only the service names defined in docker-compose.yml.",
+        "Check how environment variables resolve in our compose file."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "examples": [
+        "Copy ./config.json to web:/app/config.json in the current compose project.",
+        "Copy api:/app/logs/error.log to ./local-logs/error.log.",
+        "Transfer backup.sql from the host into db:/tmp/backup.sql.",
+        "Download /var/log/nginx/access.log from proxy service to ./access.log.",
+        "Copy files from service worker:/data/export.csv to host ./export.csv."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_down",
+      "examples": [
+        "Tear down the compose stack and remove its networks.",
+        "Stop and remove all containers and named volumes for this compose project.",
+        "Take down the compose deployment in ./app and delete orphan containers.",
+        "Shut down the compose project and wipe all attached volumes.",
+        "Stop and clean up containers created by docker-compose.yml."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "examples": [
+        "Run python manage.py migrate inside the web compose service.",
+        "Execute npm test inside the frontend service container.",
+        "Check disk usage with df -h inside the database service container.",
+        "Run rake db:seed inside the api service as user deploy.",
+        "Execute ls -la /app inside the worker service container."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_images",
+      "examples": [
+        "List all images currently used by this compose project.",
+        "Show image tags and IDs for containers in our docker-compose stack.",
+        "List the container images used specifically by the web service.",
+        "Check what image versions are running in the compose deployment in ./app.",
+        "Display images and tags associated with all compose services."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_kill",
+      "examples": [
+        "Immediately kill all containers in this compose stack.",
+        "Send SIGKILL to the hung worker service in docker-compose.",
+        "Send SIGHUP to the proxy service container via compose.",
+        "Force kill all containers for the compose project in ./dev.",
+        "Send SIGTERM directly to the compose services to abort them immediately."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_list",
+      "examples": [
+        "List all docker compose projects running on this machine.",
+        "Show every compose project recognized by the daemon, including stopped ones.",
+        "Enumerate all active compose stacks across all directories.",
+        "Get a list of all known compose deployments.",
+        "Check which compose projects are currently running on the Docker host."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "examples": [
+        "Get the last 100 log lines from the compose stack.",
+        "Fetch the recent logs for the api service from compose.",
+        "Show logs for the compose project generated in the last 15 minutes.",
+        "Retrieve the latest compose logs with per-line timestamps included.",
+        "View the last 50 log entries for both web and db services."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pause",
+      "examples": [
+        "Pause all running containers in this compose project.",
+        "Freeze the database service container in the current compose stack.",
+        "Temporarily pause the worker service in docker-compose.",
+        "Suspend processes in all containers defined in ./docker-compose.yml.",
+        "Pause the backend services in the staging compose environment."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_port",
+      "examples": [
+        "Find the host port mapped to port 80 of the web service.",
+        "Check what public host port connects to postgres port 5432.",
+        "Lookup the public port binding for redis service port 6379.",
+        "Show host port allocation for port 8080 on the api container.",
+        "Find the external binding for container port 443 of the proxy service."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "examples": [
+        "List all containers and their status in this compose project.",
+        "Show running compose services and their health states.",
+        "Display all containers in ./backend compose stack, including stopped ones.",
+        "Check container status for only the worker service in docker-compose.",
+        "See which compose containers are currently running."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pull",
+      "examples": [
+        "Pull updated images for all services in docker-compose.yml.",
+        "Pre-fetch images for the api and worker services before deployment.",
+        "Pull latest images for the compose project in ./infra without starting them.",
+        "Pre-download compose service images and ignore individual pull failures.",
+        "Fetch the newest images defined in the current compose file."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "examples": [
+        "Restart all services in the current compose project.",
+        "Bounce the web service container to reload configuration.",
+        "Restart the cache service with a 10-second graceful stop timeout.",
+        "Restart only the api and worker services in compose.",
+        "Perform a clean restart of the backend compose stack."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_run",
+      "examples": [
+        "Run a one-off database migration container using the backend service definition.",
+        "Start a temporary web service container to run pytest.",
+        "Execute npm run build in a new standalone frontend service container.",
+        "Run a one-time command in the worker service without starting dependencies.",
+        "Launch an ad-hoc container from the api service to generate report data."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_start",
+      "examples": [
+        "Start the stopped containers in this compose stack.",
+        "Resume existing stopped containers for the db service.",
+        "Turn on all stopped services in ./docker-compose.yml without recreating them.",
+        "Start up existing containers for web and worker services.",
+        "Start the stopped compose project in the current directory."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_stop",
+      "examples": [
+        "Stop all running services in this compose stack without removing them.",
+        "Halt the database compose service gracefully.",
+        "Stop the web service containers with a 15-second grace period.",
+        "Temporarily stop the compose deployment in ./project.",
+        "Shut down the worker service while keeping its container intact."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "examples": [
+        "Show running processes across all compose service containers.",
+        "Display active processes inside the web service container.",
+        "Check the process table for the db service in our compose project.",
+        "See what processes are running in the compose stack in ./backend.",
+        "View top processes for worker and queue compose services."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_unpause",
+      "examples": [
+        "Resume all paused containers in the compose project.",
+        "Unpause the database service in our docker-compose stack.",
+        "Resume the worker service processes that were previously paused.",
+        "Unpause the backend containers in ./docker-compose.yml.",
+        "Unfreeze the paused web service container."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "examples": [
+        "Start the compose project in detached mode.",
+        "Bring up the compose stack in ./app and build missing images.",
+        "Spin up all services in docker-compose.prod.yml in the background.",
+        "Start the web and redis services defined in the compose file.",
+        "Launch the compose environment, removing orphan containers."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_create",
+      "examples": [
+        "Create a new Swarm config named 'nginx-cfg' with the provided config content.",
+        "Store this application YAML file as a swarm config called 'app-config-v1'.",
+        "Create a swarm config named prometheus-conf with custom labels.",
+        "Add an immutable swarm config named 'fluentd-conf' using these raw bytes.",
+        "Register a new config named web-settings in the Docker Swarm."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_inspect",
+      "examples": [
+        "Inspect the swarm config named app-config-v1.",
+        "View details and base64 contents of swarm config 'nginx-cfg'.",
+        "Inspect swarm config ID 0xabc123 to see its configuration payload.",
+        "Show full metadata and spec for swarm config 'app-settings'.",
+        "Retrieve the inspection document for config redis-conf."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_list",
+      "examples": [
+        "List all swarm configs on this manager node.",
+        "Show all available Docker swarm configuration objects.",
+        "List swarm configs filtered by label env=production.",
+        "Get all configs registered in the current Swarm cluster.",
+        "Find swarm configs with names matching app-*."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_remove",
+      "examples": [
+        "Delete the unused swarm config named 'nginx-cfg-old'.",
+        "Remove swarm config app-config-v1 from the cluster.",
+        "Delete the swarm config with ID 3d98fb87a.",
+        "Clean up old swarm config named database-config-v1.",
+        "Remove config 'test-conf' from the swarm manager."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "examples": [
+        "Fetch /etc/nginx/nginx.conf from container web-server as tar bytes.",
+        "Download /var/log/app.log from container 'backend' in memory.",
+        "Get the tar archive of /app/config.json from container api-service.",
+        "Read /root/.env inside container dev-container into memory.",
+        "Export the folder /app/build from container frontend as an in-band tarball."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get_to_file",
+      "examples": [
+        "Save /var/log from container api-app to /tmp/api-logs.tar on host.",
+        "Download /app/data from container db-backup to ./backup.tar.",
+        "Extract /etc/ssl from container proxy to ~/certs.tar on the server.",
+        "Archive /var/lib/mysql from container db to /mnt/storage/mysql.tar.",
+        "Save directory /app/dist from container web to /tmp/dist.tar, overwriting if present."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_put",
+      "examples": [
+        "Upload local archive ./dist.tar into /var/www/html inside container web.",
+        "Extract tarball /tmp/config.tar to /app/config inside container 'backend'.",
+        "Put the tar archive bytes into /etc/ssl inside container proxy.",
+        "Upload ./assets.tar to container frontend-server at path /app/public.",
+        "Extract host archive bundle.tar into /tmp inside container my-app."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "examples": [
+        "Save container my-debug-box as a new image named myrepo/debug:latest.",
+        "Commit container web-server state to an image named custom-nginx:v1.",
+        "Create an image snapshot from container app-instance with a commit message.",
+        "Commit container worker-1 into myapp/worker:test setting CMD to node index.js.",
+        "Snapshot container test-db into image postgres-custom:v2 without pausing it."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_create",
+      "examples": [
+        "Create a container from nginx:alpine mapping port 80 to 8080.",
+        "Create a stopped container from redis:latest named 'cache-store'.",
+        "Create a container from python:3.11 with environment variable ENV=production.",
+        "Prepare a container from ubuntu:22.04 with custom bind mounts without starting it.",
+        "Create a new container from image postgres:15 with specific memory limits."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "examples": [
+        "Show filesystem changes made in container web-server.",
+        "Check modified, added, and deleted files in container api-app.",
+        "List writable layer file diffs for container debug-box.",
+        "Audit file changes made to container postgres-db since it started.",
+        "See what files were created or changed in container worker-node."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_exec",
+      "examples": [
+        "Run python --version inside container app-server.",
+        "Execute ls -la /var/log inside running container web-proxy.",
+        "Run pytest tests/ inside container test-runner and return output.",
+        "Execute cat /etc/hosts inside container redis-cache.",
+        "Run env inside container backend-api with demuxed stdout and stderr."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_export",
+      "examples": [
+        "Export the entire filesystem of container web-server to /tmp/web.tar.",
+        "Stream the full filesystem of container debug-container as an in-band tarball.",
+        "Export container my-app's filesystem to host path ./snapshots/app-fs.tar.",
+        "Save the filesystem of container alpine-test to ~/backups/alpine.tar.",
+        "Export container legacy-app filesystem to /var/backups/legacy.tar overwriting existing file."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_inspect",
+      "examples": [
+        "Inspect container web-service to view its full configuration and network state.",
+        "Get detailed status and mount information for container redis-db.",
+        "Inspect container 4f8b9e12 to view its IP address and environment variables.",
+        "Show full inspect metadata for container api-gateway.",
+        "Check container healthcheck configuration and state for my-app."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_kill",
+      "examples": [
+        "Force kill the stuck container named worker-queue.",
+        "Send SIGKILL immediately to container web-server.",
+        "Send SIGHUP signal to container nginx-proxy to reload config.",
+        "Kill container 9b2d8f1e with signal 9.",
+        "Send SIGUSR1 to container monitoring-agent."
+      ]
+    }
+  ]
+}

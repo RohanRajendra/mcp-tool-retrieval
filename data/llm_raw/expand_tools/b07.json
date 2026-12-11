@@ -1,0 +1,404 @@
+{
+  "tools": [
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "examples": [
+        "Show me the unstaged changes across all files in the current workspace.",
+        "Compare the differences between the main branch and my feature branch.",
+        "Display what modified lines are currently staged for the next commit.",
+        "What changed in src/index.ts compared to HEAD~1?",
+        "Show a unified patch of uncommitted edits in this repository."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_fetch",
+      "examples": [
+        "Fetch the latest refs and tags from the origin remote without merging.",
+        "Download updates from upstream and prune deleted tracking branches.",
+        "Retrieve remote commits from origin for all tracking branches.",
+        "Fetch changes from the origin repository with a shallow depth of 10.",
+        "Check remote origin for any new branches and tags."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_init",
+      "examples": [
+        "Initialize a new repository in ./my-new-project with initial branch main.",
+        "Set up an empty bare repo at /var/git/project.git.",
+        "Start a brand new repo in the current directory.",
+        "Create a repository in ./web-app initialized with default branch trunk.",
+        "Initialize a local version control directory inside ./backend."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "examples": [
+        "Show me the last 10 commits on the main branch in oneline format.",
+        "List recent commit messages by author Alice in this repo.",
+        "Show the revision history for src/utils.ts over the last month.",
+        "Find commits matching the text 'fix(auth)' in their messages.",
+        "Display the commit history with file patch summaries included."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_merge",
+      "examples": [
+        "Merge the feature-login branch into my current branch.",
+        "Squash merge branch dev into main with message 'Feature release'.",
+        "Abort the merge currently in progress.",
+        "Incorporate changes from branch patch-1 without fast-forwarding.",
+        "Integrate staging branch into production using the ours strategy."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_pull",
+      "examples": [
+        "Pull down the latest updates from origin main into this branch.",
+        "Update the current branch from upstream using rebase mode.",
+        "Bring in remote changes from origin with fast-forward only enabled.",
+        "Pull remote commits from origin develop branch.",
+        "Fetch and fast-forward my working branch against origin/feature."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_push",
+      "examples": [
+        "Push my committed changes to origin main and track upstream.",
+        "Upload local commits to origin on the feature-ui branch.",
+        "Delete the remote branch old-feature on origin.",
+        "Push my local branch to origin with force with lease.",
+        "Send tags and local commits up to remote origin."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_rebase",
+      "examples": [
+        "Rebase my current working branch onto origin/main.",
+        "Reapply commits from feature-x onto the latest master branch.",
+        "Start an interactive rebase against HEAD~5.",
+        "Abort the rebase operation currently stuck on conflicts.",
+        "Rebase our branch onto the upstream main branch."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reflog",
+      "examples": [
+        "Show the HEAD reflog so I can locate a lost commit.",
+        "Display recent reference updates for the main branch.",
+        "View the last 20 entries in reflog to recover dropped work.",
+        "Check reference log history for HEAD in the repository.",
+        "Inspect reflog to find where my branch pointed before the reset."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_remote",
+      "examples": [
+        "List all configured remote servers and their URLs.",
+        "Add a new remote named upstream pointing to https://github.com/org/repo.git.",
+        "Rename remote upstream to secondary-remote.",
+        "Remove the remote named test-origin from this project.",
+        "Show the fetch and push URL for remote origin."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reset",
+      "examples": [
+        "Unstage file src/config.json while keeping its changes in the working tree.",
+        "Hard reset the current branch to origin/main, discarding changes.",
+        "Soft reset HEAD back by two commits.",
+        "Discard local uncommitted changes by resetting hard to HEAD.",
+        "Unstage all currently staged files back to working tree status."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_set_working_dir",
+      "examples": [
+        "Set the active working directory to /Users/dev/projects/my-api.",
+        "Switch the current repository path context to ./packages/frontend.",
+        "Point session working directory to /workspace/app and check repo status.",
+        "Target the repo at ~/work/service and return its current state.",
+        "Change the active directory to ./backend and initialize if absent."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_show",
+      "examples": [
+        "Show details and file diffs for commit a1b2c3d.",
+        "Inspect the contents of the tag object v1.2.0.",
+        "Display metadata and changes introduced in HEAD.",
+        "Show commit 8f49e0 along with its change statistics.",
+        "View the commit description and patch for revision 52fa10c."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_stash",
+      "examples": [
+        "Shelve my unstaged and staged changes with message 'wip auth'.",
+        "Pop the top saved stash back into my working directory.",
+        "List all saved stashes in this repository.",
+        "Drop the stash entry at index stash@{1}.",
+        "Apply the latest stashed edits without removing them from the list."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_status",
+      "examples": [
+        "Show what files have been modified or staged locally.",
+        "Check repository status including all untracked files.",
+        "Display the state of the working tree right now.",
+        "Are there any uncommitted changes in this repository?",
+        "Check whether working tree is clean or has staged files."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_tag",
+      "examples": [
+        "Create an annotated tag v1.0.0 with message 'Initial release'.",
+        "List all existing release tags in the project.",
+        "Delete the local tag named v0.9.1-beta.",
+        "Tag commit d4e5f6 as release-2024-Q1.",
+        "Verify the cryptographic signature on tag v2.1.0."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_worktree",
+      "examples": [
+        "List all active worktrees associated with this project.",
+        "Add a new worktree at ../hotfix-branch for branch hotfix-12.",
+        "Remove the worktree located at ../temp-feature.",
+        "Move the worktree at ../old-path to ../new-path.",
+        "Create a detached worktree at ../review checked out at commit 4ab32."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_wrapup_instructions",
+      "examples": [
+        "Get the wrap-up acceptance checklist before finishing this session.",
+        "Fetch the shipping protocol instructions with a current repository snapshot.",
+        "Provide wrapup instructions and check readiness to tag the release.",
+        "Retrieve the final release acceptance criteria and recent repo state.",
+        "Show wrapup requirements including tag verification instructions."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_comment_to_pending_review",
+      "examples": [
+        "Add an inline comment on line 42 of src/app.ts to my pending review.",
+        "Attach a pending review remark to line 88 in package.json.",
+        "Post line feedback on index.js line 15 in my open PR review.",
+        "Add review comment 'Consider renaming this variable' on line 20 of main.py.",
+        "Note an issue on line 102 of src/db.ts in my pending PR review."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_issue_comment",
+      "examples": [
+        "Post a comment 'Looking into this now' on issue #45 in owner/repo.",
+        "Add a thumbs up reaction to comment 12345 in octocat/Hello-World.",
+        "Leave a note on PR #88 saying the tests pass.",
+        "Comment on issue #12 in my-org/web saying 'Fixed in latest build'.",
+        "Add a heart reaction to issue #105 in facebook/react."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_reply_to_pull_request_comment",
+      "examples": [
+        "Reply 'Fixed in latest commit' to PR comment 98765 in owner/repo.",
+        "Add a thumbs up reaction to pull request comment 54321.",
+        "Respond to the reviewer's comment #4321 on PR #12 with 'Good catch'.",
+        "Reply 'Will address this soon' to PR review comment 6789.",
+        "Add reply 'Refactored as requested' and a rocket reaction to review comment 1122."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "examples": [
+        "Assign Copilot to resolve issue #54 in owner/repo with base branch main.",
+        "Have Copilot work on issue #102 in org/backend to submit a PR.",
+        "Trigger Copilot coding agent on issue #33 in my-team/service.",
+        "Assign Copilot to GitHub issue #89 with custom instructions to fix tests.",
+        "Delegate issue #15 in facebook/docusaurus to Copilot agent."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_branch",
+      "examples": [
+        "Create a branch named feature-auth off main in owner/repo.",
+        "Create branch hotfix-2 from develop in org/backend-service.",
+        "Branch off v1.0.0 to create release-1.0 in octocat/Hello-World.",
+        "Spawn a new branch test-cleanup starting from branch staging in owner/repo.",
+        "Make branch chore-deps from main in my-org/web."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "examples": [
+        "Create README.md on branch main in owner/repo with content '# Hello'.",
+        "Update src/index.js in org/app on branch dev providing its latest SHA.",
+        "Commit an updated .env.example file to branch staging in my-org/api.",
+        "Create docs/architecture.md on main in owner/project with markdown content.",
+        "Update package.json on feature-branch with the new version string and file SHA."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "examples": [
+        "Open a pull request from feature-auth into main in owner/repo.",
+        "Create a draft PR titled 'WIP: Redesign' from dev to main.",
+        "Submit a pull request in org/web merging patch-1 into release.",
+        "Create PR comparing bugfix branch against main in octocat/Spoon-Knife.",
+        "Open a pull request titled 'Update docs' requesting review from user jdoe."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_repository",
+      "examples": [
+        "Create a private GitHub repository named payment-gateway under my account.",
+        "Create a new public repository sample-app in organization my-org.",
+        "Initialize a new private repository called auth-service with a readme.",
+        "Set up a GitHub repo named data-pipeline in org company-dev.",
+        "Make a new public repository called open-tools under my profile."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::delete_file",
+      "examples": [
+        "Delete obsolete.txt from branch main in owner/repo.",
+        "Remove docs/deprecated.md from dev branch in org/project.",
+        "Delete src/old_component.tsx from branch feature-ui in user/repo.",
+        "Remove .travis.yml from the main branch in owner/repo with a commit message.",
+        "Delete test/mock-data.json from develop branch in my-org/api."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::fork_repository",
+      "examples": [
+        "Fork torvalds/linux to my personal GitHub account.",
+        "Fork repository owner/project into organization my-company.",
+        "Create a fork of octocat/Hello-World under my user profile.",
+        "Fork expressjs/express to my org named enterprise-team.",
+        "Fork the upstream repository google/guava to my account."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "examples": [
+        "Get details for commit sha 4f9e120 in owner/repo.",
+        "View author and diff statistics for commit d9b8c7 in facebook/react.",
+        "Fetch the commit information for 7b312a in org/service.",
+        "Inspect remote commit metadata for e4a802 in my-user/test-repo.",
+        "Get full details of commit hash 9a8b7c in owner/project."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_file_contents",
+      "examples": [
+        "Read the contents of package.json from main branch in owner/repo.",
+        "Fetch src/utils.ts from branch develop in org/backend-service.",
+        "Show directory contents of /docs in owner/repo at ref v2.0.0.",
+        "Get file content of README.md from repo octocat/Hello-World.",
+        "Get blob contents and SHA for config/settings.yaml in my-org/api."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_label",
+      "examples": [
+        "Get details for label 'bug' in repository owner/repo.",
+        "Check color and description of label 'enhancement' in org/app.",
+        "Retrieve label 'help wanted' from repo facebook/react.",
+        "Fetch the definition of label 'documentation' in owner/project.",
+        "Find the repository label named 'good first issue' in octocat/Hello-World."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_latest_release",
+      "examples": [
+        "What is the latest release version in owner/repo?",
+        "Get the latest published release notes for vercel/next.js.",
+        "Fetch info on the newest release in org/mobile-app.",
+        "Check the latest release tag and assets for godotengine/godot.",
+        "Show the most recent release published in repository owner/product."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "examples": [
+        "Who is currently logged in on GitHub?",
+        "Fetch details of my authenticated GitHub account profile.",
+        "Show my current GitHub username and email settings.",
+        "Get profile information for the authenticated GitHub token user.",
+        "Check which user account this GitHub session is authenticated as."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_release_by_tag",
+      "examples": [
+        "Get release notes for tag v1.4.0 in owner/repo.",
+        "Retrieve the release information associated with tag v2.0.1 in org/api.",
+        "Show release details for tag v0.5.0-alpha in facebook/react.",
+        "Fetch release description and assets tagged with release-2023-10 in my-org/web.",
+        "Check release content for tag v3.12.0 in python/cpython."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_secret_scanning_alert",
+      "examples": [
+        "Get details for secret scanning alert #7 in repository owner/repo.",
+        "Fetch alert info for secret exposure #12 in org/backend.",
+        "Inspect secret scanning alert number 4 in my-org/private-service.",
+        "Show remediation details for secret alert #23 in owner/webapp.",
+        "Look up secret scanning finding number 2 in org/core-api."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "examples": [
+        "Get tag object details for tag v1.0.0 in owner/repo.",
+        "Retrieve commit target and tagger info for tag v2.1.0 in org/app.",
+        "Look up tag reference 'beta-rc1' in facebook/react repository.",
+        "Show git tag details for tag v3.0 in my-org/services.",
+        "Fetch git tag metadata for release tag v0.9 in owner/project."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_team_members",
+      "examples": [
+        "List all members belonging to team core-engine in organization AcmeCorp.",
+        "Who is on the team frontend-leads in org my-company?",
+        "Get usernames of team members in infra-dev in org tech-corp.",
+        "Fetch team member list for devops-group under organization test-org.",
+        "Show all GitHub users assigned to the platform team in my-org."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_teams",
+      "examples": [
+        "List all organization teams that I am currently a member of.",
+        "Get details of teams user alice belongs to across accessible orgs.",
+        "Show which teams my GitHub account is part of.",
+        "Find the teams affiliated with user brian in our GitHub organization.",
+        "Retrieve teams that the current authenticated user has membership in."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "examples": [
+        "Fetch issue #42 from repository owner/repo.",
+        "Show the description and status of issue #105 in org/project.",
+        "Read details for issue number 77 in facebook/react.",
+        "Get the title, body, and labels of issue #15 in my-org/backend.",
+        "Retrieve issue #89 from owner/repo including its state."
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_write",
+      "examples": [
+        "Create an issue titled 'Bug in parser' in owner/repo with label 'bug'.",
+        "Close issue #34 in org/webapp with state reason completed.",
+        "Assign user alice to issue #19 in my-org/backend.",
+        "Update the title and description of issue #52 in owner/repo.",
+        "Open a new issue 'Add dark mode support' in repo octocat/Hello-World."
+      ]
+    }
+  ]
+}

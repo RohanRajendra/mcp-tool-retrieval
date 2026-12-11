@@ -1,0 +1,404 @@
+{
+  "tools": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_disconnect",
+      "examples": [
+        "Disconnect the container api-server from my-custom-network.",
+        "Detach redis-cache from the frontend_net bridge.",
+        "Force disconnect the web-app container from the backend network.",
+        "Unlink container db_node from the isolated-network.",
+        "Please remove container service-auth from internal-net."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_inspect",
+      "examples": [
+        "Inspect the docker network named frontend-bridge.",
+        "Show me IP allocations and connected containers for network db-tier.",
+        "Get detailed configuration for docker network net_app_01.",
+        "Inspect overlay network swarm_multihost with verbose output.",
+        "Fetch the complete network details for internal-lan."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_list",
+      "examples": [
+        "List all Docker networks currently configured on this host.",
+        "Show me all bridge networks.",
+        "List custom networks matching the name pattern frontend.",
+        "Display all available docker networks with connected container details.",
+        "Get a list of all networks managed by docker."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_prune",
+      "examples": [
+        "Clean up all unused Docker networks.",
+        "Prune networks that have no connected containers.",
+        "Remove all unused custom docker networks created over 24 hours ago.",
+        "Delete dangling and inactive container networks.",
+        "Run network prune to purge unused networks."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_remove",
+      "examples": [
+        "Delete the network named test-bridge.",
+        "Remove custom docker network db-network-v2.",
+        "Drop the network temp-isolated-net.",
+        "Remove the staging_network by its ID 8f72bc9a.",
+        "Destroy the unused custom network backend-lan."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_inspect",
+      "examples": [
+        "Inspect swarm node worker-node-01.",
+        "Get the full specs and status for node id 7zabc123.",
+        "Show detailed metadata for swarm manager node manager-1.",
+        "Fetch availability and role info for node swarm-worker-3.",
+        "Inspect swarm cluster member server02.local."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_list",
+      "examples": [
+        "List all nodes in the swarm cluster.",
+        "Show all active swarm managers and workers.",
+        "List swarm nodes filtered by manager role.",
+        "Display status and roles of every machine in the swarm.",
+        "Get an overview of the swarm cluster nodes."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_remove",
+      "examples": [
+        "Remove worker-3 from the swarm cluster.",
+        "Delete decommissioned node node-4 from swarm.",
+        "Force remove offline swarm node node-id-88371.",
+        "Drop node swarm-worker-east from swarm membership.",
+        "Evict stale node legacy-manager from the swarm."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_update",
+      "examples": [
+        "Drain node worker-1 for maintenance.",
+        "Promote swarm worker worker-02 to a manager role.",
+        "Set availability to active on node node-3.",
+        "Add label zone=us-east-1 to node worker-node-4.",
+        "Update node worker-5 by removing the staging label."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_configure",
+      "examples": [
+        "Set DEBUG=1 for the vieux/sshfs plugin.",
+        "Configure runtime settings on plugin local-persist.",
+        "Update the configuration options for plugin rexray/ebs.",
+        "Set SOCKET=/run/custom.sock for plugin logging-driver.",
+        "Apply environment settings to plugin weave:latest."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_disable",
+      "examples": [
+        "Disable the vieux/sshfs plugin.",
+        "Deactivate plugin rexray/ebs temporarily.",
+        "Turn off the weave network plugin.",
+        "Force disable the volume driver plugin my-driver:latest.",
+        "Disable plugin loki-logging."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_enable",
+      "examples": [
+        "Enable the vieux/sshfs plugin.",
+        "Activate plugin rexray/ebs with a 30 second timeout.",
+        "Turn on the logging driver plugin splunk-logging.",
+        "Start and enable the custom volume plugin.",
+        "Enable plugin local-persist:latest."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_inspect",
+      "examples": [
+        "Show details and config for plugin vieux/sshfs.",
+        "Inspect the plugin rexray/ebs:latest.",
+        "Check if plugin loki-logging is enabled.",
+        "Inspect settings and permissions for plugin weaveworks/net.",
+        "Get metadata and environment settings for plugin local-persist."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_install",
+      "examples": [
+        "Install plugin vieux/sshfs from Docker Hub.",
+        "Perform a dry run install of rexray/ebs to check permissions.",
+        "Install logging plugin grafana/loki-docker-driver:latest.",
+        "Install the plugin my-repo/volume-plugin with local name custom-volume.",
+        "Check what host privileges plugin weaveworks/net requests before installing."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_list",
+      "examples": [
+        "List all installed Docker engine plugins.",
+        "Show me which engine plugins are active or disabled.",
+        "Display installed Docker volume and logging drivers.",
+        "Check which plugins are currently installed on the host.",
+        "View all installed managed plugins."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_remove",
+      "examples": [
+        "Uninstall the vieux/sshfs plugin.",
+        "Force remove the loki-logging plugin.",
+        "Delete the plugin rexray/ebs completely.",
+        "Remove the unneeded engine plugin local-persist.",
+        "Uninstall Docker plugin custom-net-driver."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_upgrade",
+      "examples": [
+        "Upgrade plugin vieux/sshfs to tag next.",
+        "Check permissions for upgrading plugin rexray/ebs with dry_run.",
+        "Update the installed plugin grafana/loki-docker-driver to the latest version.",
+        "Upgrade plugin my-custom-plugin:v1 to my-custom-plugin:v2.",
+        "Show required privilege changes for upgrading weaveworks/net."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_image_config",
+      "examples": [
+        "Fetch the entrypoint and env variables for redis:alpine from registry.",
+        "Inspect image config for ghcr.io/org/repo:main without pulling.",
+        "Read exposed ports and cmd for nginx:latest from registry config.",
+        "Get registry config blob for python:3.11-slim on linux/arm64.",
+        "Look up the workdir and environment of image postgres:15."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_manifest",
+      "examples": [
+        "Retrieve manifest for alpine:3.18 without downloading it.",
+        "Check registry manifest for ghcr.io/my-org/my-service:v1.2.",
+        "Inspect image manifest and digest for node:20-bullseye.",
+        "Fetch the remote manifest for ubuntu:latest.",
+        "Read the OCI image index manifest for image mongo:6.0."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_tags",
+      "examples": [
+        "List all available tags for the alpine repository.",
+        "Get tags for ghcr.io/astral-sh/uv from the registry.",
+        "Show the first 50 tags for library/python on Docker Hub.",
+        "List available release tags for repo bitnami/redis.",
+        "Fetch tags list for custom-org/api from the container registry."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_compare",
+      "examples": [
+        "Compare my-app:v2 vulnerability differences against my-app:v1 using Scout.",
+        "Check CVE delta between my-app:latest and production environment image.",
+        "Show security differences between current build and the latest scanned image.",
+        "Compare vulnerabilities in candidate image api:test against api:main.",
+        "Run Scout comparison between backend:v1.2 and backend:v1.1."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_cves",
+      "examples": [
+        "Scan image webapp:latest for security vulnerabilities with Docker Scout.",
+        "List critical and high CVEs in image python:3.10-alpine.",
+        "Get a list of fixed vulnerabilities in my-org/auth-service:v2.",
+        "Show SARIF vulnerability report for image node:18.",
+        "Scan Docker image postgres:14 for CVEs ignoring base image issues."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_quickview",
+      "examples": [
+        "Show a quick vulnerability summary for image nginx:latest.",
+        "Get high-level CVE posture and base image status for myapp:v1.",
+        "Run Scout quick triage on api-service:staging.",
+        "Give me a compact security summary of image redis:7.",
+        "Check vulnerability overview for golang:1.21-alpine on amd64."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_recommendations",
+      "examples": [
+        "Get base image upgrade recommendations for my-app:latest.",
+        "Suggest refreshed base images for python:3.9-slim.",
+        "Show Scout base image upgrade advice for node:16-alpine.",
+        "Check if a newer minor or major base image is recommended for web:v1.",
+        "Recommend safer base image tags for our backend Docker image."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_sbom",
+      "examples": [
+        "Generate an SPDX SBOM for image my-app:latest.",
+        "Create a CycloneDX software bill of materials for redis:alpine.",
+        "Export the package inventory for image ubuntu:22.04 using Scout.",
+        "Produce an SBOM in JSON format for service-image:v1.",
+        "List all installed packages and dependencies inside nginx:mainline."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_create",
+      "examples": [
+        "Create a swarm secret named db_password with value supersecret123.",
+        "Add a swarm secret called api_key storing the token xyz789.",
+        "Create secret ssl_cert for the swarm cluster.",
+        "Store oauth_client_secret as a Docker swarm secret.",
+        "Create a new swarm secret named jwt_private_key."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_inspect",
+      "examples": [
+        "Inspect metadata for swarm secret db_password.",
+        "Check creation date and labels for secret api_key.",
+        "Inspect secret id 9z48abc77 to view its driver and spec.",
+        "Get information and labels for swarm secret prod_tls_key.",
+        "View the metadata details for secret payment_token."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_list",
+      "examples": [
+        "List all swarm secrets in this cluster.",
+        "Show metadata for all Docker swarm secrets.",
+        "List secrets filtered by label env=production.",
+        "Check which swarm secrets currently exist.",
+        "Find swarm secrets matching the prefix db_."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_remove",
+      "examples": [
+        "Remove the swarm secret old_api_token.",
+        "Delete unused swarm secret db_temp_pass.",
+        "Drop swarm secret ssl_cert_2023.",
+        "Delete the secret auth_token_deprecated by its ID.",
+        "Remove swarm secret legacy_jwt_secret."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_create",
+      "examples": [
+        "Create a swarm service running nginx:alpine with 3 replicas.",
+        "Deploy a service named web-api using image node:18 on port 8080.",
+        "Create a global swarm service for monitoring with prom/node-exporter.",
+        "Start a swarm service db-cache with image redis:7-alpine.",
+        "Create service auth-svc using image myrepo/auth:v1 with environment variables."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_inspect",
+      "examples": [
+        "Inspect the swarm service named web-app.",
+        "Check the current rollout status and spec of service api-gateway.",
+        "Inspect swarm service db-primary including default values.",
+        "View configuration and desired state for service backend.",
+        "Fetch the full service definition for payment-service."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_list",
+      "examples": [
+        "List all swarm services running in the cluster.",
+        "Show all swarm services along with their running task counts.",
+        "Display swarm services and their published ports.",
+        "Check status and replicas of every swarm service.",
+        "List swarm services filtered by mode replicated."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_logs",
+      "examples": [
+        "Show the last 100 log lines from swarm service web-frontend.",
+        "Fetch stdout and stderr logs for swarm service api-backend.",
+        "Get logs from task web-app.1.abcdef12345.",
+        "Display recent logs for swarm service worker-service since 1 hour ago.",
+        "Inspect output logs of the failed task in service auth-worker."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_ps",
+      "examples": [
+        "List all tasks running for swarm service web-app.",
+        "Show cluster-wide tasks to see what is failing.",
+        "List tasks running on swarm node worker-01.",
+        "Check the state and errors of tasks for service payment-gateway.",
+        "Show all running and shutdown tasks for stack service backend_api."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_remove",
+      "examples": [
+        "Remove the swarm service named old-api.",
+        "Stop and delete service web-test from swarm.",
+        "Tear down swarm service backend-cache.",
+        "Delete the service temporary-worker by id.",
+        "Shut down and remove service analytics-collector."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_rollback",
+      "examples": [
+        "Roll back service web-app to its previous configuration.",
+        "Revert api-service to its prior spec after a failed update.",
+        "Rollback the swarm service payment-worker.",
+        "Undo the last update applied to service backend-api.",
+        "Roll back service frontend-ui to the previous working state."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_scale",
+      "examples": [
+        "Scale the web-service swarm service up to 5 replicas.",
+        "Scale down service worker-queue to 2 replicas.",
+        "Set replica count to 0 for service test-consumer.",
+        "Scale the replicated service api-gateway to 10 instances.",
+        "Increase replicas of backend-service to 4."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_update",
+      "examples": [
+        "Update service web-app to use image nginx:1.25-alpine.",
+        "Force redeploy swarm service api-gateway to reschedule tasks.",
+        "Update the environment variables for swarm service auth-service.",
+        "Change memory limit on swarm service background-worker.",
+        "Trigger a rolling restart on service billing-api with force update."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::stack_deploy",
+      "examples": [
+        "Deploy a swarm stack named myapp using docker-compose.yml.",
+        "Update stack prod-stack from compose files base.yml and prod.yml.",
+        "Deploy monitoring stack to swarm and prune removed services.",
+        "Deploy stack backend using docker-compose.yml with registry auth enabled.",
+        "Launch stack staging from file docker-stack.yml."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::stack_list",
+      "examples": [
+        "List all stacks deployed to this swarm.",
+        "Show current swarm stacks and service counts.",
+        "Check which stacks are running in the cluster.",
+        "List deployed swarm stacks.",
+        "Display active stacks on the swarm manager."
+      ]
+    }
+  ]
+}
