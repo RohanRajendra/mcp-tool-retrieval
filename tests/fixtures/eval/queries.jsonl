@@ -1,0 +1,3 @@
+{"query_id": "q01", "query": "Read my notes file", "narrative": "Wants file contents.", "category": "filesystem", "step_list": ["read the file"], "steps": 1, "author": "user"}
+{"query_id": "q02", "query": "Commit and open a PR", "narrative": "Wants commit history and a PR.", "category": "git, github", "step_list": ["list commits", "open a pull request"], "steps": 2, "author": "user"}
+{"query_id": "q03", "query": "Drop the users table", "narrative": "Nothing here does it.", "category": "postgres", "step_list": ["drop the table"], "steps": 1, "author": "claude"}
