@@ -5,11 +5,13 @@ real MCP servers. Equivalent tools from different vendors all count as relevant.
 
 ## Tool data
 
-`data/tools.jsonl` has one tool per line, collected live with `tools/list` from 13 pinned MCP
-servers in 7 categories (filesystem, Git, Postgres, GitHub, browser, fetch, containers).
+`data/tools.jsonl` has one tool per line, collected live with `tools/list` from 14 pinned MCP
+servers in 8 categories (filesystem, Git, Postgres, GitHub, browser, fetch, containers, docs): 388 tools.
+The collection is frozen; see `data/FREEZE.md` for the date and the file's SHA-256.
 
 - `data/SUMMARY.md`: tool counts per server, method, and any failures.
 - `data/SELECTION.md`: which servers were picked and why.
+- `data/FREEZE.md`: when the collection was frozen, counts, and the hash of `tools.jsonl`.
 - `data/raw/`: each server's full tool list, plus the exact package, version and image digest used.
   Names, descriptions and schemas are unchanged. Tool fields the MCP SDK does not recognize are dropped.
 

@@ -74,8 +74,8 @@ def test_servers_json_pins_every_version():
 
     config = json.loads((Path(__file__).resolve().parents[1] / "scripts" / "servers.json").read_text())
     servers = config["servers"]
-    assert len(servers) == 13
-    assert len({s["id"] for s in servers}) == 13
+    assert len(servers) == 14
+    assert len({s["id"] for s in servers}) == 14
     for s in servers:
         pins = {
             "npm": f"{s['package']}@{s['version']}",

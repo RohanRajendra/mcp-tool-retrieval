@@ -94,7 +94,7 @@
       "image": "ghcr.io/github/github-mcp-server:2.1.0",
       "setup": null,
       "command": [],
-      "env": {}
+      "env": {"GITHUB_TOOLSETS": "default,secret_protection"}
     },
     {
       "id": "playwright",
@@ -172,6 +172,19 @@
       "image": "node:24-bookworm",
       "setup": null,
       "command": ["npx", "-y", "mcp-docker-server@1.0.1"],
+      "env": {}
+    },
+    {
+      "id": "context7",
+      "server_id": "io.github.upstash/context7",
+      "category": "docs",
+      "registry_name": "io.github.upstash/context7",
+      "package_type": "npm",
+      "package": "@upstash/context7-mcp",
+      "version": "4.9.9",
+      "image": "node:24-bookworm",
+      "setup": null,
+      "command": ["npx", "-y", "@upstash/context7-mcp@4.9.9"],
       "env": {}
     }
   ]
