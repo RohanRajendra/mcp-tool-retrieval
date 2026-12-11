@@ -201,10 +201,28 @@ Step coverage@10:
 - Every system scores slightly lower (nDCG@10 −0.005 to −0.009), because `git_remote` is now relevant but rarely retrieved. No conclusion changes.
 
 ### Figures (all exist; regenerated for v2)
-- `results/figures/main_metrics.png`: nDCG@10, Recall@10, α-nDCG@10 and step coverage@10 for all 8 systems, with standard-error bars.
-- `results/figures/redundancy.png`: mean redundant tools in the top 10, per system; better systems show more relevant duplicates.
-- `results/figures/single_vs_multistep.png`: nDCG@10 and step coverage for 1-step vs multi-step queries (hybrid, hybrid_rw, hybrid_rw_ex).
-- `results/figures/by_category.png`: nDCG@10 per category for bm25, hybrid and hybrid_rw_ex.
+The image files are in `results/figures/`. Give them to the slides agent with this brief. The paths below are relative to `docs/`. How to read each one: `docs/RESULT_INTUITION.md`.
+
+**Headline (slide-ready): `results/figures/headline_ndcg.png`.** nDCG@10 for the six retrieval systems. Hybrid (blue) is the baseline; agent-style `hybrid_rw_ex` (orange) is the winner, +0.175, p = 0.0001. Rerankers are left out. [scripts/make_headline_figure.py]
+
+![nDCG@10 by retrieval system](../results/figures/headline_ndcg.png)
+
+**1. `results/figures/main_metrics.png`.** nDCG@10, Recall@10, α-nDCG@10 and step coverage@10 for all 8 systems, with standard-error bars. Detailed backup for the headline.
+
+![Retrieval quality by system](../results/figures/main_metrics.png)
+
+**2. `results/figures/single_vs_multistep.png`.** nDCG@10 and step coverage for 1-step vs multi-step queries (hybrid, hybrid_rw, hybrid_rw_ex). Multi-step step coverage: 0.593 → 0.727 → 0.852.
+
+![Single-step vs multi-step](../results/figures/single_vs_multistep.png)
+
+**3. `results/figures/by_category.png`.** nDCG@10 per category for bm25, hybrid and hybrid_rw_ex. Biggest gains in filesystem and fetch; 2–11 queries per category.
+
+![nDCG@10 by category](../results/figures/by_category.png)
+
+**4. `results/figures/redundancy.png`.** Mean redundant tools in the top 10, per system. Better systems show more relevant duplicates, and the reranker removes few.
+
+![Redundant tools in the top 10](../results/figures/redundancy.png)
+
 [.agents/phase2b_eval_code.md, figure spec]
 
 ## 7. Takeaways and next steps
@@ -227,7 +245,7 @@ A suggestion only; the slides agent decides.
 3. **Why it's not web search:** the agent writes the search, requests have several steps, descriptions don't match user words, duplicates waste context.
 4. **Data:** 14 live servers, 388 tools, 40 queries (18 multi-step), 0–3 grades with equivalence groups, 1,912 judged pairs.
 5. **Systems:** BM25, dense, hybrid → + query rewriting, + tool expansion → duplicate-aware reranker (show the real rewrite and expansion examples).
-6. **Main result:** `hybrid_rw_ex` nDCG@10 0.664 vs hybrid 0.489 (main_metrics.png).
+6. **Main result:** `hybrid_rw_ex` nDCG@10 0.664 vs hybrid 0.489 (headline_ndcg.png; main_metrics.png as backup).
 7. **Multi-step queries:** step coverage 0.593 → 0.852 (single_vs_multistep.png).
 8. **The reranker didn't help, and why:** q17 example; redundancy rises with quality (redundancy.png).
 9. **Can we trust the judges?** Claude vs Gemini kappa 0.79; human check pending.
