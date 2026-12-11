@@ -1,0 +1,1247 @@
+{
+  "query_id": "q03",
+  "query": "Scan this repo’s history for leaked API keys or passwords",
+  "narrative": "The user wants to check every past commit in their repository for secrets committed by mistake, such as API keys or passwords, even ones deleted later. No tool in this starter collection scans for secrets directly. (GitHub's server has secret-scanning tools, but they are off by default, so they were not collected.) The closest tools show the content of past commits, so the agent must search that output for key-like patterns itself. Searching only the current files misses secrets that were removed in later commits.",
+  "step_list": [
+    "search every past commit for API keys or passwords"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_write",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "issue_write",
+      "title": null,
+      "description": "Create a new or update an existing issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "assignees",
+          "description": "Usernames to assign to this issue"
+        },
+        {
+          "name": "body",
+          "description": "Issue body content"
+        },
+        {
+          "name": "duplicate_of",
+          "description": "Issue number that this issue is a duplicate of. Required when state_reason is 'duplicate'."
+        },
+        {
+          "name": "issue_fields",
+          "description": "Issue field values to set or clear. Each item requires 'field_name' and exactly one of 'value', 'field_option_name', or 'delete: true'."
+        },
+        {
+          "name": "issue_number",
+          "description": "Issue number to update"
+        },
+        {
+          "name": "labels",
+          "description": "Labels to apply to this issue"
+        },
+        {
+          "name": "method",
+          "description": "Write operation to perform on a single issue.\nOptions are:\n- 'create' - creates a new issue.\n- 'update' - updates an existing issue.\n"
+        },
+        {
+          "name": "milestone",
+          "description": "Milestone number"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "parent_issue_number",
+          "description": "Issue number of the parent issue. Only used when method is 'create' and cannot be combined with issue_fields. The new issue is created and attached to this parent in the same operation."
+        },
+        {
+          "name": "parent_owner",
+          "description": "Repository owner of the parent issue. Must be provided with parent_repo. Omit both to use owner and repo. Only used when method is 'create' and parent_issue_number is provided."
+        },
+        {
+          "name": "parent_repo",
+          "description": "Repository name of the parent issue. Must be provided with parent_owner. Omit both to use owner and repo. Only used when method is 'create' and parent_issue_number is provided."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "state",
+          "description": "New state"
+        },
+        {
+          "name": "state_reason",
+          "description": "Reason for the state change. Ignored unless state is changed."
+        },
+        {
+          "name": "title",
+          "description": "Issue title"
+        },
+        {
+          "name": "type",
+          "description": "Type of this issue. For updates, pass null to remove the current type. Only use if issue types are enabled for this repository. Use list_issue_types to get valid type values for this repository or its owner organization. If the repository doesn't support issue types, omit this parameter."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_secret_scanning_alerts",
+      "title": null,
+      "description": "List secret scanning alerts in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The owner of the repository."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository."
+        },
+        {
+          "name": "resolution",
+          "description": "Filter by resolution"
+        },
+        {
+          "name": "secret_type",
+          "description": "A comma-separated list of secret types to return. All default secret patterns are returned. To return generic patterns, pass the token name(s) in the parameter."
+        },
+        {
+          "name": "state",
+          "description": "Filter by state"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "hub_repo_info",
+      "title": null,
+      "description": "\nFetch Docker Hub metadata for a repository.\n\nPublic repos only: sends no auth and does NOT read the local Docker credential store;\nprivate repos return 404/401. Hub-only metadata (stars, pulls, description) - use\n`registry_tags` for tag lists on any OCI registry and `hub_tags` for Hub tag details.\n\nArgs:\n    repository: Hub repository, e.g. \"library/alpine\" or \"myorg/myimage\"\n\nReturns:\n    dict: The Hub /v2/repositories/<repo>/ response (description, star_count, pull_count, last_updated, is_private,\n        etc.)\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "pull_request_read",
+      "title": null,
+      "description": "Get information on a specific pull request in GitHub repository.",
+      "parameters": [
+        {
+          "name": "after",
+          "description": "Cursor for pagination, used only by the get_review_comments method. Pass the endCursor from the previous page's PageInfo to fetch the next page."
+        },
+        {
+          "name": "method",
+          "description": "Action to specify what pull request data needs to be retrieved from GitHub. \nPossible options: \n 1. get - Get details of a specific pull request.\n 2. get_diff - Get the diff of a pull request.\n 3. get_status - Get combined commit status of a head commit in a pull request.\n 4. get_files - Get the list of files changed in a pull request. Use with pagination parameters to control the number of results returned.\n 5. get_commits - Get the list of commits on a pull request. Use with pagination parameters to control the number of results returned.\n 6. get_review_comments - Get review threads on a pull request. Each thread contains logically grouped review comments made on the same code location during pull request reviews. Returns thread metadata and comments with nullable current and original line-range coordinates (line, start_line, original_line, original_start_line). Current coordinates are omitted when unavailable, such as for outdated comments. Use cursor-based pagination (perPage, after) to control results.\n 7. get_reviews - Get the reviews on a pull request. When asked for review comments, use get_review_comments method. Use with pagination parameters to control the number of results returned.\n 8. get_comments - Get comments on a pull request. Use this if user doesn't specifically want review comments. Use with pagination parameters to control the number of results returned.\n 9. get_check_runs - Get check runs for the head commit of a pull request. Check runs are the individual CI/CD jobs and checks that run on the PR.\n"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_log",
+      "title": "Git Log",
+      "description": "View commit history with optional filtering by author, date range, file path, or commit message pattern.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "maxCount",
+          "description": "Maximum number of items to return (1-1000)."
+        },
+        {
+          "name": "skip",
+          "description": "Number of items to skip for pagination."
+        },
+        {
+          "name": "since",
+          "description": "Show commits more recent than a specific date (ISO 8601 format)."
+        },
+        {
+          "name": "until",
+          "description": "Show commits older than a specific date (ISO 8601 format)."
+        },
+        {
+          "name": "author",
+          "description": "Filter commits by author name or email pattern."
+        },
+        {
+          "name": "grep",
+          "description": "Filter commits by message pattern (regex supported)."
+        },
+        {
+          "name": "branch",
+          "description": "Show commits from a specific branch or ref (defaults to current branch)."
+        },
+        {
+          "name": "filePath",
+          "description": "Show commits that affected a specific file path. Must not start with \"-\"."
+        },
+        {
+          "name": "oneline",
+          "description": "Abbreviated output: return only hash, shortHash, and subject per commit. Significantly reduces response size."
+        },
+        {
+          "name": "stat",
+          "description": "Include file change statistics for each commit."
+        },
+        {
+          "name": "patch",
+          "description": "Include the full diff patch for each commit."
+        },
+        {
+          "name": "showSignature",
+          "description": "Show GPG signature verification information for each commit."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_commit",
+      "title": null,
+      "description": "Get details for a commit from a GitHub repository",
+      "parameters": [
+        {
+          "name": "detail",
+          "description": "Level of detail to include for changed files. \"none\" omits stats and files entirely. \"stats\" (default) includes per-file metadata: filename, status, and lines-of-code counts (additions, deletions, changes), with no patch content. \"full_patch\" additionally includes the unified diff content for each file and can be very large."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Commit SHA, branch name, or tag name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_blame",
+      "title": "Git Blame",
+      "description": "Show line-by-line authorship information for a file, displaying who last modified each line and when. For large files, use startLine/endLine to limit output.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "filePath",
+          "description": "Path to the file to blame (relative to repository root). Must not start with \"-\"."
+        },
+        {
+          "name": "startLine",
+          "description": "Start line number (1-indexed)."
+        },
+        {
+          "name": "endLine",
+          "description": "End line number (1-indexed)."
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Ignore whitespace changes."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_status",
+      "title": null,
+      "description": "Shows the working tree status",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_registry_data",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_registry_data",
+      "title": null,
+      "description": "\nGet registry data for an image without pulling it, via the daemon's distribution endpoint.\n\nUses the daemon, with the credentials this server's docker client has cached, to resolve the remote\ndescriptor and platform list. For direct registry access without a daemon use `registry_manifest`.\n\nSecurity: `auth_config` carries registry credentials, which many MCP clients log verbatim. Prefer\n`docker login` on the host so the `docker` module reuses credentials cached in\n`~/.docker/config.json`, and leave `auth_config` unset.\n\nArgs:\n    repository: Image reference\n    auth_config: Per-call registry credentials under the keys `username` and `password`;\n        overrides the cached credential for this call only\n\nReturns:\n    dict: The registry data document {\"Descriptor\", \"Platforms\"} - the OCI descriptor and\n        the platforms available for the reference\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "auth_config",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_history",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_history",
+      "title": null,
+      "description": "\nReturn the layer history of an image.\n\nUseful for auditing what commands built each layer and diagnosing image size. Each entry\nincludes `Id` (layer digest or \"<missing>\" for imported layers), `Created` (unix\ntimestamp), `CreatedBy` (the Dockerfile command that produced the layer, e.g. a RUN or\nCOPY), `Size` (bytes added by that layer), and `Comment`. For full image metadata use\n`image_inspect` instead.\n\nArgs:\n    id_or_name: Image name (with optional tag/digest) or id\n\nReturns:\n    list: Layer history entries, newest first\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_inspect",
+      "title": null,
+      "description": "\nReturn the full inspect detail for a single local image.\n\nIncludes config (env, entrypoint, exposed ports), size, layer digests (`RootFS.Layers`),\nand all tags/digests referencing it (`RepoTags`/`RepoDigests`). For a quick overview of\nmany images use `image_list` instead. For the per-layer build history (which command\nproduced each layer) use `image_history`. Only inspects images already present locally -\nfor a remote image's manifest without pulling it use `image_registry_data` or\n`registry_manifest`.\n\nArgs:\n    id_or_name: Image name (with optional tag/digest) or id\n\nReturns:\n    dict: Full image inspect attrs (equivalent to `docker inspect` on an image)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.upstash/context7::resolve-library-id",
+      "server_id": "io.github.upstash/context7",
+      "server_name": "Context7",
+      "tool_name": "resolve-library-id",
+      "title": "Resolve Context7 Library ID",
+      "description": "Call this first for a question about a library, SDK, API, or CLI tool, unless the user pasted its docs. Returns library IDs.\n\nYou MUST call this function before 'Query Documentation' tool to obtain a valid Context7-compatible library ID UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nEach result includes:\n- Library ID: Context7-compatible identifier (format: /org/project)\n- Name: Library or package name\n- Description: Short summary\n- Code Snippets: Number of available code examples\n- Source Reputation: Authority indicator (High, Medium, Low, or Unknown)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nFor best results, select libraries based on name match, source reputation, snippet coverage, benchmark score, and relevance to your use case.\n\nSelection Process:\n1. Analyze the query to understand what library/package the user is looking for\n2. Return the most relevant match based on:\n- Name similarity to the query (exact matches prioritized)\n- Description relevance to the query's intent\n- Documentation coverage (prioritize libraries with higher Code Snippet counts)\n- Source reputation (consider libraries with High or Medium reputation more authoritative)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nResponse Format:\n- Return the selected library ID in a clearly marked section\n- Provide a brief explanation for why this library was chosen\n- If multiple good matches exist, acknowledge this but proceed with the most relevant one\n- If no good matches exist, clearly state this and suggest query refinements\n\nFor ambiguous queries, request clarification before proceeding with a best-guess match.\n\nIMPORTANT: Do not call this tool more than 3 times per question. If you cannot find what you need after 3 calls, use the best result you have.",
+      "parameters": [
+        {
+          "name": "query",
+          "description": "What to look up in the library's documentation. This is used to rank library results by relevance to what the user is trying to accomplish. The query is sent to the Context7 API for processing. Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query."
+        },
+        {
+          "name": "libraryName",
+          "description": "Library name to search for and retrieve a Context7-compatible library ID. Use the official library name with proper punctuation — e.g., 'Next.js' instead of 'nextjs', 'Customer.io' instead of 'customerio', 'Three.js' instead of 'threejs'."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_unlock_key",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "swarm_unlock_key",
+      "title": null,
+      "description": "\nReturn the swarm's current unlock key.\n\nThe key only serves a purpose when autolock is enabled (see `swarm_init`'s /\n`swarm_update`'s `autolock_managers` / `rotate_manager_unlock_key`). Must be called\nagainst an unlocked manager - a locked manager cannot serve API requests, including\nthis one. Feed the result's key to `swarm_unlock` to unlock a manager after restart.\nTreat the key as a sensitive credential.\n\nReturns:\n    dict: {\"UnlockKey\": <the current unlock key>}\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_image_config",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "registry_image_config",
+      "title": null,
+      "description": "\nFetch and parse an image's config blob from a registry without pulling.\n\nAnswers \"what's inside this image?\" - env vars, entrypoint/cmd, workdir, exposed ports, user,\nlabels, layer history (what `registry_manifest` only points at via `config.digest`).\nResolves in up to three hops: manifest -> (if multi-platform) the `platform` entry's manifest\n-> the config blob. Fails where that resolves to no config descriptor, which means the\nreference is a manifest list rather than an image - `registry_manifest` reads those.\n\nArgs:\n    repository: Image/repository ref, e.g. \"ghcr.io/org/repo\"; `:tag`/`@digest` is stripped - pass via `reference`\n    reference: Tag or digest\n    platform: Platform to select from a multi-platform image, \"os/arch[/variant]\"; ignored\n        for single-platform images\n    username: Registry username (overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME)\n    password: Registry password/token (overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD)\n\nReturns:\n    dict: {\"name\", \"registry\", \"reference\", \"platform\", \"config_digest\", \"config\": <parsed>}; `platform` is the\n        selected platform (None if single-platform)\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "reference",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        },
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "secret_list",
+      "title": null,
+      "description": "\nList swarm secrets' metadata; requires a swarm manager.\n\nLike `secret_inspect`, results never include secret data, only metadata (name, id,\nlabels, timestamps). Valid filter keys: `id`, `name`, `names`, `label` (key or\nkey=value).\n\nArgs:\n    filters: Narrow the list; omit to return every secret\n\nReturns:\n    list: One full secret document per secret (data-free)\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_list",
+      "title": null,
+      "description": "\nList images in the daemon's local store.\n\nLocal only - for a registry's contents use `registry_tags` / `hub_tags`, and `image_search`\nto find images on Docker Hub. Dangling (untagged) build leftovers show with\nfilters={\"dangling\": True}. For an image's config, platform and layers pass verbose=True, or use\n`image_inspect` for one image.\n\nArgs:\n    repository: Only show images of this repository\n    all: Show intermediate image layers\n    filters: Filter by attributes (label, dangling, before, since, etc.)\n    verbose: Return each image's full inspect payload instead of its list entry (one inspect call each)\n\nReturns:\n    list: One dict per image: the daemon's list entry by default ({\"Id\", \"RepoTags\", \"RepoDigests\", \"Created\"\n        in Unix seconds, \"Size\", \"Labels\", \"Containers\", ...}; -1 means not computed); with verbose=True the\n        full inspect payload\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_repositories",
+      "title": null,
+      "description": "Find GitHub repositories by name, description, readme, topics, or other metadata. Perfect for discovering projects, finding examples, or locating specific repositories across GitHub.",
+      "parameters": [
+        {
+          "name": "minimal_output",
+          "description": "Return minimal repository information (default: true). When false, modern clients receive additional curated repository details, not the complete GitHub API object. Legacy clients retain full GitHub API repository objects."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Repository search query. Examples: 'machine learning in:name stars:>1000 language:python', 'topic:react', 'user:facebook'. Supports advanced search syntax for precise filtering."
+        },
+        {
+          "name": "sort",
+          "description": "Sort repositories by field, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_secret_scanning_alert",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_secret_scanning_alert",
+      "title": null,
+      "description": "Get details of a specific secret scanning alert in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "alertNumber",
+          "description": "The number of the alert."
+        },
+        {
+          "name": "owner",
+          "description": "The owner of the repository."
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reflog",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_reflog",
+      "title": "Git Reflog",
+      "description": "View the reference logs (reflog) to track when branch tips and other references were updated. Useful for recovering lost commits.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "ref",
+          "description": "Reference whose reflog to show. Defaults to HEAD. Must not start with \"-\"."
+        },
+        {
+          "name": "maxCount",
+          "description": "Maximum number of items to return (1-1000)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_releases",
+      "title": null,
+      "description": "List releases in a GitHub repository",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each release. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-release data."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "server_id": "io.github.upstash/context7",
+      "server_name": "Context7",
+      "tool_name": "query-docs",
+      "title": "Query Documentation",
+      "description": "Use this whenever you write code that uses a library, framework, SDK, API, CLI tool, or cloud service, or answer a question about one, even when you are confident: your training data can be out of date. Skip it for general concepts, edits that use only the library APIs already in the user's code, and docs the user pasted. Retrieves up-to-date documentation and code examples from Context7.\n\nYou must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nDo not call this tool more than 3 times per question.\n\nIf you know the programming language the user is working in, pass it as `language` so the results match their setup.\n\nIf the user's project or question names a version of the library (package.json, a lockfile, \"Next.js 14\"), pass it as `version`. Context7 serves that version's documentation, or the closest version it has, and says which one it served.",
+      "parameters": [
+        {
+          "name": "libraryId",
+          "description": "Exact Context7-compatible library ID (e.g., '/mongodb/docs', '/vercel/next.js', '/supabase/supabase') retrieved from 'resolve-library-id' or directly from user query in the format '/org/project' or '/org/project/version'."
+        },
+        {
+          "name": "query",
+          "description": "What to look up in the library's documentation, scoped to a single concept. Be specific and include relevant details, but keep each query to one topic — if the user's question spans multiple distinct concepts, make a separate call per concept instead of combining them, unless the question is about how the concepts interact. Good: 'How to set up authentication with JWT in Express.js' or 'React useEffect cleanup function examples'. Bad (too vague): 'auth' or 'hooks'. Bad (too broad): 'routing and auth and caching in Next.js'. The query is sent to the Context7 API for processing. Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query."
+        },
+        {
+          "name": "language",
+          "description": "Programming language the user is writing code in, such as 'Python', 'TypeScript', 'Go', or 'C#'. Ranks code examples in that language first. Leave it out when the language is unknown or does not apply."
+        },
+        {
+          "name": "version",
+          "description": "Version of the library the user's project uses or the question names, as written there, such as '15.4.3', '^15.4.3' or '14'. Pass it here, not as a suffix of libraryId. Leave it out for the latest documentation."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_or_update_file",
+      "title": null,
+      "description": "Create or update a single file in a GitHub repository. \nIf updating, you should provide the SHA of the file you want to update. Use this tool to create or update a file in a GitHub repository remotely; do not use it for local file operations.\n\nTo obtain the current blob SHA before updating, call the get_file_contents tool with the same owner, repo, and path, and set its ref parameter to this tool's branch value. The first text result reports the blob SHA for the requested path.\n\nSHA MUST be provided for existing file updates.\n",
+      "parameters": [
+        {
+          "name": "allow_symlink_write",
+          "description": "Set true to update a symbolic link itself; content must be its new target path."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to create/update the file in"
+        },
+        {
+          "name": "content",
+          "description": "Content of the file, exactly as it should appear once written. Do not base64-encode it; this server does that before calling the REST API."
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization)"
+        },
+        {
+          "name": "path",
+          "description": "Path where to create/update the file"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "The blob SHA of the file being replaced. Required if the file already exists. Retrieve it with get_file_contents using the same owner, repo, and path, with ref set to this tool's branch value."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "config_inspect",
+      "title": null,
+      "description": "\nGet a swarm config's full inspect payload by id or name.\n\nRequires a swarm manager. Unlike a secret, a config's payload IS readable after creation:\n`Spec.Data` in the result holds the base64-encoded contents. Use `config_list` to enumerate\nconfigs; use this to read one config's contents and metadata.\n\nReturns:\n    dict: The config's full document (ID, CreatedAt, UpdatedAt, Spec{Name, Labels, Data base64})\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_commits",
+      "title": null,
+      "description": "Get list of commits of a branch in a GitHub repository. Returns at least 30 results per page by default, but can return more if specified using the perPage parameter (up to 100).",
+      "parameters": [
+        {
+          "name": "author",
+          "description": "Author username or email address to filter commits by"
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each commit. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields, e.g. just 'sha' and 'html_url'."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "path",
+          "description": "Only commits containing this file path will be returned"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Commit SHA, branch or tag name to list commits of. If not provided, uses the default branch of the repository. If a commit SHA is provided, will list commits up to that SHA."
+        },
+        {
+          "name": "since",
+          "description": "Only commits after this date will be returned (ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ or YYYY-MM-DD)"
+        },
+        {
+          "name": "until",
+          "description": "Only commits before this date will be returned (ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ or YYYY-MM-DD)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_pull_requests",
+      "title": null,
+      "description": "Search for pull requests in GitHub repositories using issues search syntax already scoped to is:pr",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each pull request result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only pull requests for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query using GitHub pull request search syntax"
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only pull requests for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_history_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_history_inspect",
+      "title": null,
+      "description": "\nInspect a single build record by ref, parsed from `--format json`.\n\nReturns the full record for one build - duration, materials, attestations, error (if any) -\nfor debugging a failed or slow build found via `buildx_history_list`. Requires buildx >=\nv0.13.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    ref: Build record ref. Pass the `ref` field from `buildx_history_list` directly - it reports a qualified\n        \"<builder>/<node>/<id>\", but `history inspect` only accepts the bare id, so this reduces it to the id and\n        (unless `builder` is given) targets the builder named in the ref. Empty/omitted inspects the most recent\n        build; the `^N` syntax (e.g. \"^0\" = latest) is also valid.\n    builder: Builder instance the build ran on (defaults to the one in `ref`, else active)\n\nReturns:\n    dict: The parsed build record (or {\"raw\": <stdout>} if the output isn't a JSON object)\n",
+      "parameters": [
+        {
+          "name": "ref",
+          "description": null
+        },
+        {
+          "name": "builder",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_seq_scan_tables",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_seq_scan_tables",
+      "title": "Find tables with heavy sequential scans",
+      "description": "Tables with high sequential-scan counts relative to index scans - the first place to look for missing-index candidates. Returns `{rows, stats_reset, stats_reset_age_seconds}`: each row has seq_scans, idx_scans, live tuples, and the ratio. A high ratio on a large table usually means a query is reading the whole table where an index would suffice. Pair with `pg_top_queries` to find which query is doing it.\nThese counters are cumulative since the last statistics reset, so every ratio here is only meaningful relative to the top-level `stats_reset` (and `stats_reset_age_seconds`). A ratio measured over a window that was reset minutes ago describes that window, not the workload; `stats_reset: null` means the start of the window is unknown.\nOn PostgreSQL 16+ each row also carries `last_seq_scan` and `last_idx_scan` timestamps (null = no such scan since the reset), which separate 'scanned hard months ago' from 'being scanned right now' in a way the raw counts cannot.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Limit to one schema. If omitted, all user schemas are included."
+        },
+        {
+          "name": "minSize",
+          "description": "Minimum live tuple count to include (default 1000, filters out tiny/empty tables)."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows to return (default 20)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_changelog_analyze",
+      "title": "Git Changelog Analyze",
+      "description": "Gather git history context (commits, tags) and structured review instructions to support LLM-driven changelog analysis. Changelog file should be read separately; this tool provides the supporting git data and analysis framework. Pass one or more review types to control what kind of analysis to perform.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "reviewTypes",
+          "description": "Types of changelog review to perform. At least one required. Options: security, features, storyline, gaps, breaking_changes, quality."
+        },
+        {
+          "name": "maxCommits",
+          "description": "Maximum recent commits to fetch for cross-referencing (1-1000)."
+        },
+        {
+          "name": "maxTags",
+          "description": "Maximum recent tags to fetch for release context (1-1000). Applied at the git command so large tag catalogs do not bloat the response."
+        },
+        {
+          "name": "sinceTag",
+          "description": "Only include git history since this tag (e.g., \"v1.2.0\"). Narrows the analysis window. Must not start with \"-\"."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to analyze (defaults to current branch)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_file_contents",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_file_contents",
+      "title": null,
+      "description": "Get the contents of a file or directory from a GitHub repository",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each entry when the path is a directory. If omitted, all fields are returned. Ignored when the path is a single file. Use this to reduce response size when listing directories and you only need specific fields, e.g. just 'name' and 'type'."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization)"
+        },
+        {
+          "name": "path",
+          "description": "Path to file/directory"
+        },
+        {
+          "name": "ref",
+          "description": "Accepts optional git refs such as `refs/tags/{tag}`, `refs/heads/{branch}` or `refs/pull/{pr_number}/head`"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Accepts optional commit SHA. If specified, it will be used instead of ref"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_issues",
+      "title": null,
+      "description": "Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (e.g. \"login fails after password reset\"). Already scoped to is:issue.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each issue result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only issues for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "The search query, as natural language. When the user gives alternative wordings, include them as plain words rather than joining them with OR."
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only issues for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_code",
+      "title": null,
+      "description": "Fast and precise code search across ALL GitHub repositories using GitHub's native search engine. Best for finding exact symbols, functions, classes, or specific code patterns.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each code search result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'repository' and 'text_matches' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order for results"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query (GitHub code search REST). Implicit AND between terms; supports `OR`, `NOT`, and `\"quoted phrase\"` for exact match. Qualifiers: `repo:owner/repo`, `org:`, `user:`, `language:`, `path:dir` (prefix match), `filename:exact.ext`, `extension:`, `in:file`, `in:path`, `size:`, `is:archived`, `is:fork`. Max 256 chars. Examples: `WithContext language:go org:github`; `\"package main\" repo:o/r`; `func extension:go path:cmd repo:o/r`; `NOT TODO language:go repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field ('indexed' only)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_history_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_history_list",
+      "title": null,
+      "description": "\nList recent build records (BuildKit build history), parsed from `--format '{{json .}}'`.\n\nEach record is a past build with its ref, name, status, step counts, and timestamps - useful for\nfinding a build to drill into with `buildx_history_inspect`. Requires buildx >= v0.13 (older\nversions have no `history` subcommand and this raises with the CLI's \"unknown command\" error).\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    builder: Builder instance to read history from (defaults to the active builder)\n\nReturns:\n    list: One dict per build record (ref, name, status, total/completed/cached steps, times)\n",
+      "parameters": [
+        {
+          "name": "builder",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_show",
+      "title": null,
+      "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "revision",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_cves",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "scout_cves",
+      "title": null,
+      "description": "\nList vulnerabilities (CVEs) in an image via Docker Scout.\n\nNeeds `docker login` on the host that runs the CLI, even for a public image - this server's host,\nor the target `ssh://` host itself when no local scout plugin is installed; without it the CLI\nexits 1 asking to log in. Start with `scout_quickview` for a\nper-severity summary; `scout_sbom` inventories packages without vulnerability matching.\nDoes not raise on a non-zero CLI exit - inspect `raw.stderr`.\n\nArgs:\n    image: Image reference (a tag or a digest)\n    only_fixed: Only report CVEs with a fixed version available\n    only_severity: Filter to these severities (omit for all)\n    ignore_base: Exclude CVEs introduced by the base image\n    format: Parsed into `result` as JSON: \"sarif\" (default, the standard vulnerability-report schema), \"spdx\",\n        \"gitlab\", \"sbom\". Returned verbatim as text: \"packages\" (Scout's own default, grouped by package),\n        \"markdown\". There is no plain \"json\" for this subcommand\n    platform: Platform of the image to analyse, e.g. \"linux/amd64\"\n\nReturns:\n    dict: {\"format\": <format>, \"result\": <parsed-json-or-raw-text>, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "only_fixed",
+          "description": null
+        },
+        {
+          "name": "only_severity",
+          "description": null
+        },
+        {
+          "name": "ignore_base",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_commits",
+      "title": null,
+      "description": "Search for commits across GitHub repositories using GitHub's commit search syntax. Useful for finding specific changes, authors, or messages across one or many repositories. Searches the default branch only.",
+      "parameters": [
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Commit search query (GitHub commit search REST). Searches commit messages on the default branch only. Scope the search with `repo:owner/repo`, `org:`, or `user:` (queries without a scope qualifier match across all of GitHub and are usually not what you want). Other qualifiers: `author:`, `committer:`, `author-name:`, `committer-name:`, `author-email:`, `committer-email:`, `author-date:`, `committer-date:` (supports `>`, `<`, `>=`, `<=`, and `YYYY-MM-DD..YYYY-MM-DD` ranges), `merge:true|false`, `hash:`, `tree:`, `parent:`, `is:public`. Examples: `repo:owner/repo fix panic`; `org:github author:defunkt committer-date:>=2024-01-01`; `\"refactor cache\" repo:o/r`; `hash:abc1234 repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort by author or committer date (defaults to best match)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_tags",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "hub_tags",
+      "title": null,
+      "description": "\nList tags on a Docker Hub repository with Hub-specific metadata.\n\nHits the Hub UI API (hub.docker.com) for richer per-tag data than `registry_tags` -\nlast pushed date, per-platform sizes, digest. Public repos only: sends no auth and does NOT\nread `~/.docker/config.json`; private repos return 404/401 (use `registry_tags` against\nregistry-1.docker.io with credentials).\n\nArgs:\n    repository: Hub repository, e.g. \"library/alpine\" or \"myorg/myimage\"\n    limit: Max tags to return (default 100, >= 1); pagination capped at 50 pages\n\nReturns:\n    dict: {\"name\": <repo>, \"tags\": [{name, full_size, last_updated, digest, images}, ...], \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_prune",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_prune",
+      "title": null,
+      "description": "\nRemove unused local images to reclaim disk space, and with `build_cache=True` the daemon's build cache too.\n\nWithout filters removes only \"dangling\" images - untagged layers not referenced by any\ntag or container. To remove all images not used by any container (including tagged ones)\npass `filters={\"dangling\": False}`. Valid filter keys: `dangling` (bool as string\n\"true\"/\"false\"), `until` (RFC3339 timestamp or duration like \"24h\"), `label`\n(key or key=value). Use `system_df` first to see how much space is reclaimable. The build cache\nis a separate resource, often the larger one on a machine that builds images; `build_cache=True`\nprunes its unused records through the Engine API, with `filters` applying to images only. For a\nnon-default builder's cache, cache filters, or a space floor, use `buildx_prune` instead.\n\nArgs:\n    filters: Narrow which images to remove; omit to remove dangling images only\n    build_cache: Also prune the daemon's unused build cache\n\nReturns:\n    dict: {\"ImagesDeleted\": [...], \"SpaceReclaimed\": <bytes>}, plus with `build_cache` a \"BuildCache\" key holding\n        {\"CachesDeleted\": [...], \"SpaceReclaimed\": <bytes>}\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "build_cache",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_commit",
+      "title": null,
+      "description": "Records changes to the repository",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "message",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_branch",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_branch",
+      "title": null,
+      "description": "List Git branches",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": "The path to the Git repository."
+        },
+        {
+          "name": "branch_type",
+          "description": "Whether to list local branches ('local'), remote branches ('remote') or all branches('all')."
+        },
+        {
+          "name": "contains",
+          "description": "The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified"
+        },
+        {
+          "name": "not_contains",
+          "description": "The commit sha that branch should NOT contain. Do not pass anything to this param if no commit sha is specified"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_pull",
+      "title": null,
+      "description": "\nPull an image from a registry to the daemon's local store.\n\nPrivate repositories need credentials - `system_login` (or `docker login` on the host) first,\nor `auth_config` to authenticate this call alone. Use `image_load` for tarballs, and\n`registry_manifest` / `image_registry_data` to inspect a remote image without pulling it.\n\nSecurity: `auth_config` carries registry credentials, which many MCP clients log verbatim. Prefer\n`docker login` on the host so the `docker` module reuses credentials cached in\n`~/.docker/config.json`, and leave `auth_config` unset.\n\nArgs:\n    tag: The image tag (ignored when all_tags=True)\n    all_tags: Pull all tags from the repository\n    platform: Platform in os/arch format\n    auth_config: Per-call registry credentials under the keys `username` and `password`;\n        overrides the cached credential for this pull only\n\nReturns:\n    dict | list: The pulled image's full inspect payload, or one per image if all_tags=True\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "all_tags",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        },
+        {
+          "name": "auth_config",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "secret_inspect",
+      "title": null,
+      "description": "\nGet a swarm secret's metadata by id or name; requires a swarm manager.\n\nThe returned attrs never include the secret's actual data (`Spec.Data` is write-only -\nthe daemon accepts it on `secret_create` but never returns it back, by design). Use this\nto check a secret's `CreatedAt`, `Labels`, or which driver created it, not to read its\ncontents. To see which services reference it, inspect each service's spec via\n`service_inspect` (there is no server-side filter for \"services using this secret\").\n\nReturns:\n    dict: The secret's full document, excluding the actual secret data\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_checkout",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_checkout",
+      "title": null,
+      "description": "Switches branches",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "branch_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "plugin_inspect",
+      "title": null,
+      "description": "\nReturn the full attrs for a single installed plugin.\n\nUse this to check a plugin's `Enabled` state before calling `plugin_enable` /\n`plugin_disable`, or to read the config keys it exposes under `Settings.Env` before\ncalling `plugin_configure`. For the set of all installed plugins use `plugin_list`.\n\nArgs:\n    name: Plugin name, e.g. \"vieux/sshfs:latest\"\n\nReturns:\n    dict: The plugin's full document (Id, Name, Enabled, Settings, Config)\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_remote",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_remote",
+      "title": null,
+      "description": "Lists the repository's remotes with their fetch and push URLs, like `git remote -v`. Credentials embedded in a URL are shown as <redacted>",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": "The path to the Git repository."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_log",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_log",
+      "title": null,
+      "description": "Shows the commit logs",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "max_count",
+          "description": "Maximum number of commits to show. Must be at least 1."
+        },
+        {
+          "name": "start_timestamp",
+          "description": "Start timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')"
+        },
+        {
+          "name": "end_timestamp",
+          "description": "End timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_logout",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_logout",
+      "title": null,
+      "description": "\nClear cached registry credentials from this server's in-memory Docker client.\n\ndocker-py / the Engine have no true logout: `system_login` validates against the registry (the daemon's\n`/auth` is stateless) and caches credentials in-process. This drops that in-memory cache; it does\nNOT contact the daemon or touch the host's `~/.docker/config.json`. With no `registry`, clears\nevery cached credential; pass one to clear just that entry (key must match `system_login`; Docker Hub\nis cached under \"docker.io\"). `system_close`/`system_reconnect` also clear it by discarding the client.\n\nReaches into a private docker-py attribute (`api._auth_configs`); degrades to clearing nothing if\nthat internal shape changes.\n\nArgs:\n    registry: Registry key to clear, or None to clear every cached credential\n\nReturns:\n    dict: {\"cleared\": [<registry keys removed>]}\n",
+      "parameters": [
+        {
+          "name": "registry",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_rollback",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_rollback",
+      "title": null,
+      "description": "\nRoll a swarm service back to its previous spec (the docker `service rollback` equivalent).\n\nRe-applies the service's `PreviousSpec` - the spec from before the most recent `service_update` /\n`service_scale`. Raises ToolInputError if the service has no PreviousSpec\n(it has never been updated, or was already rolled back). The high-level SDK exposes no rollback,\nso this reads the current version and previous spec via the low-level APIClient and submits them\nwith the low-level `update_service` API call.\n\nReturns:\n    dict: The daemon response (a dict with a \"Warnings\" key)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    }
+  ]
+}

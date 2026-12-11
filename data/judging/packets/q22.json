@@ -1,0 +1,1143 @@
+{
+  "query_id": "q22",
+  "query": "Get the README of the psf/requests project on GitHub",
+  "narrative": "The user wants to read the README of the psf/requests repository on GitHub. A tool that reads a file's contents from a GitHub repository does it in one call. A fetch tool can also get it from the file's web address, and a browser can open and read the page with an extra step. Searching repositories only confirms the repo exists, and local Git tools need a clone first.",
+  "step_list": [
+    "get the README file of psf/requests"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_pull_requests",
+      "title": null,
+      "description": "List pull requests in a GitHub repository. If the user specifies an author, then DO NOT use this tool and use the search_pull_requests tool instead.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "Filter by base branch"
+        },
+        {
+          "name": "direction",
+          "description": "Sort direction"
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each pull request. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-result data."
+        },
+        {
+          "name": "head",
+          "description": "Filter by head user/org and branch"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sort",
+          "description": "Sort by"
+        },
+        {
+          "name": "state",
+          "description": "Filter by state"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_ps",
+      "title": null,
+      "description": "\nList containers in a compose project, parsed from `--format json`.\n\nContainer-level view of one project (state, health, publishers); `compose_list` enumerates\nprojects, and `container_list` covers non-compose containers.\nDoes not raise on a non-zero CLI exit: `services` comes back empty - inspect `raw.stderr`, and\n`raw.stdout`, which is present only then.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restrict output to these services\n    all: Include stopped containers as well\n\nReturns:\n    dict: {\"services\": list[dict], \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}; on a non-zero exit `services` is\n        empty and `raw` also carries \"stdout\"\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "all",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_commit",
+      "title": null,
+      "description": "Get details for a commit from a GitHub repository",
+      "parameters": [
+        {
+          "name": "detail",
+          "description": "Level of detail to include for changed files. \"none\" omits stats and files entirely. \"stats\" (default) includes per-file metadata: filename, status, and lines-of-code counts (additions, deletions, changes), with no patch content. \"full_patch\" additionally includes the unified diff content for each file and can be very large."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Commit SHA, branch name, or tag name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_latest_release",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_latest_release",
+      "title": null,
+      "description": "Get the latest release in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_secret_scanning_alert",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_secret_scanning_alert",
+      "title": null,
+      "description": "Get details of a specific secret scanning alert in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "alertNumber",
+          "description": "The number of the alert."
+        },
+        {
+          "name": "owner",
+          "description": "The owner of the repository."
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "pull_request_read",
+      "title": null,
+      "description": "Get information on a specific pull request in GitHub repository.",
+      "parameters": [
+        {
+          "name": "after",
+          "description": "Cursor for pagination, used only by the get_review_comments method. Pass the endCursor from the previous page's PageInfo to fetch the next page."
+        },
+        {
+          "name": "method",
+          "description": "Action to specify what pull request data needs to be retrieved from GitHub. \nPossible options: \n 1. get - Get details of a specific pull request.\n 2. get_diff - Get the diff of a pull request.\n 3. get_status - Get combined commit status of a head commit in a pull request.\n 4. get_files - Get the list of files changed in a pull request. Use with pagination parameters to control the number of results returned.\n 5. get_commits - Get the list of commits on a pull request. Use with pagination parameters to control the number of results returned.\n 6. get_review_comments - Get review threads on a pull request. Each thread contains logically grouped review comments made on the same code location during pull request reviews. Returns thread metadata and comments with nullable current and original line-range coordinates (line, start_line, original_line, original_start_line). Current coordinates are omitted when unavailable, such as for outdated comments. Use cursor-based pagination (perPage, after) to control results.\n 7. get_reviews - Get the reviews on a pull request. When asked for review comments, use get_review_comments method. Use with pagination parameters to control the number of results returned.\n 8. get_comments - Get comments on a pull request. Use this if user doesn't specifically want review comments. Use with pagination parameters to control the number of results returned.\n 9. get_check_runs - Get check runs for the head commit of a pull request. Check runs are the individual CI/CD jobs and checks that run on the PR.\n"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "update_pull_request",
+      "title": null,
+      "description": "Update an existing pull request in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "New base branch name"
+        },
+        {
+          "name": "body",
+          "description": "New description"
+        },
+        {
+          "name": "draft",
+          "description": "Mark pull request as draft (true) or ready for review (false)"
+        },
+        {
+          "name": "maintainer_can_modify",
+          "description": "Allow maintainer edits"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number to update"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "reviewers",
+          "description": "GitHub usernames or ORG/team-slug team reviewers to request reviews from"
+        },
+        {
+          "name": "state",
+          "description": "New state"
+        },
+        {
+          "name": "title",
+          "description": "New title"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "hub_repo_info",
+      "title": null,
+      "description": "\nFetch Docker Hub metadata for a repository.\n\nPublic repos only: sends no auth and does NOT read the local Docker credential store;\nprivate repos return 404/401. Hub-only metadata (stars, pulls, description) - use\n`registry_tags` for tag lists on any OCI registry and `hub_tags` for Hub tag details.\n\nArgs:\n    repository: Hub repository, e.g. \"library/alpine\" or \"myorg/myimage\"\n\nReturns:\n    dict: The Hub /v2/repositories/<repo>/ response (description, star_count, pull_count, last_updated, is_private,\n        etc.)\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_fetch",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_fetch",
+      "title": "Git Fetch",
+      "description": "Fetch updates from a remote repository. Downloads objects and refs without merging them.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "remote",
+          "description": "Remote name (default: origin)."
+        },
+        {
+          "name": "prune",
+          "description": "Prune remote-tracking references that no longer exist on remote."
+        },
+        {
+          "name": "tags",
+          "description": "Fetch all tags from the remote."
+        },
+        {
+          "name": "depth",
+          "description": "Create a shallow clone with history truncated to N commits."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_commits",
+      "title": null,
+      "description": "Search for commits across GitHub repositories using GitHub's commit search syntax. Useful for finding specific changes, authors, or messages across one or many repositories. Searches the default branch only.",
+      "parameters": [
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Commit search query (GitHub commit search REST). Searches commit messages on the default branch only. Scope the search with `repo:owner/repo`, `org:`, or `user:` (queries without a scope qualifier match across all of GitHub and are usually not what you want). Other qualifiers: `author:`, `committer:`, `author-name:`, `committer-name:`, `author-email:`, `committer-email:`, `author-date:`, `committer-date:` (supports `>`, `<`, `>=`, `<=`, and `YYYY-MM-DD..YYYY-MM-DD` ranges), `merge:true|false`, `hash:`, `tree:`, `parent:`, `is:public`. Examples: `repo:owner/repo fix panic`; `org:github author:defunkt committer-date:>=2024-01-01`; `\"refactor cache\" repo:o/r`; `hash:abc1234 repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort by author or committer date (defaults to best match)"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_remote",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_remote",
+      "title": null,
+      "description": "Lists the repository's remotes with their fetch and push URLs, like `git remote -v`. Credentials embedded in a URL are shown as <redacted>",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": "The path to the Git repository."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_code",
+      "title": null,
+      "description": "Fast and precise code search across ALL GitHub repositories using GitHub's native search engine. Best for finding exact symbols, functions, classes, or specific code patterns.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each code search result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'repository' and 'text_matches' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order for results"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query (GitHub code search REST). Implicit AND between terms; supports `OR`, `NOT`, and `\"quoted phrase\"` for exact match. Qualifiers: `repo:owner/repo`, `org:`, `user:`, `language:`, `path:dir` (prefix match), `filename:exact.ext`, `extension:`, `in:file`, `in:path`, `size:`, `is:archived`, `is:fork`. Max 256 chars. Examples: `WithContext language:go org:github`; `\"package main\" repo:o/r`; `func extension:go path:cmd repo:o/r`; `NOT TODO language:go repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field ('indexed' only)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_users",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_users",
+      "title": null,
+      "description": "Find GitHub users by username, real name, or other profile information. Useful for locating developers, contributors, or team members.",
+      "parameters": [
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "User search query. Examples: 'john smith', 'location:seattle', 'followers:>100'. Search is automatically scoped to type:user."
+        },
+        {
+          "name": "sort",
+          "description": "Sort users by number of followers or repositories, or when the person joined GitHub."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_or_update_file",
+      "title": null,
+      "description": "Create or update a single file in a GitHub repository. \nIf updating, you should provide the SHA of the file you want to update. Use this tool to create or update a file in a GitHub repository remotely; do not use it for local file operations.\n\nTo obtain the current blob SHA before updating, call the get_file_contents tool with the same owner, repo, and path, and set its ref parameter to this tool's branch value. The first text result reports the blob SHA for the requested path.\n\nSHA MUST be provided for existing file updates.\n",
+      "parameters": [
+        {
+          "name": "allow_symlink_write",
+          "description": "Set true to update a symbolic link itself; content must be its new target path."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to create/update the file in"
+        },
+        {
+          "name": "content",
+          "description": "Content of the file, exactly as it should appear once written. Do not base64-encode it; this server does that before calling the REST API."
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization)"
+        },
+        {
+          "name": "path",
+          "description": "Path where to create/update the file"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "The blob SHA of the file being replaced. Required if the file already exists. Retrieve it with get_file_contents using the same owner, repo, and path, with ref set to this tool's branch value."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "push_files",
+      "title": null,
+      "description": "Push multiple files to a GitHub repository in a single commit",
+      "parameters": [
+        {
+          "name": "branch",
+          "description": "Branch to push to"
+        },
+        {
+          "name": "files",
+          "description": "Array of file objects to push, each object with path (string) and content (string)"
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_add",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_add",
+      "title": null,
+      "description": "Adds file contents to the staging area",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_pull_requests",
+      "title": null,
+      "description": "Search for pull requests in GitHub repositories using issues search syntax already scoped to is:pr",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each pull request result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only pull requests for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query using GitHub pull request search syntax"
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only pull requests for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_repository_collaborators",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_repository_collaborators",
+      "title": null,
+      "description": "List collaborators of a GitHub repository. Results are paginated; the response includes `nextPage`, `prevPage`, `firstPage`, and `lastPage` fields. To get the next page, use the `nextPage` value as the `page` parameter.",
+      "parameters": [
+        {
+          "name": "affiliation",
+          "description": "Filter by affiliation. Can be one of: 'outside' (outside collaborators), 'direct' (all with permissions regardless of org membership), 'all' (all collaborators). Default: 'all'"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (default 1, min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (default 30, min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_repositories",
+      "title": null,
+      "description": "Find GitHub repositories by name, description, readme, topics, or other metadata. Perfect for discovering projects, finding examples, or locating specific repositories across GitHub.",
+      "parameters": [
+        {
+          "name": "minimal_output",
+          "description": "Return minimal repository information (default: true). When false, modern clients receive additional curated repository details, not the complete GitHub API object. Legacy clients retain full GitHub API repository objects."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Repository search query. Examples: 'machine learning in:name stars:>1000 language:python', 'topic:react', 'user:facebook'. Supports advanced search syntax for precise filtering."
+        },
+        {
+          "name": "sort",
+          "description": "Sort repositories by field, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_tags",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_tags",
+      "title": null,
+      "description": "List git tags in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_commits",
+      "title": null,
+      "description": "Get list of commits of a branch in a GitHub repository. Returns at least 30 results per page by default, but can return more if specified using the perPage parameter (up to 100).",
+      "parameters": [
+        {
+          "name": "author",
+          "description": "Author username or email address to filter commits by"
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each commit. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields, e.g. just 'sha' and 'html_url'."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "path",
+          "description": "Only commits containing this file path will be returned"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Commit SHA, branch or tag name to list commits of. If not provided, uses the default branch of the repository. If a commit SHA is provided, will list commits up to that SHA."
+        },
+        {
+          "name": "since",
+          "description": "Only commits after this date will be returned (ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ or YYYY-MM-DD)"
+        },
+        {
+          "name": "until",
+          "description": "Only commits before this date will be returned (ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ or YYYY-MM-DD)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_releases",
+      "title": null,
+      "description": "List releases in a GitHub repository",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each release. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-release data."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_markdown",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_html_to_markdown",
+      "title": null,
+      "description": "GET a URL, decode the HTML, and convert to clean markdown (headings, lists, links, code fences). Scripts, styles, iframes, nav, footer, and aside elements are stripped. Intended for feeding web pages into an LLM cheaply -- markdown is usually 3-8x smaller than raw HTML. Follows redirects, respects size/timeout limits, and blocks private-host requests by default.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to fetch"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for the request, covering DNS, every redirect hop and the body (default 10000); the HTML-to-markdown step gets its own budget of the same length"
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response size in bytes (default 5MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops (default 5)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_me",
+      "title": null,
+      "description": "Get details of the authenticated GitHub user. Use this when a request is about the user's own profile for GitHub. Or when information is missing to build other tool calls.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_list",
+      "title": null,
+      "description": "\nList compose projects known to the daemon (across all directories).\n\nProject-level view (one entry per project); `compose_ps` lists the containers of a single\nproject.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    all: Include stopped projects\n\nReturns:\n    list: One dict per project (parsed from `--format json`)\n",
+      "parameters": [
+        {
+          "name": "all",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_network_requests",
+      "title": null,
+      "description": "Returns a numbered list of network requests since loading the page. Use browser_network_request with the number to get full details.",
+      "parameters": [
+        {
+          "name": "static",
+          "description": "Whether to include successful static resources like images, fonts, scripts, etc. Defaults to false."
+        },
+        {
+          "name": "filter",
+          "description": "Only return requests whose URL matches this regexp (e.g. \"/api/.*user\")."
+        },
+        {
+          "name": "all",
+          "description": "Return all network requests since the beginning of the session, not just since the last navigation. Defaults to false."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the network requests to. Relative file names are resolved against the workspace root. If not provided, requests are returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_secret_scanning_alerts",
+      "title": null,
+      "description": "List secret scanning alerts in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The owner of the repository."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository."
+        },
+        {
+          "name": "resolution",
+          "description": "Filter by resolution"
+        },
+        {
+          "name": "secret_type",
+          "description": "A comma-separated list of secret types to return. All default secret patterns are returned. To return generic patterns, pass the token name(s) in the parameter."
+        },
+        {
+          "name": "state",
+          "description": "Filter by state"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_wrapup_instructions",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_wrapup_instructions",
+      "title": "Git Wrap-up Instructions",
+      "description": "Returns a Git wrap-up protocol: an acceptance-criteria checklist the agent must satisfy before the session is considered shipped. Uses the operator's custom instructions if configured, otherwise emits a generic goals-strict/mechanism-generic default. Enriches the response with a repository snapshot (status, recent commits, recent tags) so the agent has immediate orientation for the commit and release steps.",
+      "parameters": [
+        {
+          "name": "acknowledgement",
+          "description": "Acknowledgement to initiate the wrap-up workflow."
+        },
+        {
+          "name": "createTag",
+          "description": "Controls whether the tag criterion appears in the emitted protocol. Omit or set `true` to include the tag step. Set `false` to omit it entirely — e.g., when tagging is deferred to a separate release step."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::request_copilot_review",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "request_copilot_review",
+      "title": null,
+      "description": "Request a GitHub Copilot code review for a pull request. Use this for automated feedback on pull requests, usually before requesting a human reviewer.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "issue_read",
+      "title": null,
+      "description": "Get information about a specific issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "issue_number",
+          "description": "The number of the issue"
+        },
+        {
+          "name": "method",
+          "description": "The read operation to perform on a single issue.\nOptions are:\n1. get - Get issue details. Also returns best-effort hierarchy flags (`has_parent`, `has_children`); `parent` and `sub_issues_summary` are optional relationship summaries, and `closed_by_pull_requests` summarizes the pull requests configured to close the issue as `total_count` plus up to 5 `references`.\n2. get_comments - Get issue comments.\n3. get_sub_issues - Get sub-issues (children) of the issue.\n4. get_parent - Get the parent issue, if this issue is a sub-issue of another.\n5. get_labels - Get labels assigned to the issue.\n"
+        },
+        {
+          "name": "owner",
+          "description": "The owner of the repository"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_top",
+      "title": null,
+      "description": "\nShow the running processes of a compose project's containers.\n\nOutput is the `ps`-style process table per service (not JSON); read it from `stdout`. The\nper-container equivalent is `container_top`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_pull_request",
+      "title": null,
+      "description": "Create a new pull request in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "Branch to merge into"
+        },
+        {
+          "name": "body",
+          "description": "PR description"
+        },
+        {
+          "name": "draft",
+          "description": "Create as draft PR"
+        },
+        {
+          "name": "head",
+          "description": "Branch containing changes"
+        },
+        {
+          "name": "maintainer_can_modify",
+          "description": "Allow maintainer edits"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "reviewers",
+          "description": "GitHub usernames or ORG/team-slug team reviewers to request reviews from"
+        },
+        {
+          "name": "title",
+          "description": "PR title"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_text_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "read_text_file",
+      "title": "Read Text File",
+      "description": "Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "tail",
+          "description": "If provided, returns only the last N lines of the file"
+        },
+        {
+          "name": "head",
+          "description": "If provided, returns only the first N lines of the file"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::get_file_info",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "get_file_info",
+      "title": "Get File Info",
+      "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, type and hard-link count. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file or directory to describe. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_repository",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_repository",
+      "title": null,
+      "description": "Create a new GitHub repository in your account or specified organization",
+      "parameters": [
+        {
+          "name": "autoInit",
+          "description": "Initialize with README"
+        },
+        {
+          "name": "description",
+          "description": "Repository description"
+        },
+        {
+          "name": "name",
+          "description": "Repository name"
+        },
+        {
+          "name": "organization",
+          "description": "Organization to create the repository in (omit to create in your personal account)"
+        },
+        {
+          "name": "private",
+          "description": "Whether the repository should be private. Defaults to true (private) when omitted."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_release_by_tag",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_release_by_tag",
+      "title": null,
+      "description": "Get a specific release by its tag name in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "tag",
+          "description": "Tag name (e.g., 'v1.0.0')"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_file_contents",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_file_contents",
+      "title": null,
+      "description": "Get the contents of a file or directory from a GitHub repository",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each entry when the path is a directory. If omitted, all fields are returned. Ignored when the path is a single file. Use this to reduce response size when listing directories and you only need specific fields, e.g. just 'name' and 'type'."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization)"
+        },
+        {
+          "name": "path",
+          "description": "Path to file/directory"
+        },
+        {
+          "name": "ref",
+          "description": "Accepts optional git refs such as `refs/tags/{tag}`, `refs/heads/{branch}` or `refs/pull/{pr_number}/head`"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Accepts optional commit SHA. If specified, it will be used instead of ref"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_branches",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_branches",
+      "title": null,
+      "description": "List branches in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_tag",
+      "title": null,
+      "description": "Get details about a specific git tag in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "tag",
+          "description": "Tag name"
+        }
+      ]
+    }
+  ]
+}

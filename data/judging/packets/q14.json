@@ -1,0 +1,1581 @@
+{
+  "query_id": "q14",
+  "query": "Change the port from 8080 to 9090 in my server config file",
+  "narrative": "The user wants one value changed in a config file: the port 8080 becomes 9090, and nothing else changes. A tool that edits a file in place by replacing a piece of text does it in one call. Reading the file first helps find the line, and rewriting the whole file works but risks losing other content. Tools that only list or move files, or edit settings outside files, do not help.",
+  "step_list": [
+    "replace port 8080 with 9090 in the server config file"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_get",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_get",
+      "title": null,
+      "description": "Perform an HTTP GET. Returns status, headers, and body. Automatically parses JSON when the server responds with application/json. Follows redirects (each hop re-validated against SSRF rules). Refuses URLs that resolve to private/loopback/link-local addresses unless the operator enabled FETCH_MCP_ALLOW_PRIVATE_HOSTS and the call sets allow_private_hosts.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_create",
+      "title": null,
+      "description": "\nCreate a Swarm service; requires a swarm manager node.\n\nUse this instead of `container_run` when you need replicated or global scheduling,\nrolling updates, or automatic restart across the swarm. Common `extra_kwargs` keys:\n`name` (str), `env` (list of \"KEY=VAL\"), `mode` ({\"Replicated\": {\"Replicas\": N}} or\n{\"Global\": {}}), `networks` (list of network names/ids), `endpoint_spec`\n({\"Ports\": [{\"PublishedPort\": 80, \"TargetPort\": 8080}]}), `labels` (dict),\n`restart_policy` ({\"Condition\": \"on-failure\", \"MaxAttempts\": 3}),\n`resources` ({\"Limits\": {\"NanoCPUs\": 500000000, \"MemoryBytes\": 134217728}}). For anything else\ndocker-py's `ServiceCollection.create` accepts, call `docs_lookup(section=\"services\")` rather\nthan guessing a key name.\n\nArgs:\n    image: Image to run service tasks from (e.g. \"nginx:alpine\")\n    command: Override the image's default command; string or list of strings\n    extra_kwargs: Additional docker-py ServiceCollection.create keyword arguments\n\nReturns:\n    dict: The created service's full document ({\"ID\", \"Version\", \"Spec\", ...})\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_create",
+      "title": null,
+      "description": "\nCreate a container from an image without starting it.\n\nUse this when you need to configure a container (with `extra_kwargs`) before its first\nstart, or want creation and start as separate observable steps. For the common case of\ncreate-then-start-immediately use `container_run` instead - it does both in one call.\nStart the created container with `container_start`. Common `extra_kwargs` keys: `name`\n(str), `environment` (list of \"KEY=VAL\" or dict), `ports` (dict, e.g. `{\"80/tcp\": 8080}`),\n`volumes` (dict, e.g. `{\"/host/path\": {\"bind\": \"/container/path\", \"mode\": \"rw\"}}`), `labels`\n(dict). For anything else docker-py's `ContainerCollection.create` accepts, call\n`docs_lookup(section=\"containers\")` rather than guessing a key name.\n\nArgs:\n    image: Image to create the container from, e.g. \"nginx:alpine\"\n    command: Override the image's default command; string or list of strings\n    extra_kwargs: Additional docker-py ContainerCollection.create keyword arguments\n\nReturns:\n    dict: The created container's full inspect payload (not yet running)\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "undo",
+      "title": "Undo",
+      "description": "Revert create, edit, replace_text, patch, move, or delete calls by undo id or the newest N calls. Use when a change made by this server must be reverted. Do not use for outside changes or expired ids; rewrite those with `edit` or `create`. Preview with dryRun, which lists ids. A path changed since that call is skipped while the rest revert; it stays under its id for a retry. The in-memory journal keeps up to 64 calls for 30 minutes, fewer when FS_MAX_UNDO_BYTES fills. No redo. Unknown ids fail NOT_FOUND. Returns steps[] of {id, tool, results[]}, each path restored or with an error code. A long list is cut (failures kept), marked truncated with totalResults. Errors only if every path fails.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Undo id from a mutating tool result. Required over HTTP, where all clients share the journal."
+        },
+        {
+          "name": "steps",
+          "description": "Revert the newest N calls, newest first. Not with id; rejected over HTTP. Omit both to revert the newest call."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview without changing anything. With no id or steps, previews every journaled call and lists their ids."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "context_list",
+      "title": null,
+      "description": "\nList Docker CLI contexts known to the host running this MCP server.\n\nContexts are a CLI concept (stored in the docker config dir) letting one CLI target multiple\ndaemons. This server uses whatever DOCKER_HOST / current-context resolved to at startup, so\nchanging contexts only affects future subprocess-based tools, not the docker-py SDK client.\nUse `context_inspect` for one context's full config and `context_use` to switch.\nRaises RemoteFailureError if the CLI call fails.\n\nReturns:\n    list: One dict per context, keyed as the CLI emits them - `Name`, `Description`,\n        `DockerEndpoint` and `Current`, the last being true for the context the CLI\n        would use by default\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_config",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_config",
+      "title": null,
+      "description": "\nRender the canonical compose configuration after merges, profiles, and variable substitution.\n\nUse it to validate compose files and see exactly what the CLI will run before `compose_up`.\nDoes not raise on a non-zero CLI exit: on a failed render `config` is None - inspect `raw.stderr`, and\n`raw.stdout`, which is present only then.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    profiles: Profiles to activate before rendering\n    services_only: List service names only (`--services`)\n    format: Render as YAML (default) or JSON\n\nReturns:\n    dict: {\"config\": str|dict|None, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}; `config` is a parsed dict when\n        format=\"json\" and parsing succeeds, otherwise the rendered text from stdout; on a non-zero exit `config`\n        is None and `raw` also carries \"stdout\"\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "services_only",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_update",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "swarm_update",
+      "title": null,
+      "description": "\nUpdate swarm-wide settings: the single home for join-token rotation and cluster spec changes.\n\nMust be called on a swarm manager node. Token rotation invalidates the old join token\nimmediately - nodes that have not yet joined using the old token must use the new one.\nExisting joined nodes are unaffected. Use `swarm_join_tokens` to retrieve the new\ntokens after rotation. Rotating the unlock key requires all managers to be re-unlocked\non restart with the new key; retrieve it immediately via `swarm_unlock_key`. Rotation and\n`updates` are independent and may be combined in one call; `swarm_init` sets these same\nfields when the swarm is first created, and `swarm_inspect` reads the current values back.\n\nThe Engine replaces the whole cluster spec on every update, so this reads the current spec\nfirst and resubmits it, merging `updates` over it - omitting `updates` therefore changes\nnothing but the requested rotation.\n\nArgs:\n    rotate_worker_token: Issue a new worker join token, invalidating the current one\n    rotate_manager_token: Issue a new manager join token, invalidating the current one\n    rotate_manager_unlock_key: Issue a new autolock unlock key for manager restart\n    updates: Engine SwarmSpec fields to change, merged over the current spec one top-level key at a time, so a named\n        block is replaced whole rather than field by field: keys are \"Name\", \"Labels\", \"Orchestration\", \"Raft\",\n        \"Dispatcher\", \"CAConfig\", \"EncryptionConfig\" and \"TaskDefaults\", e.g. {\"EncryptionConfig\":\n        {\"AutoLockManagers\": True}} to turn manager autolock on. Read the current blocks from `swarm_inspect`\n\nReturns:\n    bool: True after the update completes\n",
+      "parameters": [
+        {
+          "name": "rotate_worker_token",
+          "description": null
+        },
+        {
+          "name": "rotate_manager_token",
+          "description": null
+        },
+        {
+          "name": "rotate_manager_unlock_key",
+          "description": null
+        },
+        {
+          "name": "updates",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_save",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_save",
+      "title": null,
+      "description": "\nSave an image as a tar archive: to a file on the server host, or in band.\n\nThe archive keeps layers, tags, and metadata so `image_load` can restore it - different from\n`container_export`, which flattens one container's filesystem. With `dest_path` the archive\nstreams straight to disk (no byte cap), so it handles large images - the file is written by\nthe server's user, `~` is expanded, and an existing file is refused unless\n`overwrite=True`. Without `dest_path` the tar bytes are returned in band, capped at `max_bytes`\n(default 32 MiB) because MCP base64-encodes them - a fallback for when no writable host path\nexists (e.g. a containerized server without a bind mount).\n\nArgs:\n    dest_path: Destination path on the server host; omit to return the bytes in band\n    named: Whether to retain repository/tag names in the saved archive\n    overwrite: Replace dest_path if it already exists\n    max_bytes: In-band mode: abort with ToolInputError beyond this many bytes (default 32 MiB)\n\nReturns:\n    bytes | dict: the tarball bytes (in band), or {\"path\": <resolved path>, \"bytes_written\": int}\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "dest_path",
+          "description": null
+        },
+        {
+          "name": "named",
+          "description": null
+        },
+        {
+          "name": "overwrite",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_blame",
+      "title": "Git Blame",
+      "description": "Show line-by-line authorship information for a file, displaying who last modified each line and when. For large files, use startLine/endLine to limit output.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "filePath",
+          "description": "Path to the file to blame (relative to repository root). Must not start with \"-\"."
+        },
+        {
+          "name": "startLine",
+          "description": "Start line number (1-indexed)."
+        },
+        {
+          "name": "endLine",
+          "description": "End line number (1-indexed)."
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Ignore whitespace changes."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_options",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_options",
+      "title": null,
+      "description": "Perform an HTTP OPTIONS. Returns the server's supported methods and CORS policy for a resource. Helpful for API discovery.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "move_file",
+      "title": "Move File",
+      "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories.",
+      "parameters": [
+        {
+          "name": "source",
+          "description": "The file or directory to move or rename. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "destination",
+          "description": "Its new path, including the name; nothing may exist there yet. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_configure",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "plugin_configure",
+      "title": null,
+      "description": "\nSet runtime configuration options on an installed plugin.\n\nUse `plugin_inspect` first to see which keys the plugin exposes under `Settings.Env`; pass\nthose same keys as a plain dict, e.g. `{\"DEBUG\": \"1\", \"SOCKET\": \"/run/x.sock\"}`. The\nplugin must be disabled before reconfiguring - call `plugin_disable` first if it is\ncurrently active, then `plugin_enable` afterwards to apply the new settings.\n\nArgs:\n    name: Plugin name, e.g. \"vieux/sshfs:latest\"\n    options: Key/value settings to apply, matching the plugin's declared env keys\n\nReturns:\n    bool: True after configuration\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "options",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_restart",
+      "title": null,
+      "description": "\nStop then start services without recreating containers or applying config changes.\n\nUse this to bounce a service (e.g. to pick up a runtime file change or clear an\nin-memory state). If the compose file has changed (new image, environment, volumes,\nports) use `compose_up` instead - it recreates affected containers to apply the diff.\n`stop_timeout_seconds` controls the SIGTERM grace period before Docker sends SIGKILL.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restart only these services; omit to restart all\n    stop_timeout_seconds: Seconds to wait for graceful stop before SIGKILL\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_port",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_port",
+      "title": null,
+      "description": "\nResolve the host binding for a service's container port.\n\nThe compose equivalent of `docker port`: which host address/port a service's private port is\npublished on. `published` is None when the port isn't published. For non-compose containers\nread `container_inspect`'s NetworkSettings.Ports instead.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    service: Service name from the compose file\n    private_port: The container-internal port to look up\n    protocol: \"tcp\" (default) or \"udp\"\n    index: Container index when the service has multiple replicas\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"service\", \"private_port\", \"protocol\", \"published\": \"host:port\"|None, \"host\": str|None, \"port\": int|None,\n        \"bindings\": list[str]}. `published`/`host`/`port` describe the first binding; `bindings` lists every line (a\n        port can be published on more than one address, e.g. IPv4 and IPv6).\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "private_port",
+          "description": null
+        },
+        {
+          "name": "protocol",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get_to_file",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_archive_get_to_file",
+      "title": null,
+      "description": "\nRetrieve a file or directory from a container as a tar archive written to a file on the server host.\n\nFile-writing variant of `container_archive_get` - prefer it for anything large, since in-band\nbytes are base64-encoded by MCP. For the whole filesystem use `container_export`. Streams\nstraight to disk (no in-band byte cap). The file is written by the server's user; `~` is\nexpanded and an existing file is refused unless `overwrite=True`.\n\nArgs:\n    path: Path inside the container\n    dest_path: Destination path on the server host for the tarball\n    overwrite: Replace dest_path if it already exists\n\nReturns:\n    dict: {\"path\": <resolved path>, \"bytes_written\": int, \"stat\": dict}\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "path",
+          "description": null
+        },
+        {
+          "name": "dest_path",
+          "description": null
+        },
+        {
+          "name": "overwrite",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_login",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_login",
+      "title": null,
+      "description": "\nAuthenticate with a Docker registry.\n\nSecurity: the password is sent as a tool argument, which many MCP clients log verbatim. Prefer\nrunning `docker login` once on the host so the `docker` module reuses the credentials cached in\n`~/.docker/config.json`, and avoid calling this tool from an agent loop. Credentials let\n`image_pull` / `image_push` reach private repositories; `system_logout` clears them.\n\nArgs:\n    password: Registry password or token\n    registry: URL to the registry (defaults to Docker Hub)\n    reauth: Force re-authentication even if valid credentials exist\n    dockercfg_path: A dockercfg file on the server host to use instead of `~/.docker/config.json`\n\nReturns:\n    dict: The login response: {\"Status\"} always; \"IdentityToken\" only when the registry issues one\n",
+      "parameters": [
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        },
+        {
+          "name": "registry",
+          "description": null
+        },
+        {
+          "name": "reauth",
+          "description": null
+        },
+        {
+          "name": "dockercfg_path",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_run",
+      "title": null,
+      "description": "\nRun a container from an image (create and start in one call, like `docker run`).\n\nReturns once the container has started. For a one-shot command set `timeout_seconds` (with `auto_remove`,\nlike `docker run --rm`) to wait for it to exit and get its exit code and output; one still running then\nis reported `timed_out` and left, never auto-removed: remove it with `container_remove(force=True)`. For\na long job, wait with `system_wait` instead. `container_create` prepares one without starting it;\n`container_exec` runs a command in an existing one. Created containers get provenance labels.\n\nArgs:\n    environment: Environment variables, as `{\"KEY\": \"value\"}` or a list of \"KEY=value\" strings\n    ports: Port mappings, e.g. {'2222/tcp': 3333}\n    volumes: Volumes to mount, as `{\"/host/path\": {\"bind\": \"/in/container\", \"mode\": \"rw\"}}`\n        or a list of \"host:container:mode\" strings\n    user: Username or UID to run as\n    restart_policy: Restart policy, e.g. {'Name': 'on-failure', 'MaximumRetryCount': 3}\n    labels: Labels to set on the container\n    auto_remove: Delete the container on exit, logs and exit code included; with `timeout_seconds`, after\n        they are read. Not with a restart policy\n    privileged: Give extended privileges to the container\n    mem_limit: Memory limit: bytes as an int, or a units string (\"100000b\", \"1000k\", \"128m\", \"1g\")\n    cpu_count: Usable CPUs, on a Windows daemon only\n    timeout_seconds: Seconds to wait for exit before returning with timed_out=true\n    extra_kwargs: Additional keyword arguments forwarded to ContainerCollection.run (call\n        `docs_lookup(section=\"containers\")` for the full accepted set)\n\nReturns:\n    dict: Without `timeout_seconds`, the started container's full inspect payload; an `auto_remove` container\n        already gone returns the payload from before the start, with `removed_on_exit: true`. With it,\n        {\"id\", \"name\", \"exit_code\", \"stdout\", \"stderr\", \"timed_out\", \"truncated\", \"removed\", \"error\"}: each\n        stream cut at 32 MiB (truncated=true); tty=True puts all in stdout; exit_code null if timed_out;\n        error says why a stream is null or why a requested removal did not happen\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "environment",
+          "description": null
+        },
+        {
+          "name": "ports",
+          "description": null
+        },
+        {
+          "name": "volumes",
+          "description": null
+        },
+        {
+          "name": "network",
+          "description": null
+        },
+        {
+          "name": "hostname",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "working_dir",
+          "description": null
+        },
+        {
+          "name": "entrypoint",
+          "description": null
+        },
+        {
+          "name": "restart_policy",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "auto_remove",
+          "description": null
+        },
+        {
+          "name": "privileged",
+          "description": null
+        },
+        {
+          "name": "tty",
+          "description": null
+        },
+        {
+          "name": "stdin_open",
+          "description": null
+        },
+        {
+          "name": "mem_limit",
+          "description": null
+        },
+        {
+          "name": "cpu_count",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "config_create",
+      "title": null,
+      "description": "\nCreate an immutable Swarm config object; requires a swarm manager.\n\nConfigs store non-sensitive configuration files (nginx.conf, app.yaml, etc.) and mount\nthem into service containers at a specified path. Unlike secrets, config data is not\nencrypted at rest - use `secret_create` for credentials or keys. `data` is raw bytes;\nencode strings first (e.g. `\"my config\".encode()`). Once created, a config is immutable:\nto update it, create a new config with a new name and update the service to reference it,\nthen remove the old config with `config_remove`.\n\nArgs:\n    name: Unique config name within the swarm\n    data: Raw bytes content of the config file\n    labels: Labels to set on the config\n    templating: Templating driver config (e.g. {\"Name\": \"golang\"} for Go template syntax)\n\nReturns:\n    dict: The created config's full document ({\"ID\", \"Version\", \"CreatedAt\", \"Spec\", ...})\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "data",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "templating",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "update_pull_request",
+      "title": null,
+      "description": "Update an existing pull request in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "New base branch name"
+        },
+        {
+          "name": "body",
+          "description": "New description"
+        },
+        {
+          "name": "draft",
+          "description": "Mark pull request as draft (true) or ready for review (false)"
+        },
+        {
+          "name": "maintainer_can_modify",
+          "description": "Allow maintainer edits"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number to update"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "reviewers",
+          "description": "GitHub usernames or ORG/team-slug team reviewers to request reviews from"
+        },
+        {
+          "name": "state",
+          "description": "New state"
+        },
+        {
+          "name": "title",
+          "description": "New title"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_image_config",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "registry_image_config",
+      "title": null,
+      "description": "\nFetch and parse an image's config blob from a registry without pulling.\n\nAnswers \"what's inside this image?\" - env vars, entrypoint/cmd, workdir, exposed ports, user,\nlabels, layer history (what `registry_manifest` only points at via `config.digest`).\nResolves in up to three hops: manifest -> (if multi-platform) the `platform` entry's manifest\n-> the config blob. Fails where that resolves to no config descriptor, which means the\nreference is a manifest list rather than an image - `registry_manifest` reads those.\n\nArgs:\n    repository: Image/repository ref, e.g. \"ghcr.io/org/repo\"; `:tag`/`@digest` is stripped - pass via `reference`\n    reference: Tag or digest\n    platform: Platform to select from a multi-platform image, \"os/arch[/variant]\"; ignored\n        for single-platform images\n    username: Registry username (overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME)\n    password: Registry password/token (overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD)\n\nReturns:\n    dict: {\"name\", \"registry\", \"reference\", \"platform\", \"config_digest\", \"config\": <parsed>}; `platform` is the\n        selected platform (None if single-platform)\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "reference",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        },
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_update",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_update",
+      "title": null,
+      "description": "\nUpdate a swarm service's configuration, or force a redeploy with no spec change.\n\nPass exactly one of `updates` (fields to change, same parameters as `service_create`) or\n`force=True` (the `docker service update --force` equivalent: bumps the ForceUpdate counter so\nthe service's tasks redeploy with an unchanged spec - e.g. to reschedule after a node change or\nre-pull a mutable tag).\n\nArgs:\n    updates: Fields to update on the service; exactly one of updates/force\n    force: Redeploy the service without changing its spec; exactly one of updates/force\n\nReturns:\n    bool: True after the update\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "updates",
+          "description": null
+        },
+        {
+          "name": "force",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_put",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_put",
+      "title": null,
+      "description": "Perform an HTTP PUT. Use for full-resource replacement. Idempotent: the same PUT applied twice leaves the resource in the same state.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        },
+        {
+          "name": "body",
+          "description": "Raw request body as a string"
+        },
+        {
+          "name": "body_json",
+          "description": "Request body as a JSON value — sets content-type to application/json if none given"
+        },
+        {
+          "name": "content_type",
+          "description": "Content-Type header to send with the body (e.g. application/json, text/plain, application/x-www-form-urlencoded)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "create",
+      "title": "Create Files",
+      "description": "Write whole text files (new, overwrite, or append) and create empty directories, with missing parents. Use when you have full content or need folders. Do not use it for partial edits; use `edit`, `replace_text`, or `patch` instead, and `move` to copy or rename. Whole-file writes are atomic (temp file, then rename); appends are not. An existing file is replaced only with overwrite: true or after one user confirmation for the batch; nothing is written before the answer. Declined entries fail with CANCELLED; skipped ones land in skipped. Entries fail alone; the call errors only when all fail. Returns files (path, size, lineCount, mimeType, kind, resourceUri, created, modified), directories, failures, skipped, and an undo id for `undo` (30 min), or undoUnavailable.",
+      "parameters": [
+        {
+          "name": "files",
+          "description": "Files to write. Give files, directories, or both. Combined content per call is at most FS_MAX_FILE_SIZE (default 10 MiB)."
+        },
+        {
+          "name": "directories",
+          "description": "Empty directories, created recursively; an existing directory succeeds; a path also listed in files is rejected."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_ping",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_ping",
+      "title": null,
+      "description": "\nCheck that the Docker server is responsive.\n\nThe cheapest daemon health check. A failure here usually means connection config rather than\ndaemon load - `system_reconnect` rebuilds a wedged client, `host_list` shows the configured\nendpoints. For daemon details use `system_version` / `system_info`.\n\nReturns:\n    bool: True if the daemon responded successfully\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_use",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_use",
+      "title": null,
+      "description": "\nSelect the active builder for subsequent buildx operations.\n\nThe choice always persists: buildx saves it in the Docker CLI config of the machine the command\nruns on - this server's host, or the remote host under the `ssh://` fallback - so every later buildx\ncommand there uses it, including ones run outside this server, until it is changed. Use `buildx_list`\nto see available builders and their current status. To build with a builder without changing the\nselection, pass `builder` to `buildx_build` instead.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    name: Builder name to activate (from `buildx_list`)\n    default: Also set it as the default builder for the current Docker context (`--default`)\n    global_default: Keep it selected when the Docker context changes (`--global`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "default",
+          "description": null
+        },
+        {
+          "name": "global_default",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_or_update_file",
+      "title": null,
+      "description": "Create or update a single file in a GitHub repository. \nIf updating, you should provide the SHA of the file you want to update. Use this tool to create or update a file in a GitHub repository remotely; do not use it for local file operations.\n\nTo obtain the current blob SHA before updating, call the get_file_contents tool with the same owner, repo, and path, and set its ref parameter to this tool's branch value. The first text result reports the blob SHA for the requested path.\n\nSHA MUST be provided for existing file updates.\n",
+      "parameters": [
+        {
+          "name": "allow_symlink_write",
+          "description": "Set true to update a symbolic link itself; content must be its new target path."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to create/update the file in"
+        },
+        {
+          "name": "content",
+          "description": "Content of the file, exactly as it should appear once written. Do not base64-encode it; this server does that before calling the REST API."
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization)"
+        },
+        {
+          "name": "path",
+          "description": "Path where to create/update the file"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "The blob SHA of the file being replaced. Required if the file already exists. Retrieve it with get_file_contents using the same owner, repo, and path, with ref set to this tool's branch value."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_reconnect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_reconnect",
+      "title": null,
+      "description": "\nRebuild a pooled Docker client from its configured endpoint, to recover a wedged connection.\n\nValidates the rebuilt client before swapping in (and only then closes the old one), so a failed\nrebuild leaves the working client in place. Rebuilds the default host's client when `host` is\nomitted. It CANNOT retarget to a different daemon - to add or change a daemon, edit\nDOCKER_MCP_SERVER_HOSTS and restart. `system_close` closes pooled clients without rebuilding;\n`host_list` shows the configured endpoints.\n\nReturns:\n    dict: the rebuilt host's version info (same shape as `system_version`), confirming connectivity\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::emulate",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "emulate",
+      "title": null,
+      "description": "Emulates various features on the target page. Each call replaces all emulation settings (except extraHttpHeaders), so pass all desired settings in a single call.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "networkConditions",
+          "description": "Throttle network. Omit to disable throttling."
+        },
+        {
+          "name": "cpuThrottlingRate",
+          "description": "Represents the CPU slowdown factor. Omit or set the rate to 1 to disable throttling"
+        },
+        {
+          "name": "geolocation",
+          "description": "Geolocation (`<latitude>,<longitude>`) to emulate. Latitude between -90 and 90. Longitude between -180 and 180. Omit to clear the geolocation override."
+        },
+        {
+          "name": "userAgent",
+          "description": "User agent to emulate. Omit or set to empty string to clear the user agent override."
+        },
+        {
+          "name": "colorScheme",
+          "description": "Emulate the dark or the light mode. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "forcedColors",
+          "description": "Emulate the `forced-colors` CSS media feature. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "prefersContrast",
+          "description": "Emulate the `prefers-contrast` CSS media feature. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "prefersReducedMotion",
+          "description": "Emulate the `prefers-reduced-motion` CSS media feature. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "viewport",
+          "description": "Emulate device viewports '<width>x<height>x<devicePixelRatio>[,mobile][,touch][,landscape]'. 'touch' and 'mobile' to emulate mobile devices. 'landscape' to emulate landscape mode. Omit to clear the viewport override."
+        },
+        {
+          "name": "extraHttpHeaders",
+          "description": "Extra HTTP headers as a JSON string object, e.g. {\"X-Custom\": \"value\", \"Authorization\": \"Bearer token\"}. Headers are included into every HTTP request originating from the page and persist across navigations until cleared. Pass an empty string to clear all extra headers."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_registry_data",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_registry_data",
+      "title": null,
+      "description": "\nGet registry data for an image without pulling it, via the daemon's distribution endpoint.\n\nUses the daemon, with the credentials this server's docker client has cached, to resolve the remote\ndescriptor and platform list. For direct registry access without a daemon use `registry_manifest`.\n\nSecurity: `auth_config` carries registry credentials, which many MCP clients log verbatim. Prefer\n`docker login` on the host so the `docker` module reuses credentials cached in\n`~/.docker/config.json`, and leave `auth_config` unset.\n\nArgs:\n    repository: Image reference\n    auth_config: Per-call registry credentials under the keys `username` and `password`;\n        overrides the cached credential for this call only\n\nReturns:\n    dict: The registry data document {\"Descriptor\", \"Platforms\"} - the OCI descriptor and\n        the platforms available for the reference\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "auth_config",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_connect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "network_connect",
+      "title": null,
+      "description": "\nAttach a running container to an additional network without restarting it.\n\nUse this to give a container access to services on a network it was not started with.\n`aliases` sets extra DNS names for this container within the network (other containers\ncan reach it by those names in addition to its container name). `ipv4_address` /\n`ipv6_address` assign a specific IP on the network; omit to let the driver assign one.\n`links` is a legacy feature (deprecated; prefer DNS aliases). Use `network_disconnect`\nto undo.\n\nArgs:\n    id_or_name: Network id or name to connect the container to\n    container: Container id or name to attach\n    aliases: Additional DNS names for this container within the network\n    links: Legacy container links (deprecated)\n    ipv4_address: Static IPv4 address to assign on this network\n    ipv6_address: Static IPv6 address to assign on this network\n    link_local_ips: Link-local IP addresses to assign\n    driver_opt: Driver-specific endpoint options\n    mac_address: Static MAC address for this endpoint, e.g. \"02:42:ac:11:00:04\"; per-network\n        rather than per-container, and a driver is free to ignore it\n\nReturns:\n    bool: True after the container is connected\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "container",
+          "description": null
+        },
+        {
+          "name": "aliases",
+          "description": null
+        },
+        {
+          "name": "links",
+          "description": null
+        },
+        {
+          "name": "ipv4_address",
+          "description": null
+        },
+        {
+          "name": "ipv6_address",
+          "description": null
+        },
+        {
+          "name": "link_local_ips",
+          "description": null
+        },
+        {
+          "name": "driver_opt",
+          "description": null
+        },
+        {
+          "name": "mac_address",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::stack_services",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "stack_services",
+      "title": null,
+      "description": "\nList the services of a stack, with how many of their tasks are running against how many are wanted.\n\nService-level rollup; use `stack_ps` for the individual tasks, `service_inspect` for one service's\nfull spec, and `system_wait(kind=\"stack\", until=\"converged\")` to wait for the stack to settle.\nRequires a swarm manager.\n\nArgs:\n    name: The stack to list services for\n    filters: Engine service filters, e.g. {\"name\": \"web\"}; a list value matches any of them, except\n        `label`, where every one must match and the stack's own label key is refused\n\nReturns:\n    list: One {\"id\", \"name\", \"mode\", \"running_tasks\", \"desired_tasks\", \"image\", \"ports\", \"update_state\"} per\n        service, sorted by name; `ports` lists published ports as \"published:target/protocol\", and\n        `update_state` is a rolling update's state, or null when there has been none\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_issue_comment",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "update_issue_comment",
+      "title": null,
+      "description": "Update the body of an existing issue or pull request conversation comment. This tool cannot update pull request review comments.",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "New comment content"
+        },
+        {
+          "name": "comment_id",
+          "description": "The numeric ID of the issue or pull request conversation comment to update. Do not use a pull request review comment ID."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_init",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "swarm_init",
+      "title": null,
+      "description": "\nInitialize a new swarm, making this Engine its first manager node.\n\nFails if the Engine is already part of a swarm - call `swarm_leave` first to reset it.\n`advertise_addr` only needs setting when the host has multiple network interfaces or is\nbehind NAT (otherwise it is auto-detected); it must be reachable by every other node\nthat will join. To add more nodes afterwards, retrieve join tokens with\n`swarm_join_tokens` and call `swarm_join` on each one. Set `autolock_managers=True` to\nrequire the unlock key (`swarm_unlock_key`) on every manager restart - store that key\nsecurely immediately, since it is only shown once autolock is enabled.\n\nArgs:\n    name: Name for the swarm cluster itself, not for the node running init\n    advertise_addr: Externally reachable address advertised to other nodes\n    listen_addr: Listen address used for inter-manager communication\n    force_new_cluster: Force a new single-node cluster from this node's current state (disaster recovery when a\n        majority of managers is lost)\n    default_addr_pool: IP address pools for swarm overlay networks\n    subnet_size: Prefix length of each network carved from the default address pool, e.g. 24\n    data_path_addr: Address or interface for data-path (VXLAN) traffic, e.g. \"192.168.1.1\" or \"eth0\"\n    data_path_port: UDP port for data-path traffic, 1024-49151 (the daemon's default is 4789)\n    labels: Labels to set on the swarm\n    autolock_managers: Require the unlock key after every manager restart\n    log_driver: Default log driver for tasks, as {\"Name\": \"json-file\", \"Options\": {...}}\n\nReturns:\n    str: The node id of the newly created swarm manager\n",
+      "parameters": [
+        {
+          "name": "advertise_addr",
+          "description": null
+        },
+        {
+          "name": "listen_addr",
+          "description": null
+        },
+        {
+          "name": "force_new_cluster",
+          "description": null
+        },
+        {
+          "name": "default_addr_pool",
+          "description": null
+        },
+        {
+          "name": "subnet_size",
+          "description": null
+        },
+        {
+          "name": "data_path_addr",
+          "description": null
+        },
+        {
+          "name": "data_path_port",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "autolock_managers",
+          "description": null
+        },
+        {
+          "name": "log_driver",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_create",
+      "title": null,
+      "description": "\nCreate a new BuildKit builder instance.\n\nNeeded when the default `docker` driver falls short: multi-platform builds and cache export\nrequire a `docker-container` (or `kubernetes`/`remote`) builder. Pass `use=True` to make it\nthe default for later `buildx_build` calls (else switch with `buildx_use`); `bootstrap=True`\nstarts the builder now rather than on first build.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    name: Name for the new builder (defaults to a generated name)\n    driver: BuildKit driver (e.g. \"docker-container\", \"kubernetes\", \"remote\")\n    driver_opts: Driver-specific options (each becomes `--driver-opt KEY=VALUE`)\n    use: Set the new builder as the current one\n    bootstrap: Boot the builder immediately\n    platforms: Platforms the builder advertises\n    config: Path to a buildkitd config file (copied to the target host if no local plugin); passed as\n        `--buildkitd-config`, so this argument needs buildx >= 0.17\n    node_name: Node name within the builder (for multi-node builders)\n    append: Append a node to an existing builder named `name`\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "driver",
+          "description": null
+        },
+        {
+          "name": "driver_opts",
+          "description": null
+        },
+        {
+          "name": "use",
+          "description": null
+        },
+        {
+          "name": "bootstrap",
+          "description": null
+        },
+        {
+          "name": "platforms",
+          "description": null
+        },
+        {
+          "name": "config",
+          "description": null
+        },
+        {
+          "name": "node_name",
+          "description": null
+        },
+        {
+          "name": "append",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "edit_file",
+      "title": "Edit File",
+      "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The text file to edit. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "edits",
+          "description": "The replacements to make, applied in order, each to the result of the ones before it. If any one has no match, none is written."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview changes using git-style diff format"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_export",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_export",
+      "title": null,
+      "description": "\nExport a container's filesystem as a tar archive: to a file on the server host, or in band.\n\nThe tar is a flat filesystem snapshot with no image metadata or layers - use `image_save` for\nan archive that `image_load` can restore, and `container_archive_get` for a single file or\ndirectory. With `dest_path` the archive streams straight to disk (no byte cap), so it handles large\ncontainers - the file is written by the server's user, `~` is expanded, and an existing file is\nrefused unless `overwrite=True`. Without `dest_path` the tar bytes are returned in band, capped\nat `max_bytes` (default 32 MiB) because MCP base64-encodes them - a fallback for when no\nwritable host path exists (e.g. a containerized server without a bind mount).\n\nArgs:\n    dest_path: Destination path on the server host; omit to return the bytes in band\n    overwrite: Replace dest_path if it already exists\n    max_bytes: In-band mode: abort with ToolInputError beyond this many bytes (default 32 MiB)\n\nReturns:\n    bytes | dict: the tar bytes (in band), or {\"path\": <resolved path>, \"bytes_written\": int}\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "dest_path",
+          "description": null
+        },
+        {
+          "name": "overwrite",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_patch",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_patch",
+      "title": null,
+      "description": "Perform an HTTP PATCH. Use for partial updates. Spec-wise NOT guaranteed idempotent — depends on the server's patch semantics.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        },
+        {
+          "name": "body",
+          "description": "Raw request body as a string"
+        },
+        {
+          "name": "body_json",
+          "description": "Request body as a JSON value — sets content-type to application/json if none given"
+        },
+        {
+          "name": "content_type",
+          "description": "Content-Type header to send with the body (e.g. application/json, text/plain, application/x-www-form-urlencoded)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_cp",
+      "title": null,
+      "description": "\nCopy files/folders between a service container and the server host's filesystem.\n\nExactly one of `source`/`dest` is `SERVICE:PATH`; the other is a path on the host running this\nMCP server, read/written as the server's user (same host exposure as the file-path archive\ntools - see SECURITY.md). Copying to stdout (`dest=\"-\"`) is unsupported; use\n`container_archive_get`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`. With no local compose plugin and an\n`ssh://` target, runs the real `docker compose cp` on that host instead and relays whichever side of the copy is\nlocal over the same SSH connection - every parameter above behaves the same either way, since the actual copy\nalways runs through the real CLI. The one difference: a container->host copy is refused if the local destination\nalready exists, since only this host (not the remote one) knows that. `unix://`/`tcp://`+TLS hosts with no local\nplugin are not covered by this fallback (no shell to run the CLI on) and still raise `CapabilityError` - use\n`container_archive_put` (host to container) or `container_archive_get_to_file` (container to host) there\ninstead; both talk to the daemon directly and need no local CLI (`compose_ps` gives you the container name).\n\nArgs:\n    source: `SERVICE:SRC_PATH` or a host path\n    dest: `SERVICE:DEST_PATH` or a host path (not \"-\")\n    index: Container index when the service has multiple replicas\n    all_containers: Also include one-off containers created by `compose_run` (`--all`)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "source",
+          "description": null
+        },
+        {
+          "name": "dest",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "all_containers",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "config_inspect",
+      "title": null,
+      "description": "\nGet a swarm config's full inspect payload by id or name.\n\nRequires a swarm manager. Unlike a secret, a config's payload IS readable after creation:\n`Spec.Data` in the result holds the base64-encoded contents. Use `config_list` to enumerate\nconfigs; use this to read one config's contents and metadata.\n\nReturns:\n    dict: The config's full document (ID, CreatedAt, UpdatedAt, Spec{Name, Labels, Data base64})\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::replace_text",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "replace_text",
+      "title": "Search and Replace",
+      "description": "Replace every match of literal text or an RE2 regex in one file or across a directory tree. Use when the same change must land at every occurrence. Do not use it for one unique snippet; use `edit` instead, `patch` for a unified diff, or `search_text` to only find matches. A live run rewrites each file as the scan reaches it; one failed file does not stop the others. Reaching maxMatches (default 100), maxFiles, or the deadline stops the run; files already rewritten stay changed. Returns changed paths, failures, skip counts, stoppedReason, and an undo id (live runs, when undo is enabled) for `undo`, valid 30 minutes. isError is set when every file failed or the request is invalid (bad regex, path outside roots).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "File or directory to rewrite. A named file ignores pattern, hidden, and gitignore filters, and fails if binary or too large. Omitted, it targets the ENTIRE single root (required with several roots); try a wide scope with dryRun=true first"
+        },
+        {
+          "name": "pattern",
+          "description": "Glob limiting which files under a directory path are rewritten (e.g. **/*.ts). Without /, it matches file names at any depth. Ignored when path names a file"
+        },
+        {
+          "name": "searchPattern",
+          "description": "Literal text or RE2 regex to find; can span lines. With isRegex=true, ^ and $ match per line (\\A and \\z for the whole file); no lookaround or backreferences. All-CRLF files match as LF: write \\n."
+        },
+        {
+          "name": "replacement",
+          "description": "Replacement text. An empty string deletes matches."
+        },
+        {
+          "name": "isRegex",
+          "description": "Treat searchPattern as an RE2 regex and expand $1, $<name>, and $& in replacement (default: literal text match)"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "caseSensitive",
+          "description": "Match case exactly. Unlike search_text, defaults to true."
+        },
+        {
+          "name": "wholeWord",
+          "description": "Match whole words only"
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview without writing. Always returns the diff, never an undo id."
+        },
+        {
+          "name": "returnDiff",
+          "description": "Include the unified diff in a live run. Cut at 20 KB."
+        },
+        {
+          "name": "maxMatches",
+          "description": "Maximum matches replaced across all files (default: 100). Setting it makes the scan sequential and exact."
+        },
+        {
+          "name": "maxFiles",
+          "description": "Stops after this many files scanned, counting files with no match; reports stoppedReason=maxFiles (default: no limit)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "edit",
+      "title": "Edit Files",
+      "description": "Replace exact, unique text snippets in up to 5 existing text files. Use when you know the exact text to change. Do not use it for every match of a pattern; use `replace_text` instead. To apply a unified diff, use `patch`; for a new file or a whole rewrite, use `create`. Each file is all or nothing: an unmatched or ambiguous oldText writes nothing to that file, and other files still run; dryRun reports unmatched text instead of failing. Missing, binary, non-UTF-8, and over-size-cap (default 10 MiB) files fail. Returns one summary line per file (+added -removed, NO MATCH, or FAILED); a dry run appends unified diffs. With undo enabled, live runs add an undo id for `undo`, valid 30 minutes.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "One file to edit; give edits with it. Not allowed with files"
+        },
+        {
+          "name": "edits",
+          "description": "Replacements for path, applied in order; each oldText is matched against the text the earlier edits left. Required with path"
+        },
+        {
+          "name": "files",
+          "description": "Batch mode: one entry per file, each with its own edits"
+        },
+        {
+          "name": "dryRun",
+          "description": "Write nothing; return a unified diff per file. An unmatched oldText is reported instead of failing; an ambiguous one still fails"
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Match oldText ignoring indentation and spacing, never across line breaks; newText is re-indented to the match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_archive_get",
+      "title": null,
+      "description": "\nRetrieve a file or directory from a container as a tar archive, returned in band.\n\nIn-band bytes are capped (default 32 MiB) because MCP base64-encodes them;\n`container_archive_get_to_file` streams to a host path instead.\n\nArgs:\n    path: Path inside the container\n    max_bytes: Abort with ToolInputError if the archive exceeds this many bytes (defaults to 32 MiB)\n\nReturns:\n    dict: Mapping with archive (bytes) and stat (dict) keys\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "path",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_kill",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_kill",
+      "title": null,
+      "description": "\nSend a signal to a running container (default SIGKILL - immediate, no graceful shutdown).\n\nUse it to force-kill a container that ignores `container_stop`, or with `signal` to poke a\nprocess without stopping it (e.g. SIGHUP for a config reload). For a normal shutdown prefer\n`container_stop`, which sends the container's configured stop signal first. Fails with a\nconflict error if the container is not running. When the server runs containerized it refuses\nto signal its own container.\n\nArgs:\n    signal: Signal name or number as a string (e.g. \"SIGHUP\", \"9\"); default SIGKILL\n\nReturns:\n    dict: The container's full inspect payload after the signal; for an `auto_remove` container already\n        gone, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "signal",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "diff",
+      "title": "Diff",
+      "description": "Compare two text files and return a unified diff from a to b. Use when you need line differences between two files on disk. Do not use it to find text across files; use `search_text` instead. To preview your own pending change, use the dryRun option of the write tools. Neither file is changed. Binary and non-UTF-8 files fail. A file over the size limit fails with TOO_LARGE. So does a diff not done within 1 s, or a full diff queue; retry once, then `read` matching line ranges. a is the - side and b the + side; swap them to reverse the diff. context only sets how many unchanged lines surround each hunk, not what counts as a change. Returns ---/+++ headers (basenames) and @@ hunks; identical files give headers only.",
+      "parameters": [
+        {
+          "name": "a",
+          "description": "Original file; its lines are the - side"
+        },
+        {
+          "name": "b",
+          "description": "Changed file; its lines are the + side"
+        },
+        {
+          "name": "context",
+          "description": "Unchanged lines shown around each hunk; output size only"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_put",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_archive_put",
+      "title": null,
+      "description": "\nUpload a tar archive to a path inside a container, from in-band bytes or a file on the server host.\n\nInverse of `container_archive_get`: the archive is extracted at `path` inside the container.\nPass exactly one of `data` (tar bytes in band) or `from_file` (a path on the server host, streamed\nstraight to the daemon - preferred for large archives, since in-band bytes are base64-encoded by\nMCP). `from_file` is read by the server's user; `~` is expanded.\n\nArgs:\n    path: Destination path inside the container (must already exist)\n    data: Tar archive bytes; exactly one of data/from_file\n    from_file: Path on the server host to the tar archive to upload; exactly one of data/from_file\n\nReturns:\n    bool: True if the upload succeeded\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "path",
+          "description": null
+        },
+        {
+          "name": "data",
+          "description": null
+        },
+        {
+          "name": "from_file",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::append_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "append_file",
+      "title": "Append File",
+      "description": "Append text to the end of a file, creating the file if it does not exist. The existing content is never changed or replaced. The text is appended exactly as given, with no newline added before or after it, so end it with a newline if the next append should start on a new line. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to append to; it is created if it does not exist. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "content",
+          "description": "Text to append, exactly as given. No newline is added: end it with \\n if the next append should start on a new line."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "read",
+      "title": "Read File",
+      "description": "Read one file or up to 1000, whole or as a line slice. Use when you know the path. Do not use it to check size or existence; use `stat` instead. To locate content, use `search_text`, `find_files`, or `list`. Only whole reads return images and audio as media; other binary files fail with BINARY_FILE unless binary: true. Past the size limit, a whole read fails with TOO_LARGE; a single-path head or range is truncated. A batch shares a 512 KiB budget: an overflowing file is skipped and later files still read. isError means every path failed. Pick one slice (head, tail, or startLine/endLine); it applies to every batch file. Returns text plus per-path results[]: an error, or linesRead, hasMoreLines, continuation args, modified, optional contentHash. Full reads add totalLines; a tail gets no continuation.",
+      "parameters": [
+        {
+          "name": "includeHash",
+          "description": "Include SHA-256 of the returned content (the slice for a partial read)."
+        },
+        {
+          "name": "binary",
+          "description": "Return a non-image, non-audio binary file as a base64 resource. Whole reads only. Without it, such a file fails with BINARY_FILE."
+        },
+        {
+          "name": "lineNumbers",
+          "description": "Prefix each line with its number and a tab. Not with tail. Leave the prefix out of edit text."
+        },
+        {
+          "name": "head",
+          "description": "First N lines. Not with tail or startLine/endLine."
+        },
+        {
+          "name": "tail",
+          "description": "Last N lines. Not with head, startLine/endLine, or lineNumbers."
+        },
+        {
+          "name": "startLine",
+          "description": "First line, 1-based. Without endLine, reads to the end."
+        },
+        {
+          "name": "endLine",
+          "description": "Last line, inclusive. Requires startLine."
+        },
+        {
+          "name": "path",
+          "description": "Single file path; mutually exclusive with paths"
+        },
+        {
+          "name": "paths",
+          "description": "Array of file paths for batch mode (max 1000); mutually exclusive with path"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_rate_limit",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "hub_rate_limit",
+      "title": null,
+      "description": "\nReport the caller's remaining Docker Hub pull-rate-limit budget.\n\nSends a HEAD to the `ratelimitpreview/test` manifest (a HEAD isn't metered as a pull, so the\ncheck costs no budget) and reads the RateLimit-Limit / RateLimit-Remaining headers. Call it\nbefore a large `compose_pull` / `image_pull` to avoid hitting the cap mid-deploy. Credentials\nraise the limit and switch metering from per-IP to per-account; falls back to\nDOCKER_MCP_SERVER_REGISTRY_USERNAME / DOCKER_MCP_SERVER_REGISTRY_PASSWORD, does NOT read `~/.docker/config.json`.\nPlans with no limit return no headers - reported as `\"unlimited\": true`.\n\nArgs:\n    username: Hub username (overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME)\n    password: Hub password/token (overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD)\n\nReturns:\n    dict: {\"authenticated\", \"limit\", \"remaining\", \"window_seconds\", \"unlimited\"}\n",
+      "parameters": [
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_update",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_update",
+      "title": null,
+      "description": "\nUpdate resource limits on a container without recreating it.\n\nChanges take effect immediately on Linux (cgroups); not all fields are updatable on\nevery platform. Common `updates` keys: `mem_limit` (bytes, e.g. 134217728 for 128 MB),\n`memswap_limit` (memory+swap in bytes; -1 = unlimited), `cpu_shares` (relative weight,\ndefault 1024), `cpu_period` / `cpu_quota` (microseconds for CFS throttling),\n`cpuset_cpus` (e.g. \"0-1\"), `restart_policy` (dict with `Name` such as\n\"on-failure\"/\"always\"/\"unless-stopped\" and optional `MaximumRetryCount`). To change\nimage, env, or volumes the container must be recreated (`container_remove` +\n`container_run`).\n\nArgs:\n    updates: Resource fields to update; see description for valid keys\n\nReturns:\n    dict: The container's full inspect payload after the update\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "updates",
+          "description": null
+        }
+      ]
+    }
+  ]
+}

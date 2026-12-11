@@ -1,0 +1,1282 @@
+{
+  "query_id": "q09",
+  "query": "List the open issues on this repo that I’m tagged in",
+  "narrative": "The user wants the open issues in their GitHub repository where they are @-mentioned or assigned. The GitHub server's issue search passes GitHub's search filters through, so one call with is:open and mentions: (or assignee:) can do it. Listing open issues and filtering them by hand also works, with extra steps. Looking up the user's login helps fill in the filter. Browser and Docker tools do not help.",
+  "step_list": [
+    "list the open issues where I'm mentioned or assigned"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_repository_collaborators",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_repository_collaborators",
+      "title": null,
+      "description": "List collaborators of a GitHub repository. Results are paginated; the response includes `nextPage`, `prevPage`, `firstPage`, and `lastPage` fields. To get the next page, use the `nextPage` value as the `page` parameter.",
+      "parameters": [
+        {
+          "name": "affiliation",
+          "description": "Filter by affiliation. Can be one of: 'outside' (outside collaborators), 'direct' (all with permissions regardless of org membership), 'all' (all collaborators). Default: 'all'"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (default 1, min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (default 30, min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "pull_request_read",
+      "title": null,
+      "description": "Get information on a specific pull request in GitHub repository.",
+      "parameters": [
+        {
+          "name": "after",
+          "description": "Cursor for pagination, used only by the get_review_comments method. Pass the endCursor from the previous page's PageInfo to fetch the next page."
+        },
+        {
+          "name": "method",
+          "description": "Action to specify what pull request data needs to be retrieved from GitHub. \nPossible options: \n 1. get - Get details of a specific pull request.\n 2. get_diff - Get the diff of a pull request.\n 3. get_status - Get combined commit status of a head commit in a pull request.\n 4. get_files - Get the list of files changed in a pull request. Use with pagination parameters to control the number of results returned.\n 5. get_commits - Get the list of commits on a pull request. Use with pagination parameters to control the number of results returned.\n 6. get_review_comments - Get review threads on a pull request. Each thread contains logically grouped review comments made on the same code location during pull request reviews. Returns thread metadata and comments with nullable current and original line-range coordinates (line, start_line, original_line, original_start_line). Current coordinates are omitted when unavailable, such as for outdated comments. Use cursor-based pagination (perPage, after) to control results.\n 7. get_reviews - Get the reviews on a pull request. When asked for review comments, use get_review_comments method. Use with pagination parameters to control the number of results returned.\n 8. get_comments - Get comments on a pull request. Use this if user doesn't specifically want review comments. Use with pagination parameters to control the number of results returned.\n 9. get_check_runs - Get check runs for the head commit of a pull request. Check runs are the individual CI/CD jobs and checks that run on the PR.\n"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "hub_repo_info",
+      "title": null,
+      "description": "\nFetch Docker Hub metadata for a repository.\n\nPublic repos only: sends no auth and does NOT read the local Docker credential store;\nprivate repos return 404/401. Hub-only metadata (stars, pulls, description) - use\n`registry_tags` for tag lists on any OCI registry and `hub_tags` for Hub tag details.\n\nArgs:\n    repository: Hub repository, e.g. \"library/alpine\" or \"myorg/myimage\"\n\nReturns:\n    dict: The Hub /v2/repositories/<repo>/ response (description, star_count, pull_count, last_updated, is_private,\n        etc.)\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_review_write",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "pull_request_review_write",
+      "title": null,
+      "description": "Create and/or submit, delete review of a pull request.\n\nAvailable methods:\n- create: Create a new review of a pull request. If \"event\" parameter is provided, the review is submitted. If \"event\" is omitted, a pending review is created.\n- submit_pending: Submit an existing pending review of a pull request. This requires that a pending review exists for the current user on the specified pull request. The \"body\" and \"event\" parameters are used when submitting the review.\n- delete_pending: Delete an existing pending review of a pull request. This requires that a pending review exists for the current user on the specified pull request.\n- resolve_thread: Resolve a review thread. Requires only \"threadId\" parameter with the thread's node ID (e.g., PRRT_kwDOxxx). The owner, repo, and pullNumber parameters are not used for this method. Resolving an already-resolved thread is a no-op.\n- unresolve_thread: Unresolve a previously resolved review thread. Requires only \"threadId\" parameter. The owner, repo, and pullNumber parameters are not used for this method. Unresolving an already-unresolved thread is a no-op.\n",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "Review comment text"
+        },
+        {
+          "name": "commitID",
+          "description": "SHA of commit to review"
+        },
+        {
+          "name": "event",
+          "description": "Review action to perform."
+        },
+        {
+          "name": "method",
+          "description": "The write operation to perform on pull request review."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "threadId",
+          "description": "The node ID of the review thread (e.g., PRRT_kwDOxxx). Required for resolve_thread and unresolve_thread methods. Get thread IDs from pull_request_read with method get_review_comments."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_commits",
+      "title": null,
+      "description": "Get list of commits of a branch in a GitHub repository. Returns at least 30 results per page by default, but can return more if specified using the perPage parameter (up to 100).",
+      "parameters": [
+        {
+          "name": "author",
+          "description": "Author username or email address to filter commits by"
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each commit. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields, e.g. just 'sha' and 'html_url'."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "path",
+          "description": "Only commits containing this file path will be returned"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Commit SHA, branch or tag name to list commits of. If not provided, uses the default branch of the repository. If a commit SHA is provided, will list commits up to that SHA."
+        },
+        {
+          "name": "since",
+          "description": "Only commits after this date will be returned (ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ or YYYY-MM-DD)"
+        },
+        {
+          "name": "until",
+          "description": "Only commits before this date will be returned (ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ or YYYY-MM-DD)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_issues",
+      "title": null,
+      "description": "List issues in a GitHub repository. For pagination, use the 'endCursor' from the previous response's 'pageInfo' in the 'after' parameter.",
+      "parameters": [
+        {
+          "name": "after",
+          "description": "Cursor for pagination. Use the cursor from the previous response."
+        },
+        {
+          "name": "direction",
+          "description": "Order direction. If provided, the 'orderBy' also needs to be provided."
+        },
+        {
+          "name": "field_filters",
+          "description": "Filter by custom issue field values. Each entry takes a field_name and a value; the server looks up the field and coerces the value to its type (single-select option name, text, number, or YYYY-MM-DD date)."
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each issue. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' and 'field_values' in particular drops the largest per-result data."
+        },
+        {
+          "name": "labels",
+          "description": "Filter by labels"
+        },
+        {
+          "name": "orderBy",
+          "description": "Order issues by field. If provided, the 'direction' also needs to be provided."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "since",
+          "description": "Filter by date (ISO 8601 timestamp)"
+        },
+        {
+          "name": "state",
+          "description": "Filter by state, by default both open and closed issues are returned when not provided"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_write",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "issue_write",
+      "title": null,
+      "description": "Create a new or update an existing issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "assignees",
+          "description": "Usernames to assign to this issue"
+        },
+        {
+          "name": "body",
+          "description": "Issue body content"
+        },
+        {
+          "name": "duplicate_of",
+          "description": "Issue number that this issue is a duplicate of. Required when state_reason is 'duplicate'."
+        },
+        {
+          "name": "issue_fields",
+          "description": "Issue field values to set or clear. Each item requires 'field_name' and exactly one of 'value', 'field_option_name', or 'delete: true'."
+        },
+        {
+          "name": "issue_number",
+          "description": "Issue number to update"
+        },
+        {
+          "name": "labels",
+          "description": "Labels to apply to this issue"
+        },
+        {
+          "name": "method",
+          "description": "Write operation to perform on a single issue.\nOptions are:\n- 'create' - creates a new issue.\n- 'update' - updates an existing issue.\n"
+        },
+        {
+          "name": "milestone",
+          "description": "Milestone number"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "parent_issue_number",
+          "description": "Issue number of the parent issue. Only used when method is 'create' and cannot be combined with issue_fields. The new issue is created and attached to this parent in the same operation."
+        },
+        {
+          "name": "parent_owner",
+          "description": "Repository owner of the parent issue. Must be provided with parent_repo. Omit both to use owner and repo. Only used when method is 'create' and parent_issue_number is provided."
+        },
+        {
+          "name": "parent_repo",
+          "description": "Repository name of the parent issue. Must be provided with parent_owner. Omit both to use owner and repo. Only used when method is 'create' and parent_issue_number is provided."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "state",
+          "description": "New state"
+        },
+        {
+          "name": "state_reason",
+          "description": "Reason for the state change. Ignored unless state is changed."
+        },
+        {
+          "name": "title",
+          "description": "Issue title"
+        },
+        {
+          "name": "type",
+          "description": "Type of this issue. For updates, pass null to remove the current type. Only use if issue types are enabled for this repository. Use list_issue_types to get valid type values for this repository or its owner organization. If the repository doesn't support issue types, omit this parameter."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_status",
+      "title": null,
+      "description": "Shows the working tree status",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_comment_to_pending_review",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "add_comment_to_pending_review",
+      "title": null,
+      "description": "Add review comment to the requester's latest pending pull request review. A pending review needs to already exist to call this (check with the user if not sure).",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "The text of the review comment"
+        },
+        {
+          "name": "line",
+          "description": "The line of the blob in the pull request diff that the comment applies to. For multi-line comments, the last line of the range"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "path",
+          "description": "The relative path to the file that necessitates a comment"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "side",
+          "description": "The side of the diff to comment on. LEFT indicates the previous state, RIGHT indicates the new state"
+        },
+        {
+          "name": "startLine",
+          "description": "For multi-line comments, the first line of the range that the comment applies to"
+        },
+        {
+          "name": "startSide",
+          "description": "For multi-line comments, the starting side of the diff that the comment applies to. LEFT indicates the previous state, RIGHT indicates the new state"
+        },
+        {
+          "name": "subjectType",
+          "description": "The level at which the comment is targeted"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_list",
+      "title": null,
+      "description": "\nList images in the daemon's local store.\n\nLocal only - for a registry's contents use `registry_tags` / `hub_tags`, and `image_search`\nto find images on Docker Hub. Dangling (untagged) build leftovers show with\nfilters={\"dangling\": True}. For an image's config, platform and layers pass verbose=True, or use\n`image_inspect` for one image.\n\nArgs:\n    repository: Only show images of this repository\n    all: Show intermediate image layers\n    filters: Filter by attributes (label, dangling, before, since, etc.)\n    verbose: Return each image's full inspect payload instead of its list entry (one inspect call each)\n\nReturns:\n    list: One dict per image: the daemon's list entry by default ({\"Id\", \"RepoTags\", \"RepoDigests\", \"Created\"\n        in Unix seconds, \"Size\", \"Labels\", \"Containers\", ...}; -1 means not computed); with verbose=True the\n        full inspect payload\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_remove",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_remove",
+      "title": null,
+      "description": "\nRemove a local image by name or id.\n\nFails without `force` if the image is tagged by multiple names (untag first with\n`image_tag`) or if stopped containers reference it. Running containers always block\nremoval regardless of `force`. `noprune` keeps untagged parent layers that would\notherwise be removed as a side-effect; leave False unless you need to preserve\nthe parent layers for another purpose.\n\nArgs:\n    id_or_name: Image name (with optional tag/digest) or id to remove\n    force: Remove even if referenced by stopped containers or multiple tags\n    noprune: Do not delete untagged intermediate parent layers\n\nReturns:\n    bool: True after removal completes\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "force",
+          "description": null
+        },
+        {
+          "name": "noprune",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::ui_get",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "ui_get",
+      "title": null,
+      "description": "Fetch UI data for MCP Apps (labels, assignees, milestones, issue types, branches, issue fields, reviewers).",
+      "parameters": [
+        {
+          "name": "method",
+          "description": "The type of data to fetch"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (required for all methods)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name (required for labels, assignees, milestones, branches, issue fields, reviewers)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_tag",
+      "title": null,
+      "description": "Get details about a specific git tag in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "tag",
+          "description": "Tag name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_pull_request",
+      "title": null,
+      "description": "Create a new pull request in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "Branch to merge into"
+        },
+        {
+          "name": "body",
+          "description": "PR description"
+        },
+        {
+          "name": "draft",
+          "description": "Create as draft PR"
+        },
+        {
+          "name": "head",
+          "description": "Branch containing changes"
+        },
+        {
+          "name": "maintainer_can_modify",
+          "description": "Allow maintainer edits"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "reviewers",
+          "description": "GitHub usernames or ORG/team-slug team reviewers to request reviews from"
+        },
+        {
+          "name": "title",
+          "description": "PR title"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_me",
+      "title": null,
+      "description": "Get details of the authenticated GitHub user. Use this when a request is about the user's own profile for GitHub. Or when information is missing to build other tool calls.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_tag",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_tag",
+      "title": null,
+      "description": "\nTag an image into a repository (add a name to an existing local image).\n\nThe image id stays the same and no data is copied - a tag is an alias. Typical flow: tag with\nthe registry-qualified name, then `image_push`. `image_remove` on a tag merely untags while\nother names remain. Tagging over a name that already exists repoints it, without asking.\n\nArgs:\n    id_or_name: The source image name or id\n    repository: Target repository name (registry-qualified for pushing, e.g. \"ghcr.io/o/r\")\n    tag: Tag for the new image (default \"latest\")\n\nReturns:\n    bool: True if the image was tagged\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_repositories",
+      "title": null,
+      "description": "Find GitHub repositories by name, description, readme, topics, or other metadata. Perfect for discovering projects, finding examples, or locating specific repositories across GitHub.",
+      "parameters": [
+        {
+          "name": "minimal_output",
+          "description": "Return minimal repository information (default: true). When false, modern clients receive additional curated repository details, not the complete GitHub API object. Legacy clients retain full GitHub API repository objects."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Repository search query. Examples: 'machine learning in:name stars:>1000 language:python', 'topic:react', 'user:facebook'. Supports advanced search syntax for precise filtering."
+        },
+        {
+          "name": "sort",
+          "description": "Sort repositories by field, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_releases",
+      "title": null,
+      "description": "List releases in a GitHub repository",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each release. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-release data."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_fields",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_issue_fields",
+      "title": null,
+      "description": "List issue fields for a repository or organization. Returns field definitions including name, type (text, number, date, single_select), and for single_select fields the list of valid option names. When repo is omitted, returns org-level fields directly.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The account owner of the repository or organization. The name is not case sensitive."
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository. When provided, returns fields for this specific repository (inherited from its organization). When omitted, returns org-level fields directly."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_tags",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_tags",
+      "title": null,
+      "description": "List git tags in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::sub_issue_write",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "sub_issue_write",
+      "title": null,
+      "description": "Add a sub-issue to a parent issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "after_id",
+          "description": "The ID of the sub-issue to be prioritized after (either after_id OR before_id should be specified)"
+        },
+        {
+          "name": "before_id",
+          "description": "The ID of the sub-issue to be prioritized before (either after_id OR before_id should be specified)"
+        },
+        {
+          "name": "issue_number",
+          "description": "The number of the parent issue"
+        },
+        {
+          "name": "method",
+          "description": "The action to perform on a single sub-issue\nOptions are:\n- 'add' - add a sub-issue to a parent issue in a GitHub repository.\n- 'remove' - remove a sub-issue from a parent issue in a GitHub repository.\n- 'reprioritize' - change the order of sub-issues within a parent issue in a GitHub repository. Use either 'after_id' or 'before_id' to specify the new position.\nWrites issue hierarchy. To move a sub-issue to a new parent, use `add` with `replace_parent=true`; there is no writable parent field.\n"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "replace_parent",
+          "description": "When true, replaces the sub-issue's current parent issue. Use with 'add' method only."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sub_issue_id",
+          "description": "The ID of the sub-issue to add. ID is not the same as issue number"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_types",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_issue_types",
+      "title": null,
+      "description": "List supported issue types for a repository or its owner organization. When repo is omitted, returns org-level issue types directly.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The account owner of the repository or organization."
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository. When provided, returns issue types for this specific repository. When omitted, returns org-level issue types directly."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "new_page",
+      "title": null,
+      "description": "Open a new tab and load a URL. Use project URL if not specified otherwise.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to load in a new page."
+        },
+        {
+          "name": "background",
+          "description": "Whether to open the page in the background without bringing it to the front. Default is false (foreground)."
+        },
+        {
+          "name": "isolatedContext",
+          "description": "If specified, the page is created in an isolated browser context with the given name. Pages in the same browser context share cookies and storage. Pages in different browser contexts are fully isolated (useful for clean-slate testing of cookies and authentication)."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_secret_scanning_alerts",
+      "title": null,
+      "description": "List secret scanning alerts in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The owner of the repository."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository."
+        },
+        {
+          "name": "resolution",
+          "description": "Filter by resolution"
+        },
+        {
+          "name": "secret_type",
+          "description": "A comma-separated list of secret types to return. All default secret patterns are returned. To return generic patterns, pass the token name(s) in the parameter."
+        },
+        {
+          "name": "state",
+          "description": "Filter by state"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_pull_requests",
+      "title": null,
+      "description": "Search for pull requests in GitHub repositories using issues search syntax already scoped to is:pr",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each pull request result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only pull requests for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query using GitHub pull request search syntax"
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only pull requests for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::close_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "close_page",
+      "title": null,
+      "description": "Closes the page by its index. The last open page cannot be closed.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "The ID of the page to close. Call list_pages to list pages."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "issue_read",
+      "title": null,
+      "description": "Get information about a specific issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "issue_number",
+          "description": "The number of the issue"
+        },
+        {
+          "name": "method",
+          "description": "The read operation to perform on a single issue.\nOptions are:\n1. get - Get issue details. Also returns best-effort hierarchy flags (`has_parent`, `has_children`); `parent` and `sub_issues_summary` are optional relationship summaries, and `closed_by_pull_requests` summarizes the pull requests configured to close the issue as `total_count` plus up to 5 `references`.\n2. get_comments - Get issue comments.\n3. get_sub_issues - Get sub-issues (children) of the issue.\n4. get_parent - Get the parent issue, if this issue is a sub-issue of another.\n5. get_labels - Get labels assigned to the issue.\n"
+        },
+        {
+          "name": "owner",
+          "description": "The owner of the repository"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_branches",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_branches",
+      "title": null,
+      "description": "List branches in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_pull_requests",
+      "title": null,
+      "description": "List pull requests in a GitHub repository. If the user specifies an author, then DO NOT use this tool and use the search_pull_requests tool instead.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "Filter by base branch"
+        },
+        {
+          "name": "direction",
+          "description": "Sort direction"
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each pull request. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-result data."
+        },
+        {
+          "name": "head",
+          "description": "Filter by head user/org and branch"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sort",
+          "description": "Sort by"
+        },
+        {
+          "name": "state",
+          "description": "Filter by state"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_issues",
+      "title": null,
+      "description": "Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (e.g. \"login fails after password reset\"). Already scoped to is:issue.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each issue result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only issues for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "The search query, as natural language. When the user gives alternative wordings, include them as plain words rather than joining them with OR."
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only issues for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_commits",
+      "title": null,
+      "description": "Search for commits across GitHub repositories using GitHub's commit search syntax. Useful for finding specific changes, authors, or messages across one or many repositories. Searches the default branch only.",
+      "parameters": [
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Commit search query (GitHub commit search REST). Searches commit messages on the default branch only. Scope the search with `repo:owner/repo`, `org:`, or `user:` (queries without a scope qualifier match across all of GitHub and are usually not what you want). Other qualifiers: `author:`, `committer:`, `author-name:`, `committer-name:`, `author-email:`, `committer-email:`, `author-date:`, `committer-date:` (supports `>`, `<`, `>=`, `<=`, and `YYYY-MM-DD..YYYY-MM-DD` ranges), `merge:true|false`, `hash:`, `tree:`, `parent:`, `is:public`. Examples: `repo:owner/repo fix panic`; `org:github author:defunkt committer-date:>=2024-01-01`; `\"refactor cache\" repo:o/r`; `hash:abc1234 repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort by author or committer date (defaults to best match)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_pages",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "list_pages",
+      "title": null,
+      "description": "Get a list of pages open in the browser.",
+      "parameters": []
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_commit",
+      "title": null,
+      "description": "Records changes to the repository",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "message",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_repository",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_repository",
+      "title": null,
+      "description": "Create a new GitHub repository in your account or specified organization",
+      "parameters": [
+        {
+          "name": "autoInit",
+          "description": "Initialize with README"
+        },
+        {
+          "name": "description",
+          "description": "Repository description"
+        },
+        {
+          "name": "name",
+          "description": "Repository name"
+        },
+        {
+          "name": "organization",
+          "description": "Organization to create the repository in (omit to create in your personal account)"
+        },
+        {
+          "name": "private",
+          "description": "Whether the repository should be private. Defaults to true (private) when omitted."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_tags",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "hub_tags",
+      "title": null,
+      "description": "\nList tags on a Docker Hub repository with Hub-specific metadata.\n\nHits the Hub UI API (hub.docker.com) for richer per-tag data than `registry_tags` -\nlast pushed date, per-platform sizes, digest. Public repos only: sends no auth and does NOT\nread `~/.docker/config.json`; private repos return 404/401 (use `registry_tags` against\nregistry-1.docker.io with credentials).\n\nArgs:\n    repository: Hub repository, e.g. \"library/alpine\" or \"myorg/myimage\"\n    limit: Max tags to return (default 100, >= 1); pagination capped at 50 pages\n\nReturns:\n    dict: {\"name\": <repo>, \"tags\": [{name, full_size, last_updated, digest, images}, ...], \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_tags",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "registry_tags",
+      "title": null,
+      "description": "\nList tags for a repository in an OCI v2 registry without pulling.\n\nWorks against Docker Hub, GHCR, ECR, GAR, and any OCI-compliant registry; anonymous if no\ncredentials are passed. Talks directly to the registry over HTTPS and does NOT read\n`~/.docker/config.json` - for private registries prefer the DOCKER_MCP_SERVER_REGISTRY_USERNAME /\nDOCKER_MCP_SERVER_REGISTRY_PASSWORD env vars (keeps secrets out of tool args, which clients\noften log). Fetch one tag's manifest with `registry_manifest`; `hub_tags` adds Hub-specific\ntag metadata (sizes, push dates).\n\nArgs:\n    repository: Image/repository ref, e.g. \"alpine\", \"ghcr.io/org/repo\"; any `:tag`/`@digest` is stripped\n    username: Registry username (overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME)\n    password: Registry password/token (overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD)\n    limit: Max tags to return (default 1000, >= 1); pagination capped at 50 pages\n\nReturns:\n    dict: {\"name\": <repo>, \"registry\": <host>, \"tags\": [..], \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_navigate",
+      "title": null,
+      "description": "Navigate to a URL",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "The URL to navigate to"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_issue_comment",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "update_issue_comment",
+      "title": null,
+      "description": "Update the body of an existing issue or pull request conversation comment. This tool cannot update pull request review comments.",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "New comment content"
+        },
+        {
+          "name": "comment_id",
+          "description": "The numeric ID of the issue or pull request conversation comment to update. Do not use a pull request review comment ID."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_meta",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_meta",
+      "title": null,
+      "description": "GET a URL and extract its head metadata: title, description, canonical, language, robots directive, Open Graph / Twitter Card / article: properties, icon links, RSS/Atom feed links, and any JSON-LD (schema.org) blocks. Keys that appear more than once (e.g. multiple og:image tags) are additionally returned via ogAll/twitterAll/articleAll arrays. Lists are capped: at most 100 icons, feeds, JSON-LD blocks and values per *All key, and 1000 keys per og/twitter/article; a JSON-LD block nested deeper than 64 levels is dropped. When anything is cut, `truncated` names the collections affected. Ideal for previewing a page before fully reading it.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to extract metadata from"
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": "Default 2MiB — metadata lives in <head>"
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_latest_release",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_latest_release",
+      "title": null,
+      "description": "Get the latest release in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_issue_comment",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "add_issue_comment",
+      "title": null,
+      "description": "Add a comment and/or reaction to a specific issue or issue comment in a GitHub repository. Use this tool with pull requests as well (in this case pass pull request number as issue_number), but only if user is not asking specifically to add or react to review comments. At least one of body or reaction is required.",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "Comment content. Required unless reaction is provided."
+        },
+        {
+          "name": "comment_id",
+          "description": "The numeric ID of the issue or pull request comment to react to. Use this for reactions to comments; omit it to react to the issue or pull request itself. Cannot be combined with body."
+        },
+        {
+          "name": "issue_number",
+          "description": "Issue or pull request number to comment on or react to."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "reaction",
+          "description": "Emoji reaction to add. Required unless body is provided."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_teams",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_teams",
+      "title": null,
+      "description": "Get details of the teams the user is a member of. Limited to organizations accessible with current credentials",
+      "parameters": [
+        {
+          "name": "user",
+          "description": "Username to get teams for. If not provided, uses the authenticated user."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_release_by_tag",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_release_by_tag",
+      "title": null,
+      "description": "Get a specific release by its tag name in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "tag",
+          "description": "Tag name (e.g., 'v1.0.0')"
+        }
+      ]
+    }
+  ]
+}

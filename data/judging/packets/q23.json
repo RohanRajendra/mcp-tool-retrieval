@@ -1,0 +1,1330 @@
+{
+  "query_id": "q23",
+  "query": "Spin up a throwaway Postgres 16 database in a container on port 5432",
+  "narrative": "The user wants a temporary Postgres 16 database running in a new container, reachable on port 5432. A tool that starts a new container from an image with a port mapping does it in one call. Pulling the image first is a helpful extra step. Database tools cannot help yet, because the database does not exist, and listing containers does not start one.",
+  "step_list": [
+    "start a Postgres 16 container with port 5432 open"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_create",
+      "title": null,
+      "description": "\nCreate a Swarm service; requires a swarm manager node.\n\nUse this instead of `container_run` when you need replicated or global scheduling,\nrolling updates, or automatic restart across the swarm. Common `extra_kwargs` keys:\n`name` (str), `env` (list of \"KEY=VAL\"), `mode` ({\"Replicated\": {\"Replicas\": N}} or\n{\"Global\": {}}), `networks` (list of network names/ids), `endpoint_spec`\n({\"Ports\": [{\"PublishedPort\": 80, \"TargetPort\": 8080}]}), `labels` (dict),\n`restart_policy` ({\"Condition\": \"on-failure\", \"MaxAttempts\": 3}),\n`resources` ({\"Limits\": {\"NanoCPUs\": 500000000, \"MemoryBytes\": 134217728}}). For anything else\ndocker-py's `ServiceCollection.create` accepts, call `docs_lookup(section=\"services\")` rather\nthan guessing a key name.\n\nArgs:\n    image: Image to run service tasks from (e.g. \"nginx:alpine\")\n    command: Override the image's default command; string or list of strings\n    extra_kwargs: Additional docker-py ServiceCollection.create keyword arguments\n\nReturns:\n    dict: The created service's full document ({\"ID\", \"Version\", \"Spec\", ...})\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_inspect_locks",
+      "title": "Inspect blocking locks",
+      "description": "Show current lock contention: which sessions are blocked and who is blocking them. Returns blocked PID, blocking PID, lock types, relation being contested, and the queries involved. Use this first when a tool call hangs or the app feels stuck - it's the fastest way to identify a long-held transaction holding a lock. Row shape: one row per (blocked_pid, blocking_pid) pair. A session waiting on multiple blockers appears on multiple rows -- group/deduplicate by `blocked_pid` if you want a per-blocked-session count. Scope: CLUSTER-WIDE, unlike `pg_health` active_queries, which is filtered to the database in DATABASE_URL. Lock waits cross databases (a shared catalog, a long transaction in a sibling database), so the blocker is not always somewhere this connection could see -- but it does mean a row here may name a pid in another database entirely. `relation` is only resolved for locks in the CURRENT database or on a cluster-shared catalog (pg_authid, pg_database, ...); it is NULL for a lock held in another database, because a pg_class OID is only meaningful within its own database. A NULL `relation` has TWO unrelated causes, and `lock_type` is what tells them apart. When the wait is ON a relation (`lock_type` relation / extend / page / tuple), NULL means the lock is held in another database and cannot be named from here. When the wait is on something else (`transactionid` / `virtualxid` / `advisory`), `relation` was only ever a best-effort hint -- an alphabetical guess among the blocker's held write-intent locks, not authoritative -- so NULL there means the guess found no candidate, and the blocker is very likely LOCAL. Do not read that second case as 'somewhere else': use `blocking_pid` and `blocking_query`, which are populated either way. Note also that pg_cancel_backend / pg_terminate_backend signal by PID across the whole cluster, so even a genuinely cross-database blocker is actionable via `pg_kill`. Use the blocked/blocking query text to disambiguate which table is actually contested.",
+      "parameters": [
+        {
+          "name": "limit",
+          "description": "Max blocked/blocker pairs (default 50)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_run",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_run",
+      "title": null,
+      "description": "\nRun a one-off command against a compose service.\n\nAlways detached (`-d`) and `-T` (no TTY under MCP): it returns once the container starts, with the\ncontainer's id as `stdout`, newline-terminated (strip it). For its result,\n`system_wait(kind=\"container\", target=<that id>, until=\"not-running\")` gives the exit code,\n`container_logs` the output, and `container_remove` the cleanup; the container is kept until then,\nbecause removing it on exit would delete its logs. Unlike `compose_exec`, this starts a NEW\ncontainer for the service rather than running inside the existing one.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    service: Service name from the compose file\n    command: Command + args to run (exec-form; no shell unless you invoke one)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    no_deps: Don't start linked services\n    workdir: Working directory inside the container\n    user: User to run as inside the container (uid or name)\n    env: Environment variables to set inside the container; values kept off the command line except for reserved\n        (PATH), shell-special (UID) or dotted names\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "no_deps",
+          "description": null
+        },
+        {
+          "name": "workdir",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "env",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_io_stats",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_io_stats",
+      "title": "I/O statistics and in-flight async I/O",
+      "description": "I/O observability: cumulative per-backend-type I/O from `pg_stat_io` (PostgreSQL 16+), plus in-flight asynchronous I/O handles from `pg_aios` (PostgreSQL 18+). This is the layer underneath `pg_top_queries` and `pg_health` -- it says WHICH subsystem is doing the I/O (client backends vs autovacuum vs checkpointer vs walwriter) and through which path, which a per-query or per-table view cannot.\n- io: one row per (`backend_type`, `io_object`, `io_context`) combination. Counters `reads` / `writes` / `extends` / `writebacks` / `hits` / `evictions` / `reuses` / `fsyncs` are bigints returned as decimal strings; `read_time_ms` / `write_time_ms` / `writeback_time_ms` / `extend_time_ms` / `fsync_time_ms` are float8 milliseconds. A timing of 0 next to a non-zero op count means `track_io_timing` is off, NOT that the I/O was free -- turn it on to get real numbers. A NULL counter means the operation is not possible for that combination, which is different from 0.\n- io[].read_bytes / write_bytes / extend_bytes: a normalized byte figure that means the same thing on every supported server. On PG16-17 it is computed as `op_bytes * <op count>`; on PG18 `op_bytes` was removed and the server reports bytes directly. The top-level `byte_accounting` field says which source produced the numbers.\n- io[].stats_reset: these are CUMULATIVE counters, so a row is only interpretable next to its reset point. Reported per row because that is how the view reports it; `pg_stat_reset_shared('io')` resets them together in practice, but this tool does not assert that.\n- Rows whose counters are all zero are omitted by default (`pg_stat_io` is mostly zeros on a quiet system, and the noise buries the handful of rows that matter). Pass `includeZeroRows: true` for the full matrix.\n- in_flight + io_method: PostgreSQL 18+ ONLY, and both keys are ABSENT on older servers rather than empty/null -- an empty `in_flight` array would read as 'nothing is stalled' when the truth is 'this server cannot tell you'. `in_flight` is live, currently-outstanding async I/O (`pid`, `io_id`, `op`, `state`, `off`, `length`, `target_desc`), which is what you want while a stall is happening rather than after it. `io_method` (`worker` / `io_uring` / `sync`) explains what `in_flight` can contain: with `io_method = sync` there is no asynchronous submission, so the array is legitimately empty no matter how much I/O is running.\nRequires PostgreSQL 16+. Sub-queries that fail (`pg_stat_io` and `pg_aios` are permission-gated on some managed providers) append to `_warnings` and set their field to null; the rest of the response still returns.",
+      "parameters": [
+        {
+          "name": "includeZeroRows",
+          "description": "If true, return every (backend_type, io_object, io_context) row including the ones with no recorded activity. Default false -- the view is mostly zeros on a quiet system."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows per section (default 200). pg_stat_io has well under 200 combinations, so this effectively bounds the in-flight list on a busy PG18 server."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_inspect",
+      "title": null,
+      "description": "\nReturn the full inspect detail for a single local image.\n\nIncludes config (env, entrypoint, exposed ports), size, layer digests (`RootFS.Layers`),\nand all tags/digests referencing it (`RepoTags`/`RepoDigests`). For a quick overview of\nmany images use `image_list` instead. For the per-layer build history (which command\nproduced each layer) use `image_history`. Only inspects images already present locally -\nfor a remote image's manifest without pulling it use `image_registry_data` or\n`registry_manifest`.\n\nArgs:\n    id_or_name: Image name (with optional tag/digest) or id\n\nReturns:\n    dict: Full image inspect attrs (equivalent to `docker inspect` on an image)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_connect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "network_connect",
+      "title": null,
+      "description": "\nAttach a running container to an additional network without restarting it.\n\nUse this to give a container access to services on a network it was not started with.\n`aliases` sets extra DNS names for this container within the network (other containers\ncan reach it by those names in addition to its container name). `ipv4_address` /\n`ipv6_address` assign a specific IP on the network; omit to let the driver assign one.\n`links` is a legacy feature (deprecated; prefer DNS aliases). Use `network_disconnect`\nto undo.\n\nArgs:\n    id_or_name: Network id or name to connect the container to\n    container: Container id or name to attach\n    aliases: Additional DNS names for this container within the network\n    links: Legacy container links (deprecated)\n    ipv4_address: Static IPv4 address to assign on this network\n    ipv6_address: Static IPv6 address to assign on this network\n    link_local_ips: Link-local IP addresses to assign\n    driver_opt: Driver-specific endpoint options\n    mac_address: Static MAC address for this endpoint, e.g. \"02:42:ac:11:00:04\"; per-network\n        rather than per-container, and a driver is free to ignore it\n\nReturns:\n    bool: True after the container is connected\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "container",
+          "description": null
+        },
+        {
+          "name": "aliases",
+          "description": null
+        },
+        {
+          "name": "links",
+          "description": null
+        },
+        {
+          "name": "ipv4_address",
+          "description": null
+        },
+        {
+          "name": "ipv6_address",
+          "description": null
+        },
+        {
+          "name": "link_local_ips",
+          "description": null
+        },
+        {
+          "name": "driver_opt",
+          "description": null
+        },
+        {
+          "name": "mac_address",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "docs_lookup",
+      "title": null,
+      "description": "\nLook up Docker SDK/CLI/registry reference documentation by section.\n\nA tool-callable mirror of the docker-docs:// resources, for clients that can't read MCP\nresources (e.g. Claude Desktop, Cursor). Always registered regardless of\nDOCKER_MCP_SERVER_DISABLE - looking something up costs nothing and isn't tied to any single\nDocker feature area - but an individual section still refuses if the domain it documents is\ndisabled, matching the equivalent `docker-docs://{section}` resource exactly.\n\nOmit `section` to list every available section with its source URL (same as\n`docker-docs://contents`); pass a `section` name to fetch that page's content (same as\n`docker-docs://{section}`). Most useful before constructing an `extra_kwargs`-style passthrough\ndict for a tool like `container_run`/`container_create`/`service_create` (their docstrings only\nlist common keys, not every key docker-py accepts), or before writing Compose/Dockerfile/buildx\nbake-file syntax, which no tool generates.\n\nArgs:\n    section: Section name (from a no-argument call's index); omit to list all sections instead\n\nReturns:\n    str: JSON section index (no `section`) or that section's raw HTML/Markdown content\n",
+      "parameters": [
+        {
+          "name": "section",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "edit_file",
+      "title": "Edit File",
+      "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The text file to edit. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "edits",
+          "description": "The replacements to make, applied in order, each to the result of the ones before it. If any one has no match, none is written."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview changes using git-style diff format"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_create",
+      "title": null,
+      "description": "\nCreate a container from an image without starting it.\n\nUse this when you need to configure a container (with `extra_kwargs`) before its first\nstart, or want creation and start as separate observable steps. For the common case of\ncreate-then-start-immediately use `container_run` instead - it does both in one call.\nStart the created container with `container_start`. Common `extra_kwargs` keys: `name`\n(str), `environment` (list of \"KEY=VAL\" or dict), `ports` (dict, e.g. `{\"80/tcp\": 8080}`),\n`volumes` (dict, e.g. `{\"/host/path\": {\"bind\": \"/container/path\", \"mode\": \"rw\"}}`), `labels`\n(dict). For anything else docker-py's `ContainerCollection.create` accepts, call\n`docs_lookup(section=\"containers\")` rather than guessing a key name.\n\nArgs:\n    image: Image to create the container from, e.g. \"nginx:alpine\"\n    command: Override the image's default command; string or list of strings\n    extra_kwargs: Additional docker-py ContainerCollection.create keyword arguments\n\nReturns:\n    dict: The created container's full inspect payload (not yet running)\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_unpause",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_unpause",
+      "title": null,
+      "description": "\nUnpause the containers of a compose project (resumes paused processes).\n\nReverse of `compose_pause`: processes continue from where they were frozen (no restart).\n`compose_start` is the counterpart for stopped containers.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_up",
+      "title": null,
+      "description": "\nBring up a Docker Compose project, detached.\n\nAlways runs detached (`-d`), so it returns once the containers are started. To wait for them, call\n`system_wait(kind=\"compose\", target=<project name>, until=\"healthy\")` (or `until=\"running\"`);\n`compose_ps` shows their state without waiting.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd, copied to the target host if no local plugin; paths\n        verbatim, no shell expansion)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to bring up (default: all)\n    build: Build images before starting\n    pull: Pull strategy; omit to use each service's own `pull_policy`\n    remove_orphans: Remove containers for services not in the compose file\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "build",
+          "description": null
+        },
+        {
+          "name": "pull",
+          "description": null
+        },
+        {
+          "name": "remove_orphans",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::query",
+      "server_id": "io.github.antonorlov/mcp-postgres-server",
+      "server_name": "postgres-server",
+      "tool_name": "query",
+      "title": "Run read-only SQL",
+      "description": "Run one read-only SQL statement against the connected PostgreSQL database and get rows back as JSON. Send exactly one statement per call (SELECT, WITH, EXPLAIN, or SHOW). It runs inside an engine-enforced read-only transaction, so any write is refused by the database. Use this tool for all data reading, aggregation, and query planning. Returns {rows, rowCount, returnedRows, truncated}, plus hint when truncated is true. Prefer $1, $2 placeholders with the params array over interpolating values. Results are capped at ~32768 bytes; truncated:true means rows were dropped - add LIMIT/WHERE or select fewer columns.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "One SQL statement. Use $1, $2, ... for parameters."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameter values bound to $1, $2, ... placeholders."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_start",
+      "title": null,
+      "description": "\nStart an existing stopped container.\n\nUse this to restart a container that was previously created or stopped without removing it.\nTo create and start a new container in one step use `container_run` instead. Calling on\nan already-running container has no effect (the daemon returns 304 and no error is\nraised). To stop then start a running container use `container_restart`.\n\nReturns:\n    dict: The container's full inspect payload after starting; for an `auto_remove` container already\n        gone, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_exec",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_exec",
+      "title": null,
+      "description": "\nRun a command inside a running container and return its output (for a compose service, prefer `compose_exec`).\n\nWaits for the command, bounded by `timeout_seconds` (default 120). A command still running then is\nreported with `timed_out: true` and whatever output arrived. Each stream past `max_bytes` (default\n32 MiB) is cut off with `truncated: true`; once every stream being kept is cut, the call returns at once\nrather than waiting for the command. A command still running then has a null `exit_code` and keeps\nrunning in the container, because the\nEngine has no way to stop an exec: `container_top` shows it, and another `container_exec` can kill it. For a\nlong-running or background job, start a container with `container_run` and wait with `system_wait`.\n\nSecurity: when any element of `cmd` is agent-controlled, use an exec-form argv list that does not\ninvoke a shell (e.g. `[\"python\", \"-V\"]`, `[\"ls\", path]`). A string `cmd`, or a shell form like\n`[\"sh\", \"-c\", template]`, interprets shell metacharacters in the untrusted parts.\n\nArgs:\n    cmd: Command to execute (prefer exec-form argv, no shell, when any element is agent-controlled)\n    privileged: Run with extended privileges\n    environment: Environment variables, as `{\"KEY\": \"value\"}` or a list of \"KEY=value\" strings\n    workdir: Working directory inside the container\n    demux: Return `stdout` and `stderr` as separate keys instead of one combined `output`\n    timeout_seconds: Wall-clock seconds to wait for the command before returning with timed_out=true\n    max_bytes: Most bytes to keep of each stream (stdout and stderr each, with `demux`)\n\nReturns:\n    dict: {\"exit_code\", \"output\", \"timed_out\", \"truncated\", \"exec_id\"}, with \"stdout\" and \"stderr\" in place of\n        \"output\" when demux=True; exit_code is null when the command had not finished\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "cmd",
+          "description": null
+        },
+        {
+          "name": "stdout",
+          "description": null
+        },
+        {
+          "name": "stderr",
+          "description": null
+        },
+        {
+          "name": "stdin",
+          "description": null
+        },
+        {
+          "name": "tty",
+          "description": null
+        },
+        {
+          "name": "privileged",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "environment",
+          "description": null
+        },
+        {
+          "name": "workdir",
+          "description": null
+        },
+        {
+          "name": "demux",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_rename",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_rename",
+      "title": null,
+      "description": "\nRename a container in place; its id, state, and configuration are unchanged.\n\nUse it to free up or claim a container name (names are unique per daemon) - e.g. before\nstarting a replacement under the old name. Fails with a conflict error if the new name is\nalready taken. Not related to `image_tag`, which names images.\n\nArgs:\n    name: The new name; must not be in use by any other container\n\nReturns:\n    dict: The container's full inspect payload after the rename\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_archive_get",
+      "title": null,
+      "description": "\nRetrieve a file or directory from a container as a tar archive, returned in band.\n\nIn-band bytes are capped (default 32 MiB) because MCP base64-encodes them;\n`container_archive_get_to_file` streams to a host path instead.\n\nArgs:\n    path: Path inside the container\n    max_bytes: Abort with ToolInputError if the archive exceeds this many bytes (defaults to 32 MiB)\n\nReturns:\n    dict: Mapping with archive (bytes) and stat (dict) keys\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "path",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_top_queries",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_top_queries",
+      "title": "Top queries by execution time",
+      "description": "Top N queries by total or mean execution time. Requires the `pg_stat_statements` extension to be installed and enabled (most managed Postgres providers have it on by default). Returns `{rows, stats_reset, stats_reset_age_seconds, dealloc}`: each row has normalized query text (constants replaced with `?`), call count, total/mean/min/max time in ms, rows returned, and cache hit ratio. Use this to find slow queries worth optimizing.\n`calls` and `total_time_ms` are cumulative since the last `pg_stat_statements_reset()`, so this ranking only describes the window that started at the top-level `stats_reset` (with `stats_reset_age_seconds` beside it). This is pg_stat_statements' OWN reset clock, read from `pg_stat_statements_info` -- it is independent of the `stats_reset` reported by `pg_seq_scan_tables` / `pg_unused_indexes`, which comes from pg_stat_database, so do not compare the two timestamps or assume one implies the other. `stats_reset: null` means the start of the window is unknown, not that it covers all time.\nREAD `dealloc` BEFORE TRUSTING THE RANKING: it counts how many times entries for the LEAST-EXECUTED statements were evicted because more distinct statements were seen than `pg_stat_statements.max` allows. A non-zero `dealloc` means this ranking is drawn from an INCOMPLETE population -- queries may be missing from these results entirely, and an evicted query's counters restart from zero if it runs again, understating it. The larger `dealloc` is, the more churn, so 'not in the top N' stops being evidence that a query is cheap. Raise `pg_stat_statements.max` to get a complete picture.\nOn pg_stat_statements < 1.9 (before Postgres 14) `pg_stat_statements_info` does not exist, so `stats_reset`, `stats_reset_age_seconds` and `dealloc` are omitted entirely rather than returned as nulls, and a `_warnings` entry says so.\nOn pg_stat_statements >= 1.10 (Postgres 15+), also returns `io_read_time_ms` and `io_write_time_ms` to separate IO-bound from CPU-bound queries (null when track_io_timing = off or the query did no measurable IO -- enable track_io_timing in postgresql.conf to get non-null values). Scoped to the database in DATABASE_URL: pg_stat_statements is cluster-wide, so results are filtered by `dbid` to match every other tool here rather than leaking query text from unrelated databases sharing the cluster.",
+      "parameters": [
+        {
+          "name": "orderBy",
+          "description": "Ranking: total_time (cumulative impact), mean_time (worst per-call), or calls (hottest)."
+        },
+        {
+          "name": "limit",
+          "description": "Number of rows to return (default 20)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_cves",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "scout_cves",
+      "title": null,
+      "description": "\nList vulnerabilities (CVEs) in an image via Docker Scout.\n\nNeeds `docker login` on the host that runs the CLI, even for a public image - this server's host,\nor the target `ssh://` host itself when no local scout plugin is installed; without it the CLI\nexits 1 asking to log in. Start with `scout_quickview` for a\nper-severity summary; `scout_sbom` inventories packages without vulnerability matching.\nDoes not raise on a non-zero CLI exit - inspect `raw.stderr`.\n\nArgs:\n    image: Image reference (a tag or a digest)\n    only_fixed: Only report CVEs with a fixed version available\n    only_severity: Filter to these severities (omit for all)\n    ignore_base: Exclude CVEs introduced by the base image\n    format: Parsed into `result` as JSON: \"sarif\" (default, the standard vulnerability-report schema), \"spdx\",\n        \"gitlab\", \"sbom\". Returned verbatim as text: \"packages\" (Scout's own default, grouped by package),\n        \"markdown\". There is no plain \"json\" for this subcommand\n    platform: Platform of the image to analyse, e.g. \"linux/amd64\"\n\nReturns:\n    dict: {\"format\": <format>, \"result\": <parsed-json-or-raw-text>, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "only_fixed",
+          "description": null
+        },
+        {
+          "name": "only_severity",
+          "description": null
+        },
+        {
+          "name": "ignore_base",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_pull",
+      "title": null,
+      "description": "\nPull an image from a registry to the daemon's local store.\n\nPrivate repositories need credentials - `system_login` (or `docker login` on the host) first,\nor `auth_config` to authenticate this call alone. Use `image_load` for tarballs, and\n`registry_manifest` / `image_registry_data` to inspect a remote image without pulling it.\n\nSecurity: `auth_config` carries registry credentials, which many MCP clients log verbatim. Prefer\n`docker login` on the host so the `docker` module reuses credentials cached in\n`~/.docker/config.json`, and leave `auth_config` unset.\n\nArgs:\n    tag: The image tag (ignored when all_tags=True)\n    all_tags: Pull all tags from the repository\n    platform: Platform in os/arch format\n    auth_config: Per-call registry credentials under the keys `username` and `password`;\n        overrides the cached credential for this pull only\n\nReturns:\n    dict | list: The pulled image's full inspect payload, or one per image if all_tags=True\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "all_tags",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        },
+        {
+          "name": "auth_config",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_health",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_health",
+      "title": "Database health snapshot",
+      "description": "Quick health snapshot: server version, database size, connection counts measured against `max_connections`, active queries with their wait events, a pg_stat_database rollup, and table count. Useful as a connection sanity check and to spot runaway queries, connection-cap pressure, and lock/IO waits.\n- connections: `total` for the CURRENT database, broken down into `active` / `idle` / `idle_in_transaction` / `idle_in_transaction_aborted` / `other` (starting, fastpath function call, disabled) / `state_unavailable` -- those six sum to `total`. `idle_in_transaction_aborted` is called out separately because it holds locks and blocks vacuum while doing no work and will never commit. `state_unavailable` counts sessions whose `state` reads NULL because the role lacks pg_read_all_stats / pg_monitor membership; a non-zero value means every other bucket is under-counted by at least that much, so do NOT read `active: 0` next to it as an idle database. Plus `cluster_client_backends` (client backends across ALL databases -- those are what actually consume connection slots), `max_connections`, `superuser_reserved_connections`, and `used_fraction` (cluster_client_backends / max_connections). A raw connection count means nothing without the cap; read `used_fraction` first.\n- active_queries: `pid`, `state`, `query`, `application_name`, `backend_type`, `wait_event_type` / `wait_event` (both NULL when the backend is running rather than waiting -- the single most diagnostic pair in pg_stat_activity). Both are reported verbatim as the server spells them, and that spelling changes between majors: a backend waiting on a buffer pin reports `wait_event_type` 'BufferPin' through PostgreSQL 18 and 'Buffer' from 19 on, with the `wait_event` names beneath it changing to match. Read them against the reported `version` rather than hard-coding a literal. `duration_seconds` (since query_start) and `transaction_age_seconds` (since xact_start). A large transaction_age_seconds next to a small duration_seconds is a long-open transaction, the usual root cause behind lock waits, bloat, and stalled autovacuum.\n- database_stats: pg_stat_database for the current database -- `deadlocks`, `temp_files` / `temp_bytes` (work_mem spills), `conflicts` (recovery conflicts, only ever non-zero on a replica), `blks_hit` / `blks_read` / `cache_hit_ratio`, and `stats_reset`. Every counter is CUMULATIVE since stats_reset, not a rate -- interpret them against that timestamp.\nSub-queries that fail (several of these are permission-gated on managed providers) append to `_warnings` and leave their field null; the rest of the snapshot still returns.",
+      "parameters": [
+        {
+          "name": "activeQueryLimit",
+          "description": "Max active queries to return (default 10, max 100)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_schemas",
+      "server_id": "io.github.antonorlov/mcp-postgres-server",
+      "server_name": "postgres-server",
+      "tool_name": "list_schemas",
+      "title": "List schemas",
+      "description": "List every schema in the connected database. Start here when exploring an unfamiliar database, then call list_tables for the schema you care about. Returns {schemas: [name, ...]}.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_save",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_save",
+      "title": null,
+      "description": "\nSave an image as a tar archive: to a file on the server host, or in band.\n\nThe archive keeps layers, tags, and metadata so `image_load` can restore it - different from\n`container_export`, which flattens one container's filesystem. With `dest_path` the archive\nstreams straight to disk (no byte cap), so it handles large images - the file is written by\nthe server's user, `~` is expanded, and an existing file is refused unless\n`overwrite=True`. Without `dest_path` the tar bytes are returned in band, capped at `max_bytes`\n(default 32 MiB) because MCP base64-encodes them - a fallback for when no writable host path\nexists (e.g. a containerized server without a bind mount).\n\nArgs:\n    dest_path: Destination path on the server host; omit to return the bytes in band\n    named: Whether to retain repository/tag names in the saved archive\n    overwrite: Replace dest_path if it already exists\n    max_bytes: In-band mode: abort with ToolInputError beyond this many bytes (default 32 MiB)\n\nReturns:\n    bytes | dict: the tarball bytes (in band), or {\"path\": <resolved path>, \"bytes_written\": int}\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "dest_path",
+          "description": null
+        },
+        {
+          "name": "named",
+          "description": null
+        },
+        {
+          "name": "overwrite",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_port",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_port",
+      "title": null,
+      "description": "\nResolve the host binding for a service's container port.\n\nThe compose equivalent of `docker port`: which host address/port a service's private port is\npublished on. `published` is None when the port isn't published. For non-compose containers\nread `container_inspect`'s NetworkSettings.Ports instead.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    service: Service name from the compose file\n    private_port: The container-internal port to look up\n    protocol: \"tcp\" (default) or \"udp\"\n    index: Container index when the service has multiple replicas\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"service\", \"private_port\", \"protocol\", \"published\": \"host:port\"|None, \"host\": str|None, \"port\": int|None,\n        \"bindings\": list[str]}. `published`/`host`/`port` describe the first binding; `bindings` lists every line (a\n        port can be published on more than one address, e.g. IPv4 and IPv6).\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "private_port",
+          "description": null
+        },
+        {
+          "name": "protocol",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_explain",
+      "title": "Explain query plan",
+      "description": "Get the query plan for a SQL statement. By default, this uses plain EXPLAIN (no execution). Set `analyze: true` to run the query with EXPLAIN ANALYZE - for non-SELECT statements, ALLOW_WRITES=1 is required (since ANALYZE actually executes the statement). Writes executed during EXPLAIN ANALYZE are rolled back, so you can inspect a plan for an INSERT/UPDATE/DELETE without persisting the rows -- but only what Postgres rolls back is undone: a sequence the statement advanced (nextval, a serial or identity column) stays advanced, and any side effect of a function the statement called that lands outside table data (pg_terminate_backend, an advisory lock) persists. Format is `text` (default) or `json`. Pass the raw SQL (not an EXPLAIN-prefixed statement). Planner options (all optional): `buffers` reports shared/local/temp block hits and is the fastest way to tell a bad plan from a cold cache - it defaults to TRUE whenever `analyze` is true (matching PostgreSQL 18, which turns it on for you), pass `buffers: false` to suppress it; requesting it WITHOUT `analyze` needs PostgreSQL 13+. `verbose` adds output columns and schema-qualified names. `settings` (PostgreSQL 12+) lists planner GUCs set away from their defaults - the usual explanation for a plan that looks impossible. `wal` (PostgreSQL 13+) reports WAL generated and `serialize` (`none`|`text`|`binary`, PostgreSQL 17+) charges the cost of building the result rows; both require `analyze`. `memory` (PostgreSQL 17+) reports memory used by the PLANNER, so it works with or without `analyze` - use it alone to ask why planning a statement is expensive. `generic_plan` (PostgreSQL 16+) plans a parameterized statement WITHOUT values for its $1/$2 placeholders and cannot be combined with `analyze` or `params`. `costs` and `timing` default to true (as in postgres); set either to false to drop those columns, and note `timing` only applies with `analyze`. Options that need a newer server than the one connected are rejected with an explicit error naming the required version instead of a confusing parse failure. Set `hypothetical_indexes` to a list of `{table, columns, using?}` to ask the planner 'what would the plan be if these indexes existed?' -- requires the HypoPG extension (`CREATE EXTENSION hypopg`). The hypothetical indexes are torn down at the end of the call, never touching real disk.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to explain. Do NOT prefix with EXPLAIN."
+        },
+        {
+          "name": "analyze",
+          "description": "Run EXPLAIN ANALYZE (actually executes the query)."
+        },
+        {
+          "name": "format",
+          "description": "Output format."
+        },
+        {
+          "name": "buffers",
+          "description": "Report buffer hits/reads/dirtied. Defaults to TRUE when `analyze` is true (PostgreSQL 18 does the same); pass false to suppress. Requesting it without `analyze` requires PostgreSQL 13+."
+        },
+        {
+          "name": "verbose",
+          "description": "Include output columns, schema-qualified names, and triggers."
+        },
+        {
+          "name": "settings",
+          "description": "Report planner GUCs set away from their defaults - explains a weird plan (PostgreSQL 12+)."
+        },
+        {
+          "name": "wal",
+          "description": "Report WAL generated by the statement. Requires `analyze` (PostgreSQL 13+)."
+        },
+        {
+          "name": "memory",
+          "description": "Report memory used by the planner (PostgreSQL 17+). Works with or without `analyze`, since planning happens either way."
+        },
+        {
+          "name": "serialize",
+          "description": "Charge the cost of serializing result rows (network-bound queries hide it otherwise). Requires `analyze` (PostgreSQL 17+)."
+        },
+        {
+          "name": "generic_plan",
+          "description": "Plan the statement with UNKNOWN values for its $1/$2 placeholders - the plan a prepared statement would get. Cannot be combined with `analyze` or `params` (PostgreSQL 16+)."
+        },
+        {
+          "name": "costs",
+          "description": "Include estimated cost/rows/width. Set false for a terser plan."
+        },
+        {
+          "name": "timing",
+          "description": "Include per-node actual timing. Setting it to false REQUIRES `analyze: true` (it is rejected otherwise, not silently ignored); false lowers measurement overhead."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        },
+        {
+          "name": "hypothetical_indexes",
+          "description": "List of indexes the planner should pretend exist for this EXPLAIN. Requires the HypoPG extension. Indexes are session-scoped and reset at the end of the call."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_replication_status",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_replication_status",
+      "title": "Replication status",
+      "description": "Replication overview: configured replication slots, connected replicas (from `pg_stat_replication`), and current WAL position. Use on primary to spot lagging or disconnected replicas, on replicas to see upstream status. Returns empty arrays on a standalone (non-replicated) database rather than erroring.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_cp",
+      "title": null,
+      "description": "\nCopy files/folders between a service container and the server host's filesystem.\n\nExactly one of `source`/`dest` is `SERVICE:PATH`; the other is a path on the host running this\nMCP server, read/written as the server's user (same host exposure as the file-path archive\ntools - see SECURITY.md). Copying to stdout (`dest=\"-\"`) is unsupported; use\n`container_archive_get`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`. With no local compose plugin and an\n`ssh://` target, runs the real `docker compose cp` on that host instead and relays whichever side of the copy is\nlocal over the same SSH connection - every parameter above behaves the same either way, since the actual copy\nalways runs through the real CLI. The one difference: a container->host copy is refused if the local destination\nalready exists, since only this host (not the remote one) knows that. `unix://`/`tcp://`+TLS hosts with no local\nplugin are not covered by this fallback (no shell to run the CLI on) and still raise `CapabilityError` - use\n`container_archive_put` (host to container) or `container_archive_get_to_file` (container to host) there\ninstead; both talk to the daemon directly and need no local CLI (`compose_ps` gives you the container name).\n\nArgs:\n    source: `SERVICE:SRC_PATH` or a host path\n    dest: `SERVICE:DEST_PATH` or a host path (not \"-\")\n    index: Container index when the service has multiple replicas\n    all_containers: Also include one-off containers created by `compose_run` (`--all`)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "source",
+          "description": null
+        },
+        {
+          "name": "dest",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "all_containers",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "context_create",
+      "title": null,
+      "description": "\nCreate a new Docker CLI context pointing at a daemon endpoint.\n\nRegisters a named endpoint for the CLI; switch with `context_use`, enumerate with\n`context_list`. It does not retarget this server's docker-py client (pinned at startup).\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    name: Name for the new context (must not already exist)\n    docker_host: Daemon URL, e.g. \"tcp://10.0.0.5:2376\" or \"unix:///var/run/docker.sock\"; no commas\n    description: Human description shown in `context ls`\n    tls_ca: Path on the local host to the CA cert (for TLS daemons); no commas\n    tls_cert: Path on the local host to the client cert; no commas\n    tls_key: Path on the local host to the client key; no commas\n    skip_tls_verify: Disable TLS verification (insecure; for testing only). The only way to set it: it cannot be\n        smuggled through `docker_host`\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "docker_host",
+          "description": null
+        },
+        {
+          "name": "description",
+          "description": null
+        },
+        {
+          "name": "tls_ca",
+          "description": null
+        },
+        {
+          "name": "tls_cert",
+          "description": null
+        },
+        {
+          "name": "tls_key",
+          "description": null
+        },
+        {
+          "name": "skip_tls_verify",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_tags",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "hub_tags",
+      "title": null,
+      "description": "\nList tags on a Docker Hub repository with Hub-specific metadata.\n\nHits the Hub UI API (hub.docker.com) for richer per-tag data than `registry_tags` -\nlast pushed date, per-platform sizes, digest. Public repos only: sends no auth and does NOT\nread `~/.docker/config.json`; private repos return 404/401 (use `registry_tags` against\nregistry-1.docker.io with credentials).\n\nArgs:\n    repository: Hub repository, e.g. \"library/alpine\" or \"myorg/myimage\"\n    limit: Max tags to return (default 100, >= 1); pagination capped at 50 pages\n\nReturns:\n    dict: {\"name\": <repo>, \"tags\": [{name, full_size, last_updated, digest, images}, ...], \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_image_config",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "registry_image_config",
+      "title": null,
+      "description": "\nFetch and parse an image's config blob from a registry without pulling.\n\nAnswers \"what's inside this image?\" - env vars, entrypoint/cmd, workdir, exposed ports, user,\nlabels, layer history (what `registry_manifest` only points at via `config.digest`).\nResolves in up to three hops: manifest -> (if multi-platform) the `platform` entry's manifest\n-> the config blob. Fails where that resolves to no config descriptor, which means the\nreference is a manifest list rather than an image - `registry_manifest` reads those.\n\nArgs:\n    repository: Image/repository ref, e.g. \"ghcr.io/org/repo\"; `:tag`/`@digest` is stripped - pass via `reference`\n    reference: Tag or digest\n    platform: Platform to select from a multi-platform image, \"os/arch[/variant]\"; ignored\n        for single-platform images\n    username: Registry username (overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME)\n    password: Registry password/token (overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD)\n\nReturns:\n    dict: {\"name\", \"registry\", \"reference\", \"platform\", \"config_digest\", \"config\": <parsed>}; `platform` is the\n        selected platform (None if single-platform)\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "reference",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        },
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_readonly",
+      "title": "Run read-only SQL",
+      "description": "Run a SQL statement with no persistent data changes. Always executes inside a `BEGIN READ ONLY` transaction regardless of `ALLOW_WRITES`, so postgres itself rejects any INSERT/UPDATE/DELETE/DDL and the transaction is always rolled back. Use this whenever the goal is to read - SELECT, EXPLAIN, SHOW, VALUES, WITH ... SELECT, etc. Scope caveat for hosts that auto-allow this tool: `READ ONLY` constrains writes to the DATABASE, not every side effect. Functions whose effect is outside the table data - `pg_cancel_backend` / `pg_terminate_backend`, `pg_read_file`, `lo_export`, `COPY ... TO PROGRAM` - are NOT blocked here and are NOT behind the `ALLOW_WRITES` gate that `pg_kill` sits behind. They still require the privileges the `DATABASE_URL` role holds, so a least-privileged role (e.g. `pg_read_all_data`) is what actually bounds this tool. Use `params` for parameterized queries to avoid SQL injection. Params can be strings, numbers, booleans, null, arrays (for postgres arrays / ANY), or objects (for json/jsonb columns). Large result sets are truncated to POSTGRES_MAX_ROWS (default 1000) with a `truncated: true` flag.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to execute. Hard cap of 1 MB."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_kill",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_kill",
+      "title": "Cancel or terminate a backend",
+      "description": "Cancel a running query (SIGINT-equivalent) or terminate a backend connection (SIGTERM-equivalent) by PID. Find the PID via `pg_health` active_queries or `pg_inspect_locks`. Requires ALLOW_WRITES=1 since this changes database session state. The role in DATABASE_URL must have permission - cancelling another user's query needs the `pg_signal_backend` role or superuser. Note: `pg_signal_backend` does NOT cover superuser-owned backends - only a superuser can signal another superuser's session. Cancel is graceful; terminate is forceful. `signaled=true` means postgres SENT the signal, not that the target stopped: a session that is idle (or idle in a transaction) ignores a cancel, so re-check with `pg_health` and use `terminate` for an idle session. `signaled=false` means postgres found no backend with that PID; the `note` field carries its own warning (e.g. 'PID 123 is not a PostgreSQL backend process'). A permission denial is NOT a `false`: postgres raises, so the call returns an error with SQLSTATE 42501 that says what the role lacks.",
+      "parameters": [
+        {
+          "name": "pid",
+          "description": "Backend PID to signal."
+        },
+        {
+          "name": "mode",
+          "description": "`cancel` aborts the current query; `terminate` closes the connection entirely."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_exec",
+      "title": null,
+      "description": "\nRun a command inside an already-running compose service container (see also `container_exec`).\n\nPrefer it for a service in a Compose project, which it finds by service name (and `index`);\nuse `container_exec` for a container you know by name or ID, or one outside a project, since\nthat needs no compose file. Always passes `-T` (no TTY). Pass an exec-form argv (e.g. `[\"python\", \"-V\"]`); a\n`[\"sh\", \"-c\", \"...\"]` form interprets shell metacharacters in untrusted substrings.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    service: Service name from the compose file\n    command: Argv to execute inside the container\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    index: Container index when the service has multiple replicas\n    workdir: Working directory inside the container\n    user: User to run as inside the container (uid or name)\n    env: Environment variables to set for the exec session; values kept off the command line except for reserved\n        (PATH), shell-special (UID) or dotted names\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "workdir",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "env",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::start_container",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "start_container",
+      "title": null,
+      "description": "Start a stopped Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_kill",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_kill",
+      "title": null,
+      "description": "\nSend a signal to a running container (default SIGKILL - immediate, no graceful shutdown).\n\nUse it to force-kill a container that ignores `container_stop`, or with `signal` to poke a\nprocess without stopping it (e.g. SIGHUP for a config reload). For a normal shutdown prefer\n`container_stop`, which sends the container's configured stop signal first. Fails with a\nconflict error if the container is not running. When the server runs containerized it refuses\nto signal its own container.\n\nArgs:\n    signal: Signal name or number as a string (e.g. \"SIGHUP\", \"9\"); default SIGKILL\n\nReturns:\n    dict: The container's full inspect payload after the signal; for an `auto_remove` container already\n        gone, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "signal",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_query",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_query",
+      "title": "Run SQL query",
+      "description": "Run a SQL query against the configured PostgreSQL database. Postgres itself is the primary safety gate: the role in `DATABASE_URL` enforces what queries can succeed. The recommended posture is a least-privileged role (e.g. one granted `pg_read_all_data`), which makes writes server-rejected regardless of any env var. `ALLOW_WRITES=1` is a secondary belt-and-braces gate - it lifts the in-server `BEGIN READ ONLY` wrapper, but it cannot grant privileges the role lacks. Useful for managed databases where creating a second role is awkward. For read-only access where you want the guarantee in the tool name, prefer `pg_readonly`. Use `params` for parameterized queries to avoid SQL injection. Params can be strings, numbers, booleans, null, arrays (for postgres arrays / ANY), or objects (for json/jsonb columns). Dates and UUIDs can be passed as ISO strings. Large result sets are truncated to POSTGRES_MAX_ROWS (default 1000) with a `truncated: true` flag.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to execute. Hard cap of 1 MB."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_start",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_start",
+      "title": null,
+      "description": "\nStart existing (stopped) containers of a compose project.\n\nCounterpart to `compose_stop`: starts existing containers without recreating them. Use\n`compose_up` to (re)create containers from the compose file.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to start (default: all)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get_to_file",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_archive_get_to_file",
+      "title": null,
+      "description": "\nRetrieve a file or directory from a container as a tar archive written to a file on the server host.\n\nFile-writing variant of `container_archive_get` - prefer it for anything large, since in-band\nbytes are base64-encoded by MCP. For the whole filesystem use `container_export`. Streams\nstraight to disk (no in-band byte cap). The file is written by the server's user; `~` is\nexpanded and an existing file is refused unless `overwrite=True`.\n\nArgs:\n    path: Path inside the container\n    dest_path: Destination path on the server host for the tarball\n    overwrite: Replace dest_path if it already exists\n\nReturns:\n    dict: {\"path\": <resolved path>, \"bytes_written\": int, \"stat\": dict}\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "path",
+          "description": null
+        },
+        {
+          "name": "dest_path",
+          "description": null
+        },
+        {
+          "name": "overwrite",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_stats",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "container_stats",
+      "title": null,
+      "description": "Get CPU, memory, and network stats for a running Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "edit",
+      "title": "Edit Files",
+      "description": "Replace exact, unique text snippets in up to 5 existing text files. Use when you know the exact text to change. Do not use it for every match of a pattern; use `replace_text` instead. To apply a unified diff, use `patch`; for a new file or a whole rewrite, use `create`. Each file is all or nothing: an unmatched or ambiguous oldText writes nothing to that file, and other files still run; dryRun reports unmatched text instead of failing. Missing, binary, non-UTF-8, and over-size-cap (default 10 MiB) files fail. Returns one summary line per file (+added -removed, NO MATCH, or FAILED); a dry run appends unified diffs. With undo enabled, live runs add an undo id for `undo`, valid 30 minutes.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "One file to edit; give edits with it. Not allowed with files"
+        },
+        {
+          "name": "edits",
+          "description": "Replacements for path, applied in order; each oldText is matched against the text the earlier edits left. Required with path"
+        },
+        {
+          "name": "files",
+          "description": "Batch mode: one entry per file, each with its own edits"
+        },
+        {
+          "name": "dryRun",
+          "description": "Write nothing; return a unified diff per file. An unmatched oldText is reported instead of failing; an ambiguous one still fails"
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Match oldText ignoring indentation and spacing, never across line breaks; newText is re-indented to the match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_commit",
+      "title": null,
+      "description": "\nSnapshot a container's current filesystem state as a new image.\n\nUseful for capturing a debugging state or saving manual changes made inside a container.\nFor repeatable builds use `image_build` with a Dockerfile instead; publish the result with\n`image_tag` + `image_push`. The container is paused by default during\nthe snapshot to ensure filesystem consistency - set `pause=False` only if the container\ncannot be paused. `changes` accepts Dockerfile instructions to apply on top of the\nsnapshot, e.g. `[\"CMD [\"python\", \"app.py\"]\", \"ENV FOO=bar\"]`.\n\nArgs:\n    repository: Repository name for the new image, e.g. \"myorg/myimage\"\n    tag: Tag for the new image (default: \"latest\")\n    message: Commit message stored in the image metadata\n    pause: Pause the container during commit for consistency\n    changes: Dockerfile instructions (CMD, ENV, EXPOSE, etc.) to apply to the image\n    conf: Additional image configuration overrides as a dict\n\nReturns:\n    dict: The new image's full inspect payload (Id is the new image id)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "message",
+          "description": null
+        },
+        {
+          "name": "author",
+          "description": null
+        },
+        {
+          "name": "pause",
+          "description": null
+        },
+        {
+          "name": "changes",
+          "description": null
+        },
+        {
+          "name": "conf",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_logs",
+      "title": null,
+      "description": "\nGet the logs of a container: a one-shot snapshot by default, or a bounded live tail with `follow=True`.\n\nFollow mode returns when `limit_lines` lines are collected, `timeout_seconds` elapses, or the\ncontainer exits, whichever comes first - so the agent can watch live output without blocking\nforever. `limit_lines`/`timeout_seconds` apply only in follow mode; `until` only in snapshot mode.\n\nSnapshot mode is capped at 32 MiB, so a noisy container can't exhaust the server's memory;\n`service_logs` caps the same way and lets the caller raise it.\nPrefer an integer `tail`, or `since`, over `tail=\"all\"` on a long-running container: \"all\" is\nsafe but will abort on the cap rather than returning a partial answer, and a large result can\nstill exceed the agent's context.\n\nCaveat for `ssh://` daemons: docker-py can't cancel an SSH stream, so in follow mode the\n`timeout_seconds` watchdog can't interrupt a fully silent container - use the snapshot mode\nthere if you need a hard time bound.\n\nArgs:\n    tail: Number of lines from the end, or the literal \"all\" for everything\n    since: Only return logs created after this unix timestamp\n    until: Only return logs created before this unix timestamp (snapshot mode only)\n    follow: Follow the live log stream instead of returning a snapshot\n    limit_lines: Follow mode: max lines to collect before returning\n    timeout_seconds: Follow mode: max wall-clock seconds before returning what was collected\n\nReturns:\n    str: Decoded log output (up to `limit_lines` lines in follow mode)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "stdout",
+          "description": null
+        },
+        {
+          "name": "stderr",
+          "description": null
+        },
+        {
+          "name": "timestamps",
+          "description": null
+        },
+        {
+          "name": "tail",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "follow",
+          "description": null
+        },
+        {
+          "name": "limit_lines",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_logs",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "container_logs",
+      "title": null,
+      "description": "Get logs from a Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        },
+        {
+          "name": "tail",
+          "description": "Number of lines from the end"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_diff",
+      "title": null,
+      "description": "\nList filesystem changes a container has made relative to its image.\n\nUse it to audit what a container wrote before `container_commit` or `container_archive_get`,\nor to debug unexpected writes. Only the writable container layer is compared - files in\nvolumes and bind mounts never show up.\n\nReturns:\n    list: Dicts of {\"Path\", \"Kind\"}; Kind 0=modified, 1=added, 2=deleted\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::restart_container",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "restart_container",
+      "title": null,
+      "description": "Restart a Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::remove_container",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "remove_container",
+      "title": null,
+      "description": "Remove a Docker container. Use force=true to remove running containers.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        },
+        {
+          "name": "force",
+          "description": "Force remove running container"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_top",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_top",
+      "title": null,
+      "description": "\nList the processes running inside a container (the daemon runs `ps` on the host).\n\nWorks on any running container without executing anything in it, so it needs no shell or `ps`\nbinary in the image - unlike `container_exec` with `ps`. Use `container_stats` for resource\nusage rather than process lists. Fails if the container is not running.\n\nArgs:\n    ps_args: Extra ps arguments (e.g. \"aux\"); default is the daemon's standard ps invocation\n\nReturns:\n    dict: {\"Titles\": [ps column names], \"Processes\": [[one row of values per process]]}\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "ps_args",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_run",
+      "title": null,
+      "description": "\nRun a container from an image (create and start in one call, like `docker run`).\n\nReturns once the container has started. For a one-shot command set `timeout_seconds` (with `auto_remove`,\nlike `docker run --rm`) to wait for it to exit and get its exit code and output; one still running then\nis reported `timed_out` and left, never auto-removed: remove it with `container_remove(force=True)`. For\na long job, wait with `system_wait` instead. `container_create` prepares one without starting it;\n`container_exec` runs a command in an existing one. Created containers get provenance labels.\n\nArgs:\n    environment: Environment variables, as `{\"KEY\": \"value\"}` or a list of \"KEY=value\" strings\n    ports: Port mappings, e.g. {'2222/tcp': 3333}\n    volumes: Volumes to mount, as `{\"/host/path\": {\"bind\": \"/in/container\", \"mode\": \"rw\"}}`\n        or a list of \"host:container:mode\" strings\n    user: Username or UID to run as\n    restart_policy: Restart policy, e.g. {'Name': 'on-failure', 'MaximumRetryCount': 3}\n    labels: Labels to set on the container\n    auto_remove: Delete the container on exit, logs and exit code included; with `timeout_seconds`, after\n        they are read. Not with a restart policy\n    privileged: Give extended privileges to the container\n    mem_limit: Memory limit: bytes as an int, or a units string (\"100000b\", \"1000k\", \"128m\", \"1g\")\n    cpu_count: Usable CPUs, on a Windows daemon only\n    timeout_seconds: Seconds to wait for exit before returning with timed_out=true\n    extra_kwargs: Additional keyword arguments forwarded to ContainerCollection.run (call\n        `docs_lookup(section=\"containers\")` for the full accepted set)\n\nReturns:\n    dict: Without `timeout_seconds`, the started container's full inspect payload; an `auto_remove` container\n        already gone returns the payload from before the start, with `removed_on_exit: true`. With it,\n        {\"id\", \"name\", \"exit_code\", \"stdout\", \"stderr\", \"timed_out\", \"truncated\", \"removed\", \"error\"}: each\n        stream cut at 32 MiB (truncated=true); tty=True puts all in stdout; exit_code null if timed_out;\n        error says why a stream is null or why a requested removal did not happen\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "environment",
+          "description": null
+        },
+        {
+          "name": "ports",
+          "description": null
+        },
+        {
+          "name": "volumes",
+          "description": null
+        },
+        {
+          "name": "network",
+          "description": null
+        },
+        {
+          "name": "hostname",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "working_dir",
+          "description": null
+        },
+        {
+          "name": "entrypoint",
+          "description": null
+        },
+        {
+          "name": "restart_policy",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "auto_remove",
+          "description": null
+        },
+        {
+          "name": "privileged",
+          "description": null
+        },
+        {
+          "name": "tty",
+          "description": null
+        },
+        {
+          "name": "stdin_open",
+          "description": null
+        },
+        {
+          "name": "mem_limit",
+          "description": null
+        },
+        {
+          "name": "cpu_count",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    }
+  ]
+}

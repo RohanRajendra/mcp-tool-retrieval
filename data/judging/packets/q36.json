@@ -1,0 +1,1271 @@
+{
+  "query_id": "q36",
+  "query": "Why does the worker container keep crashing? Check how it's set up and what it printed before it died",
+  "narrative": "The user wants to find out why the container named worker keeps exiting. Steps: look at the container's configuration and state (such as its command, environment, restart policy, and exit code), then read its last logs. A tool that fully does either step is relevant; resource stats add context. Restarting the container or listing images does not explain the crash.",
+  "step_list": [
+    "inspect the worker container's settings",
+    "read its recent logs"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "docs_lookup",
+      "title": null,
+      "description": "\nLook up Docker SDK/CLI/registry reference documentation by section.\n\nA tool-callable mirror of the docker-docs:// resources, for clients that can't read MCP\nresources (e.g. Claude Desktop, Cursor). Always registered regardless of\nDOCKER_MCP_SERVER_DISABLE - looking something up costs nothing and isn't tied to any single\nDocker feature area - but an individual section still refuses if the domain it documents is\ndisabled, matching the equivalent `docker-docs://{section}` resource exactly.\n\nOmit `section` to list every available section with its source URL (same as\n`docker-docs://contents`); pass a `section` name to fetch that page's content (same as\n`docker-docs://{section}`). Most useful before constructing an `extra_kwargs`-style passthrough\ndict for a tool like `container_run`/`container_create`/`service_create` (their docstrings only\nlist common keys, not every key docker-py accepts), or before writing Compose/Dockerfile/buildx\nbake-file syntax, which no tool generates.\n\nArgs:\n    section: Section name (from a no-argument call's index); omit to list all sections instead\n\nReturns:\n    str: JSON section index (no `section`) or that section's raw HTML/Markdown content\n",
+      "parameters": [
+        {
+          "name": "section",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "network_inspect",
+      "title": null,
+      "description": "\nReturn the full inspect detail for a single network.\n\nIncludes the connected containers (`Containers`, keyed by container id, with each\nentry's assigned IP), IPAM config, and driver options. For a quick overview of many\nnetworks use `network_list` instead - its default (non-`greedy`) response omits the\nper-network `Containers` detail for speed. `verbose` is the swarm-overlay troubleshooting\nswitch: it adds the cluster-wide `Services` breakdown that a plain inspect never carries,\nwhich is what shows whether the tasks on other nodes have actually joined the network.\n\nArgs:\n    verbose: Add the cluster-wide service/peer detail for an overlay network (needs daemon API v1.28+); omit on a\n        single-host network, where it adds nothing\n    scope: Disambiguate when the same name exists at more than one scope; omit to let the daemon choose (needs\n        daemon API v1.31+)\n\nReturns:\n    dict: Full network inspect attrs (equivalent to `docker network inspect`); with `verbose` also a `Services` map\n        of service name to its tasks and peers on this network\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        },
+        {
+          "name": "scope",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_images",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_images",
+      "title": null,
+      "description": "\nList the images used by a compose project's services, parsed from `--format json`.\n\nAnswers \"what image and tag does each service container actually run?\" - the containers must\nexist (`compose_up` first). Use `compose_ps` for container state and\n`image_list` for daemon-wide images.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restrict to these services (default: all)\n\nReturns:\n    list: One dict per container image (service, container, repository, tag, id, size)\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "plugin_inspect",
+      "title": null,
+      "description": "\nReturn the full attrs for a single installed plugin.\n\nUse this to check a plugin's `Enabled` state before calling `plugin_enable` /\n`plugin_disable`, or to read the config keys it exposes under `Settings.Env` before\ncalling `plugin_configure`. For the set of all installed plugins use `plugin_list`.\n\nArgs:\n    name: Plugin name, e.g. \"vieux/sshfs:latest\"\n\nReturns:\n    dict: The plugin's full document (Id, Name, Enabled, Settings, Config)\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stats",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_stats",
+      "title": null,
+      "description": "\nGet one point-in-time resource-usage snapshot for a container (non-streaming).\n\nReturns the raw engine stats payload; CPU percent must be computed from the delta between\n`cpu_stats` and `precpu_stats`. By default the daemon collects two cycles before answering,\nwhich is what fills `precpu_stats` - so the call takes about a second. `one_shot=True` returns\nafter a single collection instead, leaving `precpu_stats` zeroed and CPU percent uncomputable;\nuse it when only `memory_stats`/`pids_stats` matter. For a pre-computed human-readable summary\nprefer the `docker-stats://{id_or_name}` resource; for a process listing use `container_top`.\n\nArgs:\n    one_shot: Skip the second collection cycle for a faster answer, at the cost of an empty\n        `precpu_stats` (so no CPU percent); needs daemon API v1.41+\n\nReturns:\n    dict: Engine stats payload (read, cpu_stats, precpu_stats, memory_stats, networks, pids_stats, ...)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "one_shot",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_unpause",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_unpause",
+      "title": null,
+      "description": "\nResume all processes in a paused container (the reverse of `container_pause`).\n\nOnly valid on a paused container - it fails if the container is merely stopped; use\n`container_start` for stopped containers. Processes continue from where they were frozen.\n\nReturns:\n    dict: The container's full inspect payload after unpause (State.Paused becomes false)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_run",
+      "title": null,
+      "description": "\nRun a container from an image (create and start in one call, like `docker run`).\n\nReturns once the container has started. For a one-shot command set `timeout_seconds` (with `auto_remove`,\nlike `docker run --rm`) to wait for it to exit and get its exit code and output; one still running then\nis reported `timed_out` and left, never auto-removed: remove it with `container_remove(force=True)`. For\na long job, wait with `system_wait` instead. `container_create` prepares one without starting it;\n`container_exec` runs a command in an existing one. Created containers get provenance labels.\n\nArgs:\n    environment: Environment variables, as `{\"KEY\": \"value\"}` or a list of \"KEY=value\" strings\n    ports: Port mappings, e.g. {'2222/tcp': 3333}\n    volumes: Volumes to mount, as `{\"/host/path\": {\"bind\": \"/in/container\", \"mode\": \"rw\"}}`\n        or a list of \"host:container:mode\" strings\n    user: Username or UID to run as\n    restart_policy: Restart policy, e.g. {'Name': 'on-failure', 'MaximumRetryCount': 3}\n    labels: Labels to set on the container\n    auto_remove: Delete the container on exit, logs and exit code included; with `timeout_seconds`, after\n        they are read. Not with a restart policy\n    privileged: Give extended privileges to the container\n    mem_limit: Memory limit: bytes as an int, or a units string (\"100000b\", \"1000k\", \"128m\", \"1g\")\n    cpu_count: Usable CPUs, on a Windows daemon only\n    timeout_seconds: Seconds to wait for exit before returning with timed_out=true\n    extra_kwargs: Additional keyword arguments forwarded to ContainerCollection.run (call\n        `docs_lookup(section=\"containers\")` for the full accepted set)\n\nReturns:\n    dict: Without `timeout_seconds`, the started container's full inspect payload; an `auto_remove` container\n        already gone returns the payload from before the start, with `removed_on_exit: true`. With it,\n        {\"id\", \"name\", \"exit_code\", \"stdout\", \"stderr\", \"timed_out\", \"truncated\", \"removed\", \"error\"}: each\n        stream cut at 32 MiB (truncated=true); tty=True puts all in stdout; exit_code null if timed_out;\n        error says why a stream is null or why a requested removal did not happen\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "environment",
+          "description": null
+        },
+        {
+          "name": "ports",
+          "description": null
+        },
+        {
+          "name": "volumes",
+          "description": null
+        },
+        {
+          "name": "network",
+          "description": null
+        },
+        {
+          "name": "hostname",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "working_dir",
+          "description": null
+        },
+        {
+          "name": "entrypoint",
+          "description": null
+        },
+        {
+          "name": "restart_policy",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "auto_remove",
+          "description": null
+        },
+        {
+          "name": "privileged",
+          "description": null
+        },
+        {
+          "name": "tty",
+          "description": null
+        },
+        {
+          "name": "stdin_open",
+          "description": null
+        },
+        {
+          "name": "mem_limit",
+          "description": null
+        },
+        {
+          "name": "cpu_count",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::stop_container",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "stop_container",
+      "title": null,
+      "description": "Stop a running Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_diff",
+      "title": null,
+      "description": "\nList filesystem changes a container has made relative to its image.\n\nUse it to audit what a container wrote before `container_commit` or `container_archive_get`,\nor to debug unexpected writes. Only the writable container layer is compared - files in\nvolumes and bind mounts never show up.\n\nReturns:\n    list: Dicts of {\"Path\", \"Kind\"}; Kind 0=modified, 1=added, 2=deleted\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pause",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_pause",
+      "title": null,
+      "description": "\nPause the containers of a compose project (freezes their processes in place).\n\nPaused containers stop consuming CPU but keep memory, network endpoints, and state; resume\nwith `compose_unpause`. To actually stop containers (each one's configured stop signal,\nfreeing resources) use `compose_stop`; to stop and delete them use `compose_down`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_ps",
+      "title": null,
+      "description": "\nList containers in a compose project, parsed from `--format json`.\n\nContainer-level view of one project (state, health, publishers); `compose_list` enumerates\nprojects, and `container_list` covers non-compose containers.\nDoes not raise on a non-zero CLI exit: `services` comes back empty - inspect `raw.stderr`, and\n`raw.stdout`, which is present only then.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restrict output to these services\n    all: Include stopped containers as well\n\nReturns:\n    dict: {\"services\": list[dict], \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}; on a non-zero exit `services` is\n        empty and `raw` also carries \"stdout\"\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "all",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_wrapup_instructions",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_wrapup_instructions",
+      "title": "Git Wrap-up Instructions",
+      "description": "Returns a Git wrap-up protocol: an acceptance-criteria checklist the agent must satisfy before the session is considered shipped. Uses the operator's custom instructions if configured, otherwise emits a generic goals-strict/mechanism-generic default. Enriches the response with a repository snapshot (status, recent commits, recent tags) so the agent has immediate orientation for the commit and release steps.",
+      "parameters": [
+        {
+          "name": "acknowledgement",
+          "description": "Acknowledgement to initiate the wrap-up workflow."
+        },
+        {
+          "name": "createTag",
+          "description": "Controls whether the tag criterion appears in the emitted protocol. Omit or set `true` to include the tag step. Set `false` to omit it entirely — e.g., when tagging is deferred to a separate release step."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_remove",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_remove",
+      "title": null,
+      "description": "\nRemove a container, deleting its writable layer.\n\nThe image is untouched (`image_remove` deletes images); named volumes are never removed -\nvolumes=True only covers anonymous ones. A running container is refused unless force=True,\nwhich kills it first. When the server runs containerized it refuses to remove its own\ncontainer.\n\nArgs:\n    volumes: Also remove anonymous volumes (the CLI's `--volumes`); named volumes persist\n    link: Remove the legacy link named `id_or_name`, not the container\n    force: Kill a running container before removing it (default False: running is an error)\n\nReturns:\n    bool: True after removal completes\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "volumes",
+          "description": null
+        },
+        {
+          "name": "link",
+          "description": null
+        },
+        {
+          "name": "force",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_inspect",
+      "title": null,
+      "description": "\nReturn the full inspect detail for a single container.\n\nUse this when you need complete information about one container - config, state,\nnetwork settings, mounts, environment variables, and resource limits. To enumerate many\ncontainers use `container_list`, which returns this same payload per container only with\nverbose=True. For just logs or stats use `container_logs` / `container_stats`.\n\nReturns:\n    dict: Full container inspect attrs (equivalent to `docker inspect`)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_logs",
+      "title": null,
+      "description": "\nGet the logs of a container: a one-shot snapshot by default, or a bounded live tail with `follow=True`.\n\nFollow mode returns when `limit_lines` lines are collected, `timeout_seconds` elapses, or the\ncontainer exits, whichever comes first - so the agent can watch live output without blocking\nforever. `limit_lines`/`timeout_seconds` apply only in follow mode; `until` only in snapshot mode.\n\nSnapshot mode is capped at 32 MiB, so a noisy container can't exhaust the server's memory;\n`service_logs` caps the same way and lets the caller raise it.\nPrefer an integer `tail`, or `since`, over `tail=\"all\"` on a long-running container: \"all\" is\nsafe but will abort on the cap rather than returning a partial answer, and a large result can\nstill exceed the agent's context.\n\nCaveat for `ssh://` daemons: docker-py can't cancel an SSH stream, so in follow mode the\n`timeout_seconds` watchdog can't interrupt a fully silent container - use the snapshot mode\nthere if you need a hard time bound.\n\nArgs:\n    tail: Number of lines from the end, or the literal \"all\" for everything\n    since: Only return logs created after this unix timestamp\n    until: Only return logs created before this unix timestamp (snapshot mode only)\n    follow: Follow the live log stream instead of returning a snapshot\n    limit_lines: Follow mode: max lines to collect before returning\n    timeout_seconds: Follow mode: max wall-clock seconds before returning what was collected\n\nReturns:\n    str: Decoded log output (up to `limit_lines` lines in follow mode)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "stdout",
+          "description": null
+        },
+        {
+          "name": "stderr",
+          "description": null
+        },
+        {
+          "name": "timestamps",
+          "description": null
+        },
+        {
+          "name": "tail",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "follow",
+          "description": null
+        },
+        {
+          "name": "limit_lines",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_restart",
+      "title": null,
+      "description": "\nStop then start services without recreating containers or applying config changes.\n\nUse this to bounce a service (e.g. to pick up a runtime file change or clear an\nin-memory state). If the compose file has changed (new image, environment, volumes,\nports) use `compose_up` instead - it recreates affected containers to apply the diff.\n`stop_timeout_seconds` controls the SIGTERM grace period before Docker sends SIGKILL.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restart only these services; omit to restart all\n    stop_timeout_seconds: Seconds to wait for graceful stop before SIGKILL\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_info",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_info",
+      "title": null,
+      "description": "\nReturn system-wide Docker information, like `docker info`.\n\nDaemon runtime state: container/image counts, storage and logging drivers, swarm role, and\ndaemon warnings. Use `system_version` for version/API level and `system_df` for disk usage.\n\nReturns:\n    dict: {\"Containers\", \"Images\", \"Driver\", \"ServerVersion\", \"Swarm\", \"Warnings\", ...}\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_use",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "context_use",
+      "title": null,
+      "description": "\nSet the active Docker context for the CLI on the host running this MCP server.\n\nNote: this does not retarget the long-lived docker-py client - SDK-backed tools keep using the\nendpoint they connected to at startup. To retarget those, restart the server with a different\nDOCKER_HOST / DOCKER_CONTEXT. Create contexts with `context_create`; list them with\n`context_list`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stop",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_stop",
+      "title": null,
+      "description": "\nGracefully stop a running container (its configured stop signal, then SIGKILL after a timeout).\n\nPrefer this over `container_kill` for a clean shutdown: the main process receives the\ncontainer's stop signal (`STOPSIGNAL`, default SIGTERM) and has stop_timeout_seconds to exit\nbefore the daemon force-kills it. Use `container_restart` to stop and start again in one call,\nor `container_pause` to freeze processes without stopping. When the server runs containerized\nit refuses to stop its own container.\n\nArgs:\n    stop_timeout_seconds: Seconds between the stop signal and SIGKILL\n\nReturns:\n    dict: The container's full inspect payload after the stop (exit code under State.ExitCode); for an\n        `auto_remove` container, which the stop deletes, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "network_create",
+      "title": null,
+      "description": "\nCreate a network.\n\nThe daemon default driver is `bridge` (single-host); use `overlay` for swarm-wide networks.\nCreating a network attaches nothing - connect containers afterwards with `network_connect` or\nat start via `container_run(network=...)`. Created networks carry provenance labels.\nA duplicate `name` is always rejected,\nso creating is not idempotent - check `network_list` first when the network may already exist.\n\nArgs:\n    driver: Driver name (daemon default `bridge`; `overlay` for swarm scope)\n    options: Driver-specific options dict\n    ipam: IPAM configuration as a dict (engine shape: {\"Driver\", \"Config\": [{\"Subnet\", \"Gateway\", ...}]})\n    internal: Restrict external access\n    labels: Labels to set on the network\n    attachable: Allow standalone containers to attach (swarm overlay networks)\n    scope: Network scope; the driver picks a sensible default when omitted\n    ingress: Make this an ingress network for swarm routing-mesh\n\nReturns:\n    dict: The created network's full inspect payload\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "driver",
+          "description": null
+        },
+        {
+          "name": "options",
+          "description": null
+        },
+        {
+          "name": "ipam",
+          "description": null
+        },
+        {
+          "name": "internal",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "enable_ipv6",
+          "description": null
+        },
+        {
+          "name": "attachable",
+          "description": null
+        },
+        {
+          "name": "scope",
+          "description": null
+        },
+        {
+          "name": "ingress",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reset",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_reset",
+      "title": "Git Reset",
+      "description": "Reset current HEAD to specified state. Can be used to unstage files (soft), discard commits (mixed), or discard all changes (hard).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "Reset mode: soft (keep changes staged), mixed (unstage changes), hard (discard all changes), merge (reset and merge), keep (reset but keep local changes)."
+        },
+        {
+          "name": "target",
+          "description": "Target commit to reset to. Defaults to HEAD."
+        },
+        {
+          "name": "paths",
+          "description": "Specific file paths to reset (leaves HEAD unchanged). Entries must not start with \"-\"."
+        },
+        {
+          "name": "confirmed",
+          "description": "Explicit confirmation required for hard, merge, and keep reset modes on protected branches (main, master, production, etc.)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_top",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_top",
+      "title": null,
+      "description": "\nList the processes running inside a container (the daemon runs `ps` on the host).\n\nWorks on any running container without executing anything in it, so it needs no shell or `ps`\nbinary in the image - unlike `container_exec` with `ps`. Use `container_stats` for resource\nusage rather than process lists. Fails if the container is not running.\n\nArgs:\n    ps_args: Extra ps arguments (e.g. \"aux\"); default is the daemon's standard ps invocation\n\nReturns:\n    dict: {\"Titles\": [ps column names], \"Processes\": [[one row of values per process]]}\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "ps_args",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_exec",
+      "title": null,
+      "description": "\nRun a command inside an already-running compose service container (see also `container_exec`).\n\nPrefer it for a service in a Compose project, which it finds by service name (and `index`);\nuse `container_exec` for a container you know by name or ID, or one outside a project, since\nthat needs no compose file. Always passes `-T` (no TTY). Pass an exec-form argv (e.g. `[\"python\", \"-V\"]`); a\n`[\"sh\", \"-c\", \"...\"]` form interprets shell metacharacters in untrusted substrings.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    service: Service name from the compose file\n    command: Argv to execute inside the container\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    index: Container index when the service has multiple replicas\n    workdir: Working directory inside the container\n    user: User to run as inside the container (uid or name)\n    env: Environment variables to set for the exec session; values kept off the command line except for reserved\n        (PATH), shell-special (UID) or dotted names\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "workdir",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "env",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_connect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "network_connect",
+      "title": null,
+      "description": "\nAttach a running container to an additional network without restarting it.\n\nUse this to give a container access to services on a network it was not started with.\n`aliases` sets extra DNS names for this container within the network (other containers\ncan reach it by those names in addition to its container name). `ipv4_address` /\n`ipv6_address` assign a specific IP on the network; omit to let the driver assign one.\n`links` is a legacy feature (deprecated; prefer DNS aliases). Use `network_disconnect`\nto undo.\n\nArgs:\n    id_or_name: Network id or name to connect the container to\n    container: Container id or name to attach\n    aliases: Additional DNS names for this container within the network\n    links: Legacy container links (deprecated)\n    ipv4_address: Static IPv4 address to assign on this network\n    ipv6_address: Static IPv6 address to assign on this network\n    link_local_ips: Link-local IP addresses to assign\n    driver_opt: Driver-specific endpoint options\n    mac_address: Static MAC address for this endpoint, e.g. \"02:42:ac:11:00:04\"; per-network\n        rather than per-container, and a driver is free to ignore it\n\nReturns:\n    bool: True after the container is connected\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "container",
+          "description": null
+        },
+        {
+          "name": "aliases",
+          "description": null
+        },
+        {
+          "name": "links",
+          "description": null
+        },
+        {
+          "name": "ipv4_address",
+          "description": null
+        },
+        {
+          "name": "ipv6_address",
+          "description": null
+        },
+        {
+          "name": "link_local_ips",
+          "description": null
+        },
+        {
+          "name": "driver_opt",
+          "description": null
+        },
+        {
+          "name": "mac_address",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_events",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_events",
+      "title": null,
+      "description": "\nStream real-time events from the Docker server, bounded by `limit` events or `timeout_seconds`.\n\nReturns when `limit` events are collected or `timeout_seconds` elapses, whichever comes first\n(`limit` caps memory; `timeout_seconds` caps how long the call blocks - without it a quiet daemon\nwould block indefinitely, since the stream only yields on an actual event).\n\nCaveat for `ssh://` daemons: docker-py can't cancel an SSH stream, so the `timeout_seconds`\nwatchdog can't interrupt a fully idle stream - bound with `until`/`limit` (or a non-SSH endpoint).\n\n\"Wait for the next matching event\" idiom: pass `limit=1` with `filters` narrowed to what you\ncare about (e.g. `{\"type\": \"container\", \"event\": \"health_status\"}`) and a generous\n`timeout_seconds`. This blocks until that one event arrives (or the timeout elapses, returning an\nempty list) instead of re-polling a snapshot on a timer. To wait for a state rather than an event\n(a container exited or healthy, a service converged), use `system_wait`, which checks the state itself\nand so also sees one reached before the call.\n\nArgs:\n    since: Show events created since this timestamp\n    until: Show events created until this timestamp\n    filters: Filters to apply to the event stream\n    limit: Max events to return\n    timeout_seconds: Max wall-clock seconds before returning what was collected\n\nReturns:\n    list: A list of decoded event dicts (length <= limit)\n",
+      "parameters": [
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_console_messages",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "list_console_messages",
+      "title": null,
+      "description": "List all console messages for the target page since the last navigation.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "pageSize",
+          "description": "Maximum number of messages to return. When omitted, returns all messages."
+        },
+        {
+          "name": "pageIdx",
+          "description": "Page number to return (0-based). When omitted, returns the first page. Ignored unless pageSize is set."
+        },
+        {
+          "name": "types",
+          "description": "Filter messages to only return messages of the specified resource types. When omitted or empty, returns all messages."
+        },
+        {
+          "name": "includePreservedMessages",
+          "description": "Set to true to return the preserved messages over the last 3 navigations."
+        },
+        {
+          "name": "includeStackTraces",
+          "description": "Set to true to include the stack trace for each message when available. Increases the response size."
+        },
+        {
+          "name": "serviceWorkerId",
+          "description": "Filter messages by the service worker ID shown by list_pages (sw-N)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_restart",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_restart",
+      "title": null,
+      "description": "\nRestart a container: stop then start again in one call.\n\nThe container receives its configured stop signal (`STOPSIGNAL`, default SIGTERM), SIGKILL\nafter stop_timeout_seconds, and is then started. Use `container_stop`/`container_start` to do\nthe halves separately. When the server runs containerized it refuses to restart its own\ncontainer.\n\nArgs:\n    stop_timeout_seconds: Seconds between the stop signal and SIGKILL\n\nReturns:\n    dict: The container's full inspect payload after the restart; for an `auto_remove` container already\n        gone, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_start",
+      "title": null,
+      "description": "\nStart an existing stopped container.\n\nUse this to restart a container that was previously created or stopped without removing it.\nTo create and start a new container in one step use `container_run` instead. Calling on\nan already-running container has no effect (the daemon returns 304 and no error is\nraised). To stop then start a running container use `container_restart`.\n\nReturns:\n    dict: The container's full inspect payload after starting; for an `auto_remove` container already\n        gone, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_update",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_update",
+      "title": null,
+      "description": "\nUpdate resource limits on a container without recreating it.\n\nChanges take effect immediately on Linux (cgroups); not all fields are updatable on\nevery platform. Common `updates` keys: `mem_limit` (bytes, e.g. 134217728 for 128 MB),\n`memswap_limit` (memory+swap in bytes; -1 = unlimited), `cpu_shares` (relative weight,\ndefault 1024), `cpu_period` / `cpu_quota` (microseconds for CFS throttling),\n`cpuset_cpus` (e.g. \"0-1\"), `restart_policy` (dict with `Name` such as\n\"on-failure\"/\"always\"/\"unless-stopped\" and optional `MaximumRetryCount`). To change\nimage, env, or volumes the container must be recreated (`container_remove` +\n`container_run`).\n\nArgs:\n    updates: Resource fields to update; see description for valid keys\n\nReturns:\n    dict: The container's full inspect payload after the update\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "updates",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_join_tokens",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "swarm_join_tokens",
+      "title": null,
+      "description": "\nReturn the swarm's worker and manager join tokens.\n\nThese are the tokens a new node passes to `swarm_join` - without one, `swarm_join` cannot be\ncalled, so this closes the init -> join loop. The tokens are secret bearer credentials (anyone\nholding the manager token can join as a manager); treat the result as sensitive and avoid logging\nit. Reads `swarm.attrs[\"JoinTokens\"]` after a reload, so it always reflects the current tokens.\n\nReturns:\n    dict: {\"Worker\": <worker join token>, \"Manager\": <manager join token>}\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_logs",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_logs",
+      "title": null,
+      "description": "\nGet a bounded snapshot of a swarm service's logs, or of one of its tasks (never follows).\n\nPass `id_or_name` for every task of a service interleaved, or `task` for one replica - the one\nthat actually failed, found with `service_ps` - just as `docker service logs` takes either.\n`container_logs` is no substitute on a multi-node swarm: a task's container lives on whichever\nnode the scheduler chose, and this server talks to one daemon. `follow` is not exposed (the\nstream is joined into one string, so following would never finish). `tail` and `max_bytes` apply\nto what was asked for, so a quiet replica is not crowded out by noisy ones; `tail=\"all\"` can\nexceed the agent's context, so prefer an integer or `since`. docker-py has no public call for a\ntask's logs, so that path uses its private request helpers and raises if those internals move.\n\nArgs:\n    id_or_name: The service whose logs to read; give this or `task`, not both\n    task: One task's id, an unambiguous id prefix, or its full `<service>.<slot>.<taskid>` name; give this or\n        `id_or_name`, not both\n    details: Include the extra attributes given to the log driver (`--details`)\n    since: Show logs since this Unix timestamp\n    tail: Number of lines from the end, or the literal \"all\" for everything\n    max_bytes: Abort with ToolInputError if the buffered logs exceed this many bytes (default 32 MiB)\n\nReturns:\n    str: Decoded log output\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "task",
+          "description": null
+        },
+        {
+          "name": "details",
+          "description": null
+        },
+        {
+          "name": "stdout",
+          "description": null
+        },
+        {
+          "name": "stderr",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "timestamps",
+          "description": null
+        },
+        {
+          "name": "tail",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_config",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_config",
+      "title": null,
+      "description": "\nRender the canonical compose configuration after merges, profiles, and variable substitution.\n\nUse it to validate compose files and see exactly what the CLI will run before `compose_up`.\nDoes not raise on a non-zero CLI exit: on a failed render `config` is None - inspect `raw.stderr`, and\n`raw.stdout`, which is present only then.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    profiles: Profiles to activate before rendering\n    services_only: List service names only (`--services`)\n    format: Render as YAML (default) or JSON\n\nReturns:\n    dict: {\"config\": str|dict|None, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}; `config` is a parsed dict when\n        format=\"json\" and parsing succeeds, otherwise the rendered text from stdout; on a non-zero exit `config`\n        is None and `raw` also carries \"stdout\"\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "services_only",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::remove_container",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "remove_container",
+      "title": null,
+      "description": "Remove a Docker container. Use force=true to remove running containers.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        },
+        {
+          "name": "force",
+          "description": "Force remove running container"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_kill",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_kill",
+      "title": null,
+      "description": "\nSend a signal to a running container (default SIGKILL - immediate, no graceful shutdown).\n\nUse it to force-kill a container that ignores `container_stop`, or with `signal` to poke a\nprocess without stopping it (e.g. SIGHUP for a config reload). For a normal shutdown prefer\n`container_stop`, which sends the container's configured stop signal first. Fails with a\nconflict error if the container is not running. When the server runs containerized it refuses\nto signal its own container.\n\nArgs:\n    signal: Signal name or number as a string (e.g. \"SIGHUP\", \"9\"); default SIGKILL\n\nReturns:\n    dict: The container's full inspect payload after the signal; for an `auto_remove` container already\n        gone, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "signal",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_ps",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_ps",
+      "title": null,
+      "description": "\nList swarm tasks: one service's, or with no service every task in the swarm, like `docker service ps`.\n\nOmit `id_or_name` for the cluster-wide view - what is failing anywhere, or with the `node` filter\none node's workload (the CLI's `docker node ps`) - in one call rather than one per service;\n`stack_ps` covers one stack. Find a single task with the `id` filter (full id or prefix) or\n`name` (the full `<service>.<slot>.<taskid>`, or `<service>.<slot>` for every task that slot has\nrun). Both match by prefix, so an ambiguous prefix returns several tasks rather than an error, and\n`web.1` also matches `web.10`. Only container tasks come back unless `runtime` is filtered (e.g.\n`attachment`). `service_logs(task=...)` reads what one task printed. Prefer this over\n`container_list` for services, whose tasks may run on other nodes. Read-only. Requires a swarm\nmanager: on any other node the daemon refuses, and its refusal is what comes back.\n\nArgs:\n    id_or_name: The service whose tasks to list; omit for every task in the swarm\n    filters: Filter dict; keys: id, name, service, node, label, desired-state (running|shutdown|accepted), runtime\n    verbose: Return each task's full document (adds `Spec`, `Status.Message`, the container's exit code)\n        instead of its summary row\n\nReturns:\n    list: One {\"id\", \"name\", \"service\", \"node\", \"image\", \"desired_state\", \"state\", \"error\", \"since\"} per task,\n        sorted by name; `node` is the hostname, `error` is null unless the task failed, and `since` is when it\n        entered its state. With verbose=True, the full task document ({\"ID\", \"ServiceID\", \"NodeID\", \"Slot\",\n        \"Spec\", \"Status\", \"DesiredState\", ...}) instead\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_logs",
+      "title": null,
+      "description": "\nFetch a bounded slice of logs from a compose project (never follows).\n\nBounded and non-following by design, so it always returns promptly. For one container's logs\nuse `container_logs`; for a swarm service use `service_logs`. Log text arrives on `stdout`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restrict to these services (default: all)\n    tail: Lines per container, or the literal \"all\" (still capped at MAX_CLI_OUTPUT_BYTES)\n    since: Show logs since this timestamp/duration (e.g. \"10m\", \"2024-01-01T00:00:00\")\n    until: Show logs before this timestamp/duration\n    timestamps: Include per-line timestamps\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "tail",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "timestamps",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_run",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_run",
+      "title": null,
+      "description": "\nRun a one-off command against a compose service.\n\nAlways detached (`-d`) and `-T` (no TTY under MCP): it returns once the container starts, with the\ncontainer's id as `stdout`, newline-terminated (strip it). For its result,\n`system_wait(kind=\"container\", target=<that id>, until=\"not-running\")` gives the exit code,\n`container_logs` the output, and `container_remove` the cleanup; the container is kept until then,\nbecause removing it on exit would delete its logs. Unlike `compose_exec`, this starts a NEW\ncontainer for the service rather than running inside the existing one.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    service: Service name from the compose file\n    command: Command + args to run (exec-form; no shell unless you invoke one)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    no_deps: Don't start linked services\n    workdir: Working directory inside the container\n    user: User to run as inside the container (uid or name)\n    env: Environment variables to set inside the container; values kept off the command line except for reserved\n        (PATH), shell-special (UID) or dotted names\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "no_deps",
+          "description": null
+        },
+        {
+          "name": "workdir",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "env",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_stats",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "container_stats",
+      "title": null,
+      "description": "Get CPU, memory, and network stats for a running Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_request",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_network_request",
+      "title": null,
+      "description": "Returns full details (headers and body) of a single network request, or a single part if `part` is set. Use the number from browser_network_requests.",
+      "parameters": [
+        {
+          "name": "index",
+          "description": "1-based index of the request, as printed by browser_network_requests."
+        },
+        {
+          "name": "part",
+          "description": "Return only this part of the request. Omit to return full details."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the result to. Relative file names are resolved against the workspace root. If not provided, output is returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_commit",
+      "title": null,
+      "description": "\nSnapshot a container's current filesystem state as a new image.\n\nUseful for capturing a debugging state or saving manual changes made inside a container.\nFor repeatable builds use `image_build` with a Dockerfile instead; publish the result with\n`image_tag` + `image_push`. The container is paused by default during\nthe snapshot to ensure filesystem consistency - set `pause=False` only if the container\ncannot be paused. `changes` accepts Dockerfile instructions to apply on top of the\nsnapshot, e.g. `[\"CMD [\"python\", \"app.py\"]\", \"ENV FOO=bar\"]`.\n\nArgs:\n    repository: Repository name for the new image, e.g. \"myorg/myimage\"\n    tag: Tag for the new image (default: \"latest\")\n    message: Commit message stored in the image metadata\n    pause: Pause the container during commit for consistency\n    changes: Dockerfile instructions (CMD, ENV, EXPOSE, etc.) to apply to the image\n    conf: Additional image configuration overrides as a dict\n\nReturns:\n    dict: The new image's full inspect payload (Id is the new image id)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "message",
+          "description": null
+        },
+        {
+          "name": "author",
+          "description": null
+        },
+        {
+          "name": "pause",
+          "description": null
+        },
+        {
+          "name": "changes",
+          "description": null
+        },
+        {
+          "name": "conf",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_list",
+      "title": null,
+      "description": "\nList containers on the daemon (running only by default).\n\nPass all=True to include stopped containers. For environment and full config pass verbose=True, or\nuse `container_inspect` for one container. For a compose project `compose_ps` groups containers by\nservice; for swarm services use `service_ps` (tasks may live on other nodes).\n\nArgs:\n    all: Show all containers, including stopped ones (default False: running only)\n    since: Only show containers created after this id or name\n    before: Only show containers created before this id or name\n    limit: Maximum number of results\n    filters: Filter by attributes (e.g. status, label)\n    verbose: Return each container's full inspect payload instead of its list entry (one inspect call each)\n    ignore_removed: With verbose=True, skip a container removed before it was inspected instead of failing\n    managed_only: Only return containers created by this MCP server (filters on the docker-mcp-server.managed\n        label); combines with any `filters` given\n\nReturns:\n    list: One dict per container: the daemon's list entry by default ({\"Id\", \"Names\", \"Image\", \"State\",\n        \"Status\", \"Ports\", \"Labels\", ...}; a `Status` such as \"Exited (3) 2 minutes ago\" carries the exit code);\n        with verbose=True the full inspect payload\n",
+      "parameters": [
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "before",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        },
+        {
+          "name": "ignore_removed",
+          "description": null
+        },
+        {
+          "name": "managed_only",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_logs",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "container_logs",
+      "title": null,
+      "description": "Get logs from a Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        },
+        {
+          "name": "tail",
+          "description": "Number of lines from the end"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_exec",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_exec",
+      "title": null,
+      "description": "\nRun a command inside a running container and return its output (for a compose service, prefer `compose_exec`).\n\nWaits for the command, bounded by `timeout_seconds` (default 120). A command still running then is\nreported with `timed_out: true` and whatever output arrived. Each stream past `max_bytes` (default\n32 MiB) is cut off with `truncated: true`; once every stream being kept is cut, the call returns at once\nrather than waiting for the command. A command still running then has a null `exit_code` and keeps\nrunning in the container, because the\nEngine has no way to stop an exec: `container_top` shows it, and another `container_exec` can kill it. For a\nlong-running or background job, start a container with `container_run` and wait with `system_wait`.\n\nSecurity: when any element of `cmd` is agent-controlled, use an exec-form argv list that does not\ninvoke a shell (e.g. `[\"python\", \"-V\"]`, `[\"ls\", path]`). A string `cmd`, or a shell form like\n`[\"sh\", \"-c\", template]`, interprets shell metacharacters in the untrusted parts.\n\nArgs:\n    cmd: Command to execute (prefer exec-form argv, no shell, when any element is agent-controlled)\n    privileged: Run with extended privileges\n    environment: Environment variables, as `{\"KEY\": \"value\"}` or a list of \"KEY=value\" strings\n    workdir: Working directory inside the container\n    demux: Return `stdout` and `stderr` as separate keys instead of one combined `output`\n    timeout_seconds: Wall-clock seconds to wait for the command before returning with timed_out=true\n    max_bytes: Most bytes to keep of each stream (stdout and stderr each, with `demux`)\n\nReturns:\n    dict: {\"exit_code\", \"output\", \"timed_out\", \"truncated\", \"exec_id\"}, with \"stdout\" and \"stderr\" in place of\n        \"output\" when demux=True; exit_code is null when the command had not finished\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "cmd",
+          "description": null
+        },
+        {
+          "name": "stdout",
+          "description": null
+        },
+        {
+          "name": "stderr",
+          "description": null
+        },
+        {
+          "name": "stdin",
+          "description": null
+        },
+        {
+          "name": "tty",
+          "description": null
+        },
+        {
+          "name": "privileged",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "environment",
+          "description": null
+        },
+        {
+          "name": "workdir",
+          "description": null
+        },
+        {
+          "name": "demux",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_rename",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_rename",
+      "title": null,
+      "description": "\nRename a container in place; its id, state, and configuration are unchanged.\n\nUse it to free up or claim a container name (names are unique per daemon) - e.g. before\nstarting a replacement under the old name. Fails with a conflict error if the new name is\nalready taken. Not related to `image_tag`, which names images.\n\nArgs:\n    name: The new name; must not be in use by any other container\n\nReturns:\n    dict: The container's full inspect payload after the rename\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_pause",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_pause",
+      "title": null,
+      "description": "\nSuspend all processes in a container using the kernel freezer cgroup.\n\nUnlike sending SIGSTOP, the freezer cgroup suspends processes without their being able\nto observe or intercept the suspension. A paused container keeps its resources (memory,\nopen file descriptors) but consumes no CPU. Resume with `container_unpause` -\n`container_exec` fails against a paused container until it is unpaused.\n\nReturns:\n    dict: The container's full inspect payload after pause (State.Paused true)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    }
+  ]
+}

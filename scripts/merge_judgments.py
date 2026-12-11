@@ -69,13 +69,19 @@ def check_row(row: dict, where: str, n_steps: int | None, tool_ids: set[str]) ->
     return errs
 
 
-def merge(parts_dir: Path, pool_path: Path, tools_path: Path, queries_path: Path) -> tuple[list[dict], list[str]]:
+def merge(parts_dir: Path, pool_path: Path, tools_path: Path, queries_path: Path,
+          only: set[str] | None = None) -> tuple[list[dict], list[str]]:
+    """With `only`, check just those queries' part files and pool pairs."""
     tool_ids = {f"{r['server_id']}::{r['tool_name']}" for r in read_jsonl(tools_path)}
     n_steps = {q["query_id"]: len(q["step_list"]) for q in read_jsonl(queries_path)}
-    pool = {(r["query_id"], r["tool_id"]) for r in read_jsonl(pool_path)}
+    pool = {(r["query_id"], r["tool_id"]) for r in read_jsonl(pool_path) if not only or r["query_id"] in only}
     errors: list[str] = []
     rows: list[dict] = []
-    for path in sorted(parts_dir.glob("*.jsonl")):
+    paths = sorted(parts_dir.glob("*.jsonl"))
+    if only:
+        paths = [p for p in paths if p.stem in only]
+        errors += [f"{q}: no part file" for q in sorted(only - {p.stem for p in paths})]
+    for path in paths:
         for i, row in enumerate(read_jsonl(path), 1):
             where = f"{path.name}:{i} {row.get('query_id')} {row.get('tool_id')}"
             if row.get("query_id") not in n_steps:
@@ -118,8 +124,12 @@ def main() -> None:
     ap.add_argument("--tools", type=Path, default=DATA / "tools.jsonl")
     ap.add_argument("--queries", type=Path, default=DATA / "queries.jsonl")
     ap.add_argument("--out", type=Path, default=DATA / "judgments" / "claude.jsonl")
+    ap.add_argument("--check", nargs="+", metavar="QID", help="only check these queries' part files; write nothing")
     args = ap.parse_args()
-    rows, errors = merge(args.parts, args.pool, args.tools, args.queries)
+    rows, errors = merge(args.parts, args.pool, args.tools, args.queries, set(args.check) if args.check else None)
+    if args.check:
+        print("\n".join(errors) if errors else f"ok: {len(rows)} rows for {', '.join(sorted(args.check))}")
+        sys.exit(1 if errors else 0)
     if errors:
         print(f"{len(errors)} problems; {args.out} not written:")
         print("\n".join(f"  {e}" for e in errors))

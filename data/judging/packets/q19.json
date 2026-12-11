@@ -1,0 +1,1479 @@
+{
+  "query_id": "q19",
+  "query": "Find customers who placed more than five orders last month and save them to a CSV file",
+  "narrative": "The user wants a list of customers who placed more than five orders last month, saved as a CSV file. Steps: run a read-only query on the database, then write the results to a file. A tool that fully does one of these steps is relevant. Tools that list tables or describe columns help write the query, and tools that change the database are not needed.",
+  "step_list": [
+    "find customers with more than five orders last month",
+    "save the results as a CSV file"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::query",
+      "server_id": "io.github.antonorlov/mcp-postgres-server",
+      "server_name": "postgres-server",
+      "tool_name": "query",
+      "title": "Run read-only SQL",
+      "description": "Run one read-only SQL statement against the connected PostgreSQL database and get rows back as JSON. Send exactly one statement per call (SELECT, WITH, EXPLAIN, or SHOW). It runs inside an engine-enforced read-only transaction, so any write is refused by the database. Use this tool for all data reading, aggregation, and query planning. Returns {rows, rowCount, returnedRows, truncated}, plus hint when truncated is true. Prefer $1, $2 placeholders with the params array over interpolating values. Results are capped at ~32768 bytes; truncated:true means rows were dropped - add LIMIT/WHERE or select fewer columns.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "One SQL statement. Use $1, $2, ... for parameters."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameter values bound to $1, $2, ... placeholders."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_log",
+      "title": "Git Log",
+      "description": "View commit history with optional filtering by author, date range, file path, or commit message pattern.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "maxCount",
+          "description": "Maximum number of items to return (1-1000)."
+        },
+        {
+          "name": "skip",
+          "description": "Number of items to skip for pagination."
+        },
+        {
+          "name": "since",
+          "description": "Show commits more recent than a specific date (ISO 8601 format)."
+        },
+        {
+          "name": "until",
+          "description": "Show commits older than a specific date (ISO 8601 format)."
+        },
+        {
+          "name": "author",
+          "description": "Filter commits by author name or email pattern."
+        },
+        {
+          "name": "grep",
+          "description": "Filter commits by message pattern (regex supported)."
+        },
+        {
+          "name": "branch",
+          "description": "Show commits from a specific branch or ref (defaults to current branch)."
+        },
+        {
+          "name": "filePath",
+          "description": "Show commits that affected a specific file path. Must not start with \"-\"."
+        },
+        {
+          "name": "oneline",
+          "description": "Abbreviated output: return only hash, shortHash, and subject per commit. Significantly reduces response size."
+        },
+        {
+          "name": "stat",
+          "description": "Include file change statistics for each commit."
+        },
+        {
+          "name": "patch",
+          "description": "Include the full diff patch for each commit."
+        },
+        {
+          "name": "showSignature",
+          "description": "Show GPG signature verification information for each commit."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_text_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "read_text_file",
+      "title": "Read Text File",
+      "description": "Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "tail",
+          "description": "If provided, returns only the last N lines of the file"
+        },
+        {
+          "name": "head",
+          "description": "If provided, returns only the first N lines of the file"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "server_id": "io.github.upstash/context7",
+      "server_name": "Context7",
+      "tool_name": "query-docs",
+      "title": "Query Documentation",
+      "description": "Use this whenever you write code that uses a library, framework, SDK, API, CLI tool, or cloud service, or answer a question about one, even when you are confident: your training data can be out of date. Skip it for general concepts, edits that use only the library APIs already in the user's code, and docs the user pasted. Retrieves up-to-date documentation and code examples from Context7.\n\nYou must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nDo not call this tool more than 3 times per question.\n\nIf you know the programming language the user is working in, pass it as `language` so the results match their setup.\n\nIf the user's project or question names a version of the library (package.json, a lockfile, \"Next.js 14\"), pass it as `version`. Context7 serves that version's documentation, or the closest version it has, and says which one it served.",
+      "parameters": [
+        {
+          "name": "libraryId",
+          "description": "Exact Context7-compatible library ID (e.g., '/mongodb/docs', '/vercel/next.js', '/supabase/supabase') retrieved from 'resolve-library-id' or directly from user query in the format '/org/project' or '/org/project/version'."
+        },
+        {
+          "name": "query",
+          "description": "What to look up in the library's documentation, scoped to a single concept. Be specific and include relevant details, but keep each query to one topic — if the user's question spans multiple distinct concepts, make a separate call per concept instead of combining them, unless the question is about how the concepts interact. Good: 'How to set up authentication with JWT in Express.js' or 'React useEffect cleanup function examples'. Bad (too vague): 'auth' or 'hooks'. Bad (too broad): 'routing and auth and caching in Next.js'. The query is sent to the Context7 API for processing. Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query."
+        },
+        {
+          "name": "language",
+          "description": "Programming language the user is writing code in, such as 'Python', 'TypeScript', 'Go', or 'C#'. Ranks code examples in that language first. Leave it out when the language is unknown or does not apply."
+        },
+        {
+          "name": "version",
+          "description": "Version of the library the user's project uses or the question names, as written there, such as '15.4.3', '^15.4.3' or '14'. Pass it here, not as a suffix of libraryId. Leave it out for the latest documentation."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_issues",
+      "title": null,
+      "description": "Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (e.g. \"login fails after password reset\"). Already scoped to is:issue.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each issue result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only issues for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "The search query, as natural language. When the user gives alternative wordings, include them as plain words rather than joining them with OR."
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only issues for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::upload_file",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "upload_file",
+      "title": null,
+      "description": "Upload a file through a provided element.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "uid",
+          "description": "The uid of the file input element or an element that will open file chooser on the page from the page content snapshot"
+        },
+        {
+          "name": "filePaths",
+          "description": "One or more files paths to upload. File paths have to be local to the browser instance (not the MCP)."
+        },
+        {
+          "name": "includeSnapshot",
+          "description": "Whether to include a snapshot in the response. Default is false."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_index_advisor",
+      "title": "Recommend indexes for a workload",
+      "description": "Recommend indexes for a workload, and prove each one pays for itself before recommending it. Give it `statements` (the SQL you care about) or let it take the top N from `pg_stat_statements`; it plans each statement, generates candidate indexes, costs them with HypoPG hypothetical indexes, and returns only the ones that measurably cut estimated cost.\nHow candidates are generated, and the honest limit: this tool has NO SQL parser and does not read your SQL text. It EXPLAINs each statement and harvests the columns the PLANNER reports as filters, join keys, and sort keys, then intersects those tokens with the real column list from `pg_attribute` -- so a candidate can never name a column that does not exist. The extraction is deliberately loose (a token matching a real column name on a different table can slip through); HypoPG is the arbiter, and anything that does not lower cost is discarded. Column ORDER within each candidate is equality columns first (most selective first, from `pg_stats`), then at most one range column, then sort columns.\nThe search is greedy and BOUNDED. Each accepted index stays in place while the rest are re-costed on top of it, so later picks account for what earlier ones already fixed. `max_candidates` caps how many candidates are considered and `max_explains` caps total EXPLAIN round trips; when a cap stops the search early, `budget_exhausted` is true and the result is a truncated search, not a converged one.\nPostgreSQL 18 note, and it reverses a rule you have probably internalized: PG18 added B-tree SKIP SCAN, so a multi-column index whose LEADING column the query never constrains CAN now be used. The classic 'leading column never filtered means the index is useless' heuristic is wrong on PG18+. This tool gates that prune on the server version -- on PG18+ such candidates are kept and costed (`skip_scan_available: true`, and an accepted one carries `requires_skip_scan`), below PG18 they are pruned as unusable and counted in `candidates_pruned_leading_column`.\nRequires the HypoPG extension (`CREATE EXTENSION hypopg;`). Hypothetical indexes are session-scoped and are reset before the call returns, on the success and the failure path alike, so they never touch disk and never leak into a later query plan. Statements are only ever EXPLAINed, never executed, inside a `BEGIN READ ONLY` transaction.\nCosts are PLANNER ESTIMATES, not measurements: they are the right way to compare two plans for the same statement and the wrong way to predict wall-clock time. They are weighted by `calls` when the workload came from pg_stat_statements, so a query run a million times outranks an identical one run twice. Validate a recommendation with `pg_explain` before creating it, and create it with CONCURRENTLY in production (`create_statement_concurrently`).",
+      "parameters": [
+        {
+          "name": "statements",
+          "description": "The workload to optimize. When omitted, the top `limit` statements from pg_stat_statements are used instead (and weighted by their call counts)."
+        },
+        {
+          "name": "limit",
+          "description": "How many statements to pull from pg_stat_statements. Ignored when `statements` is given."
+        },
+        {
+          "name": "schema",
+          "description": "Only recommend indexes on tables in this schema. Candidates elsewhere are dropped."
+        },
+        {
+          "name": "max_candidates",
+          "description": "Cap on candidate indexes considered. Candidates are ranked by table sequential-scan count first."
+        },
+        {
+          "name": "max_explains",
+          "description": "Cap on EXPLAIN round trips spent searching (baseline plans are not counted). The search stops when the next candidate would exceed it and reports `budget_exhausted: true`."
+        },
+        {
+          "name": "max_index_columns",
+          "description": "Widest candidate index to consider. Every narrower prefix is considered too."
+        },
+        {
+          "name": "max_recommendations",
+          "description": "Stop after this many accepted indexes, even if more would still help."
+        },
+        {
+          "name": "min_improvement",
+          "description": "Fraction of total weighted workload cost an index must remove to be accepted (0.1 = 10%). Relative rather than absolute so it means the same thing on a small and a large database."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_inspect_locks",
+      "title": "Inspect blocking locks",
+      "description": "Show current lock contention: which sessions are blocked and who is blocking them. Returns blocked PID, blocking PID, lock types, relation being contested, and the queries involved. Use this first when a tool call hangs or the app feels stuck - it's the fastest way to identify a long-held transaction holding a lock. Row shape: one row per (blocked_pid, blocking_pid) pair. A session waiting on multiple blockers appears on multiple rows -- group/deduplicate by `blocked_pid` if you want a per-blocked-session count. Scope: CLUSTER-WIDE, unlike `pg_health` active_queries, which is filtered to the database in DATABASE_URL. Lock waits cross databases (a shared catalog, a long transaction in a sibling database), so the blocker is not always somewhere this connection could see -- but it does mean a row here may name a pid in another database entirely. `relation` is only resolved for locks in the CURRENT database or on a cluster-shared catalog (pg_authid, pg_database, ...); it is NULL for a lock held in another database, because a pg_class OID is only meaningful within its own database. A NULL `relation` has TWO unrelated causes, and `lock_type` is what tells them apart. When the wait is ON a relation (`lock_type` relation / extend / page / tuple), NULL means the lock is held in another database and cannot be named from here. When the wait is on something else (`transactionid` / `virtualxid` / `advisory`), `relation` was only ever a best-effort hint -- an alphabetical guess among the blocker's held write-intent locks, not authoritative -- so NULL there means the guess found no candidate, and the blocker is very likely LOCAL. Do not read that second case as 'somewhere else': use `blocking_pid` and `blocking_query`, which are populated either way. Note also that pg_cancel_backend / pg_terminate_backend signal by PID across the whole cluster, so even a genuinely cross-database blocker is actionable via `pg_kill`. Use the blocked/blocking query text to disambiguate which table is actually contested.",
+      "parameters": [
+        {
+          "name": "limit",
+          "description": "Max blocked/blocker pairs (default 50)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_advisor",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_advisor",
+      "title": "Database advisor (DBA lints)",
+      "description": "Rolled-up DBA lint pass. One call returns four categories of findings:\n- sequence_exhaustion: SERIAL / BIGSERIAL / IDENTITY sequences whose `last_value` is above `seqExhaustionThreshold` of `max_value`. The classic incident class.\n- wraparound_risk: transaction-ID AND multixact wraparound pressure, the classic pageable incident. `{autovacuum_freeze_max_age, autovacuum_multixact_freeze_max_age, databases[], tables[]}`. Those two cluster GUCs are the divisors both lists are measured against (null if unreadable). Multixact IDs are a SEPARATE 32-bit counter, consumed by row-level locking (`SELECT ... FOR SHARE/UPDATE`, FK checks), so a lock-heavy workload can exhaust them while relfrozenxid stays perfectly healthy -- both counters are checked here. `databases` rows: `{database, xid_age (age(datfrozenxid)), mxid_age (mxid_age(datminmxid)), pct_of_freeze_max_age, pct_of_multixact_freeze_max_age, triggered_by}` -- template databases included, since template0 ages like any other and the cluster horizon is the minimum across all of them. `tables` rows: `{schema, table, relkind, xid_age (age(relfrozenxid)), freeze_max_age, pct_of_freeze_max_age, mxid_age (mxid_age(relminmxid)), multixact_freeze_max_age, pct_of_multixact_freeze_max_age, triggered_by}`, where `freeze_max_age` / `multixact_freeze_max_age` are the EFFECTIVE limits -- a per-table `autovacuum_freeze_max_age` / `autovacuum_multixact_freeze_max_age` storage parameter wins over the GUC. A row is returned when EITHER ratio is at or above `wraparoundThreshold`, and `triggered_by` ('xid' | 'multixact' | 'both') says which one did it: 'xid' means chase freezing/autovacuum, 'multixact' means chase the lock-heavy workload burning members. `mxid_age` and `pct_of_multixact_freeze_max_age` are null on rows whose minmxid is InvalidMultiXactId (no multixact ever recorded); such rows can only be xid-triggered. At pct_of_freeze_max_age 1.0 autovacuum forces an anti-wraparound VACUUM, and near 2.1 billion xids (or 4.2 billion multixacts) the server stops accepting writes. `tables` deliberately includes pg_catalog and pg_toast relations -- the culprit is more often a TOAST table or a system catalog than a user table. On PG18+ table rows also carry `pages` / `all_frozen_pages` / `frozen_page_fraction` from `pg_class.relallfrozen` (visibility-map freeze coverage); those three keys are ABSENT on older servers rather than null.\n- tables_without_primary_key: user tables (plain and partitioned) with no PK defined. Bloat candidates and a sign of design drift; some replication setups also need PKs. Foreign tables are excluded -- PostgreSQL forbids declaring PKs on foreign tables.\n- public_tables_without_rls: tables in `public` (or any schema in `rlsSchemas`) with row-level security disabled. Useful as a security baseline check.\nAny category whose query fails (permission-gated catalogs on managed providers) appends to `_warnings` and returns empty; the other categories still return.\nUse this as the 'what should I be looking at?' starting point, then drill into `pg_unused_indexes`, `pg_table_bloat`, `pg_seq_scan_tables` for the perf side.",
+      "parameters": [
+        {
+          "name": "seqExhaustionThreshold",
+          "description": "Minimum used-fraction (last_value / max_value) to flag a sequence (default 0.5 = 50%)."
+        },
+        {
+          "name": "wraparoundThreshold",
+          "description": "Minimum used-fraction to flag a database or table for wraparound risk (default 0.5 = 50%). Applied to BOTH ratios -- age(frozenxid) / autovacuum_freeze_max_age and mxid_age(minmxid) / autovacuum_multixact_freeze_max_age -- and a row is flagged if either one clears it. 1.0 is where autovacuum starts forcing anti-wraparound VACUUMs."
+        },
+        {
+          "name": "rlsSchemas",
+          "description": "Schemas where RLS-missing should be flagged. Defaults to ['public']."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows per category (default 50)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "edit",
+      "title": "Edit Files",
+      "description": "Replace exact, unique text snippets in up to 5 existing text files. Use when you know the exact text to change. Do not use it for every match of a pattern; use `replace_text` instead. To apply a unified diff, use `patch`; for a new file or a whole rewrite, use `create`. Each file is all or nothing: an unmatched or ambiguous oldText writes nothing to that file, and other files still run; dryRun reports unmatched text instead of failing. Missing, binary, non-UTF-8, and over-size-cap (default 10 MiB) files fail. Returns one summary line per file (+added -removed, NO MATCH, or FAILED); a dry run appends unified diffs. With undo enabled, live runs add an undo id for `undo`, valid 30 minutes.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "One file to edit; give edits with it. Not allowed with files"
+        },
+        {
+          "name": "edits",
+          "description": "Replacements for path, applied in order; each oldText is matched against the text the earlier edits left. Required with path"
+        },
+        {
+          "name": "files",
+          "description": "Batch mode: one entry per file, each with its own edits"
+        },
+        {
+          "name": "dryRun",
+          "description": "Write nothing; return a unified diff per file. An unmatched oldText is reported instead of failing; an ambiguous one still fails"
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Match oldText ignoring indentation and spacing, never across line breaks; newText is re-indented to the match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_save",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_save",
+      "title": null,
+      "description": "\nSave an image as a tar archive: to a file on the server host, or in band.\n\nThe archive keeps layers, tags, and metadata so `image_load` can restore it - different from\n`container_export`, which flattens one container's filesystem. With `dest_path` the archive\nstreams straight to disk (no byte cap), so it handles large images - the file is written by\nthe server's user, `~` is expanded, and an existing file is refused unless\n`overwrite=True`. Without `dest_path` the tar bytes are returned in band, capped at `max_bytes`\n(default 32 MiB) because MCP base64-encodes them - a fallback for when no writable host path\nexists (e.g. a containerized server without a bind mount).\n\nArgs:\n    dest_path: Destination path on the server host; omit to return the bytes in band\n    named: Whether to retain repository/tag names in the saved archive\n    overwrite: Replace dest_path if it already exists\n    max_bytes: In-band mode: abort with ToolInputError beyond this many bytes (default 32 MiB)\n\nReturns:\n    bytes | dict: the tarball bytes (in band), or {\"path\": <resolved path>, \"bytes_written\": int}\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "dest_path",
+          "description": null
+        },
+        {
+          "name": "named",
+          "description": null
+        },
+        {
+          "name": "overwrite",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_cp",
+      "title": null,
+      "description": "\nCopy files/folders between a service container and the server host's filesystem.\n\nExactly one of `source`/`dest` is `SERVICE:PATH`; the other is a path on the host running this\nMCP server, read/written as the server's user (same host exposure as the file-path archive\ntools - see SECURITY.md). Copying to stdout (`dest=\"-\"`) is unsupported; use\n`container_archive_get`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`. With no local compose plugin and an\n`ssh://` target, runs the real `docker compose cp` on that host instead and relays whichever side of the copy is\nlocal over the same SSH connection - every parameter above behaves the same either way, since the actual copy\nalways runs through the real CLI. The one difference: a container->host copy is refused if the local destination\nalready exists, since only this host (not the remote one) knows that. `unix://`/`tcp://`+TLS hosts with no local\nplugin are not covered by this fallback (no shell to run the CLI on) and still raise `CapabilityError` - use\n`container_archive_put` (host to container) or `container_archive_get_to_file` (container to host) there\ninstead; both talk to the daemon directly and need no local CLI (`compose_ps` gives you the container name).\n\nArgs:\n    source: `SERVICE:SRC_PATH` or a host path\n    dest: `SERVICE:DEST_PATH` or a host path (not \"-\")\n    index: Container index when the service has multiple replicas\n    all_containers: Also include one-off containers created by `compose_run` (`--all`)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "source",
+          "description": null
+        },
+        {
+          "name": "dest",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "all_containers",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_logs",
+      "title": null,
+      "description": "\nGet the logs of a container: a one-shot snapshot by default, or a bounded live tail with `follow=True`.\n\nFollow mode returns when `limit_lines` lines are collected, `timeout_seconds` elapses, or the\ncontainer exits, whichever comes first - so the agent can watch live output without blocking\nforever. `limit_lines`/`timeout_seconds` apply only in follow mode; `until` only in snapshot mode.\n\nSnapshot mode is capped at 32 MiB, so a noisy container can't exhaust the server's memory;\n`service_logs` caps the same way and lets the caller raise it.\nPrefer an integer `tail`, or `since`, over `tail=\"all\"` on a long-running container: \"all\" is\nsafe but will abort on the cap rather than returning a partial answer, and a large result can\nstill exceed the agent's context.\n\nCaveat for `ssh://` daemons: docker-py can't cancel an SSH stream, so in follow mode the\n`timeout_seconds` watchdog can't interrupt a fully silent container - use the snapshot mode\nthere if you need a hard time bound.\n\nArgs:\n    tail: Number of lines from the end, or the literal \"all\" for everything\n    since: Only return logs created after this unix timestamp\n    until: Only return logs created before this unix timestamp (snapshot mode only)\n    follow: Follow the live log stream instead of returning a snapshot\n    limit_lines: Follow mode: max lines to collect before returning\n    timeout_seconds: Follow mode: max wall-clock seconds before returning what was collected\n\nReturns:\n    str: Decoded log output (up to `limit_lines` lines in follow mode)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "stdout",
+          "description": null
+        },
+        {
+          "name": "stderr",
+          "description": null
+        },
+        {
+          "name": "timestamps",
+          "description": null
+        },
+        {
+          "name": "tail",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "follow",
+          "description": null
+        },
+        {
+          "name": "limit_lines",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_logs",
+      "title": null,
+      "description": "\nFetch a bounded slice of logs from a compose project (never follows).\n\nBounded and non-following by design, so it always returns promptly. For one container's logs\nuse `container_logs`; for a swarm service use `service_logs`. Log text arrives on `stdout`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restrict to these services (default: all)\n    tail: Lines per container, or the literal \"all\" (still capped at MAX_CLI_OUTPUT_BYTES)\n    since: Show logs since this timestamp/duration (e.g. \"10m\", \"2024-01-01T00:00:00\")\n    until: Show logs before this timestamp/duration\n    timestamps: Include per-line timestamps\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "tail",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "timestamps",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_query",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_query",
+      "title": "Run SQL query",
+      "description": "Run a SQL query against the configured PostgreSQL database. Postgres itself is the primary safety gate: the role in `DATABASE_URL` enforces what queries can succeed. The recommended posture is a least-privileged role (e.g. one granted `pg_read_all_data`), which makes writes server-rejected regardless of any env var. `ALLOW_WRITES=1` is a secondary belt-and-braces gate - it lifts the in-server `BEGIN READ ONLY` wrapper, but it cannot grant privileges the role lacks. Useful for managed databases where creating a second role is awkward. For read-only access where you want the guarantee in the tool name, prefer `pg_readonly`. Use `params` for parameterized queries to avoid SQL injection. Params can be strings, numbers, booleans, null, arrays (for postgres arrays / ANY), or objects (for json/jsonb columns). Dates and UUIDs can be passed as ISO strings. Large result sets are truncated to POSTGRES_MAX_ROWS (default 1000) with a `truncated: true` flag.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to execute. Hard cap of 1 MB."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_explain",
+      "title": "Explain query plan",
+      "description": "Get the query plan for a SQL statement. By default, this uses plain EXPLAIN (no execution). Set `analyze: true` to run the query with EXPLAIN ANALYZE - for non-SELECT statements, ALLOW_WRITES=1 is required (since ANALYZE actually executes the statement). Writes executed during EXPLAIN ANALYZE are rolled back, so you can inspect a plan for an INSERT/UPDATE/DELETE without persisting the rows -- but only what Postgres rolls back is undone: a sequence the statement advanced (nextval, a serial or identity column) stays advanced, and any side effect of a function the statement called that lands outside table data (pg_terminate_backend, an advisory lock) persists. Format is `text` (default) or `json`. Pass the raw SQL (not an EXPLAIN-prefixed statement). Planner options (all optional): `buffers` reports shared/local/temp block hits and is the fastest way to tell a bad plan from a cold cache - it defaults to TRUE whenever `analyze` is true (matching PostgreSQL 18, which turns it on for you), pass `buffers: false` to suppress it; requesting it WITHOUT `analyze` needs PostgreSQL 13+. `verbose` adds output columns and schema-qualified names. `settings` (PostgreSQL 12+) lists planner GUCs set away from their defaults - the usual explanation for a plan that looks impossible. `wal` (PostgreSQL 13+) reports WAL generated and `serialize` (`none`|`text`|`binary`, PostgreSQL 17+) charges the cost of building the result rows; both require `analyze`. `memory` (PostgreSQL 17+) reports memory used by the PLANNER, so it works with or without `analyze` - use it alone to ask why planning a statement is expensive. `generic_plan` (PostgreSQL 16+) plans a parameterized statement WITHOUT values for its $1/$2 placeholders and cannot be combined with `analyze` or `params`. `costs` and `timing` default to true (as in postgres); set either to false to drop those columns, and note `timing` only applies with `analyze`. Options that need a newer server than the one connected are rejected with an explicit error naming the required version instead of a confusing parse failure. Set `hypothetical_indexes` to a list of `{table, columns, using?}` to ask the planner 'what would the plan be if these indexes existed?' -- requires the HypoPG extension (`CREATE EXTENSION hypopg`). The hypothetical indexes are torn down at the end of the call, never touching real disk.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to explain. Do NOT prefix with EXPLAIN."
+        },
+        {
+          "name": "analyze",
+          "description": "Run EXPLAIN ANALYZE (actually executes the query)."
+        },
+        {
+          "name": "format",
+          "description": "Output format."
+        },
+        {
+          "name": "buffers",
+          "description": "Report buffer hits/reads/dirtied. Defaults to TRUE when `analyze` is true (PostgreSQL 18 does the same); pass false to suppress. Requesting it without `analyze` requires PostgreSQL 13+."
+        },
+        {
+          "name": "verbose",
+          "description": "Include output columns, schema-qualified names, and triggers."
+        },
+        {
+          "name": "settings",
+          "description": "Report planner GUCs set away from their defaults - explains a weird plan (PostgreSQL 12+)."
+        },
+        {
+          "name": "wal",
+          "description": "Report WAL generated by the statement. Requires `analyze` (PostgreSQL 13+)."
+        },
+        {
+          "name": "memory",
+          "description": "Report memory used by the planner (PostgreSQL 17+). Works with or without `analyze`, since planning happens either way."
+        },
+        {
+          "name": "serialize",
+          "description": "Charge the cost of serializing result rows (network-bound queries hide it otherwise). Requires `analyze` (PostgreSQL 17+)."
+        },
+        {
+          "name": "generic_plan",
+          "description": "Plan the statement with UNKNOWN values for its $1/$2 placeholders - the plan a prepared statement would get. Cannot be combined with `analyze` or `params` (PostgreSQL 16+)."
+        },
+        {
+          "name": "costs",
+          "description": "Include estimated cost/rows/width. Set false for a terser plan."
+        },
+        {
+          "name": "timing",
+          "description": "Include per-node actual timing. Setting it to false REQUIRES `analyze: true` (it is rejected otherwise, not silently ignored); false lowers measurement overhead."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        },
+        {
+          "name": "hypothetical_indexes",
+          "description": "List of indexes the planner should pretend exist for this EXPLAIN. Requires the HypoPG extension. Indexes are session-scoped and reset at the end of the call."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_io_stats",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_io_stats",
+      "title": "I/O statistics and in-flight async I/O",
+      "description": "I/O observability: cumulative per-backend-type I/O from `pg_stat_io` (PostgreSQL 16+), plus in-flight asynchronous I/O handles from `pg_aios` (PostgreSQL 18+). This is the layer underneath `pg_top_queries` and `pg_health` -- it says WHICH subsystem is doing the I/O (client backends vs autovacuum vs checkpointer vs walwriter) and through which path, which a per-query or per-table view cannot.\n- io: one row per (`backend_type`, `io_object`, `io_context`) combination. Counters `reads` / `writes` / `extends` / `writebacks` / `hits` / `evictions` / `reuses` / `fsyncs` are bigints returned as decimal strings; `read_time_ms` / `write_time_ms` / `writeback_time_ms` / `extend_time_ms` / `fsync_time_ms` are float8 milliseconds. A timing of 0 next to a non-zero op count means `track_io_timing` is off, NOT that the I/O was free -- turn it on to get real numbers. A NULL counter means the operation is not possible for that combination, which is different from 0.\n- io[].read_bytes / write_bytes / extend_bytes: a normalized byte figure that means the same thing on every supported server. On PG16-17 it is computed as `op_bytes * <op count>`; on PG18 `op_bytes` was removed and the server reports bytes directly. The top-level `byte_accounting` field says which source produced the numbers.\n- io[].stats_reset: these are CUMULATIVE counters, so a row is only interpretable next to its reset point. Reported per row because that is how the view reports it; `pg_stat_reset_shared('io')` resets them together in practice, but this tool does not assert that.\n- Rows whose counters are all zero are omitted by default (`pg_stat_io` is mostly zeros on a quiet system, and the noise buries the handful of rows that matter). Pass `includeZeroRows: true` for the full matrix.\n- in_flight + io_method: PostgreSQL 18+ ONLY, and both keys are ABSENT on older servers rather than empty/null -- an empty `in_flight` array would read as 'nothing is stalled' when the truth is 'this server cannot tell you'. `in_flight` is live, currently-outstanding async I/O (`pid`, `io_id`, `op`, `state`, `off`, `length`, `target_desc`), which is what you want while a stall is happening rather than after it. `io_method` (`worker` / `io_uring` / `sync`) explains what `in_flight` can contain: with `io_method = sync` there is no asynchronous submission, so the array is legitimately empty no matter how much I/O is running.\nRequires PostgreSQL 16+. Sub-queries that fail (`pg_stat_io` and `pg_aios` are permission-gated on some managed providers) append to `_warnings` and set their field to null; the rest of the response still returns.",
+      "parameters": [
+        {
+          "name": "includeZeroRows",
+          "description": "If true, return every (backend_type, io_object, io_context) row including the ones with no recorded activity. Default false -- the view is mostly zeros on a quiet system."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows per section (default 200). pg_stat_io has well under 200 combinations, so this effectively bounds the in-flight list on a busy PG18 server."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_df",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_df",
+      "title": null,
+      "description": "\nSummarise Docker disk usage per category, as `docker system df` does: how much each takes and could free.\n\nUse it to find what to reclaim before `image_prune` / `container_prune` / `volume_prune` /\n`buildx_prune`; use `system_info` for daemon config and counts rather than sizes. To see which\nobjects take the space, pass verbose=True, or list one category with `image_list`, `volume_list`\nor `buildx_du`. Figures match the CLI's on every daemon version.\n\nArgs:\n    verbose: Also return every object in each category under \"Items\", as `docker system df -v` lists them;\n        large on a busy host\n\nReturns:\n    dict: {\"Images\", \"Containers\", \"Volumes\", \"BuildCache\"}, each {\"ActiveCount\", \"TotalCount\", \"TotalSize\",\n        \"Reclaimable\"} with sizes in bytes; with verbose=True each also carries \"Items\", the category's\n        objects as the daemon lists them\n",
+      "parameters": [
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_stop",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_stop",
+      "title": null,
+      "description": "\nStop services in a compose project without removing their containers.\n\nUnlike `compose_down`, containers/networks/volumes survive - use `compose_start` to bring them back.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to stop (default: all)\n    stop_timeout_seconds: Grace period before SIGKILL (passed as `--timeout`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "read",
+      "title": "Read File",
+      "description": "Read one file or up to 1000, whole or as a line slice. Use when you know the path. Do not use it to check size or existence; use `stat` instead. To locate content, use `search_text`, `find_files`, or `list`. Only whole reads return images and audio as media; other binary files fail with BINARY_FILE unless binary: true. Past the size limit, a whole read fails with TOO_LARGE; a single-path head or range is truncated. A batch shares a 512 KiB budget: an overflowing file is skipped and later files still read. isError means every path failed. Pick one slice (head, tail, or startLine/endLine); it applies to every batch file. Returns text plus per-path results[]: an error, or linesRead, hasMoreLines, continuation args, modified, optional contentHash. Full reads add totalLines; a tail gets no continuation.",
+      "parameters": [
+        {
+          "name": "includeHash",
+          "description": "Include SHA-256 of the returned content (the slice for a partial read)."
+        },
+        {
+          "name": "binary",
+          "description": "Return a non-image, non-audio binary file as a base64 resource. Whole reads only. Without it, such a file fails with BINARY_FILE."
+        },
+        {
+          "name": "lineNumbers",
+          "description": "Prefix each line with its number and a tab. Not with tail. Leave the prefix out of edit text."
+        },
+        {
+          "name": "head",
+          "description": "First N lines. Not with tail or startLine/endLine."
+        },
+        {
+          "name": "tail",
+          "description": "Last N lines. Not with head, startLine/endLine, or lineNumbers."
+        },
+        {
+          "name": "startLine",
+          "description": "First line, 1-based. Without endLine, reads to the end."
+        },
+        {
+          "name": "endLine",
+          "description": "Last line, inclusive. Requires startLine."
+        },
+        {
+          "name": "path",
+          "description": "Single file path; mutually exclusive with paths"
+        },
+        {
+          "name": "paths",
+          "description": "Array of file paths for batch mode (max 1000); mutually exclusive with path"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_readonly",
+      "title": "Run read-only SQL",
+      "description": "Run a SQL statement with no persistent data changes. Always executes inside a `BEGIN READ ONLY` transaction regardless of `ALLOW_WRITES`, so postgres itself rejects any INSERT/UPDATE/DELETE/DDL and the transaction is always rolled back. Use this whenever the goal is to read - SELECT, EXPLAIN, SHOW, VALUES, WITH ... SELECT, etc. Scope caveat for hosts that auto-allow this tool: `READ ONLY` constrains writes to the DATABASE, not every side effect. Functions whose effect is outside the table data - `pg_cancel_backend` / `pg_terminate_backend`, `pg_read_file`, `lo_export`, `COPY ... TO PROGRAM` - are NOT blocked here and are NOT behind the `ALLOW_WRITES` gate that `pg_kill` sits behind. They still require the privileges the `DATABASE_URL` role holds, so a least-privileged role (e.g. `pg_read_all_data`) is what actually bounds this tool. Use `params` for parameterized queries to avoid SQL injection. Params can be strings, numbers, booleans, null, arrays (for postgres arrays / ANY), or objects (for json/jsonb columns). Large result sets are truncated to POSTGRES_MAX_ROWS (default 1000) with a `truncated: true` flag.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to execute. Hard cap of 1 MB."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_top_queries",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_top_queries",
+      "title": "Top queries by execution time",
+      "description": "Top N queries by total or mean execution time. Requires the `pg_stat_statements` extension to be installed and enabled (most managed Postgres providers have it on by default). Returns `{rows, stats_reset, stats_reset_age_seconds, dealloc}`: each row has normalized query text (constants replaced with `?`), call count, total/mean/min/max time in ms, rows returned, and cache hit ratio. Use this to find slow queries worth optimizing.\n`calls` and `total_time_ms` are cumulative since the last `pg_stat_statements_reset()`, so this ranking only describes the window that started at the top-level `stats_reset` (with `stats_reset_age_seconds` beside it). This is pg_stat_statements' OWN reset clock, read from `pg_stat_statements_info` -- it is independent of the `stats_reset` reported by `pg_seq_scan_tables` / `pg_unused_indexes`, which comes from pg_stat_database, so do not compare the two timestamps or assume one implies the other. `stats_reset: null` means the start of the window is unknown, not that it covers all time.\nREAD `dealloc` BEFORE TRUSTING THE RANKING: it counts how many times entries for the LEAST-EXECUTED statements were evicted because more distinct statements were seen than `pg_stat_statements.max` allows. A non-zero `dealloc` means this ranking is drawn from an INCOMPLETE population -- queries may be missing from these results entirely, and an evicted query's counters restart from zero if it runs again, understating it. The larger `dealloc` is, the more churn, so 'not in the top N' stops being evidence that a query is cheap. Raise `pg_stat_statements.max` to get a complete picture.\nOn pg_stat_statements < 1.9 (before Postgres 14) `pg_stat_statements_info` does not exist, so `stats_reset`, `stats_reset_age_seconds` and `dealloc` are omitted entirely rather than returned as nulls, and a `_warnings` entry says so.\nOn pg_stat_statements >= 1.10 (Postgres 15+), also returns `io_read_time_ms` and `io_write_time_ms` to separate IO-bound from CPU-bound queries (null when track_io_timing = off or the query did no measurable IO -- enable track_io_timing in postgresql.conf to get non-null values). Scoped to the database in DATABASE_URL: pg_stat_statements is cluster-wide, so results are filtered by `dbid` to match every other tool here rather than leaking query text from unrelated databases sharing the cluster.",
+      "parameters": [
+        {
+          "name": "orderBy",
+          "description": "Ranking: total_time (cumulative impact), mean_time (worst per-call), or calls (hottest)."
+        },
+        {
+          "name": "limit",
+          "description": "Number of rows to return (default 20)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "diff",
+      "title": "Diff",
+      "description": "Compare two text files and return a unified diff from a to b. Use when you need line differences between two files on disk. Do not use it to find text across files; use `search_text` instead. To preview your own pending change, use the dryRun option of the write tools. Neither file is changed. Binary and non-UTF-8 files fail. A file over the size limit fails with TOO_LARGE. So does a diff not done within 1 s, or a full diff queue; retry once, then `read` matching line ranges. a is the - side and b the + side; swap them to reverse the diff. context only sets how many unchanged lines surround each hunk, not what counts as a change. Returns ---/+++ headers (basenames) and @@ hunks; identical files give headers only.",
+      "parameters": [
+        {
+          "name": "a",
+          "description": "Original file; its lines are the - side"
+        },
+        {
+          "name": "b",
+          "description": "Changed file; its lines are the + side"
+        },
+        {
+          "name": "context",
+          "description": "Unchanged lines shown around each hunk; output size only"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_drop",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_drop",
+      "title": null,
+      "description": "Drop files or MIME-typed data onto an element, as if dragged from outside the page. At least one of \"paths\" or \"data\" must be provided.",
+      "parameters": [
+        {
+          "name": "element",
+          "description": "Human-readable element description used to obtain permission to interact with the element"
+        },
+        {
+          "name": "target",
+          "description": "Exact target element reference from the page snapshot, or a unique element selector"
+        },
+        {
+          "name": "paths",
+          "description": "Absolute paths to files to drop onto the element."
+        },
+        {
+          "name": "data",
+          "description": "Data to drop, as a map of MIME type to string value (e.g. {\"text/plain\": \"hello\", \"text/uri-list\": \"https://example.com\"})."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::describe_table",
+      "server_id": "io.github.antonorlov/mcp-postgres-server",
+      "server_name": "postgres-server",
+      "tool_name": "describe_table",
+      "title": "Describe a table",
+      "description": "Show the structure of one table: column names, data types, nullability, defaults, and primary-key membership. Call this before writing non-trivial queries against a table. Returns {columns: [{column, type, nullable, default, is_primary_key}, ...]}.",
+      "parameters": [
+        {
+          "name": "table",
+          "description": "Table name"
+        },
+        {
+          "name": "schema",
+          "description": "Schema name (default: 'public')"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_unused_indexes",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_unused_indexes",
+      "title": "Find unused indexes",
+      "description": "Indexes that have never been scanned or have very low usage, largest first. Each unused index costs write amplification (every INSERT/UPDATE maintains it) and disk space, so before adding a new index, check whether the fix is to drop a dead one. Returns `{rows, stats_reset, stats_reset_age_seconds}`.\nREAD THIS BEFORE RECOMMENDING A DROP: `scans` is a counter, not a verdict. It only counts since the last statistics reset, which is why the top-level `stats_reset` and `stats_reset_age_seconds` are part of the answer. If the counters were reset an hour ago, EVERY index looks unused; if `stats_reset` is null, the start of the window is unknown and the counts prove nothing. This list is only trustworthy once the reset age comfortably exceeds the slowest cycle that could use the index - a monthly report, a quarterly close, a yearly job, a failover-only query path.\nPRIMARY KEY and UNIQUE indexes are already excluded from these results: they enforce a constraint and stay load-bearing at zero scans, so they never appear here and their absence is not evidence of anything.\nOn PostgreSQL 16+ each row also carries `last_idx_scan`, the timestamp of the most recent scan (null = never scanned since the reset). 'Not scanned since 2026-02-14' is a far better basis for a decision than a bare count.\nOn PostgreSQL 18+, do not fall back on the old 'the leading column is never filtered, so this index is dead weight' reasoning. Skip scan lets the planner use a multi-column btree whose leading column is unconstrained, so such an index can now be doing real work.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Limit to one schema. If omitted, all user schemas are included."
+        },
+        {
+          "name": "maxScans",
+          "description": "Include indexes with scan count <= this (default 10). Use 0 for 'never scanned'."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows to return (default 50)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_seq_scan_tables",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_seq_scan_tables",
+      "title": "Find tables with heavy sequential scans",
+      "description": "Tables with high sequential-scan counts relative to index scans - the first place to look for missing-index candidates. Returns `{rows, stats_reset, stats_reset_age_seconds}`: each row has seq_scans, idx_scans, live tuples, and the ratio. A high ratio on a large table usually means a query is reading the whole table where an index would suffice. Pair with `pg_top_queries` to find which query is doing it.\nThese counters are cumulative since the last statistics reset, so every ratio here is only meaningful relative to the top-level `stats_reset` (and `stats_reset_age_seconds`). A ratio measured over a window that was reset minutes ago describes that window, not the workload; `stats_reset: null` means the start of the window is unknown.\nOn PostgreSQL 16+ each row also carries `last_seq_scan` and `last_idx_scan` timestamps (null = no such scan since the reset), which separate 'scanned hard months ago' from 'being scanned right now' in a way the raw counts cannot.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Limit to one schema. If omitted, all user schemas are included."
+        },
+        {
+          "name": "minSize",
+          "description": "Minimum live tuple count to include (default 1000, filters out tiny/empty tables)."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows to return (default 20)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_stop_trace",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "performance_stop_trace",
+      "title": null,
+      "description": "Stop the active performance trace recording on the target webpage.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "filePath",
+          "description": "The absolute file path, or a file path relative to the current working directory, to save the raw trace data. For example, trace.json.gz (compressed) or trace.json (uncompressed)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::find_files",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "find_files",
+      "title": "Find Files",
+      "description": "Find files whose name or path matches a glob under a directory. Use when you know a name or path pattern but not the location. Do not use it for file contents; use `search_text` instead. To browse a folder, use `list`. Matches files, never directories. Skips hidden entries, .gitignore matches, and build folders unless includeHidden or includeIgnored. Scanning stops at 10,000 matches (stoppedReason maxResults) or the time limit (FS_TOOL_TIMEOUT_MS, default 5 s; stoppedReason timeout) and still returns what it found. path must be an existing directory; a file path is rejected. maxResults sizes a page, not the scan; page on with nextCursor (expires after about 60 s, then search again without it). Returns root, results[{ path }], totalMatches, filesScanned, and when set nextCursor, stoppedReason, skippedInaccessible (entries it could not read), excludedDirs (skipped folders: total and first 5), resourceUri (all kept matches). Paths are relative to root when unambiguous, otherwise absolute.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Existing directory to search under. Required with several roots. Patterns with / match from here."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob. Without / it matches file names at any depth (*.ts). With / it matches paths relative to path (src/**/*.ts)."
+        },
+        {
+          "name": "maxResults",
+          "description": "Files per page; totalMatches counts all kept matches."
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "sortBy",
+          "description": "name: by file name across folders, ties by path. Sorts the first 10,000 kept matches before paging."
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_bloat",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_table_bloat",
+      "title": "Estimate table bloat",
+      "description": "Estimate table bloat (dead tuples + free space) for tables in a schema. Returns live tuples, dead tuples, dead-tuple ratio, last_vacuum / last_autovacuum timestamps, and total relation size. A high dead_ratio with a stale last_autovacuum is a sign a table needs VACUUM.\nOn PostgreSQL 19+ every row also carries `stats_reset`: the last time THAT relation's counters were reset via `pg_stat_reset_single_table_counters()`. Read it before trusting anything else in the row -- a reset zeroes live_tuples and dead_tuples AND clears last_vacuum / last_autovacuum / last_analyze together, so a table reset a minute ago is indistinguishable from a pristine one without it. The key is ABSENT on older servers rather than null; null on PG19+ means this relation's counters have never been reset.\n\nThree methods are available via the `method` parameter:\n- `estimate` (default): reads pg_stat_user_tables -- fast, no extensions, ANALYZE-driven approximations. Use this first.\n- `approx`: uses pgstattuple_approx() -- fast sampling pass, more accurate than estimates, requires the pgstattuple extension.\n- `exact`: uses pgstattuple() -- full table scan, exact counts, slow on large tables, requires the pgstattuple extension. Always pass `schema` with method='exact' -- scanning all user tables in one statement will hit statement_timeout on non-trivial databases.\nInstall pgstattuple with `CREATE EXTENSION pgstattuple` (requires superuser).",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Limit to one schema. If omitted, all user schemas are included."
+        },
+        {
+          "name": "minDeadRatio",
+          "description": "Minimum dead-tuple fraction to include - dead / (live + dead). Default 0.1 = 10%."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows to return (default 50)."
+        },
+        {
+          "name": "method",
+          "description": "Bloat measurement method. 'estimate' (default) uses pg_stat_user_tables (fast, no extensions). 'approx' uses pgstattuple_approx() (fast sampling, more accurate). 'exact' uses pgstattuple() (full scan, exact but slow). Both 'approx' and 'exact' require the pgstattuple extension."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_blame",
+      "title": "Git Blame",
+      "description": "Show line-by-line authorship information for a file, displaying who last modified each line and when. For large files, use startLine/endLine to limit output.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "filePath",
+          "description": "Path to the file to blame (relative to repository root). Must not start with \"-\"."
+        },
+        {
+          "name": "startLine",
+          "description": "Start line number (1-indexed)."
+        },
+        {
+          "name": "endLine",
+          "description": "End line number (1-indexed)."
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Ignore whitespace changes."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_network_request",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "get_network_request",
+      "title": null,
+      "description": "Gets a network request by an optional reqid, if omitted returns the currently selected request in the DevTools Network panel. Useful for inspecting request headers (including 'Cookie') and response headers (including 'Set-Cookie' and directives).",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "reqid",
+          "description": "The reqid of the network request. If omitted returns the currently selected request in the DevTools Network panel."
+        },
+        {
+          "name": "requestFilePath",
+          "description": "The absolute or relative path to a .network-request file to save the request body to. If omitted, the body is returned inline."
+        },
+        {
+          "name": "responseFilePath",
+          "description": "The absolute or relative path to a .network-response file to save the response body to. If omitted, the body is returned inline."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "list",
+      "title": "List",
+      "description": "List a directory inside the roots as a name tree, walking up to maxDepth levels. Use when you need to see what a folder holds. Do not use it to find files by name or glob; use `find_files` instead, `read` or `search_text` for contents, `stat` for one path. Skips hidden entries, .gitignore matches, and build and tool folders unless includeHidden or includeIgnored is set, naming the ignore-rule folders it hid. Folders at maxDepth are shown, but their contents are not listed or counted. At most 20,000 entries are kept. A timeout returns a partial result with stoppedReason. Errors: NOT_DIRECTORY for a file, ACCESS_DENIED outside the roots. Returns tree text, entries[{name, relativePath, type, size?}], totalEntries/Files/Directories, unexpandedDirectories, skippedInaccessible, and when cut nextCursor and resourceUri (about 60 s).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Directory to list (default: the only root; required with several roots)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Levels to walk; 1 = direct children. Directories at the limit are shown, not expanded."
+        },
+        {
+          "name": "maxEntries",
+          "description": "Entries per page; changing it keeps a cursor valid"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include .gitignore matches and build and tool folders (node_modules, .git, dist, build, out, tmp, coverage)"
+        },
+        {
+          "name": "includeSizes",
+          "description": "Show file sizes and a totals line in the tree (stats every file, slower on big trees)"
+        },
+        {
+          "name": "sortBy",
+          "description": "Order within each directory, after directories (size: largest file first; sizes appear only with includeSizes)"
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_table_privileges",
+      "title": "Show table privileges",
+      "description": "Show which roles have which privileges (SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER) on a table or on every table in a schema. If `table` is omitted, the result spans every table in `schema`, ordered by table then grantee. Use this to answer 'who can write to this table?' or to audit schema-wide access before a migration. Visibility caveat: backed by `information_schema.table_privileges`, which postgres filters by what the calling role can see. A least-privileged role may not see grants involving unrelated third-party roles. For a complete picture, run as a superuser or a member of `pg_read_all_data`.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Schema name (defaults to 'public')."
+        },
+        {
+          "name": "table",
+          "description": "Table name. Omit to list privileges for all tables in the schema."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_start_trace",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "performance_start_trace",
+      "title": null,
+      "description": "Start a performance trace on the target webpage. Use to find frontend performance issues, Core Web Vitals (LCP, INP, CLS), and improve page load speed.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "reload",
+          "description": "Determines if, once tracing has started, the target page should be automatically reloaded. Navigate the page to the right URL using the navigate_page tool BEFORE starting the trace if reload or autoStop is set to true."
+        },
+        {
+          "name": "autoStop",
+          "description": "Determines if the trace recording should be automatically stopped."
+        },
+        {
+          "name": "ignoreCache",
+          "description": "Whether to bypass the HTTP cache when reloading the page, to measure a cold page load. Only applies if reload is true. Active network mocks always disable the page HTTP cache."
+        },
+        {
+          "name": "filePath",
+          "description": "The absolute file path, or a file path relative to the current working directory, to save the raw trace data. For example, trace.json.gz (compressed) or trace.json (uncompressed)."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "read_file",
+      "title": "Read File (Deprecated)",
+      "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "tail",
+          "description": "If provided, returns only the last N lines of the file"
+        },
+        {
+          "name": "head",
+          "description": "If provided, returns only the first N lines of the file"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_list",
+      "title": null,
+      "description": "\nList swarm services, one row per service as `docker service ls` shows it.\n\nMust run against a swarm manager. One entry per service (the desired state); `service_ps`\nlists a service's tasks, `stack_services` the services of one stack, and `service_inspect` or\nverbose=True gives the full spec. Pass `status=True` for a whole-swarm health sweep: it fills in\neach service's running-versus-desired task counts in the one call, where the alternative is a\n`service_ps` per service. It is a count, not a diagnosis - when a service comes back short,\n`service_ps` on that one name is what names the failing task and its error.\n\nArgs:\n    filters: Filter by attributes (id, name, label, mode)\n    status: Fill in the running and desired task counts (needs daemon API v1.41+); without it they are null\n    managed_only: Only return services created by this MCP server (filters on the docker-mcp-server.managed label);\n        combines with any `filters` given\n    verbose: Return each service's full document instead of its summary row\n\nReturns:\n    list: One {\"id\", \"name\", \"mode\", \"running_tasks\", \"desired_tasks\", \"image\", \"ports\", \"update_state\"} per\n        service, sorted by name; `ports` lists published ports as \"published:target/protocol\". With\n        verbose=True, the full service document ({\"ID\", \"Spec\", \"Endpoint\", ...}) instead, plus \"ServiceStatus\"\n        ({\"RunningTasks\", \"DesiredTasks\", \"CompletedTasks\"}) with `status`\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "status",
+          "description": null
+        },
+        {
+          "name": "managed_only",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_releases",
+      "title": null,
+      "description": "List releases in a GitHub repository",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each release. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-release data."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_du",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_du",
+      "title": null,
+      "description": "\nReport BuildKit cache disk usage as a list of records.\n\nA large cache can easily generate more output than MAX_CLI_OUTPUT_BYTES; if that happens the\ncaptured stdout is truncated and this tool drops the final (partial) record before parsing.\nFor an exhaustive accounting on a busy builder, run `docker buildx du --format '{{json .}}'`\non the host directly. Reclaim the cache with `buildx_prune`. `system_df`'s `BuildCache` reports\nthe same records for a `docker`-driver builder without needing buildx; a builder on another\ndriver keeps its own cache, which only this tool reports.\nRaises RemoteFailureError if the CLI call fails.\n\nReturns:\n    list: One dict per cache record (parsed from `--format '{{json .}}'`)\n",
+      "parameters": [
+        {
+          "name": "builder",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_top",
+      "title": null,
+      "description": "\nShow the running processes of a compose project's containers.\n\nOutput is the `ps`-style process table per service (not JSON); read it from `stdout`. The\nper-container equivalent is `container_top`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_logs",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "container_logs",
+      "title": null,
+      "description": "Get logs from a Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        },
+        {
+          "name": "tail",
+          "description": "Number of lines from the end"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_network_requests",
+      "title": null,
+      "description": "Returns a numbered list of network requests since loading the page. Use browser_network_request with the number to get full details.",
+      "parameters": [
+        {
+          "name": "static",
+          "description": "Whether to include successful static resources like images, fonts, scripts, etc. Defaults to false."
+        },
+        {
+          "name": "filter",
+          "description": "Only return requests whose URL matches this regexp (e.g. \"/api/.*user\")."
+        },
+        {
+          "name": "all",
+          "description": "Return all network requests since the beginning of the session, not just since the last navigation. Defaults to false."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the network requests to. Relative file names are resolved against the workspace root. If not provided, requests are returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_find",
+      "title": null,
+      "description": "Search the accessibility snapshot of the current page for text or a regular expression. Returns matching snapshot nodes with a few lines of surrounding context (like search snippets), each shown under its path from the root of the tree, which is cheaper than capturing the whole snapshot when you only need to locate an element and its ref.",
+      "parameters": [
+        {
+          "name": "text",
+          "description": "Plain text to search for in the page snapshot (case-insensitive substring match). Provide either text or regex, not both."
+        },
+        {
+          "name": "regex",
+          "description": "Regular expression to search for in the page snapshot. Matching is case-sensitive by default; wrap the pattern in slashes to add flags, e.g. \"/error/i\" for case-insensitive. Provide either text or regex, not both."
+        },
+        {
+          "name": "maxResults",
+          "description": "Maximum number of matching items to return. Defaults to returning all matches."
+        },
+        {
+          "name": "filename",
+          "description": "Save results to a file instead of returning them in the response. Relative file names are resolved against the workspace root."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_diff",
+      "title": null,
+      "description": "\nList filesystem changes a container has made relative to its image.\n\nUse it to audit what a container wrote before `container_commit` or `container_archive_get`,\nor to debug unexpected writes. Only the writable container layer is compared - files in\nvolumes and bind mounts never show up.\n\nReturns:\n    list: Dicts of {\"Path\", \"Kind\"}; Kind 0=modified, 1=added, 2=deleted\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "undo",
+      "title": "Undo",
+      "description": "Revert create, edit, replace_text, patch, move, or delete calls by undo id or the newest N calls. Use when a change made by this server must be reverted. Do not use for outside changes or expired ids; rewrite those with `edit` or `create`. Preview with dryRun, which lists ids. A path changed since that call is skipped while the rest revert; it stays under its id for a retry. The in-memory journal keeps up to 64 calls for 30 minutes, fewer when FS_MAX_UNDO_BYTES fills. No redo. Unknown ids fail NOT_FOUND. Returns steps[] of {id, tool, results[]}, each path restored or with an error code. A long list is cut (failures kept), marked truncated with totalResults. Errors only if every path fails.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Undo id from a mutating tool result. Required over HTTP, where all clients share the journal."
+        },
+        {
+          "name": "steps",
+          "description": "Revert the newest N calls, newest first. Not with id; rejected over HTTP. Omit both to revert the newest call."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview without changing anything. With no id or steps, previews every journaled call and lists their ids."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_logs",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_logs",
+      "title": null,
+      "description": "\nGet a bounded snapshot of a swarm service's logs, or of one of its tasks (never follows).\n\nPass `id_or_name` for every task of a service interleaved, or `task` for one replica - the one\nthat actually failed, found with `service_ps` - just as `docker service logs` takes either.\n`container_logs` is no substitute on a multi-node swarm: a task's container lives on whichever\nnode the scheduler chose, and this server talks to one daemon. `follow` is not exposed (the\nstream is joined into one string, so following would never finish). `tail` and `max_bytes` apply\nto what was asked for, so a quiet replica is not crowded out by noisy ones; `tail=\"all\"` can\nexceed the agent's context, so prefer an integer or `since`. docker-py has no public call for a\ntask's logs, so that path uses its private request helpers and raises if those internals move.\n\nArgs:\n    id_or_name: The service whose logs to read; give this or `task`, not both\n    task: One task's id, an unambiguous id prefix, or its full `<service>.<slot>.<taskid>` name; give this or\n        `id_or_name`, not both\n    details: Include the extra attributes given to the log driver (`--details`)\n    since: Show logs since this Unix timestamp\n    tail: Number of lines from the end, or the literal \"all\" for everything\n    max_bytes: Abort with ToolInputError if the buffered logs exceed this many bytes (default 32 MiB)\n\nReturns:\n    str: Decoded log output\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "task",
+          "description": null
+        },
+        {
+          "name": "details",
+          "description": null
+        },
+        {
+          "name": "stdout",
+          "description": null
+        },
+        {
+          "name": "stderr",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "timestamps",
+          "description": null
+        },
+        {
+          "name": "tail",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::search_text",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "search_text",
+      "title": "Search Content",
+      "description": "Search file contents under the roots for literal text or an RE2 regex. Use when you need the files and lines that contain some text. Do not use it to find files by name; use `find_files` instead. A regex may span lines; the hit is on its first line. Skips hidden entries, .gitignore matches, and build folders unless includeHidden or includeIgnored. Lines over 1000 chars are clipped around the match. Stops early at 10000 matching lines or the timeout, setting stoppedReason. Returns root, `file:line: text` rows (a named file prints its path once), matches with column and context, totals, skip counts, nextCursor (expires after about 60 s), and resourceUri for a multi-page or stopped first page.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "File or directory to search (default: the only root). A named file is searched alone: pattern, maxDepth, and hidden/ignored filtering do not apply. Result paths are relative to the root, not to path."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob limiting which files are searched: *.ts matches names at any depth, src/**/*.ts matches paths relative to path. Default: all files."
+        },
+        {
+          "name": "searchPattern",
+          "description": "Text to find, literal unless isRegex is true. RE2 has no lookahead, lookbehind, or backreferences."
+        },
+        {
+          "name": "isRegex",
+          "description": "Treat searchPattern as an RE2 regex"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "caseSensitive",
+          "description": "Match case exactly. replace_text matches case by default, so pass true to preview what it will replace."
+        },
+        {
+          "name": "maxResults",
+          "description": "Matching lines per page; context lines do not count. Later pages come via cursor."
+        },
+        {
+          "name": "context",
+          "description": "Lines shown before and after each match, like grep -C."
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_load",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_load",
+      "title": null,
+      "description": "\nLoad an image from a tarball produced by `image_save`, from in-band bytes or a file on the server host.\n\nCounterpart of `image_save`; when the image lives in a registry, `image_pull` is the normal\nroute, and for a flat rootfs archive that is not a `docker save` bundle use `image_import`.\nPass exactly one of `data` (tarball bytes in band) or `from_file` (a path on the server host,\nstreamed straight to the daemon - preferred for anything but small images, since in-band bytes are\nbase64-encoded by MCP). `from_file` is read by the server's user; `~` is expanded.\n\nArgs:\n    data: Tarball contents; exactly one of data/from_file\n    from_file: Path to a tarball produced by `docker save` / `image_save`; exactly one of data/from_file\n\nReturns:\n    list: One full inspect payload per loaded image\n",
+      "parameters": [
+        {
+          "name": "data",
+          "description": null
+        },
+        {
+          "name": "from_file",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "move_file",
+      "title": "Move File",
+      "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories.",
+      "parameters": [
+        {
+          "name": "source",
+          "description": "The file or directory to move or rename. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "destination",
+          "description": "Its new path, including the name; nothing may exist there yet. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_console_messages",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_console_messages",
+      "title": null,
+      "description": "Returns all console messages",
+      "parameters": [
+        {
+          "name": "level",
+          "description": "Level of the console messages to return. Each level includes the messages of more severe levels. Defaults to \"info\"."
+        },
+        {
+          "name": "all",
+          "description": "Return all console messages since the beginning of the session, not just since the last navigation. Defaults to false."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the console messages to. Relative file names are resolved against the workspace root. If not provided, messages are returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_describe_table",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_describe_table",
+      "title": "Describe table",
+      "description": "Describe a relation: kind (table / view / materialized_view / partitioned_table / foreign_table), columns (name, type, nullable, default, `generated`, `identity`), primary key, foreign keys (outgoing), `referenced_by` (other tables whose FKs point at this one), `constraints` (CHECK / UNIQUE non-PK / EXCLUDE), indexes, and partition info (`partition_of` parent, `partitions` children). Works on views and materialized views too -- PK/FK/constraint/index lists will simply be empty for a plain view. Use `kind` to disambiguate before assuming you can write to the relation. Generated columns (`generated`: 'stored' / 'virtual') and `identity`: 'always' columns are NOT writable -- omit them from INSERT/UPDATE column lists; a generated column's expression is reported as `generation_expression`, never as `default_value`. On PostgreSQL 18+ constraints also report `validated` / `enforced` / `has_period`, and columns report `not_null_validated` -- a NOT VALID not-null constraint means `nullable: false` can still hide NULLs.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Schema name (defaults to 'public')."
+        },
+        {
+          "name": "table",
+          "description": "Table name."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "tool_list",
+      "title": null,
+      "description": "\nFind this server's tools by a few words, or list them by domain or category, as compact rows.\n\nThe way to find a tool when your client's own search misses: pass the words for the job as\n`keyword` (\"logs one task\", \"prune build cache\") and every tool matching any of them comes back,\nthose matching the most words first. Each word is matched as a substring of tool names, summaries\nand parameter names, with common endings trimmed (\"failing\" also finds \"fail\") and filler words\nignored. `matched: 0` is a definite negative, which a client's fuzzy search cannot give. Also\nanswers what no per-tool search can express: `domain=\"buildx\"` briefs on an area in one line per\ntool, `category=\"destructive\"` shows the blast radius. Covers this server's own surface;\n`docs_lookup` covers external Docker reference documentation. Rows are summaries, not definitions -\nload a tool's own definition for its parameters. Read-only, never raises on a query matching\nnothing, and always registered even when DOCKER_MCP_SERVER_DISABLE drops every domain. A tool\ndropped by a switch or a disabled domain is absent rather than flagged; `hidden_by_configuration`\nreports how many each domain hides.\n\nArgs:\n    domain: Exact domain name (see any result's `domains` key); omit for every domain\n    category: Exact category; omit for all three\n    keyword: One or more words, case-insensitive; a tool matching any word is returned\n\nReturns:\n    dict: {\"matched\": int, \"tools\": [{\"name\", \"domain\", \"category\", \"summary\"}], \"domains\": {domain: count},\n        \"no_domain\": int, \"hidden_by_configuration\": {domain: count}, \"configuration_warnings\": [sentence],\n        \"switches\", \"filters\"}, with `tools` best match first. Every `domains` key is a value `domain` accepts;\n        `no_domain` counts the domain-less tools, whose rows carry `domain: null` and which no `domain` value\n        selects. `configuration_warnings` explains a switch that is misconfigured or weaker than it looks, empty\n        when all are sound. `filters.keyword_terms` lists the words actually searched for.\n",
+      "parameters": [
+        {
+          "name": "domain",
+          "description": null
+        },
+        {
+          "name": "category",
+          "description": null
+        },
+        {
+          "name": "keyword",
+          "description": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1001 @@
+{
+  "query_id": "q34",
+  "query": "Run the SQL in migrations/004_add_status.sql against my local database",
+  "narrative": "The user wants the SQL statements from a migration file in their project applied to their local Postgres database. Steps: read the file, then run its SQL. A tool that fully does either step is relevant; the SQL tool must allow writes, since migrations change the schema. Read-only query tools, and tools that only list tables, cannot apply the migration.",
+  "step_list": [
+    "read the migration file",
+    "run its SQL on the local database"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_roles",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_list_roles",
+      "title": "List roles",
+      "description": "List database roles (users and groups) with their login/superuser/createdb/createrole attributes and inherited role memberships. Use this to answer 'who has access to this database?' without needing to read `pg_authid` directly.",
+      "parameters": [
+        {
+          "name": "includeSystem",
+          "description": "If true, include built-in `pg_*` roles (pg_read_all_data, pg_monitor, etc.)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_exec",
+      "title": null,
+      "description": "\nRun a command inside an already-running compose service container (see also `container_exec`).\n\nPrefer it for a service in a Compose project, which it finds by service name (and `index`);\nuse `container_exec` for a container you know by name or ID, or one outside a project, since\nthat needs no compose file. Always passes `-T` (no TTY). Pass an exec-form argv (e.g. `[\"python\", \"-V\"]`); a\n`[\"sh\", \"-c\", \"...\"]` form interprets shell metacharacters in untrusted substrings.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    service: Service name from the compose file\n    command: Argv to execute inside the container\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    index: Container index when the service has multiple replicas\n    workdir: Working directory inside the container\n    user: User to run as inside the container (uid or name)\n    env: Environment variables to set for the exec session; values kept off the command line except for reserved\n        (PATH), shell-special (UID) or dotted names\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "workdir",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "env",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_get",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_get",
+      "title": null,
+      "description": "Perform an HTTP GET. Returns status, headers, and body. Automatically parses JSON when the server responds with application/json. Follows redirects (each hop re-validated against SSRF rules). Refuses URLs that resolve to private/loopback/link-local addresses unless the operator enabled FETCH_MCP_ALLOW_PRIVATE_HOSTS and the call sets allow_private_hosts.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_describe_table",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_describe_table",
+      "title": "Describe table",
+      "description": "Describe a relation: kind (table / view / materialized_view / partitioned_table / foreign_table), columns (name, type, nullable, default, `generated`, `identity`), primary key, foreign keys (outgoing), `referenced_by` (other tables whose FKs point at this one), `constraints` (CHECK / UNIQUE non-PK / EXCLUDE), indexes, and partition info (`partition_of` parent, `partitions` children). Works on views and materialized views too -- PK/FK/constraint/index lists will simply be empty for a plain view. Use `kind` to disambiguate before assuming you can write to the relation. Generated columns (`generated`: 'stored' / 'virtual') and `identity`: 'always' columns are NOT writable -- omit them from INSERT/UPDATE column lists; a generated column's expression is reported as `generation_expression`, never as `default_value`. On PostgreSQL 18+ constraints also report `validated` / `enforced` / `has_period`, and columns report `not_null_validated` -- a NOT VALID not-null constraint means `nullable: false` can still hide NULLs.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Schema name (defaults to 'public')."
+        },
+        {
+          "name": "table",
+          "description": "Table name."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_index_advisor",
+      "title": "Recommend indexes for a workload",
+      "description": "Recommend indexes for a workload, and prove each one pays for itself before recommending it. Give it `statements` (the SQL you care about) or let it take the top N from `pg_stat_statements`; it plans each statement, generates candidate indexes, costs them with HypoPG hypothetical indexes, and returns only the ones that measurably cut estimated cost.\nHow candidates are generated, and the honest limit: this tool has NO SQL parser and does not read your SQL text. It EXPLAINs each statement and harvests the columns the PLANNER reports as filters, join keys, and sort keys, then intersects those tokens with the real column list from `pg_attribute` -- so a candidate can never name a column that does not exist. The extraction is deliberately loose (a token matching a real column name on a different table can slip through); HypoPG is the arbiter, and anything that does not lower cost is discarded. Column ORDER within each candidate is equality columns first (most selective first, from `pg_stats`), then at most one range column, then sort columns.\nThe search is greedy and BOUNDED. Each accepted index stays in place while the rest are re-costed on top of it, so later picks account for what earlier ones already fixed. `max_candidates` caps how many candidates are considered and `max_explains` caps total EXPLAIN round trips; when a cap stops the search early, `budget_exhausted` is true and the result is a truncated search, not a converged one.\nPostgreSQL 18 note, and it reverses a rule you have probably internalized: PG18 added B-tree SKIP SCAN, so a multi-column index whose LEADING column the query never constrains CAN now be used. The classic 'leading column never filtered means the index is useless' heuristic is wrong on PG18+. This tool gates that prune on the server version -- on PG18+ such candidates are kept and costed (`skip_scan_available: true`, and an accepted one carries `requires_skip_scan`), below PG18 they are pruned as unusable and counted in `candidates_pruned_leading_column`.\nRequires the HypoPG extension (`CREATE EXTENSION hypopg;`). Hypothetical indexes are session-scoped and are reset before the call returns, on the success and the failure path alike, so they never touch disk and never leak into a later query plan. Statements are only ever EXPLAINed, never executed, inside a `BEGIN READ ONLY` transaction.\nCosts are PLANNER ESTIMATES, not measurements: they are the right way to compare two plans for the same statement and the wrong way to predict wall-clock time. They are weighted by `calls` when the workload came from pg_stat_statements, so a query run a million times outranks an identical one run twice. Validate a recommendation with `pg_explain` before creating it, and create it with CONCURRENTLY in production (`create_statement_concurrently`).",
+      "parameters": [
+        {
+          "name": "statements",
+          "description": "The workload to optimize. When omitted, the top `limit` statements from pg_stat_statements are used instead (and weighted by their call counts)."
+        },
+        {
+          "name": "limit",
+          "description": "How many statements to pull from pg_stat_statements. Ignored when `statements` is given."
+        },
+        {
+          "name": "schema",
+          "description": "Only recommend indexes on tables in this schema. Candidates elsewhere are dropped."
+        },
+        {
+          "name": "max_candidates",
+          "description": "Cap on candidate indexes considered. Candidates are ranked by table sequential-scan count first."
+        },
+        {
+          "name": "max_explains",
+          "description": "Cap on EXPLAIN round trips spent searching (baseline plans are not counted). The search stops when the next candidate would exceed it and reports `budget_exhausted: true`."
+        },
+        {
+          "name": "max_index_columns",
+          "description": "Widest candidate index to consider. Every narrower prefix is considered too."
+        },
+        {
+          "name": "max_recommendations",
+          "description": "Stop after this many accepted indexes, even if more would still help."
+        },
+        {
+          "name": "min_improvement",
+          "description": "Fraction of total weighted workload cost an index must remove to be accepted (0.1 = 10%). Relative rather than absolute so it means the same thing on a small and a large database."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_replication_status",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_replication_status",
+      "title": "Replication status",
+      "description": "Replication overview: configured replication slots, connected replicas (from `pg_stat_replication`), and current WAL position. Use on primary to spot lagging or disconnected replicas, on replicas to see upstream status. Returns empty arrays on a standalone (non-replicated) database rather than erroring.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "diff",
+      "title": "Diff",
+      "description": "Compare two text files and return a unified diff from a to b. Use when you need line differences between two files on disk. Do not use it to find text across files; use `search_text` instead. To preview your own pending change, use the dryRun option of the write tools. Neither file is changed. Binary and non-UTF-8 files fail. A file over the size limit fails with TOO_LARGE. So does a diff not done within 1 s, or a full diff queue; retry once, then `read` matching line ranges. a is the - side and b the + side; swap them to reverse the diff. context only sets how many unchanged lines surround each hunk, not what counts as a change. Returns ---/+++ headers (basenames) and @@ hunks; identical files give headers only.",
+      "parameters": [
+        {
+          "name": "a",
+          "description": "Original file; its lines are the - side"
+        },
+        {
+          "name": "b",
+          "description": "Changed file; its lines are the + side"
+        },
+        {
+          "name": "context",
+          "description": "Unchanged lines shown around each hunk; output size only"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_top",
+      "title": null,
+      "description": "\nShow the running processes of a compose project's containers.\n\nOutput is the `ps`-style process table per service (not JSON); read it from `stdout`. The\nper-container equivalent is `container_top`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "node_list",
+      "title": null,
+      "description": "\nList swarm nodes.\n\nMust run against a swarm manager. The fleet view of membership, role, and state; drill into\none node with `node_inspect`.\n\nArgs:\n    filters: Filter by attributes (id, name, membership, role)\n\nReturns:\n    list: One full node document per node (Spec, Status, ManagerStatus for managers)\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_unused_indexes",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_unused_indexes",
+      "title": "Find unused indexes",
+      "description": "Indexes that have never been scanned or have very low usage, largest first. Each unused index costs write amplification (every INSERT/UPDATE maintains it) and disk space, so before adding a new index, check whether the fix is to drop a dead one. Returns `{rows, stats_reset, stats_reset_age_seconds}`.\nREAD THIS BEFORE RECOMMENDING A DROP: `scans` is a counter, not a verdict. It only counts since the last statistics reset, which is why the top-level `stats_reset` and `stats_reset_age_seconds` are part of the answer. If the counters were reset an hour ago, EVERY index looks unused; if `stats_reset` is null, the start of the window is unknown and the counts prove nothing. This list is only trustworthy once the reset age comfortably exceeds the slowest cycle that could use the index - a monthly report, a quarterly close, a yearly job, a failover-only query path.\nPRIMARY KEY and UNIQUE indexes are already excluded from these results: they enforce a constraint and stay load-bearing at zero scans, so they never appear here and their absence is not evidence of anything.\nOn PostgreSQL 16+ each row also carries `last_idx_scan`, the timestamp of the most recent scan (null = never scanned since the reset). 'Not scanned since 2026-02-14' is a far better basis for a decision than a bare count.\nOn PostgreSQL 18+, do not fall back on the old 'the leading column is never filtered, so this index is dead weight' reasoning. Skip scan lets the planner use a multi-column btree whose leading column is unconstrained, so such an index can now be doing real work.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Limit to one schema. If omitted, all user schemas are included."
+        },
+        {
+          "name": "maxScans",
+          "description": "Include indexes with scan count <= this (default 10). Use 0 for 'never scanned'."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows to return (default 50)."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_status",
+      "title": null,
+      "description": "Shows the working tree status",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_top_queries",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_top_queries",
+      "title": "Top queries by execution time",
+      "description": "Top N queries by total or mean execution time. Requires the `pg_stat_statements` extension to be installed and enabled (most managed Postgres providers have it on by default). Returns `{rows, stats_reset, stats_reset_age_seconds, dealloc}`: each row has normalized query text (constants replaced with `?`), call count, total/mean/min/max time in ms, rows returned, and cache hit ratio. Use this to find slow queries worth optimizing.\n`calls` and `total_time_ms` are cumulative since the last `pg_stat_statements_reset()`, so this ranking only describes the window that started at the top-level `stats_reset` (with `stats_reset_age_seconds` beside it). This is pg_stat_statements' OWN reset clock, read from `pg_stat_statements_info` -- it is independent of the `stats_reset` reported by `pg_seq_scan_tables` / `pg_unused_indexes`, which comes from pg_stat_database, so do not compare the two timestamps or assume one implies the other. `stats_reset: null` means the start of the window is unknown, not that it covers all time.\nREAD `dealloc` BEFORE TRUSTING THE RANKING: it counts how many times entries for the LEAST-EXECUTED statements were evicted because more distinct statements were seen than `pg_stat_statements.max` allows. A non-zero `dealloc` means this ranking is drawn from an INCOMPLETE population -- queries may be missing from these results entirely, and an evicted query's counters restart from zero if it runs again, understating it. The larger `dealloc` is, the more churn, so 'not in the top N' stops being evidence that a query is cheap. Raise `pg_stat_statements.max` to get a complete picture.\nOn pg_stat_statements < 1.9 (before Postgres 14) `pg_stat_statements_info` does not exist, so `stats_reset`, `stats_reset_age_seconds` and `dealloc` are omitted entirely rather than returned as nulls, and a `_warnings` entry says so.\nOn pg_stat_statements >= 1.10 (Postgres 15+), also returns `io_read_time_ms` and `io_write_time_ms` to separate IO-bound from CPU-bound queries (null when track_io_timing = off or the query did no measurable IO -- enable track_io_timing in postgresql.conf to get non-null values). Scoped to the database in DATABASE_URL: pg_stat_statements is cluster-wide, so results are filtered by `dbid` to match every other tool here rather than leaking query text from unrelated databases sharing the cluster.",
+      "parameters": [
+        {
+          "name": "orderBy",
+          "description": "Ranking: total_time (cumulative impact), mean_time (worst per-call), or calls (hottest)."
+        },
+        {
+          "name": "limit",
+          "description": "Number of rows to return (default 20)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::query",
+      "server_id": "io.github.antonorlov/mcp-postgres-server",
+      "server_name": "postgres-server",
+      "tool_name": "query",
+      "title": "Run read-only SQL",
+      "description": "Run one read-only SQL statement against the connected PostgreSQL database and get rows back as JSON. Send exactly one statement per call (SELECT, WITH, EXPLAIN, or SHOW). It runs inside an engine-enforced read-only transaction, so any write is refused by the database. Use this tool for all data reading, aggregation, and query planning. Returns {rows, rowCount, returnedRows, truncated}, plus hint when truncated is true. Prefer $1, $2 placeholders with the params array over interpolating values. Results are capped at ~32768 bytes; truncated:true means rows were dropped - add LIMIT/WHERE or select fewer columns.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "One SQL statement. Use $1, $2, ... for parameters."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameter values bound to $1, $2, ... placeholders."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_inspect",
+      "title": null,
+      "description": "\nGet a swarm service by id or name.\n\nMust run against a swarm manager. Returns the desired-state spec and rollout status - for the\nactually-running tasks use `service_ps`, or the `service-tasks://{id_or_name}` resource for a\ncomputed rollout summary.\n\nArgs:\n    insert_defaults: Merge default values into the output\n\nReturns:\n    dict: The full service document ({\"ID\", \"Version\", \"Spec\", \"Endpoint\", ...}; \"UpdateStatus\" during a rolling\n        update)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "insert_defaults",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_search_columns",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_search_columns",
+      "title": "Search columns by name",
+      "description": "Search for columns by name across all user schemas. Supports SQL LIKE patterns (`%` matches any substring, `_` matches one character). Case-insensitive. Use this instead of iterating `pg_describe_table` when the user asks 'which tables have X'.",
+      "parameters": [
+        {
+          "name": "pattern",
+          "description": "LIKE pattern. Use '%' for wildcard: 'user_id', '%email%', 'created_%'."
+        },
+        {
+          "name": "schema",
+          "description": "Limit to this schema. If omitted, searches all user schemas."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows to return (default 100)."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "read_file",
+      "title": "Read File (Deprecated)",
+      "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "tail",
+          "description": "If provided, returns only the last N lines of the file"
+        },
+        {
+          "name": "head",
+          "description": "If provided, returns only the first N lines of the file"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::execute",
+      "server_id": "io.github.antonorlov/mcp-postgres-server",
+      "server_name": "postgres-server",
+      "tool_name": "execute",
+      "title": "Run a write statement (disabled)",
+      "description": "Run a data-modifying SQL statement (INSERT/UPDATE/DELETE or DDL). Currently DISABLED: the server is read-only, so this returns an error and changes nothing. To enable writes, the operator must start the server with PG_ALLOW_WRITE=true.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "One INSERT / UPDATE / DELETE / DDL statement. Use $1, $2, ... for parameters."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameter values bound to $1, $2, ... placeholders."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_views",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_list_views",
+      "title": "List views with definitions",
+      "description": "List views and materialized views in a schema with their SQL definitions. Use this over `pg_list_tables` with `includeViews: true` when you want the view body, not just names.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Schema name (defaults to 'public')."
+        },
+        {
+          "name": "includeMaterialized",
+          "description": "If true, include materialized views."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_schemas",
+      "server_id": "io.github.antonorlov/mcp-postgres-server",
+      "server_name": "postgres-server",
+      "tool_name": "list_schemas",
+      "title": "List schemas",
+      "description": "List every schema in the connected database. Start here when exploring an unfamiliar database, then call list_tables for the schema you care about. Returns {schemas: [name, ...]}.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_readonly",
+      "title": "Run read-only SQL",
+      "description": "Run a SQL statement with no persistent data changes. Always executes inside a `BEGIN READ ONLY` transaction regardless of `ALLOW_WRITES`, so postgres itself rejects any INSERT/UPDATE/DELETE/DDL and the transaction is always rolled back. Use this whenever the goal is to read - SELECT, EXPLAIN, SHOW, VALUES, WITH ... SELECT, etc. Scope caveat for hosts that auto-allow this tool: `READ ONLY` constrains writes to the DATABASE, not every side effect. Functions whose effect is outside the table data - `pg_cancel_backend` / `pg_terminate_backend`, `pg_read_file`, `lo_export`, `COPY ... TO PROGRAM` - are NOT blocked here and are NOT behind the `ALLOW_WRITES` gate that `pg_kill` sits behind. They still require the privileges the `DATABASE_URL` role holds, so a least-privileged role (e.g. `pg_read_all_data`) is what actually bounds this tool. Use `params` for parameterized queries to avoid SQL injection. Params can be strings, numbers, booleans, null, arrays (for postgres arrays / ANY), or objects (for json/jsonb columns). Large result sets are truncated to POSTGRES_MAX_ROWS (default 1000) with a `truncated: true` flag.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to execute. Hard cap of 1 MB."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_extensions",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_list_extensions",
+      "title": "List installed extensions",
+      "description": "List installed PostgreSQL extensions. Returns name, version, schema, and description. Useful to check for pgvector, postgis, pg_stat_statements, uuid-ossp, etc. before writing queries that rely on them.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_schemas",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_list_schemas",
+      "title": "List schemas",
+      "description": "List non-system schemas in the database. Excludes `pg_catalog`, `information_schema`, and other `pg_*` internals.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "node_inspect",
+      "title": null,
+      "description": "\nGet a swarm node's full inspect payload by id or name.\n\nMust run against a swarm manager. Shows role, availability, status, and manager reachability -\nuse `node_list` to enumerate nodes first; `service_ps(filters={\"node\": ...})` shows what a\nservice runs on one node.\n\nArgs:\n    id_or_name: The node id or hostname (as shown by `node_list`)\n\nReturns:\n    dict: The node's full document (Spec{Role, Availability}, Status, ManagerStatus for managers)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_explain",
+      "title": "Explain query plan",
+      "description": "Get the query plan for a SQL statement. By default, this uses plain EXPLAIN (no execution). Set `analyze: true` to run the query with EXPLAIN ANALYZE - for non-SELECT statements, ALLOW_WRITES=1 is required (since ANALYZE actually executes the statement). Writes executed during EXPLAIN ANALYZE are rolled back, so you can inspect a plan for an INSERT/UPDATE/DELETE without persisting the rows -- but only what Postgres rolls back is undone: a sequence the statement advanced (nextval, a serial or identity column) stays advanced, and any side effect of a function the statement called that lands outside table data (pg_terminate_backend, an advisory lock) persists. Format is `text` (default) or `json`. Pass the raw SQL (not an EXPLAIN-prefixed statement). Planner options (all optional): `buffers` reports shared/local/temp block hits and is the fastest way to tell a bad plan from a cold cache - it defaults to TRUE whenever `analyze` is true (matching PostgreSQL 18, which turns it on for you), pass `buffers: false` to suppress it; requesting it WITHOUT `analyze` needs PostgreSQL 13+. `verbose` adds output columns and schema-qualified names. `settings` (PostgreSQL 12+) lists planner GUCs set away from their defaults - the usual explanation for a plan that looks impossible. `wal` (PostgreSQL 13+) reports WAL generated and `serialize` (`none`|`text`|`binary`, PostgreSQL 17+) charges the cost of building the result rows; both require `analyze`. `memory` (PostgreSQL 17+) reports memory used by the PLANNER, so it works with or without `analyze` - use it alone to ask why planning a statement is expensive. `generic_plan` (PostgreSQL 16+) plans a parameterized statement WITHOUT values for its $1/$2 placeholders and cannot be combined with `analyze` or `params`. `costs` and `timing` default to true (as in postgres); set either to false to drop those columns, and note `timing` only applies with `analyze`. Options that need a newer server than the one connected are rejected with an explicit error naming the required version instead of a confusing parse failure. Set `hypothetical_indexes` to a list of `{table, columns, using?}` to ask the planner 'what would the plan be if these indexes existed?' -- requires the HypoPG extension (`CREATE EXTENSION hypopg`). The hypothetical indexes are torn down at the end of the call, never touching real disk.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to explain. Do NOT prefix with EXPLAIN."
+        },
+        {
+          "name": "analyze",
+          "description": "Run EXPLAIN ANALYZE (actually executes the query)."
+        },
+        {
+          "name": "format",
+          "description": "Output format."
+        },
+        {
+          "name": "buffers",
+          "description": "Report buffer hits/reads/dirtied. Defaults to TRUE when `analyze` is true (PostgreSQL 18 does the same); pass false to suppress. Requesting it without `analyze` requires PostgreSQL 13+."
+        },
+        {
+          "name": "verbose",
+          "description": "Include output columns, schema-qualified names, and triggers."
+        },
+        {
+          "name": "settings",
+          "description": "Report planner GUCs set away from their defaults - explains a weird plan (PostgreSQL 12+)."
+        },
+        {
+          "name": "wal",
+          "description": "Report WAL generated by the statement. Requires `analyze` (PostgreSQL 13+)."
+        },
+        {
+          "name": "memory",
+          "description": "Report memory used by the planner (PostgreSQL 17+). Works with or without `analyze`, since planning happens either way."
+        },
+        {
+          "name": "serialize",
+          "description": "Charge the cost of serializing result rows (network-bound queries hide it otherwise). Requires `analyze` (PostgreSQL 17+)."
+        },
+        {
+          "name": "generic_plan",
+          "description": "Plan the statement with UNKNOWN values for its $1/$2 placeholders - the plan a prepared statement would get. Cannot be combined with `analyze` or `params` (PostgreSQL 16+)."
+        },
+        {
+          "name": "costs",
+          "description": "Include estimated cost/rows/width. Set false for a terser plan."
+        },
+        {
+          "name": "timing",
+          "description": "Include per-node actual timing. Setting it to false REQUIRES `analyze: true` (it is rejected otherwise, not silently ignored); false lowers measurement overhead."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        },
+        {
+          "name": "hypothetical_indexes",
+          "description": "List of indexes the planner should pretend exist for this EXPLAIN. Requires the HypoPG extension. Indexes are session-scoped and reset at the end of the call."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_cp",
+      "title": null,
+      "description": "\nCopy files/folders between a service container and the server host's filesystem.\n\nExactly one of `source`/`dest` is `SERVICE:PATH`; the other is a path on the host running this\nMCP server, read/written as the server's user (same host exposure as the file-path archive\ntools - see SECURITY.md). Copying to stdout (`dest=\"-\"`) is unsupported; use\n`container_archive_get`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`. With no local compose plugin and an\n`ssh://` target, runs the real `docker compose cp` on that host instead and relays whichever side of the copy is\nlocal over the same SSH connection - every parameter above behaves the same either way, since the actual copy\nalways runs through the real CLI. The one difference: a container->host copy is refused if the local destination\nalready exists, since only this host (not the remote one) knows that. `unix://`/`tcp://`+TLS hosts with no local\nplugin are not covered by this fallback (no shell to run the CLI on) and still raise `CapabilityError` - use\n`container_archive_put` (host to container) or `container_archive_get_to_file` (container to host) there\ninstead; both talk to the daemon directly and need no local CLI (`compose_ps` gives you the container name).\n\nArgs:\n    source: `SERVICE:SRC_PATH` or a host path\n    dest: `SERVICE:DEST_PATH` or a host path (not \"-\")\n    index: Container index when the service has multiple replicas\n    all_containers: Also include one-off containers created by `compose_run` (`--all`)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "source",
+          "description": null
+        },
+        {
+          "name": "dest",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "all_containers",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::search_text",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "search_text",
+      "title": "Search Content",
+      "description": "Search file contents under the roots for literal text or an RE2 regex. Use when you need the files and lines that contain some text. Do not use it to find files by name; use `find_files` instead. A regex may span lines; the hit is on its first line. Skips hidden entries, .gitignore matches, and build folders unless includeHidden or includeIgnored. Lines over 1000 chars are clipped around the match. Stops early at 10000 matching lines or the timeout, setting stoppedReason. Returns root, `file:line: text` rows (a named file prints its path once), matches with column and context, totals, skip counts, nextCursor (expires after about 60 s), and resourceUri for a multi-page or stopped first page.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "File or directory to search (default: the only root). A named file is searched alone: pattern, maxDepth, and hidden/ignored filtering do not apply. Result paths are relative to the root, not to path."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob limiting which files are searched: *.ts matches names at any depth, src/**/*.ts matches paths relative to path. Default: all files."
+        },
+        {
+          "name": "searchPattern",
+          "description": "Text to find, literal unless isRegex is true. RE2 has no lookahead, lookbehind, or backreferences."
+        },
+        {
+          "name": "isRegex",
+          "description": "Treat searchPattern as an RE2 regex"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "caseSensitive",
+          "description": "Match case exactly. replace_text matches case by default, so pass true to preview what it will replace."
+        },
+        {
+          "name": "maxResults",
+          "description": "Matching lines per page; context lines do not count. Later pages come via cursor."
+        },
+        {
+          "name": "context",
+          "description": "Lines shown before and after each match, like grep -C."
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_query",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_query",
+      "title": "Run SQL query",
+      "description": "Run a SQL query against the configured PostgreSQL database. Postgres itself is the primary safety gate: the role in `DATABASE_URL` enforces what queries can succeed. The recommended posture is a least-privileged role (e.g. one granted `pg_read_all_data`), which makes writes server-rejected regardless of any env var. `ALLOW_WRITES=1` is a secondary belt-and-braces gate - it lifts the in-server `BEGIN READ ONLY` wrapper, but it cannot grant privileges the role lacks. Useful for managed databases where creating a second role is awkward. For read-only access where you want the guarantee in the tool name, prefer `pg_readonly`. Use `params` for parameterized queries to avoid SQL injection. Params can be strings, numbers, booleans, null, arrays (for postgres arrays / ANY), or objects (for json/jsonb columns). Dates and UUIDs can be passed as ISO strings. Large result sets are truncated to POSTGRES_MAX_ROWS (default 1000) with a `truncated: true` flag.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to execute. Hard cap of 1 MB."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_compare",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "scout_compare",
+      "title": null,
+      "description": "\nCompare two image references and report the CVE delta.\n\nExactly one of `to`, `to_env`, or `to_latest=True` must be supplied to identify the comparison\ntarget. Use it after a rebuild to check the new image against the old (`scout_cves` scans a\nsingle image). Needs `docker login`, as `scout_cves` does.\nDoes not raise on a non-zero CLI exit - inspect `raw.stderr`. When the call has to run on a remote\n`ssh://` host, a local directory or archive in `to` is refused.\n\nArgs:\n    image: The new / candidate image reference\n    to: Compare against this image reference, directory, or archive (a local directory/archive only when the CLI\n        runs on this host - see above)\n    to_env: Compare against an image associated with this Scout environment\n    to_latest: Compare against the latest scan of `image`\n    only_severity: Filter to these severities (omit for all)\n    ignore_unchanged: Exclude unchanged packages from the diff\n    format: Output format; only \"json\" (the default) is parsed into `result`\n    platform: Which platform of a multi-platform image to analyse, e.g. \"linux/arm64\"\n\nReturns:\n    dict: {\"format\": <format>, \"result\": <parsed-json-or-raw-text>, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "to",
+          "description": null
+        },
+        {
+          "name": "to_env",
+          "description": null
+        },
+        {
+          "name": "to_latest",
+          "description": null
+        },
+        {
+          "name": "only_severity",
+          "description": null
+        },
+        {
+          "name": "ignore_unchanged",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_table_privileges",
+      "title": "Show table privileges",
+      "description": "Show which roles have which privileges (SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER) on a table or on every table in a schema. If `table` is omitted, the result spans every table in `schema`, ordered by table then grantee. Use this to answer 'who can write to this table?' or to audit schema-wide access before a migration. Visibility caveat: backed by `information_schema.table_privileges`, which postgres filters by what the calling role can see. A least-privileged role may not see grants involving unrelated third-party roles. For a complete picture, run as a superuser or a member of `pg_read_all_data`.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Schema name (defaults to 'public')."
+        },
+        {
+          "name": "table",
+          "description": "Table name. Omit to list privileges for all tables in the schema."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_io_stats",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_io_stats",
+      "title": "I/O statistics and in-flight async I/O",
+      "description": "I/O observability: cumulative per-backend-type I/O from `pg_stat_io` (PostgreSQL 16+), plus in-flight asynchronous I/O handles from `pg_aios` (PostgreSQL 18+). This is the layer underneath `pg_top_queries` and `pg_health` -- it says WHICH subsystem is doing the I/O (client backends vs autovacuum vs checkpointer vs walwriter) and through which path, which a per-query or per-table view cannot.\n- io: one row per (`backend_type`, `io_object`, `io_context`) combination. Counters `reads` / `writes` / `extends` / `writebacks` / `hits` / `evictions` / `reuses` / `fsyncs` are bigints returned as decimal strings; `read_time_ms` / `write_time_ms` / `writeback_time_ms` / `extend_time_ms` / `fsync_time_ms` are float8 milliseconds. A timing of 0 next to a non-zero op count means `track_io_timing` is off, NOT that the I/O was free -- turn it on to get real numbers. A NULL counter means the operation is not possible for that combination, which is different from 0.\n- io[].read_bytes / write_bytes / extend_bytes: a normalized byte figure that means the same thing on every supported server. On PG16-17 it is computed as `op_bytes * <op count>`; on PG18 `op_bytes` was removed and the server reports bytes directly. The top-level `byte_accounting` field says which source produced the numbers.\n- io[].stats_reset: these are CUMULATIVE counters, so a row is only interpretable next to its reset point. Reported per row because that is how the view reports it; `pg_stat_reset_shared('io')` resets them together in practice, but this tool does not assert that.\n- Rows whose counters are all zero are omitted by default (`pg_stat_io` is mostly zeros on a quiet system, and the noise buries the handful of rows that matter). Pass `includeZeroRows: true` for the full matrix.\n- in_flight + io_method: PostgreSQL 18+ ONLY, and both keys are ABSENT on older servers rather than empty/null -- an empty `in_flight` array would read as 'nothing is stalled' when the truth is 'this server cannot tell you'. `in_flight` is live, currently-outstanding async I/O (`pid`, `io_id`, `op`, `state`, `off`, `length`, `target_desc`), which is what you want while a stall is happening rather than after it. `io_method` (`worker` / `io_uring` / `sync`) explains what `in_flight` can contain: with `io_method = sync` there is no asynchronous submission, so the array is legitimately empty no matter how much I/O is running.\nRequires PostgreSQL 16+. Sub-queries that fail (`pg_stat_io` and `pg_aios` are permission-gated on some managed providers) append to `_warnings` and set their field to null; the rest of the response still returns.",
+      "parameters": [
+        {
+          "name": "includeZeroRows",
+          "description": "If true, return every (backend_type, io_object, io_context) row including the ones with no recorded activity. Default false -- the view is mostly zeros on a quiet system."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows per section (default 200). pg_stat_io has well under 200 combinations, so this effectively bounds the in-flight list on a busy PG18 server."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_run",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_run",
+      "title": null,
+      "description": "\nRun a one-off command against a compose service.\n\nAlways detached (`-d`) and `-T` (no TTY under MCP): it returns once the container starts, with the\ncontainer's id as `stdout`, newline-terminated (strip it). For its result,\n`system_wait(kind=\"container\", target=<that id>, until=\"not-running\")` gives the exit code,\n`container_logs` the output, and `container_remove` the cleanup; the container is kept until then,\nbecause removing it on exit would delete its logs. Unlike `compose_exec`, this starts a NEW\ncontainer for the service rather than running inside the existing one.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    service: Service name from the compose file\n    command: Command + args to run (exec-form; no shell unless you invoke one)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    no_deps: Don't start linked services\n    workdir: Working directory inside the container\n    user: User to run as inside the container (uid or name)\n    env: Environment variables to set inside the container; values kept off the command line except for reserved\n        (PATH), shell-special (UID) or dotted names\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "no_deps",
+          "description": null
+        },
+        {
+          "name": "workdir",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "env",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_list",
+      "title": null,
+      "description": "\nList swarm services, one row per service as `docker service ls` shows it.\n\nMust run against a swarm manager. One entry per service (the desired state); `service_ps`\nlists a service's tasks, `stack_services` the services of one stack, and `service_inspect` or\nverbose=True gives the full spec. Pass `status=True` for a whole-swarm health sweep: it fills in\neach service's running-versus-desired task counts in the one call, where the alternative is a\n`service_ps` per service. It is a count, not a diagnosis - when a service comes back short,\n`service_ps` on that one name is what names the failing task and its error.\n\nArgs:\n    filters: Filter by attributes (id, name, label, mode)\n    status: Fill in the running and desired task counts (needs daemon API v1.41+); without it they are null\n    managed_only: Only return services created by this MCP server (filters on the docker-mcp-server.managed label);\n        combines with any `filters` given\n    verbose: Return each service's full document instead of its summary row\n\nReturns:\n    list: One {\"id\", \"name\", \"mode\", \"running_tasks\", \"desired_tasks\", \"image\", \"ports\", \"update_state\"} per\n        service, sorted by name; `ports` lists published ports as \"published:target/protocol\". With\n        verbose=True, the full service document ({\"ID\", \"Spec\", \"Endpoint\", ...}) instead, plus \"ServiceStatus\"\n        ({\"RunningTasks\", \"DesiredTasks\", \"CompletedTasks\"}) with `status`\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "status",
+          "description": null
+        },
+        {
+          "name": "managed_only",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::get_file_info",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "get_file_info",
+      "title": "Get File Info",
+      "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, type and hard-link count. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file or directory to describe. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "server_id": "io.github.upstash/context7",
+      "server_name": "Context7",
+      "tool_name": "query-docs",
+      "title": "Query Documentation",
+      "description": "Use this whenever you write code that uses a library, framework, SDK, API, CLI tool, or cloud service, or answer a question about one, even when you are confident: your training data can be out of date. Skip it for general concepts, edits that use only the library APIs already in the user's code, and docs the user pasted. Retrieves up-to-date documentation and code examples from Context7.\n\nYou must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nDo not call this tool more than 3 times per question.\n\nIf you know the programming language the user is working in, pass it as `language` so the results match their setup.\n\nIf the user's project or question names a version of the library (package.json, a lockfile, \"Next.js 14\"), pass it as `version`. Context7 serves that version's documentation, or the closest version it has, and says which one it served.",
+      "parameters": [
+        {
+          "name": "libraryId",
+          "description": "Exact Context7-compatible library ID (e.g., '/mongodb/docs', '/vercel/next.js', '/supabase/supabase') retrieved from 'resolve-library-id' or directly from user query in the format '/org/project' or '/org/project/version'."
+        },
+        {
+          "name": "query",
+          "description": "What to look up in the library's documentation, scoped to a single concept. Be specific and include relevant details, but keep each query to one topic — if the user's question spans multiple distinct concepts, make a separate call per concept instead of combining them, unless the question is about how the concepts interact. Good: 'How to set up authentication with JWT in Express.js' or 'React useEffect cleanup function examples'. Bad (too vague): 'auth' or 'hooks'. Bad (too broad): 'routing and auth and caching in Next.js'. The query is sent to the Context7 API for processing. Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query."
+        },
+        {
+          "name": "language",
+          "description": "Programming language the user is writing code in, such as 'Python', 'TypeScript', 'Go', or 'C#'. Ranks code examples in that language first. Leave it out when the language is unknown or does not apply."
+        },
+        {
+          "name": "version",
+          "description": "Version of the library the user's project uses or the question names, as written there, such as '15.4.3', '^15.4.3' or '14'. Pass it here, not as a suffix of libraryId. Leave it out for the latest documentation."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_wait",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_wait",
+      "title": null,
+      "description": "\nWait until a container/compose project exits or is healthy, a service/stack converges, a node/registry tag is ready.\n\nThe one wait tool: action tools return once their work is started (bar `container_exec` and a\ntimed `container_run`), and this waits for the result. For\na status read without waiting use `container_inspect`, `service_ps` or `compose_ps`; to follow changes\nas they happen, `system_events`. Never raises on timeout. `met: false` without `timed_out` means the\ncondition can no longer be met (the target stopped, has nothing to wait for, or is gone): `detail`\nsays why.\n\n`kind`: `target` - `until` values:\n- container: id or name - not-running (exit code in `detail.status_code`), next-exit, removed,\n  healthy (no HEALTHCHECK: not met), log-match (finds `pattern` in recent logs)\n- service: swarm manager only; id or name - running (all desired tasks, or `replicas`), update-converged\n- node: swarm manager only; id or hostname - ready, down, disconnected, unknown\n- stack: swarm manager only; stack name - converged (every service's tasks running, updates finished), removed\n- compose: project name from `compose_list` - running, healthy (no HEALTHCHECK: running is enough;\n  a job others wait on may have exited 0), exited (exit codes in `detail`); `services` narrows it\n- registry_tag: \"repository:tag\" - present (polls the registry over HTTPS every 5 s by default; no\n  daemon, no `host`)\n\nArgs:\n    poll_interval: Seconds between checks (default 2, unless the kind says otherwise), capped by the time left\n    pattern: log-match: a plain substring, or with `regex=True` a regular expression (trusted patterns\n        only: a hostile one run over attacker-influenced logs can exhaust CPU)\n    username: registry_tag: overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME\n    password: registry_tag: overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD\n    limit: registry_tag: most tags read per poll; a tag beyond it is never found\n\nReturns:\n    dict: {\"kind\", \"target\", \"until\", \"met\", \"timed_out\", \"waited_seconds\", \"detail\"}\n",
+      "parameters": [
+        {
+          "name": "kind",
+          "description": null
+        },
+        {
+          "name": "target",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "poll_interval",
+          "description": null
+        },
+        {
+          "name": "replicas",
+          "description": null
+        },
+        {
+          "name": "pattern",
+          "description": null
+        },
+        {
+          "name": "regex",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_health",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_health",
+      "title": "Database health snapshot",
+      "description": "Quick health snapshot: server version, database size, connection counts measured against `max_connections`, active queries with their wait events, a pg_stat_database rollup, and table count. Useful as a connection sanity check and to spot runaway queries, connection-cap pressure, and lock/IO waits.\n- connections: `total` for the CURRENT database, broken down into `active` / `idle` / `idle_in_transaction` / `idle_in_transaction_aborted` / `other` (starting, fastpath function call, disabled) / `state_unavailable` -- those six sum to `total`. `idle_in_transaction_aborted` is called out separately because it holds locks and blocks vacuum while doing no work and will never commit. `state_unavailable` counts sessions whose `state` reads NULL because the role lacks pg_read_all_stats / pg_monitor membership; a non-zero value means every other bucket is under-counted by at least that much, so do NOT read `active: 0` next to it as an idle database. Plus `cluster_client_backends` (client backends across ALL databases -- those are what actually consume connection slots), `max_connections`, `superuser_reserved_connections`, and `used_fraction` (cluster_client_backends / max_connections). A raw connection count means nothing without the cap; read `used_fraction` first.\n- active_queries: `pid`, `state`, `query`, `application_name`, `backend_type`, `wait_event_type` / `wait_event` (both NULL when the backend is running rather than waiting -- the single most diagnostic pair in pg_stat_activity). Both are reported verbatim as the server spells them, and that spelling changes between majors: a backend waiting on a buffer pin reports `wait_event_type` 'BufferPin' through PostgreSQL 18 and 'Buffer' from 19 on, with the `wait_event` names beneath it changing to match. Read them against the reported `version` rather than hard-coding a literal. `duration_seconds` (since query_start) and `transaction_age_seconds` (since xact_start). A large transaction_age_seconds next to a small duration_seconds is a long-open transaction, the usual root cause behind lock waits, bloat, and stalled autovacuum.\n- database_stats: pg_stat_database for the current database -- `deadlocks`, `temp_files` / `temp_bytes` (work_mem spills), `conflicts` (recovery conflicts, only ever non-zero on a replica), `blks_hit` / `blks_read` / `cache_hit_ratio`, and `stats_reset`. Every counter is CUMULATIVE since stats_reset, not a rate -- interpret them against that timestamp.\nSub-queries that fail (several of these are permission-gated on managed providers) append to `_warnings` and leave their field null; the rest of the snapshot still returns.",
+      "parameters": [
+        {
+          "name": "activeQueryLimit",
+          "description": "Max active queries to return (default 10, max 100)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_advisor",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_advisor",
+      "title": "Database advisor (DBA lints)",
+      "description": "Rolled-up DBA lint pass. One call returns four categories of findings:\n- sequence_exhaustion: SERIAL / BIGSERIAL / IDENTITY sequences whose `last_value` is above `seqExhaustionThreshold` of `max_value`. The classic incident class.\n- wraparound_risk: transaction-ID AND multixact wraparound pressure, the classic pageable incident. `{autovacuum_freeze_max_age, autovacuum_multixact_freeze_max_age, databases[], tables[]}`. Those two cluster GUCs are the divisors both lists are measured against (null if unreadable). Multixact IDs are a SEPARATE 32-bit counter, consumed by row-level locking (`SELECT ... FOR SHARE/UPDATE`, FK checks), so a lock-heavy workload can exhaust them while relfrozenxid stays perfectly healthy -- both counters are checked here. `databases` rows: `{database, xid_age (age(datfrozenxid)), mxid_age (mxid_age(datminmxid)), pct_of_freeze_max_age, pct_of_multixact_freeze_max_age, triggered_by}` -- template databases included, since template0 ages like any other and the cluster horizon is the minimum across all of them. `tables` rows: `{schema, table, relkind, xid_age (age(relfrozenxid)), freeze_max_age, pct_of_freeze_max_age, mxid_age (mxid_age(relminmxid)), multixact_freeze_max_age, pct_of_multixact_freeze_max_age, triggered_by}`, where `freeze_max_age` / `multixact_freeze_max_age` are the EFFECTIVE limits -- a per-table `autovacuum_freeze_max_age` / `autovacuum_multixact_freeze_max_age` storage parameter wins over the GUC. A row is returned when EITHER ratio is at or above `wraparoundThreshold`, and `triggered_by` ('xid' | 'multixact' | 'both') says which one did it: 'xid' means chase freezing/autovacuum, 'multixact' means chase the lock-heavy workload burning members. `mxid_age` and `pct_of_multixact_freeze_max_age` are null on rows whose minmxid is InvalidMultiXactId (no multixact ever recorded); such rows can only be xid-triggered. At pct_of_freeze_max_age 1.0 autovacuum forces an anti-wraparound VACUUM, and near 2.1 billion xids (or 4.2 billion multixacts) the server stops accepting writes. `tables` deliberately includes pg_catalog and pg_toast relations -- the culprit is more often a TOAST table or a system catalog than a user table. On PG18+ table rows also carry `pages` / `all_frozen_pages` / `frozen_page_fraction` from `pg_class.relallfrozen` (visibility-map freeze coverage); those three keys are ABSENT on older servers rather than null.\n- tables_without_primary_key: user tables (plain and partitioned) with no PK defined. Bloat candidates and a sign of design drift; some replication setups also need PKs. Foreign tables are excluded -- PostgreSQL forbids declaring PKs on foreign tables.\n- public_tables_without_rls: tables in `public` (or any schema in `rlsSchemas`) with row-level security disabled. Useful as a security baseline check.\nAny category whose query fails (permission-gated catalogs on managed providers) appends to `_warnings` and returns empty; the other categories still return.\nUse this as the 'what should I be looking at?' starting point, then drill into `pg_unused_indexes`, `pg_table_bloat`, `pg_seq_scan_tables` for the perf side.",
+      "parameters": [
+        {
+          "name": "seqExhaustionThreshold",
+          "description": "Minimum used-fraction (last_value / max_value) to flag a sequence (default 0.5 = 50%)."
+        },
+        {
+          "name": "wraparoundThreshold",
+          "description": "Minimum used-fraction to flag a database or table for wraparound risk (default 0.5 = 50%). Applied to BOTH ratios -- age(frozenxid) / autovacuum_freeze_max_age and mxid_age(minmxid) / autovacuum_multixact_freeze_max_age -- and a row is flagged if either one clears it. 1.0 is where autovacuum starts forcing anti-wraparound VACUUMs."
+        },
+        {
+          "name": "rlsSchemas",
+          "description": "Schemas where RLS-missing should be flagged. Defaults to ['public']."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows per category (default 50)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_kill",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_kill",
+      "title": "Cancel or terminate a backend",
+      "description": "Cancel a running query (SIGINT-equivalent) or terminate a backend connection (SIGTERM-equivalent) by PID. Find the PID via `pg_health` active_queries or `pg_inspect_locks`. Requires ALLOW_WRITES=1 since this changes database session state. The role in DATABASE_URL must have permission - cancelling another user's query needs the `pg_signal_backend` role or superuser. Note: `pg_signal_backend` does NOT cover superuser-owned backends - only a superuser can signal another superuser's session. Cancel is graceful; terminate is forceful. `signaled=true` means postgres SENT the signal, not that the target stopped: a session that is idle (or idle in a transaction) ignores a cancel, so re-check with `pg_health` and use `terminate` for an idle session. `signaled=false` means postgres found no backend with that PID; the `note` field carries its own warning (e.g. 'PID 123 is not a PostgreSQL backend process'). A permission denial is NOT a `false`: postgres raises, so the call returns an error with SQLSTATE 42501 that says what the role lacks.",
+      "parameters": [
+        {
+          "name": "pid",
+          "description": "Backend PID to signal."
+        },
+        {
+          "name": "mode",
+          "description": "`cancel` aborts the current query; `terminate` closes the connection entirely."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_inspect_locks",
+      "title": "Inspect blocking locks",
+      "description": "Show current lock contention: which sessions are blocked and who is blocking them. Returns blocked PID, blocking PID, lock types, relation being contested, and the queries involved. Use this first when a tool call hangs or the app feels stuck - it's the fastest way to identify a long-held transaction holding a lock. Row shape: one row per (blocked_pid, blocking_pid) pair. A session waiting on multiple blockers appears on multiple rows -- group/deduplicate by `blocked_pid` if you want a per-blocked-session count. Scope: CLUSTER-WIDE, unlike `pg_health` active_queries, which is filtered to the database in DATABASE_URL. Lock waits cross databases (a shared catalog, a long transaction in a sibling database), so the blocker is not always somewhere this connection could see -- but it does mean a row here may name a pid in another database entirely. `relation` is only resolved for locks in the CURRENT database or on a cluster-shared catalog (pg_authid, pg_database, ...); it is NULL for a lock held in another database, because a pg_class OID is only meaningful within its own database. A NULL `relation` has TWO unrelated causes, and `lock_type` is what tells them apart. When the wait is ON a relation (`lock_type` relation / extend / page / tuple), NULL means the lock is held in another database and cannot be named from here. When the wait is on something else (`transactionid` / `virtualxid` / `advisory`), `relation` was only ever a best-effort hint -- an alphabetical guess among the blocker's held write-intent locks, not authoritative -- so NULL there means the guess found no candidate, and the blocker is very likely LOCAL. Do not read that second case as 'somewhere else': use `blocking_pid` and `blocking_query`, which are populated either way. Note also that pg_cancel_backend / pg_terminate_backend signal by PID across the whole cluster, so even a genuinely cross-database blocker is actionable via `pg_kill`. Use the blocked/blocking query text to disambiguate which table is actually contested.",
+      "parameters": [
+        {
+          "name": "limit",
+          "description": "Max blocked/blocker pairs (default 50)."
+        }
+      ]
+    }
+  ]
+}

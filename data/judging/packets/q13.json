@@ -1,0 +1,1262 @@
+{
+  "query_id": "q13",
+  "query": "What's inside the config folder of my project, including all its subfolders?",
+  "narrative": "The user wants to see every file and folder inside their project's config folder, at every depth. A tool that returns the whole nested tree in one call is fully relevant. Listing one folder at a time also works, but needs one call per subfolder. Tools that read file contents or only search by name do not show the structure.",
+  "step_list": [
+    "list everything in the config folder and its subfolders"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "create",
+      "title": "Create Files",
+      "description": "Write whole text files (new, overwrite, or append) and create empty directories, with missing parents. Use when you have full content or need folders. Do not use it for partial edits; use `edit`, `replace_text`, or `patch` instead, and `move` to copy or rename. Whole-file writes are atomic (temp file, then rename); appends are not. An existing file is replaced only with overwrite: true or after one user confirmation for the batch; nothing is written before the answer. Declined entries fail with CANCELLED; skipped ones land in skipped. Entries fail alone; the call errors only when all fail. Returns files (path, size, lineCount, mimeType, kind, resourceUri, created, modified), directories, failures, skipped, and an undo id for `undo` (30 min), or undoUnavailable.",
+      "parameters": [
+        {
+          "name": "files",
+          "description": "Files to write. Give files, directories, or both. Combined content per call is at most FS_MAX_FILE_SIZE (default 10 MiB)."
+        },
+        {
+          "name": "directories",
+          "description": "Empty directories, created recursively; an existing directory succeeds; a path also listed in files is rejected."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "list",
+      "title": "List",
+      "description": "List a directory inside the roots as a name tree, walking up to maxDepth levels. Use when you need to see what a folder holds. Do not use it to find files by name or glob; use `find_files` instead, `read` or `search_text` for contents, `stat` for one path. Skips hidden entries, .gitignore matches, and build and tool folders unless includeHidden or includeIgnored is set, naming the ignore-rule folders it hid. Folders at maxDepth are shown, but their contents are not listed or counted. At most 20,000 entries are kept. A timeout returns a partial result with stoppedReason. Errors: NOT_DIRECTORY for a file, ACCESS_DENIED outside the roots. Returns tree text, entries[{name, relativePath, type, size?}], totalEntries/Files/Directories, unexpandedDirectories, skippedInaccessible, and when cut nextCursor and resourceUri (about 60 s).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Directory to list (default: the only root; required with several roots)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Levels to walk; 1 = direct children. Directories at the limit are shown, not expanded."
+        },
+        {
+          "name": "maxEntries",
+          "description": "Entries per page; changing it keeps a cursor valid"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include .gitignore matches and build and tool folders (node_modules, .git, dist, build, out, tmp, coverage)"
+        },
+        {
+          "name": "includeSizes",
+          "description": "Show file sizes and a totals line in the tree (stats every file, slower on big trees)"
+        },
+        {
+          "name": "sortBy",
+          "description": "Order within each directory, after directories (size: largest file first; sizes appear only with includeSizes)"
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_exec",
+      "title": null,
+      "description": "\nRun a command inside an already-running compose service container (see also `container_exec`).\n\nPrefer it for a service in a Compose project, which it finds by service name (and `index`);\nuse `container_exec` for a container you know by name or ID, or one outside a project, since\nthat needs no compose file. Always passes `-T` (no TTY). Pass an exec-form argv (e.g. `[\"python\", \"-V\"]`); a\n`[\"sh\", \"-c\", \"...\"]` form interprets shell metacharacters in untrusted substrings.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    service: Service name from the compose file\n    command: Argv to execute inside the container\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    index: Container index when the service has multiple replicas\n    workdir: Working directory inside the container\n    user: User to run as inside the container (uid or name)\n    env: Environment variables to set for the exec session; values kept off the command line except for reserved\n        (PATH), shell-special (UID) or dotted names\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "workdir",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "env",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::move",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "move",
+      "title": "Move or Copy Files",
+      "description": "Move, rename, or copy files and directories inside the roots. Use when you need to rename, relocate, or duplicate (copy: true). Do not use to change contents (`edit`, `patch`) or remove paths (`delete`). Missing parents are created. An existing destination asks to confirm; declining cancels the call, skipping drops that pair. Only copies can bypass the prompt (overwrite: true). A directory move never merges into a non-empty directory; a copy merges. Pairs that share a destination or overlap another pair fail; run dependent moves separately. Returns summary lines naming each pair and failure, and { moves: [{ from, to }], failures?, skipped?, undo id for `undo` (30 minutes) or undoUnavailable }; an error only if every pair failed.",
+      "parameters": [
+        {
+          "name": "moves",
+          "description": "Pairs run independently, with no rollback; a declined overwrite still cancels them all"
+        },
+        {
+          "name": "copy",
+          "description": "Copy and leave sources in place instead of moving"
+        },
+        {
+          "name": "overwrite",
+          "description": "Copy only: replace existing destinations without confirmation"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_build",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_build",
+      "title": null,
+      "description": "\nBuild an image from a Dockerfile using the daemon's classic builder.\n\nUse this for simple single-platform builds from a local context. For multi-platform\nbuilds, BuildKit cache export/import, or advanced build features prefer `buildx_build`.\n`path` must be a directory accessible on the host running this server (it is the build\ncontext sent to the daemon). `dockerfile` must be inside `path`; one outside it is refused.\n\nArgs:\n    path: Build context directory path on the server host\n    tag: Name and optional tag in \"name:tag\" format to apply to the built image\n    quiet: Suppress verbose build output (final image id still returned)\n    nocache: Ignore the layer cache and rebuild all layers\n    rm: Remove intermediate containers on success\n    pull: Always pull a newer version of each FROM base image before building\n    forcerm: Remove intermediate containers even on build failure\n    dockerfile: Dockerfile path inside `path`, relative to it or absolute (default: \"Dockerfile\")\n    buildargs: Build-time variables passed as `--build-arg`; dict of str to str\n    container_limits: Resource limits for the build container, e.g. {\"memory\": 134217728}\n    shmsize: Size of /dev/shm in bytes for build steps that need shared memory\n    labels: Labels to set on the resulting image (dict of str to str)\n    cache_from: List of image references to use as layer cache sources\n    target: Stop at this named build stage (multi-stage Dockerfiles)\n    network_mode: Network mode for RUN instructions during build (e.g. \"host\", \"none\")\n    squash: Squash all new layers into one (experimental; requires daemon flag)\n    extra_hosts: Additional /etc/hosts entries during build; dict of hostname to IP\n    platform: Target platform, e.g. \"linux/amd64\" (single platform only; use buildx for multi)\n    isolation: Isolation technology, passed to the daemon as given; platform-dependent, so not validated here\n        (Windows documents \"default\", \"process\", \"hyperv\")\n    use_config_proxy: Forward proxy env vars from Docker client config to build\n\nReturns:\n    dict: The built image's full inspect payload (as `docker inspect`)\n",
+      "parameters": [
+        {
+          "name": "path",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "quiet",
+          "description": null
+        },
+        {
+          "name": "nocache",
+          "description": null
+        },
+        {
+          "name": "rm",
+          "description": null
+        },
+        {
+          "name": "pull",
+          "description": null
+        },
+        {
+          "name": "forcerm",
+          "description": null
+        },
+        {
+          "name": "dockerfile",
+          "description": null
+        },
+        {
+          "name": "buildargs",
+          "description": null
+        },
+        {
+          "name": "container_limits",
+          "description": null
+        },
+        {
+          "name": "shmsize",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "cache_from",
+          "description": null
+        },
+        {
+          "name": "target",
+          "description": null
+        },
+        {
+          "name": "network_mode",
+          "description": null
+        },
+        {
+          "name": "squash",
+          "description": null
+        },
+        {
+          "name": "extra_hosts",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        },
+        {
+          "name": "isolation",
+          "description": null
+        },
+        {
+          "name": "use_config_proxy",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "plugin_inspect",
+      "title": null,
+      "description": "\nReturn the full attrs for a single installed plugin.\n\nUse this to check a plugin's `Enabled` state before calling `plugin_enable` /\n`plugin_disable`, or to read the config keys it exposes under `Settings.Env` before\ncalling `plugin_configure`. For the set of all installed plugins use `plugin_list`.\n\nArgs:\n    name: Plugin name, e.g. \"vieux/sshfs:latest\"\n\nReturns:\n    dict: The plugin's full document (Id, Name, Enabled, Settings, Config)\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_list",
+      "title": null,
+      "description": "\nList containers on the daemon (running only by default).\n\nPass all=True to include stopped containers. For environment and full config pass verbose=True, or\nuse `container_inspect` for one container. For a compose project `compose_ps` groups containers by\nservice; for swarm services use `service_ps` (tasks may live on other nodes).\n\nArgs:\n    all: Show all containers, including stopped ones (default False: running only)\n    since: Only show containers created after this id or name\n    before: Only show containers created before this id or name\n    limit: Maximum number of results\n    filters: Filter by attributes (e.g. status, label)\n    verbose: Return each container's full inspect payload instead of its list entry (one inspect call each)\n    ignore_removed: With verbose=True, skip a container removed before it was inspected instead of failing\n    managed_only: Only return containers created by this MCP server (filters on the docker-mcp-server.managed\n        label); combines with any `filters` given\n\nReturns:\n    list: One dict per container: the daemon's list entry by default ({\"Id\", \"Names\", \"Image\", \"State\",\n        \"Status\", \"Ports\", \"Labels\", ...}; a `Status` such as \"Exited (3) 2 minutes ago\" carries the exit code);\n        with verbose=True the full inspect payload\n",
+      "parameters": [
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "before",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        },
+        {
+          "name": "ignore_removed",
+          "description": null
+        },
+        {
+          "name": "managed_only",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_add",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_add",
+      "title": null,
+      "description": "Adds file contents to the staging area",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_run",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_run",
+      "title": null,
+      "description": "\nRun a one-off command against a compose service.\n\nAlways detached (`-d`) and `-T` (no TTY under MCP): it returns once the container starts, with the\ncontainer's id as `stdout`, newline-terminated (strip it). For its result,\n`system_wait(kind=\"container\", target=<that id>, until=\"not-running\")` gives the exit code,\n`container_logs` the output, and `container_remove` the cleanup; the container is kept until then,\nbecause removing it on exit would delete its logs. Unlike `compose_exec`, this starts a NEW\ncontainer for the service rather than running inside the existing one.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    service: Service name from the compose file\n    command: Command + args to run (exec-form; no shell unless you invoke one)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    no_deps: Don't start linked services\n    workdir: Working directory inside the container\n    user: User to run as inside the container (uid or name)\n    env: Environment variables to set inside the container; values kept off the command line except for reserved\n        (PATH), shell-special (UID) or dotted names\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "no_deps",
+          "description": null
+        },
+        {
+          "name": "workdir",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "env",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_list",
+      "title": null,
+      "description": "\nList compose projects known to the daemon (across all directories).\n\nProject-level view (one entry per project); `compose_ps` lists the containers of a single\nproject.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    all: Include stopped projects\n\nReturns:\n    list: One dict per project (parsed from `--format json`)\n",
+      "parameters": [
+        {
+          "name": "all",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_logs",
+      "title": null,
+      "description": "\nFetch a bounded slice of logs from a compose project (never follows).\n\nBounded and non-following by design, so it always returns promptly. For one container's logs\nuse `container_logs`; for a swarm service use `service_logs`. Log text arrives on `stdout`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restrict to these services (default: all)\n    tail: Lines per container, or the literal \"all\" (still capped at MAX_CLI_OUTPUT_BYTES)\n    since: Show logs since this timestamp/duration (e.g. \"10m\", \"2024-01-01T00:00:00\")\n    until: Show logs before this timestamp/duration\n    timestamps: Include per-line timestamps\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "tail",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "timestamps",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory_with_sizes",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "list_directory_with_sizes",
+      "title": "List Directory with Sizes",
+      "description": "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "sortBy",
+          "description": "Sort entries by name or size"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "config_list",
+      "title": null,
+      "description": "\nList swarm configs; requires a swarm manager.\n\nUnlike secrets, config attrs include the actual config data (`Spec.Data`, base64-encoded)\nsince configs are not treated as sensitive. Valid filter keys: `id`, `name`, `names`,\n`label` (key or key=value). Fetch a single config by id/name with `config_inspect`.\n\nArgs:\n    filters: Narrow the list; omit to return every config\n\nReturns:\n    list: One full config document ({\"ID\", \"Spec\", ...}) per config\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_stop",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_stop",
+      "title": null,
+      "description": "\nStop services in a compose project without removing their containers.\n\nUnlike `compose_down`, containers/networks/volumes survive - use `compose_start` to bring them back.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to stop (default: all)\n    stop_timeout_seconds: Grace period before SIGKILL (passed as `--timeout`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "config_create",
+      "title": null,
+      "description": "\nCreate an immutable Swarm config object; requires a swarm manager.\n\nConfigs store non-sensitive configuration files (nginx.conf, app.yaml, etc.) and mount\nthem into service containers at a specified path. Unlike secrets, config data is not\nencrypted at rest - use `secret_create` for credentials or keys. `data` is raw bytes;\nencode strings first (e.g. `\"my config\".encode()`). Once created, a config is immutable:\nto update it, create a new config with a new name and update the service to reference it,\nthen remove the old config with `config_remove`.\n\nArgs:\n    name: Unique config name within the swarm\n    data: Raw bytes content of the config file\n    labels: Labels to set on the config\n    templating: Templating driver config (e.g. {\"Name\": \"golang\"} for Go template syntax)\n\nReturns:\n    dict: The created config's full document ({\"ID\", \"Version\", \"CreatedAt\", \"Spec\", ...})\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "data",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "templating",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pause",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_pause",
+      "title": null,
+      "description": "\nPause the containers of a compose project (freezes their processes in place).\n\nPaused containers stop consuming CPU but keep memory, network endpoints, and state; resume\nwith `compose_unpause`. To actually stop containers (each one's configured stop signal,\nfreeing resources) use `compose_stop`; to stop and delete them use `compose_down`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_allowed_directories",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "list_allowed_directories",
+      "title": "List Allowed Directories",
+      "description": "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_sbom",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "scout_sbom",
+      "title": null,
+      "description": "\nGenerate a Software Bill of Materials (SBOM) for an image.\n\nPackage inventory only - `scout_cves` adds vulnerability matching on top. The one Scout tool that\nworks without `docker login`. SBOMs can be large;\ncaptured stdout is subject to MAX_CLI_OUTPUT_BYTES and may be truncated for big images. If\nthat's a concern, run `docker scout sbom -o file.json ...` on the host and load the file\nseparately.\nDoes not raise on a non-zero CLI exit - inspect `raw.stderr`.\n\nArgs:\n    format: \"spdx\" (default, SPDX JSON), \"cyclonedx\" (CycloneDX JSON), \"json\" (Scout's native JSON), or \"list\"\n        (plain-text package list)\n    platform: Which platform of a multi-platform image to analyse, e.g. \"linux/arm64\"\n\nReturns:\n    dict: {\"format\", \"result\", \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}. `result` is a parsed dict when\n        `format` is \"spdx\"/\"cyclonedx\"/\"json\" and stdout parses cleanly; for \"list\" or a parse failure it's the\n        raw text.\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_list",
+      "title": null,
+      "description": "\nList images in the daemon's local store.\n\nLocal only - for a registry's contents use `registry_tags` / `hub_tags`, and `image_search`\nto find images on Docker Hub. Dangling (untagged) build leftovers show with\nfilters={\"dangling\": True}. For an image's config, platform and layers pass verbose=True, or use\n`image_inspect` for one image.\n\nArgs:\n    repository: Only show images of this repository\n    all: Show intermediate image layers\n    filters: Filter by attributes (label, dangling, before, since, etc.)\n    verbose: Return each image's full inspect payload instead of its list entry (one inspect call each)\n\nReturns:\n    list: One dict per image: the daemon's list entry by default ({\"Id\", \"RepoTags\", \"RepoDigests\", \"Created\"\n        in Unix seconds, \"Size\", \"Labels\", \"Containers\", ...}; -1 means not computed); with verbose=True the\n        full inspect payload\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::find_files",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "find_files",
+      "title": "Find Files",
+      "description": "Find files whose name or path matches a glob under a directory. Use when you know a name or path pattern but not the location. Do not use it for file contents; use `search_text` instead. To browse a folder, use `list`. Matches files, never directories. Skips hidden entries, .gitignore matches, and build folders unless includeHidden or includeIgnored. Scanning stops at 10,000 matches (stoppedReason maxResults) or the time limit (FS_TOOL_TIMEOUT_MS, default 5 s; stoppedReason timeout) and still returns what it found. path must be an existing directory; a file path is rejected. maxResults sizes a page, not the scan; page on with nextCursor (expires after about 60 s, then search again without it). Returns root, results[{ path }], totalMatches, filesScanned, and when set nextCursor, stoppedReason, skippedInaccessible (entries it could not read), excludedDirs (skipped folders: total and first 5), resourceUri (all kept matches). Paths are relative to root when unambiguous, otherwise absolute.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Existing directory to search under. Required with several roots. Patterns with / match from here."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob. Without / it matches file names at any depth (*.ts). With / it matches paths relative to path (src/**/*.ts)."
+        },
+        {
+          "name": "maxResults",
+          "description": "Files per page; totalMatches counts all kept matches."
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "sortBy",
+          "description": "name: by file name across folders, ties by path. Sorts the first 10,000 kept matches before paging."
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "list_directory",
+      "title": "List Directory",
+      "description": "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_pull",
+      "title": null,
+      "description": "\nPull an image from a registry to the daemon's local store.\n\nPrivate repositories need credentials - `system_login` (or `docker login` on the host) first,\nor `auth_config` to authenticate this call alone. Use `image_load` for tarballs, and\n`registry_manifest` / `image_registry_data` to inspect a remote image without pulling it.\n\nSecurity: `auth_config` carries registry credentials, which many MCP clients log verbatim. Prefer\n`docker login` on the host so the `docker` module reuses credentials cached in\n`~/.docker/config.json`, and leave `auth_config` unset.\n\nArgs:\n    tag: The image tag (ignored when all_tags=True)\n    all_tags: Pull all tags from the repository\n    platform: Platform in os/arch format\n    auth_config: Per-call registry credentials under the keys `username` and `password`;\n        overrides the cached credential for this pull only\n\nReturns:\n    dict | list: The pulled image's full inspect payload, or one per image if all_tags=True\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "all_tags",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        },
+        {
+          "name": "auth_config",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_cp",
+      "title": null,
+      "description": "\nCopy files/folders between a service container and the server host's filesystem.\n\nExactly one of `source`/`dest` is `SERVICE:PATH`; the other is a path on the host running this\nMCP server, read/written as the server's user (same host exposure as the file-path archive\ntools - see SECURITY.md). Copying to stdout (`dest=\"-\"`) is unsupported; use\n`container_archive_get`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`. With no local compose plugin and an\n`ssh://` target, runs the real `docker compose cp` on that host instead and relays whichever side of the copy is\nlocal over the same SSH connection - every parameter above behaves the same either way, since the actual copy\nalways runs through the real CLI. The one difference: a container->host copy is refused if the local destination\nalready exists, since only this host (not the remote one) knows that. `unix://`/`tcp://`+TLS hosts with no local\nplugin are not covered by this fallback (no shell to run the CLI on) and still raise `CapabilityError` - use\n`container_archive_put` (host to container) or `container_archive_get_to_file` (container to host) there\ninstead; both talk to the daemon directly and need no local CLI (`compose_ps` gives you the container name).\n\nArgs:\n    source: `SERVICE:SRC_PATH` or a host path\n    dest: `SERVICE:DEST_PATH` or a host path (not \"-\")\n    index: Container index when the service has multiple replicas\n    all_containers: Also include one-off containers created by `compose_run` (`--all`)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "source",
+          "description": null
+        },
+        {
+          "name": "dest",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "all_containers",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::delete",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "delete",
+      "title": "Delete Paths",
+      "description": "Delete files, directories, and symlinks. Use when a path should no longer exist. Do not use it to rename or relocate; use `move` instead, and `undo` to restore. A symlink is removed, never its target. A non-empty directory needs `recursive: true`, else that path fails INVALID_INPUT, and user confirmation; nothing is deleted until all are answered, and a client that cannot prompt fails the whole call INVALID_INPUT. Deleting a folder that holds protected files cannot be undone. Otherwise each path fails alone (ACCESS_DENIED: root, read-only, outside; CANCELLED: refused or changed; INVALID_INPUT: nested pair). Returns per-path { deleted } or { error } (a skipped prompt gives deleted: false), a summary, and an undo id valid 30 minutes, or undoUnavailable with the reason.",
+      "parameters": [
+        {
+          "name": "paths",
+          "description": "Exact paths (no globs): files, directories, or symlinks. Duplicates collapse"
+        },
+        {
+          "name": "recursive",
+          "description": "Required for a non-empty directory, else INVALID_INPUT."
+        },
+        {
+          "name": "ignoreIfNotExists",
+          "description": "True: a missing path returns deleted: true instead of failing NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::get_file_info",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "get_file_info",
+      "title": "Get File Info",
+      "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, type and hard-link count. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file or directory to describe. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_build",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_build",
+      "title": null,
+      "description": "\nBuild images for a compose project.\n\nBuilds the images declared by the project's `build:` sections without starting anything -\n`compose_up(build=True)` builds and starts in one step.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to build (default: all)\n    pull: Always attempt to pull a newer base image\n    no_cache: Do not use cache when building\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "pull",
+          "description": null
+        },
+        {
+          "name": "no_cache",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_put",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_archive_put",
+      "title": null,
+      "description": "\nUpload a tar archive to a path inside a container, from in-band bytes or a file on the server host.\n\nInverse of `container_archive_get`: the archive is extracted at `path` inside the container.\nPass exactly one of `data` (tar bytes in band) or `from_file` (a path on the server host, streamed\nstraight to the daemon - preferred for large archives, since in-band bytes are base64-encoded by\nMCP). `from_file` is read by the server's user; `~` is expanded.\n\nArgs:\n    path: Destination path inside the container (must already exist)\n    data: Tar archive bytes; exactly one of data/from_file\n    from_file: Path on the server host to the tar archive to upload; exactly one of data/from_file\n\nReturns:\n    bool: True if the upload succeeded\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "path",
+          "description": null
+        },
+        {
+          "name": "data",
+          "description": null
+        },
+        {
+          "name": "from_file",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "context_list",
+      "title": null,
+      "description": "\nList Docker CLI contexts known to the host running this MCP server.\n\nContexts are a CLI concept (stored in the docker config dir) letting one CLI target multiple\ndaemons. This server uses whatever DOCKER_HOST / current-context resolved to at startup, so\nchanging contexts only affects future subprocess-based tools, not the docker-py SDK client.\nUse `context_inspect` for one context's full config and `context_use` to switch.\nRaises RemoteFailureError if the CLI call fails.\n\nReturns:\n    list: One dict per context, keyed as the CLI emits them - `Name`, `Description`,\n        `DockerEndpoint` and `Current`, the last being true for the context the CLI\n        would use by default\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_image_config",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "registry_image_config",
+      "title": null,
+      "description": "\nFetch and parse an image's config blob from a registry without pulling.\n\nAnswers \"what's inside this image?\" - env vars, entrypoint/cmd, workdir, exposed ports, user,\nlabels, layer history (what `registry_manifest` only points at via `config.digest`).\nResolves in up to three hops: manifest -> (if multi-platform) the `platform` entry's manifest\n-> the config blob. Fails where that resolves to no config descriptor, which means the\nreference is a manifest list rather than an image - `registry_manifest` reads those.\n\nArgs:\n    repository: Image/repository ref, e.g. \"ghcr.io/org/repo\"; `:tag`/`@digest` is stripped - pass via `reference`\n    reference: Tag or digest\n    platform: Platform to select from a multi-platform image, \"os/arch[/variant]\"; ignored\n        for single-platform images\n    username: Registry username (overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME)\n    password: Registry password/token (overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD)\n\nReturns:\n    dict: {\"name\", \"registry\", \"reference\", \"platform\", \"config_digest\", \"config\": <parsed>}; `platform` is the\n        selected platform (None if single-platform)\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "reference",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        },
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::directory_tree",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "directory_tree",
+      "title": "Directory Tree",
+      "description": "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty), except at the last level when 'depth' limits the tree: those directories are not read and have no children array. The output is formatted with 2-space indentation for readability. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory at the root of the tree. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "excludePatterns",
+          "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names."
+        },
+        {
+          "name": "depth",
+          "description": "How many levels to descend: 1 lists only the entries directly in path. Directories at the last level have no children array. Omit for the whole tree."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::stat",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "stat",
+      "title": "Get File Info",
+      "description": "Get metadata for files or directories. Use when you need to check existence, size, or read cost. Do not use for contents; use `read` instead, `list` for directory entries, or `find_files` to find by name. Pass `path` or `paths` (up to 1000), never both. Paths settle independently (missing gives NOT_FOUND); the call errors only if all fail. Symlinks report their own metadata, not the target's. `path` gives one result; `paths` gives one per path, in input order. Returns per-path values or errors ({ code, message }), plus summary { total, succeeded, failed }. Values hold name, path, type, size or entryCount (directories), tokenEstimate (files, bytes/4), timestamps, permissions (POSIX) or readOnly (Windows), isHidden (dot prefix), mimeType, symlinkTarget.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Single file path; mutually exclusive with paths"
+        },
+        {
+          "name": "paths",
+          "description": "Array of file paths for batch mode (max 1000); mutually exclusive with path"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_config",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_config",
+      "title": null,
+      "description": "\nRender the canonical compose configuration after merges, profiles, and variable substitution.\n\nUse it to validate compose files and see exactly what the CLI will run before `compose_up`.\nDoes not raise on a non-zero CLI exit: on a failed render `config` is None - inspect `raw.stderr`, and\n`raw.stdout`, which is present only then.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    profiles: Profiles to activate before rendering\n    services_only: List service names only (`--services`)\n    format: Render as YAML (default) or JSON\n\nReturns:\n    dict: {\"config\": str|dict|None, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}; `config` is a parsed dict when\n        format=\"json\" and parsing succeeds, otherwise the rendered text from stdout; on a non-zero exit `config`\n        is None and `raw` also carries \"stdout\"\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "services_only",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::search_files",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "search_files",
+      "title": "Search Files",
+      "description": "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to search under. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob matched against each entry's path relative to path, never its content: '*.ts' matches directly under path, '**/*.ts' at any depth."
+        },
+        {
+          "name": "excludePatterns",
+          "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_top",
+      "title": null,
+      "description": "\nShow the running processes of a compose project's containers.\n\nOutput is the `ps`-style process table per service (not JSON); read it from `stdout`. The\nper-container equivalent is `container_top`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::create_directory",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "create_directory",
+      "title": "Create Directory",
+      "description": "Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation will succeed silently. Perfect for setting up directory structures for projects or ensuring required paths exist. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to create, with any missing parents; an existing directory is left as is. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_images",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_images",
+      "title": null,
+      "description": "\nList the images used by a compose project's services, parsed from `--format json`.\n\nAnswers \"what image and tag does each service container actually run?\" - the containers must\nexist (`compose_up` first). Use `compose_ps` for container state and\n`image_list` for daemon-wide images.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restrict to these services (default: all)\n\nReturns:\n    list: One dict per container image (service, container, repository, tag, id, size)\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_ps",
+      "title": null,
+      "description": "\nList containers in a compose project, parsed from `--format json`.\n\nContainer-level view of one project (state, health, publishers); `compose_list` enumerates\nprojects, and `container_list` covers non-compose containers.\nDoes not raise on a non-zero CLI exit: `services` comes back empty - inspect `raw.stderr`, and\n`raw.stdout`, which is present only then.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restrict output to these services\n    all: Include stopped containers as well\n\nReturns:\n    dict: {\"services\": list[dict], \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}; on a non-zero exit `services` is\n        empty and `raw` also carries \"stdout\"\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "all",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_multiple_files",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "read_multiple_files",
+      "title": "Read Multiple Files",
+      "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "paths",
+          "description": "Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "move_file",
+      "title": "Move File",
+      "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories.",
+      "parameters": [
+        {
+          "name": "source",
+          "description": "The file or directory to move or rename. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "destination",
+          "description": "Its new path, including the name; nothing may exist there yet. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_restart",
+      "title": null,
+      "description": "\nStop then start services without recreating containers or applying config changes.\n\nUse this to bounce a service (e.g. to pick up a runtime file change or clear an\nin-memory state). If the compose file has changed (new image, environment, volumes,\nports) use `compose_up` instead - it recreates affected containers to apply the diff.\n`stop_timeout_seconds` controls the SIGTERM grace period before Docker sends SIGKILL.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restart only these services; omit to restart all\n    stop_timeout_seconds: Seconds to wait for graceful stop before SIGKILL\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_up",
+      "title": null,
+      "description": "\nBring up a Docker Compose project, detached.\n\nAlways runs detached (`-d`), so it returns once the containers are started. To wait for them, call\n`system_wait(kind=\"compose\", target=<project name>, until=\"healthy\")` (or `until=\"running\"`);\n`compose_ps` shows their state without waiting.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd, copied to the target host if no local plugin; paths\n        verbatim, no shell expansion)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to bring up (default: all)\n    build: Build images before starting\n    pull: Pull strategy; omit to use each service's own `pull_policy`\n    remove_orphans: Remove containers for services not in the compose file\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "build",
+          "description": null
+        },
+        {
+          "name": "pull",
+          "description": null
+        },
+        {
+          "name": "remove_orphans",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "read_file",
+      "title": "Read File (Deprecated)",
+      "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "tail",
+          "description": "If provided, returns only the last N lines of the file"
+        },
+        {
+          "name": "head",
+          "description": "If provided, returns only the first N lines of the file"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_start",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_start",
+      "title": null,
+      "description": "\nStart existing (stopped) containers of a compose project.\n\nCounterpart to `compose_stop`: starts existing containers without recreating them. Use\n`compose_up` to (re)create containers from the compose file.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to start (default: all)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_archive_get",
+      "title": null,
+      "description": "\nRetrieve a file or directory from a container as a tar archive, returned in band.\n\nIn-band bytes are capped (default 32 MiB) because MCP base64-encodes them;\n`container_archive_get_to_file` streams to a host path instead.\n\nArgs:\n    path: Path inside the container\n    max_bytes: Abort with ToolInputError if the archive exceeds this many bytes (defaults to 32 MiB)\n\nReturns:\n    dict: Mapping with archive (bytes) and stat (dict) keys\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "path",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "config_inspect",
+      "title": null,
+      "description": "\nGet a swarm config's full inspect payload by id or name.\n\nRequires a swarm manager. Unlike a secret, a config's payload IS readable after creation:\n`Spec.Data` in the result holds the base64-encoded contents. Use `config_list` to enumerate\nconfigs; use this to read one config's contents and metadata.\n\nReturns:\n    dict: The config's full document (ID, CreatedAt, UpdatedAt, Spec{Name, Labels, Data base64})\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    }
+  ]
+}
