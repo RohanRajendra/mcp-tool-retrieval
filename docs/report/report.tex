@@ -4,7 +4,7 @@
 \newcommand{\instructor}{David Smith}
 % Every data link is pinned to this commit.
 \newcommand{\repo}{https://github.com/RohanRajendra/mcp-tool-retrieval}
-\newcommand{\commit}{a0d4c3897280245a01284739961fd034d2b57808}
+\newcommand{\commit}{481a1d8f1c4bcf0cfefa2f6bc75824e58712af86}
 \newcommand{\repofile}[1]{\href{\repo/blob/\commit/#1}{\nolinkurl{#1}}}
 \newcommand{\repodir}[1]{\href{\repo/tree/\commit/#1}{\nolinkurl{#1/}}}
 
@@ -34,6 +34,8 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[pdftex]{hyperref}
 \usepackage{xurl}
+% Correct nesting of the PDF bookmarks (parts at the top level).
+\usepackage{bookmark}
 \hypersetup{
 	linktocpage=true,
 	colorlinks=true,
@@ -78,7 +80,7 @@
 \titleformat{\section}{\color{DarkBlue}\large\bfseries}{\thesection.}{0.5em}{}[\vspace{1pt}{\color{DarkBlue}\titlerule[0.6pt]}]
 \newcommand{\sectionbreak}{\needspace{9\baselineskip}}
 % Part banners (Section 1, Section 2, Appendix): centered, bigger, between thick rules; also a line in the contents.
-\newcommand{\partbanner}[1]{\addcontentsline{toc}{part}{#1}%
+\newcommand{\partbanner}[1]{\phantomsection\addcontentsline{toc}{part}{#1}%
   \noindent{\color{DarkBlue}\rule{\linewidth}{1.2pt}}\par\vspace{4pt}%
   \begin{center}{\color{DarkBlue}\Large\bfseries #1\par}\end{center}\vspace{-2pt}%
   \noindent{\color{DarkBlue}\rule{\linewidth}{1.2pt}}\par\vspace{8pt}}
@@ -452,8 +454,8 @@ Show me the commits made on this repo yesterday & \texttt{list\_commits} & GitHu
 \end{table}
 
 \section{Data and code links}\label{app:links}
-% Every path checked with: git cat-file -e a0d4c38...:<path>
-The code and all data are in the public repository \url{\repo}. The links below are pinned to commit \texttt{a0d4c38}, the version this report describes.
+% Every path checked with: git cat-file -e 481a1d8...:<path>
+The code and all data are in the public repository \url{\repo}. The links below are pinned to commit \texttt{481a1d8}, the version this report describes.
 \begin{itemize}
 \item \textbf{Tool collection:} \repofile{data/tools.jsonl} (388 tools), with how servers were chosen in \repofile{data/SELECTION.md} and the freeze record in \repofile{data/FREEZE.md}.
 \item \textbf{Queries and narratives:} \repofile{data/queries.jsonl}.
@@ -510,7 +512,7 @@ secret-scanning & 2 & 0.349 & 0.635 & 0.457 & 0.605 & 0.521 & 0.573 & 0.403 & 0.
 
 % References
 \clearpage
-\addcontentsline{toc}{part}{References}
+\phantomsection\addcontentsline{toc}{part}{References}
 \bibliographystyle{plainnat}
 {\footnotesize\setlength{\bibsep}{1pt}\bibliography{refs}}
 
