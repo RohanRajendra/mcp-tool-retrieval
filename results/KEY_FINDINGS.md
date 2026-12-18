@@ -10,11 +10,16 @@
 - **Better systems show more relevant duplicates, not fewer.** Redundancy@10 rises with quality: BM25 1.15, hybrid 1.53, `hybrid_rw_ex` 2.30. Redundancy counts only tools graded 2 or 3, so a system that finds more relevant tools also finds more equivalent ones. The reranker removes few of them (hybrid 1.53 → 1.45; `hybrid_rw_ex` 2.30 → 2.30).
 - **Filesystem and fetch queries gain the most.** nDCG@10 from hybrid to `hybrid_rw_ex`: filesystem 0.288 → 0.612 (9 queries), fetch 0.331 → 0.548 (5 queries). Plain hybrid often fills these top 10s with Docker tools that share words like "config", "port" or "space" (`by_category.md`).
 - **The two LLM judges agree well.** Weighted kappa (linear) between Claude and Gemini is 0.792 on the contract sample (100 pairs, 25 per Claude grade) and 0.789 on all 1,802 pairs both graded. Exact match is 84.9% and within ±1 is 99.3% (all pairs). Most disagreements are Claude 1 vs Gemini 0 (192 of 1,802 pairs; `kappa_llm.md`).
+- **The human check agrees with Claude.** On the 50-pair blind sample (12/13/12/13 per Claude grade), weighted kappa (linear) between the human and Claude is 0.818: 80% exact matches and 98% within ±1. Between the human and Gemini it is 0.714 (n = 43, because Gemini never graded the 7 judge-added pairs): 63% exact matches and 98% within ±1. The 10 human–Claude disagreements fall into three patterns (`kappa_human.md`):
+  - The human gave 1 where Claude gave 0, for a tool in the right area that can't do the job (4 pairs, e.g. Docker `system_info` for deleting stopped containers).
+  - The human counted more helper lookups as grade 2 (`container_list`, `list_allowed_directories`; Claude gave 1). The human also gave 2 where Claude gave 3 for reading container logs on the test-run query, which the narrative calls partial (2 pairs each).
+  - The human gave 0 where Claude gave 1–2 (2 pairs, e.g. a generic HTTP POST for publishing a GitHub release).
+  - Not a disagreement, but worth noting: the human graded both re-graded `git_remote` pairs 2, the same as Claude's v2 grade.
 
 ## Caveats
 
-- **The human check is pending.** The 50-pair blind sheet is in `data/human_check/sheet.csv`, redrawn from the v2 judgments. Human vs LLM kappa is not yet known.
-- **The judges are LLMs.** Every grade used for scoring is Claude's. Gemini re-graded only the 1,802 pool pairs, not the 110 tools Claude added. Gemini mostly grades lower at the 0–1 boundary (Claude 1, Gemini 0).
+- **The human check is small and has one grader.** 50 pairs graded by one person, blind to the LLM grades (`data/human_check/sheet.csv`, drawn from the v2 judgments). Kappa on 50 pairs has a wide margin of error.
+- **The judges are LLMs.** Every grade used for scoring is Claude's. Gemini re-graded only the 1,802 pool pairs, not the 110 tools Claude added. The human check supports Claude's grades (kappa 0.818), but it covers only 50 pairs. Gemini mostly grades lower at the 0–1 boundary (Claude 1, Gemini 0).
 - **Only 40 queries.** Per-category results rest on 2–11 queries each (docs and secret scanning have 2 each), so treat them as hints.
 - **Server sizes are uneven.** One Docker server has 154 of the 388 tools (40%). Two servers have 1–2 tools. Large servers fill top 10s on word overlap, which shapes both the baseline failures and the reranker's behavior.
 - **Many tests.** `significance.md` reports 32 raw p-values without correction, so one or two p < 0.05 results could be chance. The nDCG@10 gains of `hybrid_rw`, `hybrid_ex` and `hybrid_rw_ex` over hybrid (p ≤ 0.0010) still hold under a Bonferroni correction (0.05 / 32 ≈ 0.0016). With 10,000 flips, the smallest p the test can report is 0.0001.
