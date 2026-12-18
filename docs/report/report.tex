@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+
+\newcommand{\yourname}{Rohan Rajendra}
+\newcommand{\instructor}{David Smith}
+% Every data link is pinned to this commit.
+\newcommand{\repo}{https://github.com/RohanRajendra/mcp-tool-retrieval}
+\newcommand{\commit}{a0d4c3897280245a01284739961fd034d2b57808}
+\newcommand{\repofile}[1]{\href{\repo/blob/\commit/#1}{\texttt{#1}}}
+
+%format and packages
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[margin=0.75in,includefoot]{geometry}
+\usepackage{microtype}
+\usepackage{kpfonts}
+\usepackage{graphicx}
+\usepackage{palatino}
+\usepackage{verbatim}
+	\DeclareMathAlphabet{\mathtt}{OT1}{cmtt}{m}{n}
+	\SetMathAlphabet{\mathtt}{bold}{OT1}{cmtt}{bx}{n}
+	\DeclareMathAlphabet{\mathsf}{OT1}{cmss}{m}{n}
+	\SetMathAlphabet{\mathsf}{bold}{OT1}{cmss}{bx}{n}
+	\renewcommand*\ttdefault{cmtt}
+	\renewcommand*\sfdefault{cmss}
+	\renewcommand{\baselinestretch}{1.0}
+\usepackage[usenames,dvipsnames]{xcolor}
+\definecolor{DarkGreen}{rgb}{0.15,0.5,0.15}
+\definecolor{DarkRed}{rgb}{0.6,0.2,0.2}
+\definecolor{DarkBlue}{rgb}{0.2,0.2,0.6}
+\definecolor{DarkPurple}{rgb}{0.4,0.2,0.4}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[pdftex]{hyperref}
+\hypersetup{
+	linktocpage=true,
+	colorlinks=true,
+	linkcolor=DarkBlue,
+	citecolor=DarkBlue,
+	urlcolor=DarkBlue,
+}
+
+\setlist[itemize]{nosep, leftmargin=1.3em, topsep=2pt}
+\setlist[enumerate]{nosep, leftmargin=1.5em, topsep=2pt}
+
+\newcommand{\head}[1]{\smallskip\noindent{\color{DarkBlue}\textbf{#1}}}
+
+% Section headings styled like \head: blue, bold, compact.
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{needspace}
+% A page holding only floats starts them at the top instead of centring them.
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
+% Contents: group lines (Section 1, Section 2, Appendix, References) in blue; sections indented, with dot leaders.
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\color{DarkBlue}\Large\bfseries}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{8pt}
+\renewcommand{\cftpartfont}{\color{DarkBlue}\large\bfseries}
+\renewcommand{\cftpartpagefont}{\color{DarkBlue}\large\bfseries}
+\renewcommand{\cftpartleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforepartskip}{10pt}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsecindent}{1.5em}
+\setlength{\cftbeforesecskip}{3pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\cb}{\textbullet~}
+\usepackage[font=footnotesize,labelfont=bf,skip=2pt]{caption}
+\titleformat{\section}{\color{DarkBlue}\normalsize\bfseries}{\thesection.}{0.4em}{}
+\titleformat{\subsection}{\color{DarkBlue}\small\bfseries}{\thesubsection}{0.4em}{}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+
+\begin{document}
+
+% Title page with contents; roman page number so the main body starts at page 1.
+\pagenumbering{roman}\thispagestyle{empty}
+\begin{center}
+\vspace*{0.6in}
+{\large CS6200: Information Retrieval --- Final Report}\par
+\vspace{0.35in}
+{\color{DarkBlue}\rule{0.8\linewidth}{0.8pt}}\par\vspace{14pt}
+{\color{DarkBlue}\LARGE\bfseries Retrieval Task for AI Agents:\\[4pt] Tool Retrieval over MCP Servers\par}
+\vspace{12pt}{\color{DarkBlue}\rule{0.8\linewidth}{0.8pt}}\par
+\vspace{0.25in}
+{\large Ranking 388 tools from 14 live MCP servers for an AI agent's plain-English requests}\par
+\vspace{0.3in}
+{\large \yourname}\par\vspace{2pt}
+Instructor: \instructor\par
+\end{center}
+\vspace{0.4in}
+\begin{minipage}{\linewidth}
+\tableofcontents
+\end{minipage}
+\thispagestyle{empty}
+\clearpage
+\pagenumbering{arabic}
+
+% ===============================================================
+% SECTION 1: about 6--7 pages. Follows the order of the questions
+% in reqs/canvas_final_report.md.
+% ===============================================================
+
+% ---------------------------------------------------------------
+\addcontentsline{toc}{part}{Section 1: The task and the system}
+\section{The task, and why it matters}\label{sec:task}
+\label{sec1:start}%
+% Sources: docs/slides/slide2_motivation.md, slide3_motivation_example.md, slide9_conclusion.md (the story);
+% docs/grade_contract.md ("Our task"), docs/pitch.md, data/SELECTION.md (move_file/move), data/queries.jsonl.
+\head{Motivation.} Before this course, I worked on a multi-agent orchestration system. Each agent could reach many tool servers, so for every user request it first had to pick a few tools. The retrieval methods we knew picked tools poorly, and an outside framework we plugged in did much better. This project is my attempt to understand why.
+
+\head{Background.} The Model Context Protocol (MCP) \citep{mcp} is a standard way for an AI agent to connect to outside \emph{servers} that offer tools, such as ``read a file'', ``run a SQL query'' or ``open a pull request''. The agent reads each tool's name, description and inputs, then decides which tool to call. An agent can connect to many servers at once, but it cannot read every tool on every request: that costs context and makes the right tool harder to pick \citep{ragmcp}. So it first retrieves a short list.
+
+\head{The task.} Given a developer's request in plain English, rank the tools from many real MCP servers so that the agent's top 10 holds the tools it needs. When several vendors offer the same tool, all of them count as relevant.
+
+\head{Information requests vs.\ action requests.} In classic retrieval, a query asks for \emph{information}. One good document answers it, and several documents that say the same thing do little harm; they can even confirm the answer. A request to an agent asks for an \emph{action}, such as ``Create a new branch, commit my changes, and open a pull request''. The results are tools, not documents, and the action may take several steps, each needing its own tool, run in order. A top 10 is useful only if it has a tool for every step. This changes what a duplicate means: if five vendors' versions of the step-1 tool fill the top of the list, they push down the one tool that can do step 3, and the agent cannot finish the job.
+
+\head{Why classic retrieval falls short.} These were my guesses before running anything:
+\begin{enumerate}
+\item \textbf{The agent writes the search, not a person.} So it can split a request into one search per step before retrieving \citep{mcpzero,reinvoke}.
+\item \textbf{One request often needs several tools.} One great match is not enough; the list must cover every step \citep{colt,toolshed}.
+\item \textbf{Vendors ship the same tool under different names.} Moving a file is \texttt{move\_file} on one filesystem server and \texttt{move} on another. Both are right, but each copy takes a slot.
+\item \textbf{Tools don't use the user's words.} A user asks ``What's eating up all the space in my downloads folder?'', while the tool that answers it talks about directories, files and sizes \citep{tool2vec,scalemcp}.
+\end{enumerate}
+
+\head{Why it matters to users.} The user is the developer who asks the agent for something. If a step's tool is missing from the short list, the agent cannot finish the action, or does it badly with a weaker tool. The developer sees a failed task, not a weak search result.
+
+\head{Related work.} ToolRet \citep{toolret} shows that strong IR models do poorly at tool retrieval, but its tools come from older datasets, not real MCP servers. RAG-MCP \citep{ragmcp} retrieves MCP tools instead of putting all of them in the prompt. Re-Invoke \citep{reinvoke}, Toolshed \citep{toolshed} and MCP-Zero \citep{mcpzero} let the model rewrite or split the request before searching. Re-Invoke, Tool2Vec \citep{tool2vec} and ScaleMCP \citep{scalemcp} add example requests to each tool. COLT \citep{colt} asks whether the retrieved tools cover everything a request needs. What I add is a test set from real, live MCP servers, where requests are actions with steps and the same tool often comes from several vendors.
+
+% ---------------------------------------------------------------
+\section{What the queries look like}\label{sec:queries}
+% Sources: data/queries.jsonl (steps, category), docs/queries.md.
+I wrote 40 requests the way a developer talks to an agent: short, plain, and without naming a tool. I wrote them before reading any tool descriptions, so they don't borrow the tools' wording. They ask for actions. Most are commands, such as ``Restart the api container and show me its logs since the restart''. Even the questions, such as ``What have I changed since my last commit?'', are answered by running a tool (here, a diff). Almost half (18 of 40) need two to four steps. They cover the jobs developers hand to agents: files, Git, GitHub, databases, containers, browsers, web pages and library docs. Two examples:
+\begin{itemize}
+\item ``Find the spending report files and move them to a new folder called expenditure.'' Three steps: find the files, create the folder, move the files.
+\item ``Has GitHub flagged any leaked passwords or tokens in this repo that nobody has dealt with yet?'' One step, in everyday words that never say ``secret scanning''.
+\end{itemize}
+Each request has a narrative (what the user wants, and what makes a tool relevant or not) and a list of its steps. All 40 are in Section~2.
+
+% ---------------------------------------------------------------
+\section{What is relevant, and how many per query}\label{sec:relevance}
+% Sources: docs/grade_contract.md §1 (scale, verbatim), docs/equivalence_rule.md,
+% data/judgments/claude.jsonl (per-query counts; q01 grades; q32 tools).
+A result is one tool. Each request--tool pair gets a grade from this scale (copied from my grade contract):
+\begin{itemize}
+\item \textbf{3}: does the request, or one required step of a multi-step request, by itself.
+\item \textbf{2}: does it partly, only with extra steps, or looks up something a step needs (such as the user's login).
+\item \textbf{1}: related, but cannot do the request.
+\item \textbf{0}: not relevant.
+\end{itemize}
+A tool is \emph{relevant} if it gets a 2 or 3. Each grade-3 tool also records which steps it does.
+
+\head{Equivalence groups.} Tools that do the same job share a group, named after the job (for example \texttt{list-tables} or \texttt{move-file}), whatever server they come from. Some tools overlap only partly: \texttt{move} on one filesystem server can also copy files, so it belongs to both \texttt{move-file} and \texttt{copy-file}. The rule is to give a tool every job it fully does (Appendix~\ref{app:equiv}).
+
+\head{How many.} Because vendors duplicate tools, a request often has more relevant tools than fit in a top 10. A request has 9 relevant tools on average, and 15 of the 40 have more than 10. For ``Check the current React Router docs for how loaders work, then add one to src/routes.tsx'', 23 tools from 8 servers are relevant, but they do only two jobs: 13 look up docs and 10 edit a file. A top 10 made only of docs tools would contain nothing but relevant tools, yet the agent still could not edit the file. Table~\ref{tab:q01} shows a smaller request.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{The relevant tools for ``List all tables in my local Postgres database''. Twelve more tools got a 1: they list schemas, roles or views, or show performance stats, which the narrative rules out.}\label{tab:q01}
+\begin{tabularx}{\linewidth}{@{}llcL@{}}
+\toprule
+\textbf{Tool} & \textbf{Server} & \textbf{Grade} & \textbf{Judge's reason} \\
+\midrule
+\texttt{pg\_list\_tables} & Postgres (YawLabs) & 3 & Lists the tables in a schema directly. \\
+\texttt{list\_tables} & Postgres (antonorlov) & 3 & Lists all tables in a schema directly. \\
+\texttt{pg\_query} & Postgres (YawLabs) & 2 & Runs any SQL, so it lists tables only with a hand-written catalog query. \\
+\texttt{pg\_readonly} & Postgres (YawLabs) & 2 & Read-only SQL tool; lists tables only with a hand-written catalog query. \\
+\texttt{query} & Postgres (antonorlov) & 2 & Read-only SQL tool; lists tables only with a hand-written catalog query. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent All five do one job, \texttt{list-tables}, and the agent needs only one of them.
+
+% ---------------------------------------------------------------
+\section{How results should be organized}\label{sec:organize}
+% Sources: .agents/00_overview.md (the searcher is an agent); docs/presentation_brief.md §2.
+The output is a ranked top-10 list. The agent reads it, picks tools and runs them in order. Two things matter more here than in web search. First, \textbf{every step must be covered}: for a three-step request, a list with three tools for step 1 and none for step 3 fails. Second, \textbf{a new job beats a repeat}: a second tool for a job already shown is worth less than the first tool for a missing job, though not nothing, since the agent may prefer one vendor's version. Clusters or summaries would add little, because the agent reads the tool descriptions itself. These two points lead to two metrics beyond nDCG: step coverage and $\alpha$-nDCG.
+
+% ---------------------------------------------------------------
+\section{Evaluation metrics}\label{sec:metrics}
+% Sources: src/mcptr/metrics.py, src/mcptr/stats.py, docs/grade_contract.md §2, results/summary.md (unjudged@10 = 0), data/POOL.md.
+Every metric looks at the top 10, is averaged over the 40 requests, and runs from 0 to 1 (except redundancy, a count).
+\begin{itemize}
+\item \textbf{nDCG@10} \citep{ndcg}: are the best tools near the top? It adds up the grades of the top 10, counting lower ranks less, and divides by the best possible total. 1 is a perfect list.
+\item \textbf{Recall@10}: what share of all the relevant tools made the top 10? It can't reach 1 when a request has more than 10.
+\item \textbf{$\alpha$-nDCG@10} \citep{alphandcg}: like nDCG, but a tool that repeats a job already shown earns less (half for the second, a quarter for the third; $\alpha = 0.5$). It rewards covering different jobs.
+\item \textbf{Redundancy@10}: how many relevant tools in the top 10 repeat a job already shown.
+\item \textbf{Step coverage@10}: what share of the request's steps have a grade-3 tool in the top 10? In plain words: could the agent finish the task?
+\end{itemize}
+
+\head{Is a difference real?} To compare two systems I use a paired randomization test \citep{randtest}: it randomly swaps the two systems' scores on each request, 10,000 times, and asks how often a difference this large shows up by luck. That share is the p-value; below 0.05 counts as real. To compare two judges I use weighted Cohen's kappa \citep{kappa}: agreement beyond chance, where a 3-vs-2 disagreement counts less than a 3-vs-0.
+
+\head{Which tools get judged.} Grading every tool for every request would mean 15,520 pairs, so, as is standard, I pool: each system's top 10 is merged, and the judge grades only the pool. The judge also scans the full tool list and adds relevant tools that no system found. Because every system's top 10 is in the pool, every tool any system shows in its top 10 has a grade.
+
+% ---------------------------------------------------------------
+\section{Implementation}\label{sec:impl}
+% Sources: data/FREEZE.md, data/SUMMARY.md, data/SELECTION.md, scripts/collect_tools.py.
+\head{Collection.} I collected 388 tools from 14 MCP servers covering 8 kinds of work: files, Git, GitHub, Postgres, containers, browsers, web fetching and docs. Most servers came from the official MCP Registry, and for most kinds of work I picked two vendors on purpose, to get real duplicates. Each server ran in a throwaway Docker container, and I asked it for its tool list live, saving each tool's name, description and inputs exactly as returned. Server versions are pinned, and the collection was frozen before judging. The servers are very uneven in size: one Docker server has 154 of the 388 tools, and one fetch server has a single tool.
+
+\head{The systems} (Table~\ref{tab:systems}). The first three are standard. The next three are the agent-style upgrades, which do what an agent can do and a person can't easily do: rewrite its own request, and prepare the tool index ahead of time. The last two test whether pushing look-alike tools down helps.
+% Sources: docs/presentation_brief.md §4, .agents/00_overview.md (system table), data/rewrites.jsonl (q28), data/expansions.jsonl (move).
+\begin{table}[h]
+\centering\footnotesize
+\caption{The eight systems. All of them index each tool's name, description and inputs.}\label{tab:systems}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+\textbf{System} & \textbf{What it does} \\
+\midrule
+\texttt{bm25} & Keyword matching (BM25 \citep{bm25}). \\
+\texttt{dense} & Matching by meaning, with an off-the-shelf embedding model (\texttt{bge-large-en-v1.5} \citep{bge}). \\
+\texttt{hybrid} & Merges the bm25 and dense lists with reciprocal rank fusion \citep{rrf}: a tool near the top of either list ranks high. \\
+\texttt{hybrid\_rw} & \textbf{Query rewriting.} An LLM splits the request into one short search per step; the lists for every step are merged. \\
+\texttt{hybrid\_ex} & \textbf{Tool expansion.} An LLM writes 5 example requests for each tool, which are indexed with the tool. \\
+\texttt{hybrid\_rw\_ex} & Both upgrades. \\
+\texttt{rerank\_hybrid} & A reranker that pushes a tool down when its text is close to a tool already above it, applied to the hybrid top 30. \\
+\texttt{rerank\_hybrid\_rw\_ex} & The same reranker on the top 30 of both upgrades. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Here is what the two upgrades produce. Rewriting turned ``Tag the current commit as v2.1.0 and publish a GitHub release for it with notes from the merged PRs'' into three searches:
+\begin{itemize}
+\item ``Create Git tag v2.1.0 at current commit''
+\item ``Fetch merged pull requests from GitHub''
+\item ``Create a GitHub release for v2.1.0 with release notes''
+\end{itemize}
+Expansion wrote example requests for each tool. Two of the five for the \texttt{move} tool are ``Copy template.json to config.json.'' and ``Rename src/oldComponent.tsx to src/NewComponent.tsx.'' They share words with how users ask.
+
+\head{The reranker.} It uses maximal marginal relevance (MMR) \citep{mmr}: each next tool is picked by balancing how relevant it looks against how similar its text is to the tools already picked. The balance, $\lambda$, is chosen by 5-fold cross-validation, so the reranker is never tuned on the requests it is scored on. It never sees my job labels.
+
+\head{Judging.}
+% Sources: data/judgments/JUDGING.md, data/POOL.md, results/kappa_llm.md, results/kappa_human.md.
+Claude Opus 5.5 graded the pool, plus the tools it added: 1,912 request--tool pairs, shuffled, with no sign of which system found each tool. It also named each relevant tool's job and steps. Gemini (\texttt{gemini-3.8-flash}) graded the same pool on its own as a second judge, and I graded 50 pairs blind as a human check. LLM judges fit this task. In practice an agent's tool retrieval runs with little human involvement: an LLM sends the request and an LLM reads the tools that come back. So an LLM's view of whether a tool can do the job is close to the view that matters. The human check confirms that this view matches a person's (Section~\ref{sec:results}).
+
+% ---------------------------------------------------------------
+\section{Results and analysis}\label{sec:results}
+% Sources: results/summary.md (Table), results/significance.md (p-values), results/KEY_FINDINGS.md.
+In short: the agent-style upgrades help a lot, mostly by covering every step and by closing the wording gap. The reranker, built to remove duplicates, does not help. Table~\ref{tab:main} has the full numbers.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Main results, averaged over the 40 requests. Higher is better, except redundancy.}\label{tab:main}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{System} & \textbf{nDCG@10} & \textbf{Recall@10} & \textbf{$\alpha$-nDCG@10} & \textbf{Redundancy@10} & \textbf{Step cov.@10} \\
+\midrule
+bm25 & 0.381 & 0.264 & 0.350 & 1.150 & 0.608 \\
+dense & 0.495 & 0.340 & 0.495 & 1.475 & 0.748 \\
+hybrid & 0.489 & 0.346 & 0.456 & 1.525 & 0.767 \\
+hybrid\_rw & 0.597 & 0.401 & 0.578 & 1.875 & 0.827 \\
+hybrid\_ex & 0.578 & 0.395 & 0.550 & 1.875 & 0.892 \\
+\textbf{hybrid\_rw\_ex} & \textbf{0.664} & \textbf{0.463} & \textbf{0.641} & 2.300 & \textbf{0.933} \\
+rerank\_hybrid & 0.477 & 0.339 & 0.457 & 1.450 & 0.767 \\
+rerank\_hybrid\_rw\_ex & 0.657 & 0.462 & 0.639 & 2.300 & 0.933 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[t]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{../../results/figures/headline_ndcg.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\linewidth}\centering
+\includegraphics[width=\linewidth]{../../results/figures/single_vs_multistep.png}
+\end{minipage}
+\caption{Left: nDCG@10 by system. Right: one-step vs multi-step requests (error bars $\pm 1$ standard error). The left figure's note ``human check pending'' was written before the human check, which is now done.}\label{fig:main}
+\end{figure}
+
+\head{What worked.}
+\begin{enumerate}
+\item \textbf{The agent-style upgrades are the biggest win.} With both upgrades, nDCG@10 goes from 0.49 to 0.66, and the list is better for 34 of the 40 requests. Each upgrade also helps on its own. These gains are large enough to hold even after correcting for the 32 tests I ran (p $\le$ 0.001; full table in Appendix~\ref{app:extra}).
+\item \textbf{Rewriting gets a tool in for every step.}
+% Sources: results/single_vs_multi.md.
+One-step requests were already easy: plain hybrid had a tool that does the job in the top 10 for about 9 in 10 of them. Multi-step requests were not: hybrid covered only 59\% of their steps. Searching once per step raised this to 73\%, and adding expansion to 85\% (Figure~\ref{fig:main}, right).
+\item \textbf{Expansion closes the wording gap.}
+% Sources: results/by_category.md, results/error_analysis.md (q13).
+Plain search often matched the wrong server on a shared word. Asked ``What's inside the config folder of my project, including all its subfolders?'', hybrid returned nine Docker tools about ``config'' and only one folder-listing tool. With both upgrades, the top three are all folder-listing tools. File and web-fetch requests gained the most: their nDCG@10 roughly doubled for files (0.29 to 0.61) and rose from 0.33 to 0.55 for fetching.
+\end{enumerate}
+The upgrades are not free: they made the list worse for 6 of 40 requests, for example when a rewrite pulled in tools that pushed the right one out.
+
+\head{Unexpected results.}
+\begin{enumerate}
+\item \textbf{Pushing look-alike tools down did not help.}
+% Sources: results/significance.md, results/rerank_cv.csv, results/error_analysis.md (q17).
+The reranker left $\alpha$-nDCG@10 unchanged (0.457 vs 0.456, p = 0.99), and on top of both upgrades it cost a little nDCG. The reason is that similar text often means \emph{another right answer}. For ``What's different between my feature branch and main?'', two Git servers each have a \texttt{git\_diff} that does the job. The reranker saw them as look-alikes and pushed the second one below tools that can't help. It helped only when the list was mostly wrong to begin with, by making room for a tool from another server. Duplicates do crowd out other steps, but removing them needs to know each tool's \emph{job}, not its wording.
+\item \textbf{Better systems show more duplicates, not fewer.} The number of repeated jobs in the top 10 rises with quality: about 1 for BM25, 1.5 for hybrid and 2.3 with both upgrades. Redundancy counts only relevant tools, so a system that finds more right tools also finds more vendors' copies of them.
+\item \textbf{Combining keyword and meaning search added nothing.}
+% Sources: results/significance.md, data/POOL.md.
+Matching by meaning (dense) clearly beats keywords (BM25), but merging the two (hybrid) scores the same as dense alone (0.489 vs 0.495, p = 0.80). The two find quite different tools (they share only 38\% of their top 10s), so I expected the merge to help. My guess, which I did not test, is that BM25 is weak enough here that it adds as many wrong tools as right ones.
+\end{enumerate}
+
+\head{Judge agreement.}
+% Sources: results/kappa_llm.md, results/kappa_human.md, results/KEY_FINDINGS.md.
+The two LLM judges agree well (weighted kappa 0.79, where 1 is perfect agreement), and their grades are within one point of each other on 99\% of pairs. When they differ, it is most often one tool being ``related'' (1) for Claude and ``not relevant'' (0) for Gemini, which doesn't affect relevance. My blind human check agrees with Claude even more closely (kappa 0.82 on 50 pairs) and with Gemini a little less (0.71, on 43 pairs, because Gemini never graded the 7 tools Claude added during judging). Half of my disagreements with Claude were also about the line between 0 and 1.
+
+\head{Limitations.}
+% Sources: results/KEY_FINDINGS.md (Caveats), data/judgments/JUDGING.md.
+\begin{itemize}
+\item \textbf{A small test set.} 40 requests is enough to show the main effects, but results for one kind of work (say, docs, with only 2 requests) are hints at best.
+\item \textbf{Pooling still misses tools.} The judge found 110 relevant tools that no system had in its pool. For ``Get the README of the psf/requests project on GitHub'', every system missed all four fetch tools that can do it.
+\item \textbf{A gap in the collection.} No tool can create a GitHub release, so one step of one request can never be fully covered.
+\item \textbf{Uneven servers.} One Docker server holds 40\% of all tools, so it crowds many lists on word overlap alone.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\section{Grade-contract milestones}\label{sec:contract}
+% Sources: docs/grade_contract.md §2 (milestones); evidence files as listed in the table.
+I completed every milestone in my contract (B, B+, A- and A); Table~\ref{tab:contract} lists them with the file that shows each one.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Milestones from my grade contract. Paths are in the repository (Appendix~\ref{app:links}).}\label{tab:contract}
+\begin{tabularx}{\linewidth}{@{}lLll@{}}
+\toprule
+\textbf{ID} & \textbf{Milestone} & \textbf{Status} & \textbf{Evidence} \\
+\midrule
+B1 & Collection: add a docs server and secret scanning, then freeze & Done & \texttt{data/FREEZE.md} \\
+B2 & 40 queries with narratives & Done & \texttt{data/queries.jsonl} \\
+B3 & Candidates: BM25 and dense top 10, plus judge-added & Done (deeper pool) & \texttt{data/POOL.md} \\
+B4 & LLM grades every candidate; model named & Done & \texttt{data/judgments/claude.jsonl} \\
+B5 & Human check of 50 pairs, weighted kappa & Done ($\kappa$ = 0.818) & \texttt{results/kappa\_human.md} \\
+B6 & BM25 baseline, nDCG@10 and Recall@10 & Done & \texttt{results/summary.md} \\
+B+1 & Hybrid retrieval (RRF, $k = 60$) & Done & \texttt{runs/hybrid.tsv} \\
+B+2 & BM25 vs dense vs hybrid, randomization tests & Done & \texttt{results/significance.md} \\
+B+3 & Second LLM judge on $\ge$ 100 pairs, kappa & Done (all 1,802) & \texttt{results/kappa\_llm.md} \\
+A-1 & Equivalence groups with a written rule & Done (66 groups) & \texttt{docs/equivalence\_rule.md} \\
+A-2 & $\alpha$-nDCG@10 and redundancy count & Done & \texttt{results/summary.md} \\
+A1 & Duplicate-aware reranker, 5-fold CV & Done & \texttt{results/rerank\_cv.csv} \\
+A2 & Reranker vs hybrid, $\alpha$-nDCG and nDCG & Done (no gain) & \texttt{results/significance.md} \\
+A3 & Error analysis of $\ge$ 10 reranked queries & Done (11) & \texttt{results/error\_analysis.md} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\head{Beyond the contract.} The two agent-style upgrades, the step-coverage metric, and the second judge on the whole pool instead of a 100-pair sample.
+
+\head{Changes from the contract.}
+\begin{itemize}
+\item \textbf{A deeper pool:} the top 10 of six systems, not just BM25 and dense.
+\item \textbf{A re-grade of helper tools:} tools that look up the current repo or the user's login were graded unevenly at first, so I had them re-graded to 2 wherever a step needs them. Scores dropped slightly and no conclusion changed.
+\item \textbf{Two narratives corrected:} two were written before the docs and secret-scanning tools were added, and said no such tool existed. I fixed them after judging; the judges had graded from the tools themselves.
+\item \textbf{388 tools from 14 servers}, after the additions in B1 (the contract counted 384 from 13).
+\end{itemize}
+
+% ---------------------------------------------------------------
+\section{Conclusion}\label{sec:conclusion}
+% Sources: results/KEY_FINDINGS.md; docs/slides/slide9_conclusion.md (the story).
+Classic retrieval struggles with tool retrieval because an agent's request is an action, not a question: it has steps, each needing its own tool, and the tools don't use the user's words. Letting the agent split the request into one search per step, and giving each tool example requests, fixed much of that. Removing duplicates by their text did not, because similar text often means another right answer. To stop duplicates from crowding out other steps, a reranker needs to know what job each tool does.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\color{DarkBlue}\textbf{My work.}} This is a solo project: all work is my own.\par\vspace{2pt}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}LLL@{}}
+\toprule
+\textbf{Positives} & \textbf{Negatives} & \textbf{Neutral} \\
+\midrule
+\cb Real data: tools collected live from 14 servers, not copied from docs.
+\newline\cb LLM judges match how tool retrieval runs in practice, and a blind human check agrees with them.
+\newline\cb Every tool any system put in its top 10 was graded, without the judge knowing which system found it.
+\newline\cb The upgrades' gains are large and hold up to a strict significance check.
+&
+\cb The duplicate-aware reranker, my contract's A-level system, did not help.
+\newline\cb Only 40 requests; some kinds of work have just 2.
+\newline\cb Pooling still missed relevant tools that the judge had to add.
+&
+\cb Merging keyword and meaning search added nothing over meaning alone.
+\newline\cb One Docker server holds 40\% of the tools, which shapes many failures.
+\\
+\bottomrule
+\end{tabularx}}
+\end{minipage}
+
+\noindent\textbf{Could improve}
+\begin{itemize}
+\item A job-aware reranker: group tools by the job they do, and show one good tool per job before adding more.
+\item More requests, and a human check graded by more than one person.
+\item Feed the judge's added tools back into the pool, so fewer relevant tools are missed.
+\item Test why merging BM25 with dense adds nothing.
+\end{itemize}
+
+\label{sec1:end}%
+
+% ---------------------------------------------------------------
+\clearpage
+\addcontentsline{toc}{part}{Appendix}
+\appendix
+\section{The equivalence rule}\label{app:equiv}
+(Next draft.)
+
+\section{Data and code links}\label{app:links}
+(Next draft.)
+
+\section{Extra tables}\label{app:extra}
+(Next draft.)
+
+% References
+\clearpage
+\addcontentsline{toc}{part}{References}
+\bibliographystyle{plainnat}
+{\footnotesize\setlength{\bibsep}{1pt}\bibliography{refs}}
+
+\end{document}
