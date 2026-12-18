@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "section2_queries.tex"
 
-COMMIT = "a0d4c3897280245a01284739961fd034d2b57808"
+COMMIT = "481a1d8f1c4bcf0cfefa2f6bc75824e58712af86"
 REPO = "https://github.com/RohanRajendra/mcp-tool-retrieval"
 
 # Short server labels, in the style of the grade contract.
