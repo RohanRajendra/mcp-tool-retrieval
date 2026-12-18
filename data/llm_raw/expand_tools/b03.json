@@ -1,0 +1,404 @@
+{
+  "tools": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "examples": [
+        "Show all running containers right now.",
+        "List all containers including stopped ones.",
+        "Show only containers that are currently active.",
+        "Get a list of containers created after container-xyz.",
+        "List running containers with their detailed inspect configuration."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "examples": [
+        "Show the last 50 lines of logs for web-app.",
+        "Get standard error output from the api container.",
+        "Fetch the most recent logs for my redis instance.",
+        "Print out the console logs from container test-service.",
+        "Grab the stdout logs from the postgres container with timestamps."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_pause",
+      "examples": [
+        "Pause the worker container immediately.",
+        "Suspend all processes running inside web-server.",
+        "Freeze execution of the celery-worker instance.",
+        "Put the background-job container on pause.",
+        "Temporarily suspend the database container."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_prune",
+      "examples": [
+        "Clean up all stopped containers to reclaim disk space.",
+        "Prune containers that have exited.",
+        "Remove all inactive containers.",
+        "Delete all stopped containers older than 24 hours.",
+        "Clear out any non-running containers right now."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_remove",
+      "examples": [
+        "Delete container redis-test completely.",
+        "Force remove the running api-backend container.",
+        "Remove the stopped worker container and its anonymous volumes.",
+        "Erase container test-db from the daemon.",
+        "Clean up and remove the old-frontend container."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_rename",
+      "examples": [
+        "Rename web-app-old to web-app-backup.",
+        "Change the name of container 1a2b3c to payment-api.",
+        "Rename the database instance to prod-postgres.",
+        "Give container redis-temp the new name redis-primary.",
+        "Update the name of my-service to my-service-v2."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_restart",
+      "examples": [
+        "Restart the nginx container.",
+        "Reboot web-app with a 10 second timeout.",
+        "Quickly bounce the payment-gateway container.",
+        "Restart api-server to apply the new settings.",
+        "Perform a full restart of container cache-layer."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "examples": [
+        "Run an nginx container detached mapping host port 80 to 80.",
+        "Start a temporary python:3.11 container to run a test script.",
+        "Spawn a redis:alpine container named cache-svc.",
+        "Launch a postgres instance with environment variables user and password.",
+        "Spin up alpine and execute echo hello inside it."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "examples": [
+        "Start the stopped web-server container.",
+        "Turn on the dev-postgres container.",
+        "Power up the existing redis-cache instance.",
+        "Resume running the stopped api worker.",
+        "Start container backend-staging."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stats",
+      "examples": [
+        "Check CPU and memory usage of the web container.",
+        "Get a quick resource snapshot of database-prod.",
+        "Inspect current memory consumption for container redis-node.",
+        "Get point-in-time performance stats for the worker container.",
+        "Check how much RAM my-app container is currently utilizing."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stop",
+      "examples": [
+        "Gracefully stop the web-app container.",
+        "Shut down the staging-redis instance.",
+        "Stop container billing-service with a 15-second timeout.",
+        "Halt the worker-process container safely.",
+        "Bring down the dev-database instance gracefully."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_top",
+      "examples": [
+        "Show running processes inside the web container.",
+        "List active host processes for container api-server.",
+        "View the process table inside container db-main.",
+        "Show what processes are running in worker-app with ps aux.",
+        "Check running task threads inside the frontend container."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_unpause",
+      "examples": [
+        "Unpause the worker container.",
+        "Resume the paused database instance.",
+        "Wake up the frozen web-server container.",
+        "Unpause execution for container background-task.",
+        "Resume processes in the payment-service container."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_update",
+      "examples": [
+        "Increase the memory limit of my-app to 512MB.",
+        "Update the cpu shares for container worker-1 to 512.",
+        "Change the restart policy of db-service to unless-stopped.",
+        "Set cpuset-cpus to 0-1 for the heavy-calc container.",
+        "Adjust resource constraints on the staging-api container."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_create",
+      "examples": [
+        "Create a context named staging pointing to tcp://10.0.0.5:2376.",
+        "Register a remote daemon context named remote-prod at tcp://prod.internal:2376.",
+        "Add a new CLI context test-cluster with TLS keys provided.",
+        "Create a context named local-unix with socket unix:///var/run/docker.sock.",
+        "Add a context called dev-machine pointing to remote daemon ip."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_inspect",
+      "examples": [
+        "Inspect the context named production.",
+        "Show details and endpoint for the staging context.",
+        "View the full configuration of context remote-dev.",
+        "Check the endpoint settings for current context desktop-linux.",
+        "Inspect connection parameters of the context cluster-prod."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_list",
+      "examples": [
+        "List all available CLI contexts.",
+        "Show me all configured contexts on this machine.",
+        "Check which contexts exist on the host.",
+        "Display the list of known contexts and endpoints.",
+        "Find out which context is currently active."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_remove",
+      "examples": [
+        "Delete the context named staging.",
+        "Remove the old-prod context.",
+        "Drop context remote-test from the CLI.",
+        "Force delete the current context named dev-cluster.",
+        "Remove the unused context my-swarm."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_use",
+      "examples": [
+        "Switch active context to production.",
+        "Set the default context to staging-cluster.",
+        "Make dev-machine the active context.",
+        "Change the CLI to use context remote-builder.",
+        "Select the default context for subsequent commands."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "examples": [
+        "Look up the reference documentation for containers.",
+        "Show the index of all available Docker documentation sections.",
+        "Fetch the documentation page for networks.",
+        "Look up SDK syntax options for image building.",
+        "Retrieve reference doc on swarm services."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::host_list",
+      "examples": [
+        "Show all Docker hosts configured in the server environment.",
+        "List the available daemon hosts.",
+        "Which hosts are currently configured in DOCKER_MCP_SERVER_HOSTS?",
+        "Check available host connections and their read-only states.",
+        "List the daemons that I can target."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_rate_limit",
+      "examples": [
+        "Check my remaining Docker Hub pull rate limit.",
+        "See how many image pulls I have left on Hub.",
+        "Check our Docker Hub rate limit status with my credentials.",
+        "View remaining pull quota on Docker Hub.",
+        "Am I close to hitting the pull rate limit on Hub?"
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "examples": [
+        "Get Docker Hub details and star count for library/ubuntu.",
+        "Show repository metadata for bitnami/redis on Docker Hub.",
+        "Check description and pull count of library/python.",
+        "Fetch public Hub metadata for postgis/postgis.",
+        "Retrieve repository info for openjdk from Hub."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_tags",
+      "examples": [
+        "List the latest available tags on Docker Hub for library/node.",
+        "Fetch recent tags and image sizes for redis on Hub.",
+        "Show tag versions and push dates for library/alpine on Hub.",
+        "Get the tags for postgres on Docker Hub up to 20 results.",
+        "Check what tags are published for bitnami/nginx on Hub."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_build",
+      "examples": [
+        "Build an image tagged my-app:latest from the current directory.",
+        "Build Dockerfile at ./backend without using cache.",
+        "Create an image from ./app passing API_KEY as a build argument.",
+        "Build image web:v1 from context /path/to/project using custom Dockerfile.prod.",
+        "Build a local image tagged test:1.0 with no cache and pull base."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_history",
+      "examples": [
+        "Show the layer history for python:3.11-slim.",
+        "View the commands used to build my-app:latest.",
+        "Check layer sizes and build steps for node:18-alpine.",
+        "Inspect the history of local image test-backend:dev.",
+        "Show the Dockerfile commands that created image nginx:alpine."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_import",
+      "examples": [
+        "Import rootfs.tar as a new image named my-base:latest.",
+        "Create a base image from tarball at /tmp/alpine-rootfs.tar.",
+        "Import rootfs archive from file /backups/system.tar with CMD /bin/sh.",
+        "Import remote tarball URL into new repository custom-os:v1.",
+        "Create an image from rootfs archive and set entrypoint to /init."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_inspect",
+      "examples": [
+        "Inspect local image redis:alpine.",
+        "Show detailed metadata for image node:18.",
+        "Check exposed ports and environment variables for my-app:latest.",
+        "View the complete inspect JSON for image sha256:7c9e...",
+        "Get full configuration details of postgres:15."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "examples": [
+        "List all local images on the machine.",
+        "Show all dangling images taking up space.",
+        "Display all images belonging to the redis repository.",
+        "List all downloaded images including intermediate layers.",
+        "Show images on the host with their sizes and tags."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_load",
+      "examples": [
+        "Load the image saved in /backups/app-backup.tar.",
+        "Restore an image from archive file /tmp/my-image.tar.",
+        "Load image from the tarball located at ~/docker-images/nginx.tar.",
+        "Import saved docker image bundle from /var/backups/db.tar.",
+        "Read and load image archive /home/user/service.tar into the daemon."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_prune",
+      "examples": [
+        "Prune all dangling images to free up disk space.",
+        "Remove unused images and clean the build cache.",
+        "Clean up dangling untagged images right now.",
+        "Delete all unreferenced images older than 48 hours.",
+        "Prune untagged image layers from the local engine."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "examples": [
+        "Pull python:3.11-slim from the registry.",
+        "Download the latest nginx image locally.",
+        "Pull linux/arm64 version of postgres:15.",
+        "Download all tags from repository myorg/backend.",
+        "Pull alpine:latest to my local store."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_push",
+      "examples": [
+        "Push myorg/app:v1.0 to the remote registry.",
+        "Upload local image ghcr.io/org/service:latest.",
+        "Push repository username/api-gateway:latest to Docker Hub.",
+        "Publish image registry.example.com/team/web:2.0.",
+        "Push tagged image myregistry.io/app:v1 to registry."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_registry_data",
+      "examples": [
+        "Check remote registry details and platforms for ubuntu:latest without pulling.",
+        "Fetch the remote descriptor of ghcr.io/myorg/api:v1.",
+        "Inspect platforms available for redis:alpine on the registry.",
+        "Look up manifest descriptor for python:3.10 remotely.",
+        "Check supported architectures for library/golang:latest without downloading it."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_remove",
+      "examples": [
+        "Remove local image my-old-app:v1.",
+        "Delete image sha256:d123... from local storage.",
+        "Force delete the image test-image:dev.",
+        "Remove unused image nginx:1.19 without deleting parents.",
+        "Delete the image tagged backend:old."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_save",
+      "examples": [
+        "Save image my-app:latest to /backups/my-app.tar.",
+        "Export the redis:alpine image into a tar archive at /tmp/redis.tar.",
+        "Save postgres:15 to a tarball file at /opt/images/postgres.tar.",
+        "Dump the web:v2 image as a tar file.",
+        "Export local image ubuntu:latest to host path ~/backups/ubuntu.tar."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_search",
+      "examples": [
+        "Search Docker Hub for elasticsearch images.",
+        "Find public python images on Docker Hub.",
+        "Search Hub for official mongodb images with limit 10.",
+        "Look for rabbitmq containers on Docker Hub.",
+        "Search Docker Hub for lightweight web servers."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_tag",
+      "examples": [
+        "Tag my-app:latest as ghcr.io/myorg/my-app:1.0.0.",
+        "Create an alias my-service:backup from my-service:latest.",
+        "Tag local image redis:alpine with registry.local:5000/cache:v1.",
+        "Add tag v2 to image 5d8e7a6b.",
+        "Tag test-build as username/repo:latest for publishing."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_connect",
+      "examples": [
+        "Attach container web-server to the backend-network.",
+        "Connect redis-cache to the app-net network with alias cache.",
+        "Add running api container to the internal-net network.",
+        "Assign container worker-1 to custom-bridge with static IP 172.20.0.5.",
+        "Link database-prod to monitoring-net."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_create",
+      "examples": [
+        "Create an isolated bridge network named app-internal.",
+        "Create a network named swarm-net using overlay driver.",
+        "Create an internal network called isolated-tier with no internet access.",
+        "Add a new bridge network named frontend-net.",
+        "Create a custom network called microservices with driver bridge."
+      ]
+    }
+  ]
+}

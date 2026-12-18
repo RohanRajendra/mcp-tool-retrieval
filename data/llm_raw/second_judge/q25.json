@@ -1,0 +1,219 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 0,
+      "reason": "Edits file contents, does not check disk space or file sizes."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::move",
+      "grade": 0,
+      "reason": "Moves or copies files, irrelevant to checking space usage."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_down",
+      "grade": 0,
+      "reason": "Manages Docker Compose containers, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "grade": 0,
+      "reason": "Reads file contents, irrelevant to checking space."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker volumes, not host downloads folder."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_fetch",
+      "grade": 0,
+      "reason": "Fetches git repositories, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_info",
+      "grade": 0,
+      "reason": "Returns Docker system information, irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::search_files",
+      "grade": 1,
+      "reason": "Searches files by name glob without returning sizes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "grade": 0,
+      "reason": "Extracts files from Docker containers, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_images",
+      "grade": 0,
+      "reason": "Lists Docker compose images, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pause",
+      "grade": 0,
+      "reason": "Pauses Docker compose containers, irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_allowed_directories",
+      "grade": 1,
+      "reason": "Lists allowed directories, but cannot inspect downloads folder contents or sizes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_prune",
+      "grade": 0,
+      "reason": "Prunes Docker images, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_prune",
+      "grade": 0,
+      "reason": "Prunes Docker containers, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "grade": 0,
+      "reason": "Looks up Docker docs, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pull",
+      "grade": 0,
+      "reason": "Pulls Docker compose images, irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::directory_tree",
+      "grade": 1,
+      "reason": "Returns names and directory structure, but does not provide sizes."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::delete",
+      "grade": 0,
+      "reason": "Deletes files, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_prune",
+      "grade": 0,
+      "reason": "Prunes Docker volumes, irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "grade": 3,
+      "reason": "Lists directory contents including file sizes and allows sorting by size."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::get_file_info",
+      "grade": 2,
+      "reason": "Returns size for a single path; requires many calls to check all files."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_bloat",
+      "grade": 0,
+      "reason": "Estimates PostgreSQL table bloat, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_build",
+      "grade": 0,
+      "reason": "Builds Docker compose images, irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::find_files",
+      "grade": 1,
+      "reason": "Finds files by glob pattern but does not return file sizes."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::create_directory",
+      "grade": 0,
+      "reason": "Creates directories, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_du",
+      "grade": 0,
+      "reason": "Reports Docker build cache disk usage, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_df",
+      "grade": 0,
+      "reason": "Reports Docker disk usage, not downloads folder usage."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "grade": 0,
+      "reason": "Lists Docker tools, irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "grade": 0,
+      "reason": "Creates files, irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::stat",
+      "grade": 2,
+      "reason": "Checks file/directory sizes for specific paths, needing extra steps to find biggest."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::search_text",
+      "grade": 0,
+      "reason": "Searches file text contents, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_prune",
+      "grade": 0,
+      "reason": "Prunes Docker build cache, irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "grade": 0,
+      "reason": "Moves or renames files, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stats",
+      "grade": 0,
+      "reason": "Reports container resource usage, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "grade": 0,
+      "reason": "Executes commands inside Docker containers, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "grade": 0,
+      "reason": "Restarts Docker compose services, irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory_with_sizes",
+      "grade": 3,
+      "reason": "Directly lists files with sizes sorted by size, answering the query."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory",
+      "grade": 2,
+      "reason": "Lists names only; works only with extra steps to stat each file."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "grade": 0,
+      "reason": "Starts Docker compose projects, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_update",
+      "grade": 0,
+      "reason": "Updates container resource limits, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 0,
+      "reason": "Inspects container filesystem diffs, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_recommendations",
+      "grade": 0,
+      "reason": "Recommends Docker base images, irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "grade": 0,
+      "reason": "Lists Docker images, irrelevant."
+    }
+  ]
+}

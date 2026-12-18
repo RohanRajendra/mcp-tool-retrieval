@@ -1,0 +1,1218 @@
+{
+  "query_id": "q10",
+  "query": "Open this repo’s issues page in a browser and take a screenshot",
+  "narrative": "The user wants a picture of their GitHub repository's issues page as it looks in a browser. Steps: open the page in a browser, then save a screenshot. A tool that fully does either step is relevant. Text snapshots of the page are not pictures, and listing issues through the GitHub API skips the browser.",
+  "step_list": [
+    "open the issues page in a browser",
+    "take a screenshot"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_write",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "issue_write",
+      "title": null,
+      "description": "Create a new or update an existing issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "assignees",
+          "description": "Usernames to assign to this issue"
+        },
+        {
+          "name": "body",
+          "description": "Issue body content"
+        },
+        {
+          "name": "duplicate_of",
+          "description": "Issue number that this issue is a duplicate of. Required when state_reason is 'duplicate'."
+        },
+        {
+          "name": "issue_fields",
+          "description": "Issue field values to set or clear. Each item requires 'field_name' and exactly one of 'value', 'field_option_name', or 'delete: true'."
+        },
+        {
+          "name": "issue_number",
+          "description": "Issue number to update"
+        },
+        {
+          "name": "labels",
+          "description": "Labels to apply to this issue"
+        },
+        {
+          "name": "method",
+          "description": "Write operation to perform on a single issue.\nOptions are:\n- 'create' - creates a new issue.\n- 'update' - updates an existing issue.\n"
+        },
+        {
+          "name": "milestone",
+          "description": "Milestone number"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "parent_issue_number",
+          "description": "Issue number of the parent issue. Only used when method is 'create' and cannot be combined with issue_fields. The new issue is created and attached to this parent in the same operation."
+        },
+        {
+          "name": "parent_owner",
+          "description": "Repository owner of the parent issue. Must be provided with parent_repo. Omit both to use owner and repo. Only used when method is 'create' and parent_issue_number is provided."
+        },
+        {
+          "name": "parent_repo",
+          "description": "Repository name of the parent issue. Must be provided with parent_owner. Omit both to use owner and repo. Only used when method is 'create' and parent_issue_number is provided."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "state",
+          "description": "New state"
+        },
+        {
+          "name": "state_reason",
+          "description": "Reason for the state change. Ignored unless state is changed."
+        },
+        {
+          "name": "title",
+          "description": "Issue title"
+        },
+        {
+          "name": "type",
+          "description": "Type of this issue. For updates, pass null to remove the current type. Only use if issue types are enabled for this repository. Use list_issue_types to get valid type values for this repository or its owner organization. If the repository doesn't support issue types, omit this parameter."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::handle_dialog",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "handle_dialog",
+      "title": null,
+      "description": "If a browser dialog was opened, use this command to handle it",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "action",
+          "description": "Whether to dismiss or accept the dialog"
+        },
+        {
+          "name": "promptText",
+          "description": "Optional prompt text to enter into the dialog."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "pull_request_read",
+      "title": null,
+      "description": "Get information on a specific pull request in GitHub repository.",
+      "parameters": [
+        {
+          "name": "after",
+          "description": "Cursor for pagination, used only by the get_review_comments method. Pass the endCursor from the previous page's PageInfo to fetch the next page."
+        },
+        {
+          "name": "method",
+          "description": "Action to specify what pull request data needs to be retrieved from GitHub. \nPossible options: \n 1. get - Get details of a specific pull request.\n 2. get_diff - Get the diff of a pull request.\n 3. get_status - Get combined commit status of a head commit in a pull request.\n 4. get_files - Get the list of files changed in a pull request. Use with pagination parameters to control the number of results returned.\n 5. get_commits - Get the list of commits on a pull request. Use with pagination parameters to control the number of results returned.\n 6. get_review_comments - Get review threads on a pull request. Each thread contains logically grouped review comments made on the same code location during pull request reviews. Returns thread metadata and comments with nullable current and original line-range coordinates (line, start_line, original_line, original_start_line). Current coordinates are omitted when unavailable, such as for outdated comments. Use cursor-based pagination (perPage, after) to control results.\n 7. get_reviews - Get the reviews on a pull request. When asked for review comments, use get_review_comments method. Use with pagination parameters to control the number of results returned.\n 8. get_comments - Get comments on a pull request. Use this if user doesn't specifically want review comments. Use with pagination parameters to control the number of results returned.\n 9. get_check_runs - Get check runs for the head commit of a pull request. Check runs are the individual CI/CD jobs and checks that run on the PR.\n"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_issue_comment",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "add_issue_comment",
+      "title": null,
+      "description": "Add a comment and/or reaction to a specific issue or issue comment in a GitHub repository. Use this tool with pull requests as well (in this case pass pull request number as issue_number), but only if user is not asking specifically to add or react to review comments. At least one of body or reaction is required.",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "Comment content. Required unless reaction is provided."
+        },
+        {
+          "name": "comment_id",
+          "description": "The numeric ID of the issue or pull request comment to react to. Use this for reactions to comments; omit it to react to the issue or pull request itself. Cannot be combined with body."
+        },
+        {
+          "name": "issue_number",
+          "description": "Issue or pull request number to comment on or react to."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "reaction",
+          "description": "Emoji reaction to add. Required unless body is provided."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_tags",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_tags",
+      "title": null,
+      "description": "List git tags in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_commits",
+      "title": null,
+      "description": "Search for commits across GitHub repositories using GitHub's commit search syntax. Useful for finding specific changes, authors, or messages across one or many repositories. Searches the default branch only.",
+      "parameters": [
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Commit search query (GitHub commit search REST). Searches commit messages on the default branch only. Scope the search with `repo:owner/repo`, `org:`, or `user:` (queries without a scope qualifier match across all of GitHub and are usually not what you want). Other qualifiers: `author:`, `committer:`, `author-name:`, `committer-name:`, `author-email:`, `committer-email:`, `author-date:`, `committer-date:` (supports `>`, `<`, `>=`, `<=`, and `YYYY-MM-DD..YYYY-MM-DD` ranges), `merge:true|false`, `hash:`, `tree:`, `parent:`, `is:public`. Examples: `repo:owner/repo fix panic`; `org:github author:defunkt committer-date:>=2024-01-01`; `\"refactor cache\" repo:o/r`; `hash:abc1234 repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort by author or committer date (defaults to best match)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_label",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_label",
+      "title": null,
+      "description": "Get a specific label from a repository.",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Label name."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization name)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_list",
+      "title": null,
+      "description": "\nList images in the daemon's local store.\n\nLocal only - for a registry's contents use `registry_tags` / `hub_tags`, and `image_search`\nto find images on Docker Hub. Dangling (untagged) build leftovers show with\nfilters={\"dangling\": True}. For an image's config, platform and layers pass verbose=True, or use\n`image_inspect` for one image.\n\nArgs:\n    repository: Only show images of this repository\n    all: Show intermediate image layers\n    filters: Filter by attributes (label, dangling, before, since, etc.)\n    verbose: Return each image's full inspect payload instead of its list entry (one inspect call each)\n\nReturns:\n    list: One dict per image: the daemon's list entry by default ({\"Id\", \"RepoTags\", \"RepoDigests\", \"Created\"\n        in Unix seconds, \"Size\", \"Labels\", \"Containers\", ...}; -1 means not computed); with verbose=True the\n        full inspect payload\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::screencast_start",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "screencast_start",
+      "title": null,
+      "description": "Starts recording a screencast (video) of the target page.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "filePath",
+          "description": "Output file path (.mp4). Uses mkdtemp to generate a unique path if not provided."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_heapsnapshot",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "take_heapsnapshot",
+      "title": null,
+      "description": "Capture a heap snapshot of the target page. Use to analyze the memory distribution of JavaScript objects and debug memory leaks.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "filePath",
+          "description": "A path to a .heapsnapshot file to save the heapsnapshot to."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_snapshot",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_snapshot",
+      "title": null,
+      "description": "Capture accessibility snapshot of the current page, this is better than screenshot",
+      "parameters": [
+        {
+          "name": "target",
+          "description": "Exact target element reference from the page snapshot, or a unique element selector"
+        },
+        {
+          "name": "filename",
+          "description": "Save snapshot to a file instead of returning it in the response. Relative file names are resolved against the workspace root."
+        },
+        {
+          "name": "depth",
+          "description": "Limit the depth of the snapshot tree"
+        },
+        {
+          "name": "boxes",
+          "description": "Include each element's bounding box as [box=x,y,width,height] in the snapshot. Coordinates are viewport-relative, in CSS pixels (Element.getBoundingClientRect)"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_status",
+      "title": null,
+      "description": "Shows the working tree status",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_screenshot",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "take_screenshot",
+      "title": null,
+      "description": "Take a screenshot of the page or element.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "format",
+          "description": "Type of format to save the screenshot as. Default is \"png\""
+        },
+        {
+          "name": "quality",
+          "description": "Compression quality for JPEG and WebP formats (0-100). Higher values mean better quality but larger file sizes. Ignored for PNG format."
+        },
+        {
+          "name": "uid",
+          "description": "The uid of an element on the page from the page content snapshot. If omitted, takes a page screenshot."
+        },
+        {
+          "name": "fullPage",
+          "description": "If set to true takes a screenshot of the full page instead of the currently visible viewport. Incompatible with uid."
+        },
+        {
+          "name": "filePath",
+          "description": "The absolute path, or a path relative to the current working directory, to save the screenshot to instead of attaching it to the response."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_pages",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "list_pages",
+      "title": null,
+      "description": "Get a list of pages open in the browser.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::ui_get",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "ui_get",
+      "title": null,
+      "description": "Fetch UI data for MCP Apps (labels, assignees, milestones, issue types, branches, issue fields, reviewers).",
+      "parameters": [
+        {
+          "name": "method",
+          "description": "The type of data to fetch"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (required for all methods)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name (required for labels, assignees, milestones, branches, issue fields, reviewers)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_navigate",
+      "title": null,
+      "description": "Navigate to a URL",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "The URL to navigate to"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_types",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_issue_types",
+      "title": null,
+      "description": "List supported issue types for a repository or its owner organization. When repo is omitted, returns org-level issue types directly.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The account owner of the repository or organization."
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository. When provided, returns issue types for this specific repository. When omitted, returns org-level issue types directly."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_repository_collaborators",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_repository_collaborators",
+      "title": null,
+      "description": "List collaborators of a GitHub repository. Results are paginated; the response includes `nextPage`, `prevPage`, `firstPage`, and `lastPage` fields. To get the next page, use the `nextPage` value as the `page` parameter.",
+      "parameters": [
+        {
+          "name": "affiliation",
+          "description": "Filter by affiliation. Can be one of: 'outside' (outside collaborators), 'direct' (all with permissions regardless of org membership), 'all' (all collaborators). Default: 'all'"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (default 1, min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (default 30, min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_pull_requests",
+      "title": null,
+      "description": "Search for pull requests in GitHub repositories using issues search syntax already scoped to is:pr",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each pull request result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only pull requests for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query using GitHub pull request search syntax"
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only pull requests for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_run_code_unsafe",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_run_code_unsafe",
+      "title": null,
+      "description": "Run a Playwright code snippet. Unsafe: executes arbitrary JavaScript in the Playwright server process and is RCE-equivalent.",
+      "parameters": [
+        {
+          "name": "code",
+          "description": "A JavaScript function containing Playwright code to execute. It will be invoked with a single argument, page, which you can use for any page interaction. For example: `async (page) => { await page.getByRole('button', { name: 'Submit' }).click(); return await page.title(); }`"
+        },
+        {
+          "name": "filename",
+          "description": "Load code from the specified file. Relative file names are resolved against the workspace root. If both code and filename are provided, code will be ignored."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_secret_scanning_alerts",
+      "title": null,
+      "description": "List secret scanning alerts in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The owner of the repository."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository."
+        },
+        {
+          "name": "resolution",
+          "description": "Filter by resolution"
+        },
+        {
+          "name": "secret_type",
+          "description": "A comma-separated list of secret types to return. All default secret patterns are returned. To return generic patterns, pass the token name(s) in the parameter."
+        },
+        {
+          "name": "state",
+          "description": "Filter by state"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::lighthouse_audit",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "lighthouse_audit",
+      "title": null,
+      "description": "Get Lighthouse scores, failing audits, and the DOM nodes they flag for accessibility, SEO, best practices, and agentic browsing. Full reports are saved to disk. This excludes performance. For performance audits, run performance_start_trace",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "mode",
+          "description": "\"navigation\" reloads & audits. \"snapshot\" analyzes current state."
+        },
+        {
+          "name": "device",
+          "description": "Device to emulate."
+        },
+        {
+          "name": "outputDirPath",
+          "description": "Directory for reports. If omitted, uses temporary files."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_issues",
+      "title": null,
+      "description": "Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (e.g. \"login fails after password reset\"). Already scoped to is:issue.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each issue result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only issues for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "The search query, as natural language. When the user gives alternative wordings, include them as plain words rather than joining them with OR."
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only issues for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_find",
+      "title": null,
+      "description": "Search the accessibility snapshot of the current page for text or a regular expression. Returns matching snapshot nodes with a few lines of surrounding context (like search snippets), each shown under its path from the root of the tree, which is cheaper than capturing the whole snapshot when you only need to locate an element and its ref.",
+      "parameters": [
+        {
+          "name": "text",
+          "description": "Plain text to search for in the page snapshot (case-insensitive substring match). Provide either text or regex, not both."
+        },
+        {
+          "name": "regex",
+          "description": "Regular expression to search for in the page snapshot. Matching is case-sensitive by default; wrap the pattern in slashes to add flags, e.g. \"/error/i\" for case-insensitive. Provide either text or regex, not both."
+        },
+        {
+          "name": "maxResults",
+          "description": "Maximum number of matching items to return. Defaults to returning all matches."
+        },
+        {
+          "name": "filename",
+          "description": "Save results to a file instead of returning them in the response. Relative file names are resolved against the workspace root."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::sub_issue_write",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "sub_issue_write",
+      "title": null,
+      "description": "Add a sub-issue to a parent issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "after_id",
+          "description": "The ID of the sub-issue to be prioritized after (either after_id OR before_id should be specified)"
+        },
+        {
+          "name": "before_id",
+          "description": "The ID of the sub-issue to be prioritized before (either after_id OR before_id should be specified)"
+        },
+        {
+          "name": "issue_number",
+          "description": "The number of the parent issue"
+        },
+        {
+          "name": "method",
+          "description": "The action to perform on a single sub-issue\nOptions are:\n- 'add' - add a sub-issue to a parent issue in a GitHub repository.\n- 'remove' - remove a sub-issue from a parent issue in a GitHub repository.\n- 'reprioritize' - change the order of sub-issues within a parent issue in a GitHub repository. Use either 'after_id' or 'before_id' to specify the new position.\nWrites issue hierarchy. To move a sub-issue to a new parent, use `add` with `replace_parent=true`; there is no writable parent field.\n"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "replace_parent",
+          "description": "When true, replaces the sub-issue's current parent issue. Use with 'add' method only."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sub_issue_id",
+          "description": "The ID of the sub-issue to add. ID is not the same as issue number"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_fields",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_issue_fields",
+      "title": null,
+      "description": "List issue fields for a repository or organization. Returns field definitions including name, type (text, number, date, single_select), and for single_select fields the list of valid option names. When repo is omitted, returns org-level fields directly.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The account owner of the repository or organization. The name is not case sensitive."
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository. When provided, returns fields for this specific repository (inherited from its organization). When omitted, returns org-level fields directly."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_issues",
+      "title": null,
+      "description": "List issues in a GitHub repository. For pagination, use the 'endCursor' from the previous response's 'pageInfo' in the 'after' parameter.",
+      "parameters": [
+        {
+          "name": "after",
+          "description": "Cursor for pagination. Use the cursor from the previous response."
+        },
+        {
+          "name": "direction",
+          "description": "Order direction. If provided, the 'orderBy' also needs to be provided."
+        },
+        {
+          "name": "field_filters",
+          "description": "Filter by custom issue field values. Each entry takes a field_name and a value; the server looks up the field and coerces the value to its type (single-select option name, text, number, or YYYY-MM-DD date)."
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each issue. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' and 'field_values' in particular drops the largest per-result data."
+        },
+        {
+          "name": "labels",
+          "description": "Filter by labels"
+        },
+        {
+          "name": "orderBy",
+          "description": "Order issues by field. If provided, the 'direction' also needs to be provided."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "since",
+          "description": "Filter by date (ISO 8601 timestamp)"
+        },
+        {
+          "name": "state",
+          "description": "Filter by state, by default both open and closed issues are returned when not provided"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_code",
+      "title": null,
+      "description": "Fast and precise code search across ALL GitHub repositories using GitHub's native search engine. Best for finding exact symbols, functions, classes, or specific code patterns.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each code search result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'repository' and 'text_matches' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order for results"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query (GitHub code search REST). Implicit AND between terms; supports `OR`, `NOT`, and `\"quoted phrase\"` for exact match. Qualifiers: `repo:owner/repo`, `org:`, `user:`, `language:`, `path:dir` (prefix match), `filename:exact.ext`, `extension:`, `in:file`, `in:path`, `size:`, `is:archived`, `is:fork`. Max 256 chars. Examples: `WithContext language:go org:github`; `\"package main\" repo:o/r`; `func extension:go path:cmd repo:o/r`; `NOT TODO language:go repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field ('indexed' only)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_evaluate",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_evaluate",
+      "title": null,
+      "description": "Evaluate JavaScript expression on page or element",
+      "parameters": [
+        {
+          "name": "element",
+          "description": "Human-readable element description used to obtain permission to interact with the element"
+        },
+        {
+          "name": "target",
+          "description": "Exact target element reference from the page snapshot, or a unique element selector"
+        },
+        {
+          "name": "function",
+          "description": "() => { /* code */ } or (element) => { /* code */ } when element is provided"
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the result to. Relative file names are resolved against the workspace root. If not provided, result is returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_console_messages",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_console_messages",
+      "title": null,
+      "description": "Returns all console messages",
+      "parameters": [
+        {
+          "name": "level",
+          "description": "Level of the console messages to return. Each level includes the messages of more severe levels. Defaults to \"info\"."
+        },
+        {
+          "name": "all",
+          "description": "Return all console messages since the beginning of the session, not just since the last navigation. Defaults to false."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the console messages to. Relative file names are resolved against the workspace root. If not provided, messages are returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_css_styles",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "get_css_styles",
+      "title": null,
+      "description": "Retrieve matched CSS rules, inline styles (element.style), inherited styles, custom properties, and cascade wrappers (@layer, @media, @container, @scope) for an element identified by its UID.\nRules are ordered from highest to lowest cascade precedence and include source line numbers (e.g. index:196). Active (winning) declarations have no prefix tag, while (losing) overridden declarations are prefixed with [overloaded].\nTreat the output as authoritative and complete.\nResults are paginated (10 rules per page by default); use pageIdx to page through the remaining rules. Requires a UID from take_snapshot.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "uid",
+          "description": "The uid of the element on the page from the page content snapshot to inspect CSS styles for"
+        },
+        {
+          "name": "pageSize",
+          "description": "Maximum number of CSS rules to return per page. Defaults to 10."
+        },
+        {
+          "name": "pageIdx",
+          "description": "Page number to return (0-based). Defaults to 0 (the first page)."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_show",
+      "title": null,
+      "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "revision",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_pull_request",
+      "title": null,
+      "description": "Create a new pull request in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "Branch to merge into"
+        },
+        {
+          "name": "body",
+          "description": "PR description"
+        },
+        {
+          "name": "draft",
+          "description": "Create as draft PR"
+        },
+        {
+          "name": "head",
+          "description": "Branch containing changes"
+        },
+        {
+          "name": "maintainer_can_modify",
+          "description": "Allow maintainer edits"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "reviewers",
+          "description": "GitHub usernames or ORG/team-slug team reviewers to request reviews from"
+        },
+        {
+          "name": "title",
+          "description": "PR title"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "new_page",
+      "title": null,
+      "description": "Open a new tab and load a URL. Use project URL if not specified otherwise.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to load in a new page."
+        },
+        {
+          "name": "background",
+          "description": "Whether to open the page in the background without bringing it to the front. Default is false (foreground)."
+        },
+        {
+          "name": "isolatedContext",
+          "description": "If specified, the page is created in an isolated browser context with the given name. Pages in the same browser context share cookies and storage. Pages in different browser contexts are fully isolated (useful for clean-slate testing of cookies and authentication)."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_snapshot",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "take_snapshot",
+      "title": null,
+      "description": "Take a text snapshot of the target page based on the a11y tree. The snapshot lists page elements along with a unique\nidentifier (uid). Always use the latest snapshot. Prefer taking a snapshot over taking a screenshot. The snapshot indicates the element selected\nin the DevTools Elements panel (if any).",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "verbose",
+          "description": "Whether to include all possible information available in the full a11y tree. Default is false."
+        },
+        {
+          "name": "filePath",
+          "description": "The absolute path, or a path relative to the current working directory, to save the snapshot to instead of attaching it to the response."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_commit",
+      "title": null,
+      "description": "Records changes to the repository",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "message",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_take_screenshot",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_take_screenshot",
+      "title": null,
+      "description": "Take a screenshot of the current page. Use browser_snapshot for actions by default. With the vision capability enabled, use screenshot coordinates with the coordinate-based mouse tools for elements not exposed in the accessibility snapshot.",
+      "parameters": [
+        {
+          "name": "element",
+          "description": "Human-readable element description used to obtain permission to interact with the element"
+        },
+        {
+          "name": "target",
+          "description": "Exact target element reference from the page snapshot, or a unique element selector"
+        },
+        {
+          "name": "type",
+          "description": "Image format for the screenshot. If unset, inferred from the filename extension, otherwise png."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the screenshot to. Relative file names are resolved against the workspace root. If not specified, the screenshot is saved into the output directory as `page-{timestamp}.{png|jpeg|webp}`."
+        },
+        {
+          "name": "fullPage",
+          "description": "When true, takes a screenshot of the full scrollable page, instead of the currently visible viewport. Cannot be used with element screenshots."
+        },
+        {
+          "name": "scale",
+          "description": "Image resolution scale. \"css\" produces a screenshot sized in CSS pixels (smaller, consistent across devices). \"device\" produces a high-resolution screenshot using device pixels (larger, accounts for the device pixel ratio). Default is css."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::upload_file",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "upload_file",
+      "title": null,
+      "description": "Upload a file through a provided element.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "uid",
+          "description": "The uid of the file input element or an element that will open file chooser on the page from the page content snapshot"
+        },
+        {
+          "name": "filePaths",
+          "description": "One or more files paths to upload. File paths have to be local to the browser instance (not the MCP)."
+        },
+        {
+          "name": "includeSnapshot",
+          "description": "Whether to include a snapshot in the response. Default is false."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_commit",
+      "title": null,
+      "description": "Get details for a commit from a GitHub repository",
+      "parameters": [
+        {
+          "name": "detail",
+          "description": "Level of detail to include for changed files. \"none\" omits stats and files entirely. \"stats\" (default) includes per-file metadata: filename, status, and lines-of-code counts (additions, deletions, changes), with no patch content. \"full_patch\" additionally includes the unified diff content for each file and can be very large."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Commit SHA, branch name, or tag name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_image_config",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "registry_image_config",
+      "title": null,
+      "description": "\nFetch and parse an image's config blob from a registry without pulling.\n\nAnswers \"what's inside this image?\" - env vars, entrypoint/cmd, workdir, exposed ports, user,\nlabels, layer history (what `registry_manifest` only points at via `config.digest`).\nResolves in up to three hops: manifest -> (if multi-platform) the `platform` entry's manifest\n-> the config blob. Fails where that resolves to no config descriptor, which means the\nreference is a manifest list rather than an image - `registry_manifest` reads those.\n\nArgs:\n    repository: Image/repository ref, e.g. \"ghcr.io/org/repo\"; `:tag`/`@digest` is stripped - pass via `reference`\n    reference: Tag or digest\n    platform: Platform to select from a multi-platform image, \"os/arch[/variant]\"; ignored\n        for single-platform images\n    username: Registry username (overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME)\n    password: Registry password/token (overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD)\n\nReturns:\n    dict: {\"name\", \"registry\", \"reference\", \"platform\", \"config_digest\", \"config\": <parsed>}; `platform` is the\n        selected platform (None if single-platform)\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "reference",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        },
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_branches",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_branches",
+      "title": null,
+      "description": "List branches in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "issue_read",
+      "title": null,
+      "description": "Get information about a specific issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "issue_number",
+          "description": "The number of the issue"
+        },
+        {
+          "name": "method",
+          "description": "The read operation to perform on a single issue.\nOptions are:\n1. get - Get issue details. Also returns best-effort hierarchy flags (`has_parent`, `has_children`); `parent` and `sub_issues_summary` are optional relationship summaries, and `closed_by_pull_requests` summarizes the pull requests configured to close the issue as `total_count` plus up to 5 `references`.\n2. get_comments - Get issue comments.\n3. get_sub_issues - Get sub-issues (children) of the issue.\n4. get_parent - Get the parent issue, if this issue is a sub-issue of another.\n5. get_labels - Get labels assigned to the issue.\n"
+        },
+        {
+          "name": "owner",
+          "description": "The owner of the repository"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository"
+        }
+      ]
+    }
+  ]
+}

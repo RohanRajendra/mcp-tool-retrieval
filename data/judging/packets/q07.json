@@ -1,0 +1,1189 @@
+{
+  "query_id": "q07",
+  "query": "Find the spending report files and move them to a new folder called expenditure",
+  "narrative": "The user has spending report files in their project and wants them gathered into a new folder named \"expenditure\". Steps: find the files by name, create the folder, move each file. A tool that fully does one of these steps is relevant. Browsing folders can find the files, but with extra work.",
+  "step_list": [
+    "find the spending report files",
+    "create a folder named expenditure",
+    "move the files into it"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::search_text",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "search_text",
+      "title": "Search Content",
+      "description": "Search file contents under the roots for literal text or an RE2 regex. Use when you need the files and lines that contain some text. Do not use it to find files by name; use `find_files` instead. A regex may span lines; the hit is on its first line. Skips hidden entries, .gitignore matches, and build folders unless includeHidden or includeIgnored. Lines over 1000 chars are clipped around the match. Stops early at 10000 matching lines or the timeout, setting stoppedReason. Returns root, `file:line: text` rows (a named file prints its path once), matches with column and context, totals, skip counts, nextCursor (expires after about 60 s), and resourceUri for a multi-page or stopped first page.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "File or directory to search (default: the only root). A named file is searched alone: pattern, maxDepth, and hidden/ignored filtering do not apply. Result paths are relative to the root, not to path."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob limiting which files are searched: *.ts matches names at any depth, src/**/*.ts matches paths relative to path. Default: all files."
+        },
+        {
+          "name": "searchPattern",
+          "description": "Text to find, literal unless isRegex is true. RE2 has no lookahead, lookbehind, or backreferences."
+        },
+        {
+          "name": "isRegex",
+          "description": "Treat searchPattern as an RE2 regex"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "caseSensitive",
+          "description": "Match case exactly. replace_text matches case by default, so pass true to preview what it will replace."
+        },
+        {
+          "name": "maxResults",
+          "description": "Matching lines per page; context lines do not count. Later pages come via cursor."
+        },
+        {
+          "name": "context",
+          "description": "Lines shown before and after each match, like grep -C."
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_drop",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_drop",
+      "title": null,
+      "description": "Drop files or MIME-typed data onto an element, as if dragged from outside the page. At least one of \"paths\" or \"data\" must be provided.",
+      "parameters": [
+        {
+          "name": "element",
+          "description": "Human-readable element description used to obtain permission to interact with the element"
+        },
+        {
+          "name": "target",
+          "description": "Exact target element reference from the page snapshot, or a unique element selector"
+        },
+        {
+          "name": "paths",
+          "description": "Absolute paths to files to drop onto the element."
+        },
+        {
+          "name": "data",
+          "description": "Data to drop, as a map of MIME type to string value (e.g. {\"text/plain\": \"hello\", \"text/uri-list\": \"https://example.com\"})."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_df",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_df",
+      "title": null,
+      "description": "\nSummarise Docker disk usage per category, as `docker system df` does: how much each takes and could free.\n\nUse it to find what to reclaim before `image_prune` / `container_prune` / `volume_prune` /\n`buildx_prune`; use `system_info` for daemon config and counts rather than sizes. To see which\nobjects take the space, pass verbose=True, or list one category with `image_list`, `volume_list`\nor `buildx_du`. Figures match the CLI's on every daemon version.\n\nArgs:\n    verbose: Also return every object in each category under \"Items\", as `docker system df -v` lists them;\n        large on a busy host\n\nReturns:\n    dict: {\"Images\", \"Containers\", \"Volumes\", \"BuildCache\"}, each {\"ActiveCount\", \"TotalCount\", \"TotalSize\",\n        \"Reclaimable\"} with sizes in bytes; with verbose=True each also carries \"Items\", the category's\n        objects as the daemon lists them\n",
+      "parameters": [
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_find",
+      "title": null,
+      "description": "Search the accessibility snapshot of the current page for text or a regular expression. Returns matching snapshot nodes with a few lines of surrounding context (like search snippets), each shown under its path from the root of the tree, which is cheaper than capturing the whole snapshot when you only need to locate an element and its ref.",
+      "parameters": [
+        {
+          "name": "text",
+          "description": "Plain text to search for in the page snapshot (case-insensitive substring match). Provide either text or regex, not both."
+        },
+        {
+          "name": "regex",
+          "description": "Regular expression to search for in the page snapshot. Matching is case-sensitive by default; wrap the pattern in slashes to add flags, e.g. \"/error/i\" for case-insensitive. Provide either text or regex, not both."
+        },
+        {
+          "name": "maxResults",
+          "description": "Maximum number of matching items to return. Defaults to returning all matches."
+        },
+        {
+          "name": "filename",
+          "description": "Save results to a file instead of returning them in the response. Relative file names are resolved against the workspace root."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::find_files",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "find_files",
+      "title": "Find Files",
+      "description": "Find files whose name or path matches a glob under a directory. Use when you know a name or path pattern but not the location. Do not use it for file contents; use `search_text` instead. To browse a folder, use `list`. Matches files, never directories. Skips hidden entries, .gitignore matches, and build folders unless includeHidden or includeIgnored. Scanning stops at 10,000 matches (stoppedReason maxResults) or the time limit (FS_TOOL_TIMEOUT_MS, default 5 s; stoppedReason timeout) and still returns what it found. path must be an existing directory; a file path is rejected. maxResults sizes a page, not the scan; page on with nextCursor (expires after about 60 s, then search again without it). Returns root, results[{ path }], totalMatches, filesScanned, and when set nextCursor, stoppedReason, skippedInaccessible (entries it could not read), excludedDirs (skipped folders: total and first 5), resourceUri (all kept matches). Paths are relative to root when unambiguous, otherwise absolute.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Existing directory to search under. Required with several roots. Patterns with / match from here."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob. Without / it matches file names at any depth (*.ts). With / it matches paths relative to path (src/**/*.ts)."
+        },
+        {
+          "name": "maxResults",
+          "description": "Files per page; totalMatches counts all kept matches."
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "sortBy",
+          "description": "name: by file name across folders, ties by path. Sorts the first 10,000 kept matches before paging."
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::move",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "move",
+      "title": "Move or Copy Files",
+      "description": "Move, rename, or copy files and directories inside the roots. Use when you need to rename, relocate, or duplicate (copy: true). Do not use to change contents (`edit`, `patch`) or remove paths (`delete`). Missing parents are created. An existing destination asks to confirm; declining cancels the call, skipping drops that pair. Only copies can bypass the prompt (overwrite: true). A directory move never merges into a non-empty directory; a copy merges. Pairs that share a destination or overlap another pair fail; run dependent moves separately. Returns summary lines naming each pair and failure, and { moves: [{ from, to }], failures?, skipped?, undo id for `undo` (30 minutes) or undoUnavailable }; an error only if every pair failed.",
+      "parameters": [
+        {
+          "name": "moves",
+          "description": "Pairs run independently, with no rollback; a declined overwrite still cancels them all"
+        },
+        {
+          "name": "copy",
+          "description": "Copy and leave sources in place instead of moving"
+        },
+        {
+          "name": "overwrite",
+          "description": "Copy only: replace existing destinations without confirmation"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "diff",
+      "title": "Diff",
+      "description": "Compare two text files and return a unified diff from a to b. Use when you need line differences between two files on disk. Do not use it to find text across files; use `search_text` instead. To preview your own pending change, use the dryRun option of the write tools. Neither file is changed. Binary and non-UTF-8 files fail. A file over the size limit fails with TOO_LARGE. So does a diff not done within 1 s, or a full diff queue; retry once, then `read` matching line ranges. a is the - side and b the + side; swap them to reverse the diff. context only sets how many unchanged lines surround each hunk, not what counts as a change. Returns ---/+++ headers (basenames) and @@ hunks; identical files give headers only.",
+      "parameters": [
+        {
+          "name": "a",
+          "description": "Original file; its lines are the - side"
+        },
+        {
+          "name": "b",
+          "description": "Changed file; its lines are the + side"
+        },
+        {
+          "name": "context",
+          "description": "Unchanged lines shown around each hunk; output size only"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_add",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_add",
+      "title": null,
+      "description": "Adds file contents to the staging area",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clean",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_clean",
+      "title": "Git Clean",
+      "description": "Remove untracked files from the working directory. Requires force flag for safety. Use dry-run to preview files that would be removed.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "force",
+          "description": "Force the operation, bypassing safety checks."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview the operation without executing it."
+        },
+        {
+          "name": "directories",
+          "description": "Remove untracked directories in addition to files."
+        },
+        {
+          "name": "ignored",
+          "description": "Remove ignored files as well."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "volume_create",
+      "title": null,
+      "description": "\nCreate a volume managed by Docker.\n\nNamed volumes persist after their containers stop or are removed; use them for\ndatabases, uploads, or any data that must outlive a container. Anonymous volumes\n(no `name`) are only removed automatically when the container was started with `--rm`\nor removed with `docker rm -v`; otherwise they accumulate and must be pruned manually.\nCommon `driver_opts` for the default `local` driver: bind-mount an existing host path\nwith `{\"type\": \"none\", \"device\": \"/host/path\", \"o\": \"bind\"}`, or mount an NFS share\nwith `{\"type\": \"nfs\", \"device\": \"server:/export\", \"o\": \"addr=server,rw\"}`. Third-party\ndrivers (e.g. `rexray`, `convoy`) accept their own option keys. List existing volumes with\n`volume_list`; reclaim unused ones with `volume_prune`. Created volumes are stamped with provenance\nlabels.\n\nArgs:\n    name: Volume name; auto-generated if omitted (creates an anonymous volume)\n    driver: Volume driver to use (default: \"local\")\n    driver_opts: Driver-specific options dict\n    labels: Labels to set on the volume\n\nReturns:\n    dict: The created volume's full document (keys include Name, Driver, Mountpoint, CreatedAt,\n        Labels, Options, Scope)\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "driver",
+          "description": null
+        },
+        {
+          "name": "driver_opts",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_explain",
+      "title": "Explain query plan",
+      "description": "Get the query plan for a SQL statement. By default, this uses plain EXPLAIN (no execution). Set `analyze: true` to run the query with EXPLAIN ANALYZE - for non-SELECT statements, ALLOW_WRITES=1 is required (since ANALYZE actually executes the statement). Writes executed during EXPLAIN ANALYZE are rolled back, so you can inspect a plan for an INSERT/UPDATE/DELETE without persisting the rows -- but only what Postgres rolls back is undone: a sequence the statement advanced (nextval, a serial or identity column) stays advanced, and any side effect of a function the statement called that lands outside table data (pg_terminate_backend, an advisory lock) persists. Format is `text` (default) or `json`. Pass the raw SQL (not an EXPLAIN-prefixed statement). Planner options (all optional): `buffers` reports shared/local/temp block hits and is the fastest way to tell a bad plan from a cold cache - it defaults to TRUE whenever `analyze` is true (matching PostgreSQL 18, which turns it on for you), pass `buffers: false` to suppress it; requesting it WITHOUT `analyze` needs PostgreSQL 13+. `verbose` adds output columns and schema-qualified names. `settings` (PostgreSQL 12+) lists planner GUCs set away from their defaults - the usual explanation for a plan that looks impossible. `wal` (PostgreSQL 13+) reports WAL generated and `serialize` (`none`|`text`|`binary`, PostgreSQL 17+) charges the cost of building the result rows; both require `analyze`. `memory` (PostgreSQL 17+) reports memory used by the PLANNER, so it works with or without `analyze` - use it alone to ask why planning a statement is expensive. `generic_plan` (PostgreSQL 16+) plans a parameterized statement WITHOUT values for its $1/$2 placeholders and cannot be combined with `analyze` or `params`. `costs` and `timing` default to true (as in postgres); set either to false to drop those columns, and note `timing` only applies with `analyze`. Options that need a newer server than the one connected are rejected with an explicit error naming the required version instead of a confusing parse failure. Set `hypothetical_indexes` to a list of `{table, columns, using?}` to ask the planner 'what would the plan be if these indexes existed?' -- requires the HypoPG extension (`CREATE EXTENSION hypopg`). The hypothetical indexes are torn down at the end of the call, never touching real disk.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to explain. Do NOT prefix with EXPLAIN."
+        },
+        {
+          "name": "analyze",
+          "description": "Run EXPLAIN ANALYZE (actually executes the query)."
+        },
+        {
+          "name": "format",
+          "description": "Output format."
+        },
+        {
+          "name": "buffers",
+          "description": "Report buffer hits/reads/dirtied. Defaults to TRUE when `analyze` is true (PostgreSQL 18 does the same); pass false to suppress. Requesting it without `analyze` requires PostgreSQL 13+."
+        },
+        {
+          "name": "verbose",
+          "description": "Include output columns, schema-qualified names, and triggers."
+        },
+        {
+          "name": "settings",
+          "description": "Report planner GUCs set away from their defaults - explains a weird plan (PostgreSQL 12+)."
+        },
+        {
+          "name": "wal",
+          "description": "Report WAL generated by the statement. Requires `analyze` (PostgreSQL 13+)."
+        },
+        {
+          "name": "memory",
+          "description": "Report memory used by the planner (PostgreSQL 17+). Works with or without `analyze`, since planning happens either way."
+        },
+        {
+          "name": "serialize",
+          "description": "Charge the cost of serializing result rows (network-bound queries hide it otherwise). Requires `analyze` (PostgreSQL 17+)."
+        },
+        {
+          "name": "generic_plan",
+          "description": "Plan the statement with UNKNOWN values for its $1/$2 placeholders - the plan a prepared statement would get. Cannot be combined with `analyze` or `params` (PostgreSQL 16+)."
+        },
+        {
+          "name": "costs",
+          "description": "Include estimated cost/rows/width. Set false for a terser plan."
+        },
+        {
+          "name": "timing",
+          "description": "Include per-node actual timing. Setting it to false REQUIRES `analyze: true` (it is rejected otherwise, not silently ignored); false lowers measurement overhead."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        },
+        {
+          "name": "hypothetical_indexes",
+          "description": "List of indexes the planner should pretend exist for this EXPLAIN. Requires the HypoPG extension. Indexes are session-scoped and reset at the end of the call."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory_with_sizes",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "list_directory_with_sizes",
+      "title": "List Directory with Sizes",
+      "description": "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "sortBy",
+          "description": "Sort entries by name or size"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::sub_issue_write",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "sub_issue_write",
+      "title": null,
+      "description": "Add a sub-issue to a parent issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "after_id",
+          "description": "The ID of the sub-issue to be prioritized after (either after_id OR before_id should be specified)"
+        },
+        {
+          "name": "before_id",
+          "description": "The ID of the sub-issue to be prioritized before (either after_id OR before_id should be specified)"
+        },
+        {
+          "name": "issue_number",
+          "description": "The number of the parent issue"
+        },
+        {
+          "name": "method",
+          "description": "The action to perform on a single sub-issue\nOptions are:\n- 'add' - add a sub-issue to a parent issue in a GitHub repository.\n- 'remove' - remove a sub-issue from a parent issue in a GitHub repository.\n- 'reprioritize' - change the order of sub-issues within a parent issue in a GitHub repository. Use either 'after_id' or 'before_id' to specify the new position.\nWrites issue hierarchy. To move a sub-issue to a new parent, use `add` with `replace_parent=true`; there is no writable parent field.\n"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "replace_parent",
+          "description": "When true, replaces the sub-issue's current parent issue. Use with 'add' method only."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sub_issue_id",
+          "description": "The ID of the sub-issue to add. ID is not the same as issue number"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_stash",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_stash",
+      "title": "Git Stash",
+      "description": "Manage stashes: list stashes, save current changes (push), restore changes (pop/apply), or remove stashes (drop/clear).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "The stash operation to perform. Defaults to push (save current changes)."
+        },
+        {
+          "name": "message",
+          "description": "Stash message description (for push operation)."
+        },
+        {
+          "name": "stashRef",
+          "description": "Stash reference like stash@{0} (for pop/apply/drop operations). Must not start with \"-\"."
+        },
+        {
+          "name": "includeUntracked",
+          "description": "Include untracked files in the stash (for push operation)."
+        },
+        {
+          "name": "keepIndex",
+          "description": "Don't revert staged changes (for push operation)."
+        },
+        {
+          "name": "limit",
+          "description": "For list mode: cap the number of stash entries returned (applied at the git command)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "push_files",
+      "title": null,
+      "description": "Push multiple files to a GitHub repository in a single commit",
+      "parameters": [
+        {
+          "name": "branch",
+          "description": "Branch to push to"
+        },
+        {
+          "name": "files",
+          "description": "Array of file objects to push, each object with path (string) and content (string)"
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_unused_indexes",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_unused_indexes",
+      "title": "Find unused indexes",
+      "description": "Indexes that have never been scanned or have very low usage, largest first. Each unused index costs write amplification (every INSERT/UPDATE maintains it) and disk space, so before adding a new index, check whether the fix is to drop a dead one. Returns `{rows, stats_reset, stats_reset_age_seconds}`.\nREAD THIS BEFORE RECOMMENDING A DROP: `scans` is a counter, not a verdict. It only counts since the last statistics reset, which is why the top-level `stats_reset` and `stats_reset_age_seconds` are part of the answer. If the counters were reset an hour ago, EVERY index looks unused; if `stats_reset` is null, the start of the window is unknown and the counts prove nothing. This list is only trustworthy once the reset age comfortably exceeds the slowest cycle that could use the index - a monthly report, a quarterly close, a yearly job, a failover-only query path.\nPRIMARY KEY and UNIQUE indexes are already excluded from these results: they enforce a constraint and stay load-bearing at zero scans, so they never appear here and their absence is not evidence of anything.\nOn PostgreSQL 16+ each row also carries `last_idx_scan`, the timestamp of the most recent scan (null = never scanned since the reset). 'Not scanned since 2026-02-14' is a far better basis for a decision than a bare count.\nOn PostgreSQL 18+, do not fall back on the old 'the leading column is never filtered, so this index is dead weight' reasoning. Skip scan lets the planner use a multi-column btree whose leading column is unconstrained, so such an index can now be doing real work.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Limit to one schema. If omitted, all user schemas are included."
+        },
+        {
+          "name": "maxScans",
+          "description": "Include indexes with scan count <= this (default 10). Use 0 for 'never scanned'."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows to return (default 50)."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_allowed_directories",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "list_allowed_directories",
+      "title": "List Allowed Directories",
+      "description": "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::replace_text",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "replace_text",
+      "title": "Search and Replace",
+      "description": "Replace every match of literal text or an RE2 regex in one file or across a directory tree. Use when the same change must land at every occurrence. Do not use it for one unique snippet; use `edit` instead, `patch` for a unified diff, or `search_text` to only find matches. A live run rewrites each file as the scan reaches it; one failed file does not stop the others. Reaching maxMatches (default 100), maxFiles, or the deadline stops the run; files already rewritten stay changed. Returns changed paths, failures, skip counts, stoppedReason, and an undo id (live runs, when undo is enabled) for `undo`, valid 30 minutes. isError is set when every file failed or the request is invalid (bad regex, path outside roots).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "File or directory to rewrite. A named file ignores pattern, hidden, and gitignore filters, and fails if binary or too large. Omitted, it targets the ENTIRE single root (required with several roots); try a wide scope with dryRun=true first"
+        },
+        {
+          "name": "pattern",
+          "description": "Glob limiting which files under a directory path are rewritten (e.g. **/*.ts). Without /, it matches file names at any depth. Ignored when path names a file"
+        },
+        {
+          "name": "searchPattern",
+          "description": "Literal text or RE2 regex to find; can span lines. With isRegex=true, ^ and $ match per line (\\A and \\z for the whole file); no lookaround or backreferences. All-CRLF files match as LF: write \\n."
+        },
+        {
+          "name": "replacement",
+          "description": "Replacement text. An empty string deletes matches."
+        },
+        {
+          "name": "isRegex",
+          "description": "Treat searchPattern as an RE2 regex and expand $1, $<name>, and $& in replacement (default: literal text match)"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "caseSensitive",
+          "description": "Match case exactly. Unlike search_text, defaults to true."
+        },
+        {
+          "name": "wholeWord",
+          "description": "Match whole words only"
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview without writing. Always returns the diff, never an undo id."
+        },
+        {
+          "name": "returnDiff",
+          "description": "Include the unified diff in a live run. Cut at 20 KB."
+        },
+        {
+          "name": "maxMatches",
+          "description": "Maximum matches replaced across all files (default: 100). Setting it makes the scan sequential and exact."
+        },
+        {
+          "name": "maxFiles",
+          "description": "Stops after this many files scanned, counting files with no match; reports stoppedReason=maxFiles (default: no limit)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "list",
+      "title": "List",
+      "description": "List a directory inside the roots as a name tree, walking up to maxDepth levels. Use when you need to see what a folder holds. Do not use it to find files by name or glob; use `find_files` instead, `read` or `search_text` for contents, `stat` for one path. Skips hidden entries, .gitignore matches, and build and tool folders unless includeHidden or includeIgnored is set, naming the ignore-rule folders it hid. Folders at maxDepth are shown, but their contents are not listed or counted. At most 20,000 entries are kept. A timeout returns a partial result with stoppedReason. Errors: NOT_DIRECTORY for a file, ACCESS_DENIED outside the roots. Returns tree text, entries[{name, relativePath, type, size?}], totalEntries/Files/Directories, unexpandedDirectories, skippedInaccessible, and when cut nextCursor and resourceUri (about 60 s).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Directory to list (default: the only root; required with several roots)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Levels to walk; 1 = direct children. Directories at the limit are shown, not expanded."
+        },
+        {
+          "name": "maxEntries",
+          "description": "Entries per page; changing it keeps a cursor valid"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include .gitignore matches and build and tool folders (node_modules, .git, dist, build, out, tmp, coverage)"
+        },
+        {
+          "name": "includeSizes",
+          "description": "Show file sizes and a totals line in the tree (stats every file, slower on big trees)"
+        },
+        {
+          "name": "sortBy",
+          "description": "Order within each directory, after directories (size: largest file first; sizes appear only with includeSizes)"
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "undo",
+      "title": "Undo",
+      "description": "Revert create, edit, replace_text, patch, move, or delete calls by undo id or the newest N calls. Use when a change made by this server must be reverted. Do not use for outside changes or expired ids; rewrite those with `edit` or `create`. Preview with dryRun, which lists ids. A path changed since that call is skipped while the rest revert; it stays under its id for a retry. The in-memory journal keeps up to 64 calls for 30 minutes, fewer when FS_MAX_UNDO_BYTES fills. No redo. Unknown ids fail NOT_FOUND. Returns steps[] of {id, tool, results[]}, each path restored or with an error code. A long list is cut (failures kept), marked truncated with totalResults. Errors only if every path fails.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Undo id from a mutating tool result. Required over HTTP, where all clients share the journal."
+        },
+        {
+          "name": "steps",
+          "description": "Revert the newest N calls, newest first. Not with id; rejected over HTTP. Omit both to revert the newest call."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview without changing anything. With no id or steps, previews every journaled call and lists their ids."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "list_directory",
+      "title": "List Directory",
+      "description": "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list_roots",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "list_roots",
+      "title": "Workspace Roots",
+      "description": "List roots this server can access and its read-only directories. Use for allowed paths or after ACCESS_DENIED. Do not use it to browse; use `list`, `find_files`, or `stat` instead. Accepted grants add roots; call again after one. Outside paths prompt a grant only on elicitation clients, never for home, system paths, or anything outside FS_ROOT_BOUNDARY. Returns absolute { roots, readOnlyDirs (writes, moves, deletes refused), hint? when roots is empty }.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_join_tokens",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "swarm_join_tokens",
+      "title": null,
+      "description": "\nReturn the swarm's worker and manager join tokens.\n\nThese are the tokens a new node passes to `swarm_join` - without one, `swarm_join` cannot be\ncalled, so this closes the init -> join loop. The tokens are secret bearer credentials (anyone\nholding the manager token can join as a manager); treat the result as sensitive and avoid logging\nit. Reads `swarm.attrs[\"JoinTokens\"]` after a reload, so it always reflects the current tokens.\n\nReturns:\n    dict: {\"Worker\": <worker join token>, \"Manager\": <manager join token>}\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::stat",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "stat",
+      "title": "Get File Info",
+      "description": "Get metadata for files or directories. Use when you need to check existence, size, or read cost. Do not use for contents; use `read` instead, `list` for directory entries, or `find_files` to find by name. Pass `path` or `paths` (up to 1000), never both. Paths settle independently (missing gives NOT_FOUND); the call errors only if all fail. Symlinks report their own metadata, not the target's. `path` gives one result; `paths` gives one per path, in input order. Returns per-path values or errors ({ code, message }), plus summary { total, succeeded, failed }. Values hold name, path, type, size or entryCount (directories), tokenEstimate (files, bytes/4), timestamps, permissions (POSIX) or readOnly (Windows), isHidden (dot prefix), mimeType, symlinkTarget.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Single file path; mutually exclusive with paths"
+        },
+        {
+          "name": "paths",
+          "description": "Array of file paths for batch mode (max 1000); mutually exclusive with path"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "edit_file",
+      "title": "Edit File",
+      "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The text file to edit. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "edits",
+          "description": "The replacements to make, applied in order, each to the result of the ones before it. If any one has no match, none is written."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview changes using git-style diff format"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::lighthouse_audit",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "lighthouse_audit",
+      "title": null,
+      "description": "Get Lighthouse scores, failing audits, and the DOM nodes they flag for accessibility, SEO, best practices, and agentic browsing. Full reports are saved to disk. This excludes performance. For performance audits, run performance_start_trace",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "mode",
+          "description": "\"navigation\" reloads & audits. \"snapshot\" analyzes current state."
+        },
+        {
+          "name": "device",
+          "description": "Device to emulate."
+        },
+        {
+          "name": "outputDirPath",
+          "description": "Directory for reports. If omitted, uses temporary files."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::delete",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "delete",
+      "title": "Delete Paths",
+      "description": "Delete files, directories, and symlinks. Use when a path should no longer exist. Do not use it to rename or relocate; use `move` instead, and `undo` to restore. A symlink is removed, never its target. A non-empty directory needs `recursive: true`, else that path fails INVALID_INPUT, and user confirmation; nothing is deleted until all are answered, and a client that cannot prompt fails the whole call INVALID_INPUT. Deleting a folder that holds protected files cannot be undone. Otherwise each path fails alone (ACCESS_DENIED: root, read-only, outside; CANCELLED: refused or changed; INVALID_INPUT: nested pair). Returns per-path { deleted } or { error } (a skipped prompt gives deleted: false), a summary, and an undo id valid 30 minutes, or undoUnavailable with the reason.",
+      "parameters": [
+        {
+          "name": "paths",
+          "description": "Exact paths (no globs): files, directories, or symlinks. Duplicates collapse"
+        },
+        {
+          "name": "recursive",
+          "description": "Required for a non-empty directory, else INVALID_INPUT."
+        },
+        {
+          "name": "ignoreIfNotExists",
+          "description": "True: a missing path returns deleted: true instead of failing NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "edit",
+      "title": "Edit Files",
+      "description": "Replace exact, unique text snippets in up to 5 existing text files. Use when you know the exact text to change. Do not use it for every match of a pattern; use `replace_text` instead. To apply a unified diff, use `patch`; for a new file or a whole rewrite, use `create`. Each file is all or nothing: an unmatched or ambiguous oldText writes nothing to that file, and other files still run; dryRun reports unmatched text instead of failing. Missing, binary, non-UTF-8, and over-size-cap (default 10 MiB) files fail. Returns one summary line per file (+added -removed, NO MATCH, or FAILED); a dry run appends unified diffs. With undo enabled, live runs add an undo id for `undo`, valid 30 minutes.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "One file to edit; give edits with it. Not allowed with files"
+        },
+        {
+          "name": "edits",
+          "description": "Replacements for path, applied in order; each oldText is matched against the text the earlier edits left. Required with path"
+        },
+        {
+          "name": "files",
+          "description": "Batch mode: one entry per file, each with its own edits"
+        },
+        {
+          "name": "dryRun",
+          "description": "Write nothing; return a unified diff per file. An unmatched oldText is reported instead of failing; an ambiguous one still fails"
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Match oldText ignoring indentation and spacing, never across line breaks; newText is re-indented to the match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "read",
+      "title": "Read File",
+      "description": "Read one file or up to 1000, whole or as a line slice. Use when you know the path. Do not use it to check size or existence; use `stat` instead. To locate content, use `search_text`, `find_files`, or `list`. Only whole reads return images and audio as media; other binary files fail with BINARY_FILE unless binary: true. Past the size limit, a whole read fails with TOO_LARGE; a single-path head or range is truncated. A batch shares a 512 KiB budget: an overflowing file is skipped and later files still read. isError means every path failed. Pick one slice (head, tail, or startLine/endLine); it applies to every batch file. Returns text plus per-path results[]: an error, or linesRead, hasMoreLines, continuation args, modified, optional contentHash. Full reads add totalLines; a tail gets no continuation.",
+      "parameters": [
+        {
+          "name": "includeHash",
+          "description": "Include SHA-256 of the returned content (the slice for a partial read)."
+        },
+        {
+          "name": "binary",
+          "description": "Return a non-image, non-audio binary file as a base64 resource. Whole reads only. Without it, such a file fails with BINARY_FILE."
+        },
+        {
+          "name": "lineNumbers",
+          "description": "Prefix each line with its number and a tab. Not with tail. Leave the prefix out of edit text."
+        },
+        {
+          "name": "head",
+          "description": "First N lines. Not with tail or startLine/endLine."
+        },
+        {
+          "name": "tail",
+          "description": "Last N lines. Not with head, startLine/endLine, or lineNumbers."
+        },
+        {
+          "name": "startLine",
+          "description": "First line, 1-based. Without endLine, reads to the end."
+        },
+        {
+          "name": "endLine",
+          "description": "Last line, inclusive. Requires startLine."
+        },
+        {
+          "name": "path",
+          "description": "Single file path; mutually exclusive with paths"
+        },
+        {
+          "name": "paths",
+          "description": "Array of file paths for batch mode (max 1000); mutually exclusive with path"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::directory_tree",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "directory_tree",
+      "title": "Directory Tree",
+      "description": "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty), except at the last level when 'depth' limits the tree: those directories are not read and have no children array. The output is formatted with 2-space indentation for readability. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory at the root of the tree. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "excludePatterns",
+          "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names."
+        },
+        {
+          "name": "depth",
+          "description": "How many levels to descend: 1 lists only the entries directly in path. Directories at the last level have no children array. Omit for the whole tree."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::append_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "append_file",
+      "title": "Append File",
+      "description": "Append text to the end of a file, creating the file if it does not exist. The existing content is never changed or replaced. The text is appended exactly as given, with no newline added before or after it, so end it with a newline if the next append should start on a new line. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to append to; it is created if it does not exist. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "content",
+          "description": "Text to append, exactly as given. No newline is added: end it with \\n if the next append should start on a new line."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_diff",
+      "title": null,
+      "description": "\nList filesystem changes a container has made relative to its image.\n\nUse it to audit what a container wrote before `container_commit` or `container_archive_get`,\nor to debug unexpected writes. Only the writable container layer is compared - files in\nvolumes and bind mounts never show up.\n\nReturns:\n    list: Dicts of {\"Path\", \"Kind\"}; Kind 0=modified, 1=added, 2=deleted\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::write_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "write_file",
+      "title": "Write File",
+      "description": "Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text content with proper encoding. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to create, or to overwrite if it exists; its parent directory must exist. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "content",
+          "description": "The complete text the file will contain, replacing any it had"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_status",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_status",
+      "title": "Git Status",
+      "description": "Show the working tree status including staged, unstaged, and untracked files.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "includeUntracked",
+          "description": "Include untracked files in the output."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::create_directory",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "create_directory",
+      "title": "Create Directory",
+      "description": "Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation will succeed silently. Perfect for setting up directory structures for projects or ensuring required paths exist. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to create, with any missing parents; an existing directory is left as is. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "tool_list",
+      "title": null,
+      "description": "\nFind this server's tools by a few words, or list them by domain or category, as compact rows.\n\nThe way to find a tool when your client's own search misses: pass the words for the job as\n`keyword` (\"logs one task\", \"prune build cache\") and every tool matching any of them comes back,\nthose matching the most words first. Each word is matched as a substring of tool names, summaries\nand parameter names, with common endings trimmed (\"failing\" also finds \"fail\") and filler words\nignored. `matched: 0` is a definite negative, which a client's fuzzy search cannot give. Also\nanswers what no per-tool search can express: `domain=\"buildx\"` briefs on an area in one line per\ntool, `category=\"destructive\"` shows the blast radius. Covers this server's own surface;\n`docs_lookup` covers external Docker reference documentation. Rows are summaries, not definitions -\nload a tool's own definition for its parameters. Read-only, never raises on a query matching\nnothing, and always registered even when DOCKER_MCP_SERVER_DISABLE drops every domain. A tool\ndropped by a switch or a disabled domain is absent rather than flagged; `hidden_by_configuration`\nreports how many each domain hides.\n\nArgs:\n    domain: Exact domain name (see any result's `domains` key); omit for every domain\n    category: Exact category; omit for all three\n    keyword: One or more words, case-insensitive; a tool matching any word is returned\n\nReturns:\n    dict: {\"matched\": int, \"tools\": [{\"name\", \"domain\", \"category\", \"summary\"}], \"domains\": {domain: count},\n        \"no_domain\": int, \"hidden_by_configuration\": {domain: count}, \"configuration_warnings\": [sentence],\n        \"switches\", \"filters\"}, with `tools` best match first. Every `domains` key is a value `domain` accepts;\n        `no_domain` counts the domain-less tools, whose rows carry `domain: null` and which no `domain` value\n        selects. `configuration_warnings` explains a switch that is misconfigured or weaker than it looks, empty\n        when all are sound. `filters.keyword_terms` lists the words actually searched for.\n",
+      "parameters": [
+        {
+          "name": "domain",
+          "description": null
+        },
+        {
+          "name": "category",
+          "description": null
+        },
+        {
+          "name": "keyword",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_add",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_add",
+      "title": "Git Add",
+      "description": "Stage files for commit. Add file contents to the staging area (index) to prepare for the next commit.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "paths",
+          "description": "Array of file or directory paths to stage (relative to repository root). Use [\".\"] to stage all changes. Paths must not start with \"-\" — use \"./-name\" for filenames starting with a dash. Can be omitted when all or update is true."
+        },
+        {
+          "name": "update",
+          "description": "Stage only modified and deleted files (skip untracked files)."
+        },
+        {
+          "name": "all",
+          "description": "Include all items (varies by operation)."
+        },
+        {
+          "name": "force",
+          "description": "Allow adding otherwise ignored files."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::search_files",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "search_files",
+      "title": "Search Files",
+      "description": "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to search under. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob matched against each entry's path relative to path, never its content: '*.ts' matches directly under path, '**/*.ts' at any depth."
+        },
+        {
+          "name": "excludePatterns",
+          "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "move_file",
+      "title": "Move File",
+      "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories.",
+      "parameters": [
+        {
+          "name": "source",
+          "description": "The file or directory to move or rename. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "destination",
+          "description": "Its new path, including the name; nothing may exist there yet. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_checkout",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_checkout",
+      "title": "Git Checkout",
+      "description": "Switch branches or restore working tree files. Can checkout an existing branch, create a new branch, or restore specific files.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "target",
+          "description": "Branch name, commit hash, or tag to checkout."
+        },
+        {
+          "name": "createBranch",
+          "description": "Create a new branch with the specified name."
+        },
+        {
+          "name": "force",
+          "description": "Force the operation, bypassing safety checks."
+        },
+        {
+          "name": "paths",
+          "description": "Specific file paths to checkout/restore (relative to repository root). Entries must not start with \"-\"."
+        },
+        {
+          "name": "track",
+          "description": "Set up tracking relationship with remote branch when creating new branch."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_worktree",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_worktree",
+      "title": "Git Worktree",
+      "description": "Manage multiple working trees: list worktrees, add new worktrees for parallel work, remove worktrees, or move worktrees to new locations.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "The worktree operation to perform."
+        },
+        {
+          "name": "worktreePath",
+          "description": "Path for the new worktree (for add/move operations). Must not start with \"-\"."
+        },
+        {
+          "name": "branch",
+          "description": "For add operation: create a NEW branch with this name in the new worktree. Fails if the branch already exists — use `commitish` to check out an existing branch instead."
+        },
+        {
+          "name": "commitish",
+          "description": "For add operation: check out this existing branch/commit/tag in the new worktree (no new branch is created)."
+        },
+        {
+          "name": "force",
+          "description": "Force operation (for remove operation with uncommitted changes)."
+        },
+        {
+          "name": "newPath",
+          "description": "New path for the worktree (for move operation). Must not start with \"-\"."
+        },
+        {
+          "name": "detach",
+          "description": "Create worktree with detached HEAD (for add operation)."
+        },
+        {
+          "name": "verbose",
+          "description": "Provide detailed output for worktree operations."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview the operation without executing it (for prune operation)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clear_working_dir",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_clear_working_dir",
+      "title": "Git Clear Working Directory",
+      "description": "Clear the session working directory setting. This resets the context without restarting the server. Subsequent git operations will require an explicit path parameter unless git_set_working_dir is called again.",
+      "parameters": [
+        {
+          "name": "confirm",
+          "description": "Explicit confirmation required to clear working directory. Accepted values: 'Y', 'y', 'Yes', or 'yes'."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "create",
+      "title": "Create Files",
+      "description": "Write whole text files (new, overwrite, or append) and create empty directories, with missing parents. Use when you have full content or need folders. Do not use it for partial edits; use `edit`, `replace_text`, or `patch` instead, and `move` to copy or rename. Whole-file writes are atomic (temp file, then rename); appends are not. An existing file is replaced only with overwrite: true or after one user confirmation for the batch; nothing is written before the answer. Declined entries fail with CANCELLED; skipped ones land in skipped. Entries fail alone; the call errors only when all fail. Returns files (path, size, lineCount, mimeType, kind, resourceUri, created, modified), directories, failures, skipped, and an undo id for `undo` (30 min), or undoUnavailable.",
+      "parameters": [
+        {
+          "name": "files",
+          "description": "Files to write. Give files, directories, or both. Combined content per call is at most FS_MAX_FILE_SIZE (default 10 MiB)."
+        },
+        {
+          "name": "directories",
+          "description": "Empty directories, created recursively; an existing directory succeeds; a path also listed in files is rejected."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_code",
+      "title": null,
+      "description": "Fast and precise code search across ALL GitHub repositories using GitHub's native search engine. Best for finding exact symbols, functions, classes, or specific code patterns.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each code search result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'repository' and 'text_matches' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order for results"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query (GitHub code search REST). Implicit AND between terms; supports `OR`, `NOT`, and `\"quoted phrase\"` for exact match. Qualifiers: `repo:owner/repo`, `org:`, `user:`, `language:`, `path:dir` (prefix match), `filename:exact.ext`, `extension:`, `in:file`, `in:path`, `size:`, `is:archived`, `is:fork`. Max 256 chars. Examples: `WithContext language:go org:github`; `\"package main\" repo:o/r`; `func extension:go path:cmd repo:o/r`; `NOT TODO language:go repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field ('indexed' only)"
+        }
+      ]
+    }
+  ]
+}

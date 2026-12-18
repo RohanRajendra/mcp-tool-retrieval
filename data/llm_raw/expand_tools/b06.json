@@ -1,0 +1,404 @@
+{
+  "tools": [
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_post",
+      "examples": [
+        "Send a JSON payload to https://api.example.com/items with user details.",
+        "Submit this form data to the registration endpoint via POST.",
+        "Trigger the webhook at https://hooks.example.com/deploy with an HTTP POST request.",
+        "Post the authentication credentials to the login URL.",
+        "Create a new invoice by sending this JSON body to /v1/invoices."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_put",
+      "examples": [
+        "Replace the entire user profile at https://api.example.com/users/42 with this JSON.",
+        "Overwrite the remote configuration file at https://example.com/config using PUT.",
+        "Send a full update for item 105 to the API endpoint.",
+        "Upload the new version of the document to the S3 bucket URL.",
+        "Update the customer record with a PUT request containing the new schema."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_advisor",
+      "examples": [
+        "Run the DBA advisor check to see if sequences are near exhaustion.",
+        "Check our database for transaction wraparound risk and missing primary keys.",
+        "Identify any public tables lacking row-level security policies.",
+        "Run a database diagnostic audit to detect wraparound pressure or sequence limits.",
+        "Scan the database for design drift and tables without PKs."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_describe_table",
+      "examples": [
+        "Show me all columns, types, and constraints for the users table.",
+        "Inspect the schema, primary keys, and foreign keys of the orders table.",
+        "Check if the created_at column on payments is generated or regular.",
+        "Describe the partitions and indexes on the audit_logs table.",
+        "What are the foreign key references pointing to the customers relation?"
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "examples": [
+        "Explain the execution plan for SELECT * FROM orders WHERE total > 100.",
+        "Run EXPLAIN ANALYZE with buffer usage for this complex customer join query.",
+        "Simulate how adding an index on users(email) affects this query plan.",
+        "Show me the JSON execution plan for our reporting query.",
+        "Check why the planner is choosing a sequential scan on payments."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_health",
+      "examples": [
+        "Show current database health, connection limits, and active queries.",
+        "Check if our database is hitting connection caps or experiencing long waits.",
+        "Get a quick snapshot of database size, cache hit ratio, and active backends.",
+        "Are there any runaway queries or long-open transactions holding locks?",
+        "Check server health and report current connections across all states."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "examples": [
+        "Recommend missing indexes for our top slow queries using HypoPG.",
+        "Analyze this slow SELECT query and suggest the best candidate index.",
+        "Find indexes that would measurably decrease query costs for these SQL statements.",
+        "Evaluate potential index improvements for our workload from pg_stat_statements.",
+        "Suggest optimal multi-column indexes for filtering orders by date and customer_id."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "examples": [
+        "Check which queries are currently blocked and identify the blocking sessions.",
+        "Inspect active lock contention across the database cluster.",
+        "Why is our migration hung waiting on a table lock?",
+        "Show blocked and blocking PIDs along with the conflicting queries.",
+        "Find the session holding an exclusive lock on the orders table."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_io_stats",
+      "examples": [
+        "Show the cumulative I/O breakdown across backend types and autovacuum.",
+        "Check read and write byte statistics from pg_stat_io.",
+        "Inspect current in-flight asynchronous I/O handles on the database.",
+        "Which subsystem is generating the most disk writes right now?",
+        "Get IO statistics including cache hits, evictions, and fsync timings."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_kill",
+      "examples": [
+        "Cancel the long-running query on PID 14205.",
+        "Terminate the stuck database session with PID 9821.",
+        "Gracefully stop the query executing under process ID 512.",
+        "Kill the backend connection with PID 3341 forcefully.",
+        "Send a termination signal to PID 8892 to unblock the migration."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_extensions",
+      "examples": [
+        "Check which extensions are currently installed in the database.",
+        "Is pgvector installed on this PostgreSQL instance?",
+        "List all active extensions along with their versions and schemas.",
+        "Verify if pg_stat_statements and hypopg are enabled.",
+        "Show the installed PostgreSQL extensions and their descriptions."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_functions",
+      "examples": [
+        "List all stored procedures and functions defined in the public schema.",
+        "Show custom database functions and their return types in the app schema.",
+        "Find all trigger functions and aggregates defined in public.",
+        "What routines and procedures exist inside the reporting schema?",
+        "List functions in schema 'billing' with their argument signatures."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_roles",
+      "examples": [
+        "List all database roles and their permission attributes.",
+        "Show who has superuser or login privileges in this cluster.",
+        "Find out which users belong to the reporting group role.",
+        "List non-system roles configured in the PostgreSQL instance.",
+        "Audit existing database users and their createrole or createdb rights."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_schemas",
+      "examples": [
+        "List all non-system schemas in the database.",
+        "Show me user-created schemas in this PostgreSQL cluster.",
+        "What schemas exist in the current database excluding internal ones?",
+        "List all business data schemas defined on this server.",
+        "Retrieve the list of schemas available for application tables."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_tables",
+      "examples": [
+        "List all tables and estimated row counts in the public schema.",
+        "Show tables and views located in the analytics schema.",
+        "What tables exist in schema inventory? Paginate the first 50.",
+        "Give me a list of all user tables in the billing schema.",
+        "Display existing relations and their estimated sizes for public."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_views",
+      "examples": [
+        "Show all views and their SQL definitions in public.",
+        "List materialized views and their underlying queries in the analytics schema.",
+        "Retrieve the SQL statements that define the reporting views.",
+        "What views exist in the billing schema and how are they defined?",
+        "Inspect the view definitions for all regular and materialized views."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_query",
+      "examples": [
+        "Insert a new record into audit_log using these parameters.",
+        "Execute this update query to set active = false for user 55.",
+        "Run an ALTER TABLE query to add a column if writes are permitted.",
+        "Delete rows from the staging_events table where processed is true.",
+        "Run this custom SQL command with these bind parameters."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "examples": [
+        "Select the top 10 most recent transactions from the ledger.",
+        "Run a read-only query to calculate total sales by region.",
+        "Fetch account balances for customer ID 109 safely without write risks.",
+        "Execute this parameterized SELECT query against the products table.",
+        "Show current settings using SHOW work_mem in a read-only transaction."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_replication_status",
+      "examples": [
+        "Check replication lag and connected replicas on the primary database.",
+        "Show current WAL position and active replication slots.",
+        "Inspect the replication state to see if any replica is falling behind.",
+        "Are read replicas connected and streaming changes normally?",
+        "View the pg_stat_replication overview and WAL flush lag."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_search_columns",
+      "examples": [
+        "Find which tables contain a column named customer_id.",
+        "Search across all schemas for columns matching '%phone%'.",
+        "Which tables have an email or contact_email column?",
+        "Find all relations that contain columns matching '*_deleted_at'.",
+        "Locate every table that stores an account_number field."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_seq_scan_tables",
+      "examples": [
+        "Identify large tables that have unusually high sequential scan counts.",
+        "Show tables being scanned sequentially rather than using available indexes.",
+        "Which tables in the public schema have the worst seq-to-index scan ratios?",
+        "Find candidate tables needing indexes based on recent sequential scans.",
+        "List tables with high sequential scan counts since the last stats reset."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_bloat",
+      "examples": [
+        "Estimate bloat and dead tuple percentages across tables in public.",
+        "Which tables have a high dead ratio and need a VACUUM?",
+        "Run an approximation bloat check on the orders and events tables.",
+        "Check dead tuples and last autovacuum times for the public schema.",
+        "Find tables suffering from significant free space bloat."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "examples": [
+        "Check which database roles have SELECT or UPDATE privileges on customers.",
+        "Audit permissions and access rights on every table in the public schema.",
+        "Who has write access to the payroll table?",
+        "List role privileges granted on the orders relation.",
+        "Verify table grants and permissions before applying our database migration."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_top_queries",
+      "examples": [
+        "List the top 10 slowest queries by total execution time.",
+        "Show the most resource-intensive queries by mean duration from pg_stat_statements.",
+        "Find queries causing the highest disk read time in our database.",
+        "What are the top 5 most frequently executed queries right now?",
+        "Retrieve the top queries ranked by total time and cache hit ratio."
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_unused_indexes",
+      "examples": [
+        "Find unused indexes in the public schema that can be safely dropped.",
+        "Show indexes with zero scans ordered by relation size.",
+        "Which non-primary-key indexes have the lowest usage since stats reset?",
+        "Check if any large indexes on the orders table are never scanned.",
+        "List candidates for index removal to reduce write overhead."
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::describe_table",
+      "examples": [
+        "Show the column names, data types, and primary key for the users table.",
+        "Describe the schema of the products table before I write a query.",
+        "What are the defaults and nullability settings for columns in accounts?",
+        "Inspect the table definition of customers in the analytics schema.",
+        "Get the structure and primary key column of the orders table."
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::execute",
+      "examples": [
+        "Attempt to insert a new row into the settings table.",
+        "Try running this UPDATE query to change user status to active.",
+        "Delete the temporary test records from the sandbox table.",
+        "Execute a CREATE TABLE statement to add a new tracking table.",
+        "Try modifying data in the audit log using an UPDATE statement."
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_schemas",
+      "examples": [
+        "List every schema present in the connected database.",
+        "Show all available database schemas so I can explore the database.",
+        "What schemas are available in this Postgres instance?",
+        "Get an overview of all database schema names.",
+        "List schemas in the database before inspecting individual tables."
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_tables",
+      "examples": [
+        "List all table names located in the public schema.",
+        "What tables exist in the sales schema?",
+        "Show me all tables in the default schema.",
+        "List the tables available in the current database for public.",
+        "Find all table names defined inside the staging schema."
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::query",
+      "examples": [
+        "Select the first 5 records from the customers table.",
+        "Run this read-only SELECT statement with parameterized filters.",
+        "Execute an EXPLAIN plan for our user query.",
+        "Fetch the account details for user ID 400 using a query.",
+        "Count the total number of orders grouped by status."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_add",
+      "examples": [
+        "Stage src/index.ts and package.json for the next commit.",
+        "Add all modified files in the working directory to the staging area.",
+        "Stage the changes in README.md.",
+        "Add all updated files to git index.",
+        "Stage the newly created test file tests/app.test.js."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "examples": [
+        "Show who last modified lines 20 to 50 of server.js.",
+        "Check authorship and commit history for src/auth.ts.",
+        "Find out who wrote line 12 in docker-compose.yml.",
+        "Inspect line-by-line blame details for utils/parser.py.",
+        "Who touched the database connection logic in config.ts?"
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_branch",
+      "examples": [
+        "Create a new branch named feature/login-page.",
+        "List all local and remote branches in the repository.",
+        "Delete the old branch bugfix/typo.",
+        "Rename the current branch to redesign/nav.",
+        "Show all branches that have already been merged into main."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "examples": [
+        "Analyze commit history and tags to prepare release notes.",
+        "Gather git history context to generate a changelog since tag v1.2.0.",
+        "Analyze commits on the main branch for our upcoming version release.",
+        "Extract structured git context and review instructions for changelog preparation.",
+        "Review git tags and commit messages for release documentation."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_checkout",
+      "examples": [
+        "Switch to the main branch.",
+        "Create and switch to a new branch called hotfix/auth-bug.",
+        "Discard changes and restore src/App.tsx from HEAD.",
+        "Checkout the develop branch in our repo.",
+        "Switch back to the staging branch."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_cherry_pick",
+      "examples": [
+        "Cherry-pick commit a1b2c3d into the current branch.",
+        "Apply this specific bugfix commit from develop onto release.",
+        "Abort the ongoing cherry-pick operation.",
+        "Continue the current cherry-pick after resolving conflicts.",
+        "Cherry-pick commit 9f8e7d6 without committing immediately."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clean",
+      "examples": [
+        "Preview which untracked files would be removed using dry-run.",
+        "Force delete all untracked files and directories from the repository.",
+        "Clean untracked files left over from the build step.",
+        "Remove untracked artifacts from the working tree.",
+        "Do a dry run to see what untracked files exist."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clear_working_dir",
+      "examples": [
+        "Reset the session working directory setting.",
+        "Clear the configured working path for git commands.",
+        "Reset the default repository directory context.",
+        "Clear the active git directory from session settings.",
+        "Unset the remembered working directory so I can provide paths explicitly."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clone",
+      "examples": [
+        "Clone https://github.com/example/repo.git into ./my-project.",
+        "Perform a shallow clone of the main branch of git@github.com:user/app.git.",
+        "Clone the remote repo with depth 1 into the current directory.",
+        "Clone the repository from https://github.com/facebook/react.git.",
+        "Clone the git repository specifying branch 'dev' to /var/www/site."
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_commit",
+      "examples": [
+        "Commit the staged changes with the message 'fix: handle null user'.",
+        "Record a new commit with message 'feat: integrate Stripe payments'.",
+        "Amend the previous commit with the new staged changes.",
+        "Create a commit with message 'docs: update setup instructions in README'.",
+        "Commit staged changes with message 'refactor: clean up database helpers'."
+      ]
+    }
+  ]
+}

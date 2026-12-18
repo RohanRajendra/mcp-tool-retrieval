@@ -30,6 +30,7 @@ reference servers from `modelcontextprotocol/servers` are **not listed** in the 
 | Fetch | `io.github.YawLabs/fetch-mcp` | npm `@yawlabs/fetch-mcp` | 0.8.7 | Most-used non-paid fetch server with a local package (~2.2k/week). |
 | Containers | `io.github.L337-org/docker-mcp-server` | PyPI `docker-mcp-server` | 2.3.0 | Broad Docker server (containers, images, Compose); released 2026-11-09. |
 | Containers (extra) | `io.github.ofershap/docker` | npm `mcp-docker-server` | 1.0.1 | Second vendor for containers (~1.5k/week). |
+| Docs (added 2026-12-10) | `io.github.upstash/context7` | npm `@upstash/context7-mcp` | 4.9.9 | Widely used docs-lookup server (~1.8M npm downloads, week of 2026-12-03); registry's latest version on 2026-12-10; `tools/list` works with no API key. |
 
 "Extra" servers go beyond the handoff's minimum. They add cross-vendor duplicates in Postgres,
 browser and containers too.
@@ -38,6 +39,22 @@ browser and containers too.
 
 All 13 servers returned their tool list live (`tools/list`), 384 tools in total. No fallback was
 needed. Counts are in `SUMMARY.md`.
+
+## Additions on 2026-12-10 (before the freeze)
+
+Two sample queries had no fully relevant tool: one asks to scan a repo for leaked secrets, one asks
+for library docs. So, before freezing the collection:
+
+- **Context7 added** (docs category). Registry name `io.github.upstash/context7`, version 4.9.9
+  (marked latest in the registry; npm `latest` tag is also 4.9.9). Collected live with no API key:
+  2 tools (`resolve-library-id`, `query-docs`). No fallback was needed.
+- **GitHub secret-scanning toolset turned on.** The v2.1.0 README names the toolset
+  `secret_protection` and documents `GITHUB_TOOLSETS="default,..."` to keep the default toolsets.
+  The server now runs with `GITHUB_TOOLSETS=default,secret_protection`. This added 2 tools
+  (`list_secret_scanning_alerts`, `get_secret_scanning_alert`). The 46 earlier GitHub tools were
+  checked and are identical in name, description and schema; same image digest.
+
+New total: 388 tools from 14 servers in 8 categories. The collection is frozen; see `FREEZE.md`.
 
 Examples of cross-vendor duplicates in the data:
 
@@ -62,7 +79,9 @@ Every server runs with its default settings, so the tool list is what a new user
 - Filesystem servers: one empty allowed folder (`/tmp/empty`). No read-only mode.
 - Git servers: an empty Git repo (`/tmp/repo`).
 - Postgres servers: a throwaway local Postgres 16 container.
-- GitHub server: no token (it supports logging in on first use) and its default toolsets.
+- GitHub server: no token (it supports logging in on first use); default toolsets plus
+  `secret_protection` (`GITHUB_TOOLSETS=default,secret_protection`).
+- Context7: no API key, default settings.
 - Docker servers: no access to any Docker daemon (for safety).
 
 ## Alternatives considered
@@ -74,3 +93,6 @@ Every server runs with its default settings, so the tool list is what a new user
 - Fetch: `defuddle-fetch-mcp-server` (~110/week), `@j0hanz/fetch-url-mcp` (~95/week). Many registry
   fetch servers are hosted, paid (x402) services.
 - Containers: `@alisaitteke/docker-mcp`, `@hypnosis/docker-mcp-server`, `@paretools/docker` (fewer downloads).
+- Docs: a registry search for `context7` on 2026-12-10 also returned `ai.smithery/renCosta2025-context7fork`
+  (a fork) and `com.clauxel.context7docs/context7docs-mcp` (no local package listed). We took the
+  original from Upstash.

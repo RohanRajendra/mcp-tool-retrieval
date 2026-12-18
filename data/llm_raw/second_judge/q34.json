@@ -1,0 +1,199 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_roles",
+      "grade": 0,
+      "reason": "Lists database roles; cannot read the file or execute migration SQL."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "grade": 0,
+      "reason": "Runs commands in Docker compose; not directly reading local file or running SQL."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_get",
+      "grade": 0,
+      "reason": "Performs HTTP GET requests; irrelevant for local files and database migration."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_describe_table",
+      "grade": 0,
+      "reason": "Describes relation schema; cannot read files or run migration SQL."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "grade": 0,
+      "reason": "Analyzes indexes for workloads; cannot read files or run arbitrary migration SQL."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_replication_status",
+      "grade": 0,
+      "reason": "Shows replication status; not relevant to running migration scripts."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "grade": 0,
+      "reason": "Compares two files; does not read full file content or run SQL."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "grade": 0,
+      "reason": "Shows container processes; irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_list",
+      "grade": 0,
+      "reason": "Lists swarm nodes; irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_unused_indexes",
+      "grade": 0,
+      "reason": "Finds unused indexes; cannot apply migrations."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "grade": 0,
+      "reason": "Checks git working tree status; does not read files or run SQL."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_top_queries",
+      "grade": 0,
+      "reason": "Shows slow queries; irrelevant to running migrations."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::query",
+      "grade": 0,
+      "reason": "Read-only SQL query tool; rejects write/DDL statements required for migrations."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_inspect",
+      "grade": 0,
+      "reason": "Inspects docker swarm services; irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_search_columns",
+      "grade": 0,
+      "reason": "Searches column names; cannot read files or apply migrations."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_file",
+      "grade": 3,
+      "reason": "Reads the complete contents of a file as text, completing step 1."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::execute",
+      "grade": 1,
+      "reason": "Explicitly disabled in the server description, returning an error for writes."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_views",
+      "grade": 0,
+      "reason": "Lists views; cannot run migration SQL or read local files."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_schemas",
+      "grade": 0,
+      "reason": "Lists database schemas; cannot execute migrations or read files."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "grade": 0,
+      "reason": "Read-only SQL execution; rejects DDL/writes needed for migrations."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_extensions",
+      "grade": 0,
+      "reason": "Lists PostgreSQL extensions; cannot apply migrations."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_schemas",
+      "grade": 0,
+      "reason": "Lists database schemas; irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_inspect",
+      "grade": 0,
+      "reason": "Inspects swarm nodes; irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "grade": 0,
+      "reason": "Explains query plans; writes are rolled back, cannot persist migration changes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "grade": 0,
+      "reason": "Copies files between compose service container and host; irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::search_text",
+      "grade": 0,
+      "reason": "Searches for regex/text patterns; does not read the full migration file."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_query",
+      "grade": 3,
+      "reason": "Runs arbitrary SQL queries against the database, completing step 2."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_compare",
+      "grade": 0,
+      "reason": "Compares container images for CVEs; irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "grade": 0,
+      "reason": "Shows table permissions; cannot read files or run migration SQL."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_io_stats",
+      "grade": 0,
+      "reason": "Observes I/O stats; irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_run",
+      "grade": 0,
+      "reason": "Runs one-off command in compose service; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_list",
+      "grade": 0,
+      "reason": "Lists swarm services; irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::get_file_info",
+      "grade": 0,
+      "reason": "Returns metadata without reading file content; cannot read the SQL file."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "grade": 0,
+      "reason": "Queries technical documentation; irrelevant to running local migration."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_wait",
+      "grade": 0,
+      "reason": "Waits on docker events; irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_health",
+      "grade": 0,
+      "reason": "Database health snapshot; cannot apply migrations or read files."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_advisor",
+      "grade": 0,
+      "reason": "Runs DBA lints; cannot execute migration statements."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_kill",
+      "grade": 0,
+      "reason": "Terminates backend connections; irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "grade": 0,
+      "reason": "Inspects blocking locks; cannot run migrations."
+    }
+  ]
+}

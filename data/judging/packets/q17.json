@@ -1,0 +1,1430 @@
+{
+  "query_id": "q17",
+  "query": "What's different between my feature branch and main?",
+  "narrative": "The user wants the differences between their feature branch and main, in the local clone or on GitHub. A tool that diffs two branches or commits is fully relevant. Listing the commits on each branch gives part of the picture, with extra work. Diffs of the working tree, or tools that merge or rebase, do not answer the question.",
+  "step_list": [
+    "compare the feature branch with main"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_commit",
+      "title": null,
+      "description": "Get details for a commit from a GitHub repository",
+      "parameters": [
+        {
+          "name": "detail",
+          "description": "Level of detail to include for changed files. \"none\" omits stats and files entirely. \"stats\" (default) includes per-file metadata: filename, status, and lines-of-code counts (additions, deletions, changes), with no patch content. \"full_patch\" additionally includes the unified diff content for each file and can be very large."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Commit SHA, branch name, or tag name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_code",
+      "title": null,
+      "description": "Fast and precise code search across ALL GitHub repositories using GitHub's native search engine. Best for finding exact symbols, functions, classes, or specific code patterns.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each code search result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'repository' and 'text_matches' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order for results"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query (GitHub code search REST). Implicit AND between terms; supports `OR`, `NOT`, and `\"quoted phrase\"` for exact match. Qualifiers: `repo:owner/repo`, `org:`, `user:`, `language:`, `path:dir` (prefix match), `filename:exact.ext`, `extension:`, `in:file`, `in:path`, `size:`, `is:archived`, `is:fork`. Max 256 chars. Examples: `WithContext language:go org:github`; `\"package main\" repo:o/r`; `func extension:go path:cmd repo:o/r`; `NOT TODO language:go repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field ('indexed' only)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_compare",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "scout_compare",
+      "title": null,
+      "description": "\nCompare two image references and report the CVE delta.\n\nExactly one of `to`, `to_env`, or `to_latest=True` must be supplied to identify the comparison\ntarget. Use it after a rebuild to check the new image against the old (`scout_cves` scans a\nsingle image). Needs `docker login`, as `scout_cves` does.\nDoes not raise on a non-zero CLI exit - inspect `raw.stderr`. When the call has to run on a remote\n`ssh://` host, a local directory or archive in `to` is refused.\n\nArgs:\n    image: The new / candidate image reference\n    to: Compare against this image reference, directory, or archive (a local directory/archive only when the CLI\n        runs on this host - see above)\n    to_env: Compare against an image associated with this Scout environment\n    to_latest: Compare against the latest scan of `image`\n    only_severity: Filter to these severities (omit for all)\n    ignore_unchanged: Exclude unchanged packages from the diff\n    format: Output format; only \"json\" (the default) is parsed into `result`\n    platform: Which platform of a multi-platform image to analyse, e.g. \"linux/arm64\"\n\nReturns:\n    dict: {\"format\": <format>, \"result\": <parsed-json-or-raw-text>, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "to",
+          "description": null
+        },
+        {
+          "name": "to_env",
+          "description": null
+        },
+        {
+          "name": "to_latest",
+          "description": null
+        },
+        {
+          "name": "only_severity",
+          "description": null
+        },
+        {
+          "name": "ignore_unchanged",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_commits",
+      "title": null,
+      "description": "Search for commits across GitHub repositories using GitHub's commit search syntax. Useful for finding specific changes, authors, or messages across one or many repositories. Searches the default branch only.",
+      "parameters": [
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Commit search query (GitHub commit search REST). Searches commit messages on the default branch only. Scope the search with `repo:owner/repo`, `org:`, or `user:` (queries without a scope qualifier match across all of GitHub and are usually not what you want). Other qualifiers: `author:`, `committer:`, `author-name:`, `committer-name:`, `author-email:`, `committer-email:`, `author-date:`, `committer-date:` (supports `>`, `<`, `>=`, `<=`, and `YYYY-MM-DD..YYYY-MM-DD` ranges), `merge:true|false`, `hash:`, `tree:`, `parent:`, `is:public`. Examples: `repo:owner/repo fix panic`; `org:github author:defunkt committer-date:>=2024-01-01`; `\"refactor cache\" repo:o/r`; `hash:abc1234 repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort by author or committer date (defaults to best match)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_worktree",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_worktree",
+      "title": "Git Worktree",
+      "description": "Manage multiple working trees: list worktrees, add new worktrees for parallel work, remove worktrees, or move worktrees to new locations.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "The worktree operation to perform."
+        },
+        {
+          "name": "worktreePath",
+          "description": "Path for the new worktree (for add/move operations). Must not start with \"-\"."
+        },
+        {
+          "name": "branch",
+          "description": "For add operation: create a NEW branch with this name in the new worktree. Fails if the branch already exists — use `commitish` to check out an existing branch instead."
+        },
+        {
+          "name": "commitish",
+          "description": "For add operation: check out this existing branch/commit/tag in the new worktree (no new branch is created)."
+        },
+        {
+          "name": "force",
+          "description": "Force operation (for remove operation with uncommitted changes)."
+        },
+        {
+          "name": "newPath",
+          "description": "New path for the worktree (for move operation). Must not start with \"-\"."
+        },
+        {
+          "name": "detach",
+          "description": "Create worktree with detached HEAD (for add operation)."
+        },
+        {
+          "name": "verbose",
+          "description": "Provide detailed output for worktree operations."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview the operation without executing it (for prune operation)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_or_update_file",
+      "title": null,
+      "description": "Create or update a single file in a GitHub repository. \nIf updating, you should provide the SHA of the file you want to update. Use this tool to create or update a file in a GitHub repository remotely; do not use it for local file operations.\n\nTo obtain the current blob SHA before updating, call the get_file_contents tool with the same owner, repo, and path, and set its ref parameter to this tool's branch value. The first text result reports the blob SHA for the requested path.\n\nSHA MUST be provided for existing file updates.\n",
+      "parameters": [
+        {
+          "name": "allow_symlink_write",
+          "description": "Set true to update a symbolic link itself; content must be its new target path."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to create/update the file in"
+        },
+        {
+          "name": "content",
+          "description": "Content of the file, exactly as it should appear once written. Do not base64-encode it; this server does that before calling the REST API."
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization)"
+        },
+        {
+          "name": "path",
+          "description": "Path where to create/update the file"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "The blob SHA of the file being replaced. Required if the file already exists. Retrieve it with get_file_contents using the same owner, repo, and path, with ref set to this tool's branch value."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reset",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_reset",
+      "title": "Git Reset",
+      "description": "Reset current HEAD to specified state. Can be used to unstage files (soft), discard commits (mixed), or discard all changes (hard).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "Reset mode: soft (keep changes staged), mixed (unstage changes), hard (discard all changes), merge (reset and merge), keep (reset but keep local changes)."
+        },
+        {
+          "name": "target",
+          "description": "Target commit to reset to. Defaults to HEAD."
+        },
+        {
+          "name": "paths",
+          "description": "Specific file paths to reset (leaves HEAD unchanged). Entries must not start with \"-\"."
+        },
+        {
+          "name": "confirmed",
+          "description": "Explicit confirmation required for hard, merge, and keep reset modes on protected branches (main, master, production, etc.)."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_status",
+      "title": null,
+      "description": "Shows the working tree status",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_checkout",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_checkout",
+      "title": "Git Checkout",
+      "description": "Switch branches or restore working tree files. Can checkout an existing branch, create a new branch, or restore specific files.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "target",
+          "description": "Branch name, commit hash, or tag to checkout."
+        },
+        {
+          "name": "createBranch",
+          "description": "Create a new branch with the specified name."
+        },
+        {
+          "name": "force",
+          "description": "Force the operation, bypassing safety checks."
+        },
+        {
+          "name": "paths",
+          "description": "Specific file paths to checkout/restore (relative to repository root). Entries must not start with \"-\"."
+        },
+        {
+          "name": "track",
+          "description": "Set up tracking relationship with remote branch when creating new branch."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_version",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_version",
+      "title": null,
+      "description": "\nReturn Docker server version information.\n\nEngine version, API level, and per-component versions - the first thing to check for feature\navailability. `system_info` reports runtime state (counts, drivers, swarm role) instead.\n\nReturns:\n    dict: {\"Version\", \"ApiVersion\", \"MinAPIVersion\", \"Os\", \"Arch\", \"Components\", ...}\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_reader",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_reader",
+      "title": null,
+      "description": "GET a URL, locate the main article body (prefers <article>, <main>, itemprop=articleBody, or known CMS class names; falls back to <body>), strip navigation/footer/aside chrome, and convert to clean markdown. Returns { title, byline, markdown, wordCount }. Optimized for feeding long-form articles into an LLM without header/footer/sidebar noise.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": null
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_checkout",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_checkout",
+      "title": null,
+      "description": "Switches branches",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "branch_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_push",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_push",
+      "title": "Git Push",
+      "description": "Push changes to a remote repository. Uploads local commits to the remote branch.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "remote",
+          "description": "Remote name (default: origin)."
+        },
+        {
+          "name": "branch",
+          "description": "Branch name (default: current branch)."
+        },
+        {
+          "name": "force",
+          "description": "Force push (overwrites remote history)."
+        },
+        {
+          "name": "forceWithLease",
+          "description": "Safer force push - only succeeds if remote branch is at expected state."
+        },
+        {
+          "name": "setUpstream",
+          "description": "Set upstream tracking relationship for the branch."
+        },
+        {
+          "name": "tags",
+          "description": "Push all tags to the remote."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview the operation without executing it."
+        },
+        {
+          "name": "delete",
+          "description": "Delete the specified remote branch."
+        },
+        {
+          "name": "remoteBranch",
+          "description": "Remote branch name to push to (if different from local branch name)."
+        },
+        {
+          "name": "confirmed",
+          "description": "Explicit confirmation required for force push or branch deletion on protected branches (main, master, production, etc.)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_diff",
+      "title": "Git Diff",
+      "description": "View differences between commits, branches, or working tree. Shows changes in unified diff format.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "target",
+          "description": "Target commit/branch to compare against. If not specified, shows unstaged changes in working tree."
+        },
+        {
+          "name": "source",
+          "description": "Source commit/branch to compare from. If target is specified but not source, compares target against working tree."
+        },
+        {
+          "name": "paths",
+          "description": "Limit diff to specific file paths (relative to repository root). Entries must not start with \"-\"."
+        },
+        {
+          "name": "staged",
+          "description": "Show diff of staged changes instead of unstaged."
+        },
+        {
+          "name": "includeUntracked",
+          "description": "Include untracked files in the diff. Useful for reviewing all upcoming changes."
+        },
+        {
+          "name": "nameOnly",
+          "description": "Show only names of changed files, not the diff content."
+        },
+        {
+          "name": "stat",
+          "description": "Show diffstat (summary of changes) instead of full diff content."
+        },
+        {
+          "name": "contextLines",
+          "description": "Number of context lines to show around changes."
+        },
+        {
+          "name": "autoExclude",
+          "description": "Automatically exclude lock files and other generated files (e.g., package-lock.json, yarn.lock, bun.lock, poetry.lock, go.sum) from diff output to reduce context bloat. Set to false if you need to inspect these files."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_merge",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_merge",
+      "title": "Git Merge",
+      "description": "Merge branches together. Integrates changes from another branch into the current branch with optional merge strategies.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to merge into current branch."
+        },
+        {
+          "name": "strategy",
+          "description": "Merge strategy to use (ort, recursive, octopus, ours, subtree)."
+        },
+        {
+          "name": "noFastForward",
+          "description": "Prevent fast-forward merge (create merge commit)."
+        },
+        {
+          "name": "squash",
+          "description": "Squash all commits from the branch into a single commit."
+        },
+        {
+          "name": "message",
+          "description": "Custom merge commit message."
+        },
+        {
+          "name": "abort",
+          "description": "Abort an in-progress merge that has conflicts."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_io_stats",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_io_stats",
+      "title": "I/O statistics and in-flight async I/O",
+      "description": "I/O observability: cumulative per-backend-type I/O from `pg_stat_io` (PostgreSQL 16+), plus in-flight asynchronous I/O handles from `pg_aios` (PostgreSQL 18+). This is the layer underneath `pg_top_queries` and `pg_health` -- it says WHICH subsystem is doing the I/O (client backends vs autovacuum vs checkpointer vs walwriter) and through which path, which a per-query or per-table view cannot.\n- io: one row per (`backend_type`, `io_object`, `io_context`) combination. Counters `reads` / `writes` / `extends` / `writebacks` / `hits` / `evictions` / `reuses` / `fsyncs` are bigints returned as decimal strings; `read_time_ms` / `write_time_ms` / `writeback_time_ms` / `extend_time_ms` / `fsync_time_ms` are float8 milliseconds. A timing of 0 next to a non-zero op count means `track_io_timing` is off, NOT that the I/O was free -- turn it on to get real numbers. A NULL counter means the operation is not possible for that combination, which is different from 0.\n- io[].read_bytes / write_bytes / extend_bytes: a normalized byte figure that means the same thing on every supported server. On PG16-17 it is computed as `op_bytes * <op count>`; on PG18 `op_bytes` was removed and the server reports bytes directly. The top-level `byte_accounting` field says which source produced the numbers.\n- io[].stats_reset: these are CUMULATIVE counters, so a row is only interpretable next to its reset point. Reported per row because that is how the view reports it; `pg_stat_reset_shared('io')` resets them together in practice, but this tool does not assert that.\n- Rows whose counters are all zero are omitted by default (`pg_stat_io` is mostly zeros on a quiet system, and the noise buries the handful of rows that matter). Pass `includeZeroRows: true` for the full matrix.\n- in_flight + io_method: PostgreSQL 18+ ONLY, and both keys are ABSENT on older servers rather than empty/null -- an empty `in_flight` array would read as 'nothing is stalled' when the truth is 'this server cannot tell you'. `in_flight` is live, currently-outstanding async I/O (`pid`, `io_id`, `op`, `state`, `off`, `length`, `target_desc`), which is what you want while a stall is happening rather than after it. `io_method` (`worker` / `io_uring` / `sync`) explains what `in_flight` can contain: with `io_method = sync` there is no asynchronous submission, so the array is legitimately empty no matter how much I/O is running.\nRequires PostgreSQL 16+. Sub-queries that fail (`pg_stat_io` and `pg_aios` are permission-gated on some managed providers) append to `_warnings` and set their field to null; the rest of the response still returns.",
+      "parameters": [
+        {
+          "name": "includeZeroRows",
+          "description": "If true, return every (backend_type, io_object, io_context) row including the ones with no recorded activity. Default false -- the view is mostly zeros on a quiet system."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows per section (default 200). pg_stat_io has well under 200 combinations, so this effectively bounds the in-flight list on a busy PG18 server."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "move_file",
+      "title": "Move File",
+      "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories.",
+      "parameters": [
+        {
+          "name": "source",
+          "description": "The file or directory to move or rename. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "destination",
+          "description": "Its new path, including the name; nothing may exist there yet. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::delete_file",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "delete_file",
+      "title": null,
+      "description": "Delete a file from a GitHub repository",
+      "parameters": [
+        {
+          "name": "branch",
+          "description": "Branch to delete the file from"
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization)"
+        },
+        {
+          "name": "path",
+          "description": "Path to the file to delete"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "assign_copilot_to_issue",
+      "title": null,
+      "description": "Assign Copilot to a specific issue in a GitHub repository.\n\nThis tool can help with the following outcomes:\n- a Pull Request created with source code changes to resolve the issue\n\n\nMore information can be found at:\n- https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent\n",
+      "parameters": [
+        {
+          "name": "base_ref",
+          "description": "Git reference (e.g., branch) that the agent will start its work from. If not specified, defaults to the repository's default branch"
+        },
+        {
+          "name": "custom_instructions",
+          "description": "Optional custom instructions to guide the agent beyond the issue body. Use this to provide additional context, constraints, or guidance that is not captured in the issue description"
+        },
+        {
+          "name": "issue_number",
+          "description": "Issue number"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "push_files",
+      "title": null,
+      "description": "Push multiple files to a GitHub repository in a single commit",
+      "parameters": [
+        {
+          "name": "branch",
+          "description": "Branch to push to"
+        },
+        {
+          "name": "files",
+          "description": "Array of file objects to push, each object with path (string) and content (string)"
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_branch",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_branch",
+      "title": null,
+      "description": "List Git branches",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": "The path to the Git repository."
+        },
+        {
+          "name": "branch_type",
+          "description": "Whether to list local branches ('local'), remote branches ('remote') or all branches('all')."
+        },
+        {
+          "name": "contains",
+          "description": "The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified"
+        },
+        {
+          "name": "not_contains",
+          "description": "The commit sha that branch should NOT contain. Do not pass anything to this param if no commit sha is specified"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_branch",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_branch",
+      "title": null,
+      "description": "Create a new branch in a GitHub repository",
+      "parameters": [
+        {
+          "name": "branch",
+          "description": "Name for new branch"
+        },
+        {
+          "name": "from_branch",
+          "description": "Source branch (defaults to repo default)"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "docs_lookup",
+      "title": null,
+      "description": "\nLook up Docker SDK/CLI/registry reference documentation by section.\n\nA tool-callable mirror of the docker-docs:// resources, for clients that can't read MCP\nresources (e.g. Claude Desktop, Cursor). Always registered regardless of\nDOCKER_MCP_SERVER_DISABLE - looking something up costs nothing and isn't tied to any single\nDocker feature area - but an individual section still refuses if the domain it documents is\ndisabled, matching the equivalent `docker-docs://{section}` resource exactly.\n\nOmit `section` to list every available section with its source URL (same as\n`docker-docs://contents`); pass a `section` name to fetch that page's content (same as\n`docker-docs://{section}`). Most useful before constructing an `extra_kwargs`-style passthrough\ndict for a tool like `container_run`/`container_create`/`service_create` (their docstrings only\nlist common keys, not every key docker-py accepts), or before writing Compose/Dockerfile/buildx\nbake-file syntax, which no tool generates.\n\nArgs:\n    section: Section name (from a no-argument call's index); omit to list all sections instead\n\nReturns:\n    str: JSON section index (no `section`) or that section's raw HTML/Markdown content\n",
+      "parameters": [
+        {
+          "name": "section",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_pull_requests",
+      "title": null,
+      "description": "List pull requests in a GitHub repository. If the user specifies an author, then DO NOT use this tool and use the search_pull_requests tool instead.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "Filter by base branch"
+        },
+        {
+          "name": "direction",
+          "description": "Sort direction"
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each pull request. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-result data."
+        },
+        {
+          "name": "head",
+          "description": "Filter by head user/org and branch"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sort",
+          "description": "Sort by"
+        },
+        {
+          "name": "state",
+          "description": "Filter by state"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_emulate_media",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_emulate_media",
+      "title": null,
+      "description": "Emulate CSS media features for the page, for example switch between the light and dark color scheme. Omitted parameters are left unchanged; null clears an override.",
+      "parameters": [
+        {
+          "name": "colorScheme",
+          "description": "Emulates the prefers-color-scheme media feature"
+        },
+        {
+          "name": "reducedMotion",
+          "description": "Emulates the prefers-reduced-motion media feature"
+        },
+        {
+          "name": "forcedColors",
+          "description": "Emulates the forced-colors media feature"
+        },
+        {
+          "name": "contrast",
+          "description": "Emulates the prefers-contrast media feature"
+        },
+        {
+          "name": "media",
+          "description": "Changes the CSS media type of the page"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::emulate",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "emulate",
+      "title": null,
+      "description": "Emulates various features on the target page. Each call replaces all emulation settings (except extraHttpHeaders), so pass all desired settings in a single call.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "networkConditions",
+          "description": "Throttle network. Omit to disable throttling."
+        },
+        {
+          "name": "cpuThrottlingRate",
+          "description": "Represents the CPU slowdown factor. Omit or set the rate to 1 to disable throttling"
+        },
+        {
+          "name": "geolocation",
+          "description": "Geolocation (`<latitude>,<longitude>`) to emulate. Latitude between -90 and 90. Longitude between -180 and 180. Omit to clear the geolocation override."
+        },
+        {
+          "name": "userAgent",
+          "description": "User agent to emulate. Omit or set to empty string to clear the user agent override."
+        },
+        {
+          "name": "colorScheme",
+          "description": "Emulate the dark or the light mode. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "forcedColors",
+          "description": "Emulate the `forced-colors` CSS media feature. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "prefersContrast",
+          "description": "Emulate the `prefers-contrast` CSS media feature. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "prefersReducedMotion",
+          "description": "Emulate the `prefers-reduced-motion` CSS media feature. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "viewport",
+          "description": "Emulate device viewports '<width>x<height>x<devicePixelRatio>[,mobile][,touch][,landscape]'. 'touch' and 'mobile' to emulate mobile devices. 'landscape' to emulate landscape mode. Omit to clear the viewport override."
+        },
+        {
+          "name": "extraHttpHeaders",
+          "description": "Extra HTTP headers as a JSON string object, e.g. {\"X-Custom\": \"value\", \"Authorization\": \"Bearer token\"}. Headers are included into every HTTP request originating from the page and persist across navigations until cleared. Pass an empty string to clear all extra headers."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reflog",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_reflog",
+      "title": "Git Reflog",
+      "description": "View the reference logs (reflog) to track when branch tips and other references were updated. Useful for recovering lost commits.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "ref",
+          "description": "Reference whose reflog to show. Defaults to HEAD. Must not start with \"-\"."
+        },
+        {
+          "name": "maxCount",
+          "description": "Maximum number of items to return (1-1000)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_show",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_show",
+      "title": "Git Show",
+      "description": "Show details of a git object (commit, tree, blob, or tag). Displays commit information and the diff of changes introduced.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "object",
+          "description": "Git object to show (commit hash, branch, tag, tree, or blob)."
+        },
+        {
+          "name": "format",
+          "description": "Output format for the git object. Use \"raw\" for unprocessed git output."
+        },
+        {
+          "name": "stat",
+          "description": "Show diffstat instead of full diff."
+        },
+        {
+          "name": "filePath",
+          "description": "View specific file at a given commit reference. When provided, shows the file content from the specified object. Must not start with \"-\"."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_pull_request",
+      "title": null,
+      "description": "Create a new pull request in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "Branch to merge into"
+        },
+        {
+          "name": "body",
+          "description": "PR description"
+        },
+        {
+          "name": "draft",
+          "description": "Create as draft PR"
+        },
+        {
+          "name": "head",
+          "description": "Branch containing changes"
+        },
+        {
+          "name": "maintainer_can_modify",
+          "description": "Allow maintainer edits"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "reviewers",
+          "description": "GitHub usernames or ORG/team-slug team reviewers to request reviews from"
+        },
+        {
+          "name": "title",
+          "description": "PR title"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "diff",
+      "title": "Diff",
+      "description": "Compare two text files and return a unified diff from a to b. Use when you need line differences between two files on disk. Do not use it to find text across files; use `search_text` instead. To preview your own pending change, use the dryRun option of the write tools. Neither file is changed. Binary and non-UTF-8 files fail. A file over the size limit fails with TOO_LARGE. So does a diff not done within 1 s, or a full diff queue; retry once, then `read` matching line ranges. a is the - side and b the + side; swap them to reverse the diff. context only sets how many unchanged lines surround each hunk, not what counts as a change. Returns ---/+++ headers (basenames) and @@ hunks; identical files give headers only.",
+      "parameters": [
+        {
+          "name": "a",
+          "description": "Original file; its lines are the - side"
+        },
+        {
+          "name": "b",
+          "description": "Changed file; its lines are the + side"
+        },
+        {
+          "name": "context",
+          "description": "Unchanged lines shown around each hunk; output size only"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "update_pull_request",
+      "title": null,
+      "description": "Update an existing pull request in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "New base branch name"
+        },
+        {
+          "name": "body",
+          "description": "New description"
+        },
+        {
+          "name": "draft",
+          "description": "Mark pull request as draft (true) or ready for review (false)"
+        },
+        {
+          "name": "maintainer_can_modify",
+          "description": "Allow maintainer edits"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number to update"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "reviewers",
+          "description": "GitHub usernames or ORG/team-slug team reviewers to request reviews from"
+        },
+        {
+          "name": "state",
+          "description": "New state"
+        },
+        {
+          "name": "title",
+          "description": "New title"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stop",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_stop",
+      "title": null,
+      "description": "\nGracefully stop a running container (its configured stop signal, then SIGKILL after a timeout).\n\nPrefer this over `container_kill` for a clean shutdown: the main process receives the\ncontainer's stop signal (`STOPSIGNAL`, default SIGTERM) and has stop_timeout_seconds to exit\nbefore the daemon force-kills it. Use `container_restart` to stop and start again in one call,\nor `container_pause` to freeze processes without stopping. When the server runs containerized\nit refuses to stop its own container.\n\nArgs:\n    stop_timeout_seconds: Seconds between the stop signal and SIGKILL\n\nReturns:\n    dict: The container's full inspect payload after the stop (exit code under State.ExitCode); for an\n        `auto_remove` container, which the stop deletes, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_merge",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_merge",
+      "title": null,
+      "description": "Merges a branch into the current branch. Fast-forward only unless fast_forward_only is false; refuses a dirty working tree, and aborts a merge that conflicts, leaving the repository unchanged",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "source_branch",
+          "description": "Branch, tag or commit to merge into the current branch"
+        },
+        {
+          "name": "fast_forward_only",
+          "description": "Only fast-forward, failing if the branches have diverged. False allows a merge commit"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_init",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_init",
+      "title": "Git Init",
+      "description": "Initialize a new Git repository at the specified path. Creates a .git directory and sets up the initial branch.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "initialBranch",
+          "description": "Name of the initial branch (default: main)."
+        },
+        {
+          "name": "bare",
+          "description": "Create a bare repository (no working directory)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request_branch",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "update_pull_request_branch",
+      "title": null,
+      "description": "Update the branch of a pull request with the latest changes from the base branch.",
+      "parameters": [
+        {
+          "name": "expectedHeadSha",
+          "description": "The expected SHA of the pull request's HEAD ref"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_reconnect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_reconnect",
+      "title": null,
+      "description": "\nRebuild a pooled Docker client from its configured endpoint, to recover a wedged connection.\n\nValidates the rebuilt client before swapping in (and only then closes the old one), so a failed\nrebuild leaves the working client in place. Rebuilds the default host's client when `host` is\nomitted. It CANNOT retarget to a different daemon - to add or change a daemon, edit\nDOCKER_MCP_SERVER_HOSTS and restart. `system_close` closes pooled clients without rebuilding;\n`host_list` shows the configured endpoints.\n\nReturns:\n    dict: the rebuilt host's version info (same shape as `system_version`), confirming connectivity\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_branch",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_branch",
+      "title": "Git Branch",
+      "description": "Manage branches: list all branches, show current branch, create a new branch, delete a branch, or rename a branch.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "The branch operation to perform."
+        },
+        {
+          "name": "branchName",
+          "description": "Branch name for create/delete/rename operations."
+        },
+        {
+          "name": "newBranchName",
+          "description": "New branch name for rename operation."
+        },
+        {
+          "name": "startPoint",
+          "description": "Starting point (commit/branch) for new branch creation."
+        },
+        {
+          "name": "force",
+          "description": "Force the operation, bypassing safety checks."
+        },
+        {
+          "name": "all",
+          "description": "For list mode: show both local and remote branches."
+        },
+        {
+          "name": "remote",
+          "description": "For list mode: show only remote branches."
+        },
+        {
+          "name": "merged",
+          "description": "For list mode: show only branches merged into HEAD (true) or specified commit (string)."
+        },
+        {
+          "name": "noMerged",
+          "description": "For list mode: show only branches not merged into HEAD (true) or specified commit (string)."
+        },
+        {
+          "name": "limit",
+          "description": "For list mode: cap the number of branches returned (applied at the git command). Use on repos with many branches."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_unstaged",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_diff_unstaged",
+      "title": null,
+      "description": "Shows changes in the working directory that are not yet staged",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "context_lines",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_create_branch",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_create_branch",
+      "title": null,
+      "description": "Creates a new branch from an optional base branch or commit",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "branch_name",
+          "description": null
+        },
+        {
+          "name": "base_branch",
+          "description": "Branch, tag or commit SHA to create the branch from. Defaults to the current branch, or to the current commit when HEAD is detached"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_changelog_analyze",
+      "title": "Git Changelog Analyze",
+      "description": "Gather git history context (commits, tags) and structured review instructions to support LLM-driven changelog analysis. Changelog file should be read separately; this tool provides the supporting git data and analysis framework. Pass one or more review types to control what kind of analysis to perform.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "reviewTypes",
+          "description": "Types of changelog review to perform. At least one required. Options: security, features, storyline, gaps, breaking_changes, quality."
+        },
+        {
+          "name": "maxCommits",
+          "description": "Maximum recent commits to fetch for cross-referencing (1-1000)."
+        },
+        {
+          "name": "maxTags",
+          "description": "Maximum recent tags to fetch for release context (1-1000). Applied at the git command so large tag catalogs do not bloat the response."
+        },
+        {
+          "name": "sinceTag",
+          "description": "Only include git history since this tag (e.g., \"v1.2.0\"). Narrows the analysis window. Must not start with \"-\"."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to analyze (defaults to current branch)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_log",
+      "title": "Git Log",
+      "description": "View commit history with optional filtering by author, date range, file path, or commit message pattern.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "maxCount",
+          "description": "Maximum number of items to return (1-1000)."
+        },
+        {
+          "name": "skip",
+          "description": "Number of items to skip for pagination."
+        },
+        {
+          "name": "since",
+          "description": "Show commits more recent than a specific date (ISO 8601 format)."
+        },
+        {
+          "name": "until",
+          "description": "Show commits older than a specific date (ISO 8601 format)."
+        },
+        {
+          "name": "author",
+          "description": "Filter commits by author name or email pattern."
+        },
+        {
+          "name": "grep",
+          "description": "Filter commits by message pattern (regex supported)."
+        },
+        {
+          "name": "branch",
+          "description": "Show commits from a specific branch or ref (defaults to current branch)."
+        },
+        {
+          "name": "filePath",
+          "description": "Show commits that affected a specific file path. Must not start with \"-\"."
+        },
+        {
+          "name": "oneline",
+          "description": "Abbreviated output: return only hash, shortHash, and subject per commit. Significantly reduces response size."
+        },
+        {
+          "name": "stat",
+          "description": "Include file change statistics for each commit."
+        },
+        {
+          "name": "patch",
+          "description": "Include the full diff patch for each commit."
+        },
+        {
+          "name": "showSignature",
+          "description": "Show GPG signature verification information for each commit."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_diff",
+      "title": null,
+      "description": "Shows differences between branches or commits, or across a revision range (main..feature, main...feature)",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "target",
+          "description": null
+        },
+        {
+          "name": "context_lines",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clone",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_clone",
+      "title": "Git Clone",
+      "description": "Clone a repository from a remote URL or local path. Accepts HTTP(S), SSH, git://, file://, and bare filesystem paths, with optional shallow cloning.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Git repository URL: HTTP(S), SSH (ssh://… or user@host:path), git://, file://, or an absolute filesystem path. Must not start with \"-\" and no segment may start with \"-\"."
+        },
+        {
+          "name": "path",
+          "description": "Destination path where the repository should be cloned. Must not start with \"-\"."
+        },
+        {
+          "name": "branch",
+          "description": "Specific branch to clone (defaults to remote HEAD). Must not start with \"-\"."
+        },
+        {
+          "name": "depth",
+          "description": "Create a shallow clone with history truncated to N commits."
+        },
+        {
+          "name": "bare",
+          "description": "Create a bare repository (no working directory)."
+        },
+        {
+          "name": "mirror",
+          "description": "Create a mirror clone (implies bare)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_rebase",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_rebase",
+      "title": "Git Rebase",
+      "description": "Rebase commits onto another branch. Reapplies commits on top of another base tip for a cleaner history.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "Rebase operation mode: 'start', 'continue', 'abort', or 'skip'."
+        },
+        {
+          "name": "upstream",
+          "description": "Upstream branch to rebase onto (required for start mode)."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to rebase (default: current branch)."
+        },
+        {
+          "name": "interactive",
+          "description": "Interactive rebase (not supported in all providers)."
+        },
+        {
+          "name": "onto",
+          "description": "Rebase onto different commit than upstream."
+        },
+        {
+          "name": "preserve",
+          "description": "Preserve merge commits during rebase."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_pull",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_pull",
+      "title": "Git Pull",
+      "description": "Pull changes from a remote repository. Fetches and integrates changes into the current branch.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "remote",
+          "description": "Remote name (default: origin)."
+        },
+        {
+          "name": "branch",
+          "description": "Branch name (default: current branch)."
+        },
+        {
+          "name": "rebase",
+          "description": "Use rebase instead of merge when integrating changes."
+        },
+        {
+          "name": "fastForwardOnly",
+          "description": "Fail if can't fast-forward (no merge commit)."
+        }
+      ]
+    }
+  ]
+}

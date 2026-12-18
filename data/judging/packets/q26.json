@@ -1,0 +1,1249 @@
+{
+  "query_id": "q26",
+  "query": "Which pull requests are waiting for my review?",
+  "narrative": "The user wants the open pull requests on GitHub where someone asked them for a review. A tool that searches pull requests with GitHub's filters (such as review-requested) does it in one call. Listing open pull requests and checking each one's requested reviewers works with extra steps, and looking up the user's own login helps fill in the filter. Tools that create, merge, or comment on pull requests do not help.",
+  "step_list": [
+    "list the open pull requests where my review is requested"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "issue_read",
+      "title": null,
+      "description": "Get information about a specific issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "issue_number",
+          "description": "The number of the issue"
+        },
+        {
+          "name": "method",
+          "description": "The read operation to perform on a single issue.\nOptions are:\n1. get - Get issue details. Also returns best-effort hierarchy flags (`has_parent`, `has_children`); `parent` and `sub_issues_summary` are optional relationship summaries, and `closed_by_pull_requests` summarizes the pull requests configured to close the issue as `total_count` plus up to 5 `references`.\n2. get_comments - Get issue comments.\n3. get_sub_issues - Get sub-issues (children) of the issue.\n4. get_parent - Get the parent issue, if this issue is a sub-issue of another.\n5. get_labels - Get labels assigned to the issue.\n"
+        },
+        {
+          "name": "owner",
+          "description": "The owner of the repository"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_network_requests",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "list_network_requests",
+      "title": null,
+      "description": "Lists the most recent requests for the target page since the last navigation.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "pageSize",
+          "description": "Maximum number of requests to return. When omitted, returns all requests."
+        },
+        {
+          "name": "pageIdx",
+          "description": "Page number to return (0-based). When omitted, returns the first page. Ignored unless pageSize is set."
+        },
+        {
+          "name": "resourceTypes",
+          "description": "Filter requests to only return requests of the specified resource types. When omitted or empty, returns all requests."
+        },
+        {
+          "name": "includePreservedRequests",
+          "description": "Set to true to return the preserved requests over the last 3 navigations."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_wait",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_wait",
+      "title": null,
+      "description": "\nWait until a container/compose project exits or is healthy, a service/stack converges, a node/registry tag is ready.\n\nThe one wait tool: action tools return once their work is started (bar `container_exec` and a\ntimed `container_run`), and this waits for the result. For\na status read without waiting use `container_inspect`, `service_ps` or `compose_ps`; to follow changes\nas they happen, `system_events`. Never raises on timeout. `met: false` without `timed_out` means the\ncondition can no longer be met (the target stopped, has nothing to wait for, or is gone): `detail`\nsays why.\n\n`kind`: `target` - `until` values:\n- container: id or name - not-running (exit code in `detail.status_code`), next-exit, removed,\n  healthy (no HEALTHCHECK: not met), log-match (finds `pattern` in recent logs)\n- service: swarm manager only; id or name - running (all desired tasks, or `replicas`), update-converged\n- node: swarm manager only; id or hostname - ready, down, disconnected, unknown\n- stack: swarm manager only; stack name - converged (every service's tasks running, updates finished), removed\n- compose: project name from `compose_list` - running, healthy (no HEALTHCHECK: running is enough;\n  a job others wait on may have exited 0), exited (exit codes in `detail`); `services` narrows it\n- registry_tag: \"repository:tag\" - present (polls the registry over HTTPS every 5 s by default; no\n  daemon, no `host`)\n\nArgs:\n    poll_interval: Seconds between checks (default 2, unless the kind says otherwise), capped by the time left\n    pattern: log-match: a plain substring, or with `regex=True` a regular expression (trusted patterns\n        only: a hostile one run over attacker-influenced logs can exhaust CPU)\n    username: registry_tag: overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME\n    password: registry_tag: overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD\n    limit: registry_tag: most tags read per poll; a tag beyond it is never found\n\nReturns:\n    dict: {\"kind\", \"target\", \"until\", \"met\", \"timed_out\", \"waited_seconds\", \"detail\"}\n",
+      "parameters": [
+        {
+          "name": "kind",
+          "description": null
+        },
+        {
+          "name": "target",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "poll_interval",
+          "description": null
+        },
+        {
+          "name": "replicas",
+          "description": null
+        },
+        {
+          "name": "pattern",
+          "description": null
+        },
+        {
+          "name": "regex",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_changelog_analyze",
+      "title": "Git Changelog Analyze",
+      "description": "Gather git history context (commits, tags) and structured review instructions to support LLM-driven changelog analysis. Changelog file should be read separately; this tool provides the supporting git data and analysis framework. Pass one or more review types to control what kind of analysis to perform.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "reviewTypes",
+          "description": "Types of changelog review to perform. At least one required. Options: security, features, storyline, gaps, breaking_changes, quality."
+        },
+        {
+          "name": "maxCommits",
+          "description": "Maximum recent commits to fetch for cross-referencing (1-1000)."
+        },
+        {
+          "name": "maxTags",
+          "description": "Maximum recent tags to fetch for release context (1-1000). Applied at the git command so large tag catalogs do not bloat the response."
+        },
+        {
+          "name": "sinceTag",
+          "description": "Only include git history since this tag (e.g., \"v1.2.0\"). Narrows the analysis window. Must not start with \"-\"."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to analyze (defaults to current branch)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_issue_comment",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "add_issue_comment",
+      "title": null,
+      "description": "Add a comment and/or reaction to a specific issue or issue comment in a GitHub repository. Use this tool with pull requests as well (in this case pass pull request number as issue_number), but only if user is not asking specifically to add or react to review comments. At least one of body or reaction is required.",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "Comment content. Required unless reaction is provided."
+        },
+        {
+          "name": "comment_id",
+          "description": "The numeric ID of the issue or pull request comment to react to. Use this for reactions to comments; omit it to react to the issue or pull request itself. Cannot be combined with body."
+        },
+        {
+          "name": "issue_number",
+          "description": "Issue or pull request number to comment on or react to."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "reaction",
+          "description": "Emoji reaction to add. Required unless body is provided."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_pull_requests",
+      "title": null,
+      "description": "List pull requests in a GitHub repository. If the user specifies an author, then DO NOT use this tool and use the search_pull_requests tool instead.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "Filter by base branch"
+        },
+        {
+          "name": "direction",
+          "description": "Sort direction"
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each pull request. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-result data."
+        },
+        {
+          "name": "head",
+          "description": "Filter by head user/org and branch"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sort",
+          "description": "Sort by"
+        },
+        {
+          "name": "state",
+          "description": "Filter by state"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_issue_comment",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "update_issue_comment",
+      "title": null,
+      "description": "Update the body of an existing issue or pull request conversation comment. This tool cannot update pull request review comments.",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "New comment content"
+        },
+        {
+          "name": "comment_id",
+          "description": "The numeric ID of the issue or pull request conversation comment to update. Do not use a pull request review comment ID."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pull",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_pull",
+      "title": null,
+      "description": "\nPre-fetch images for a compose project's services without starting them.\n\nUse this to stage images before an outage window, to refresh cached images before\n`compose_up`, or to verify images are accessible without starting containers. For\nregistry-authenticated pulls ensure the daemon is logged in first with `system_login`.\n`compose_up --pull always` does the same as part of startup; use this tool when you\nwant to separate the pull step.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`; overrides auto-discovery)\n    services: Pull only these services; omit to pull all\n    ignore_pull_failures: Continue if an individual image pull fails\n    timeout_seconds: Subprocess timeout (default 1800s for large image pulls)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "ignore_pull_failures",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_rate_limit",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "hub_rate_limit",
+      "title": null,
+      "description": "\nReport the caller's remaining Docker Hub pull-rate-limit budget.\n\nSends a HEAD to the `ratelimitpreview/test` manifest (a HEAD isn't metered as a pull, so the\ncheck costs no budget) and reads the RateLimit-Limit / RateLimit-Remaining headers. Call it\nbefore a large `compose_pull` / `image_pull` to avoid hitting the cap mid-deploy. Credentials\nraise the limit and switch metering from per-IP to per-account; falls back to\nDOCKER_MCP_SERVER_REGISTRY_USERNAME / DOCKER_MCP_SERVER_REGISTRY_PASSWORD, does NOT read `~/.docker/config.json`.\nPlans with no limit return no headers - reported as `\"unlimited\": true`.\n\nArgs:\n    username: Hub username (overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME)\n    password: Hub password/token (overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD)\n\nReturns:\n    dict: {\"authenticated\", \"limit\", \"remaining\", \"window_seconds\", \"unlimited\"}\n",
+      "parameters": [
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "pull_request_read",
+      "title": null,
+      "description": "Get information on a specific pull request in GitHub repository.",
+      "parameters": [
+        {
+          "name": "after",
+          "description": "Cursor for pagination, used only by the get_review_comments method. Pass the endCursor from the previous page's PageInfo to fetch the next page."
+        },
+        {
+          "name": "method",
+          "description": "Action to specify what pull request data needs to be retrieved from GitHub. \nPossible options: \n 1. get - Get details of a specific pull request.\n 2. get_diff - Get the diff of a pull request.\n 3. get_status - Get combined commit status of a head commit in a pull request.\n 4. get_files - Get the list of files changed in a pull request. Use with pagination parameters to control the number of results returned.\n 5. get_commits - Get the list of commits on a pull request. Use with pagination parameters to control the number of results returned.\n 6. get_review_comments - Get review threads on a pull request. Each thread contains logically grouped review comments made on the same code location during pull request reviews. Returns thread metadata and comments with nullable current and original line-range coordinates (line, start_line, original_line, original_start_line). Current coordinates are omitted when unavailable, such as for outdated comments. Use cursor-based pagination (perPage, after) to control results.\n 7. get_reviews - Get the reviews on a pull request. When asked for review comments, use get_review_comments method. Use with pagination parameters to control the number of results returned.\n 8. get_comments - Get comments on a pull request. Use this if user doesn't specifically want review comments. Use with pagination parameters to control the number of results returned.\n 9. get_check_runs - Get check runs for the head commit of a pull request. Check runs are the individual CI/CD jobs and checks that run on the PR.\n"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_status",
+      "title": null,
+      "description": "Shows the working tree status",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_secret_scanning_alerts",
+      "title": null,
+      "description": "List secret scanning alerts in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The owner of the repository."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository."
+        },
+        {
+          "name": "resolution",
+          "description": "Filter by resolution"
+        },
+        {
+          "name": "secret_type",
+          "description": "A comma-separated list of secret types to return. All default secret patterns are returned. To return generic patterns, pass the token name(s) in the parameter."
+        },
+        {
+          "name": "state",
+          "description": "Filter by state"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_pull_requests",
+      "title": null,
+      "description": "Search for pull requests in GitHub repositories using issues search syntax already scoped to is:pr",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each pull request result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only pull requests for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query using GitHub pull request search syntax"
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only pull requests for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_pull",
+      "title": null,
+      "description": "\nPull an image from a registry to the daemon's local store.\n\nPrivate repositories need credentials - `system_login` (or `docker login` on the host) first,\nor `auth_config` to authenticate this call alone. Use `image_load` for tarballs, and\n`registry_manifest` / `image_registry_data` to inspect a remote image without pulling it.\n\nSecurity: `auth_config` carries registry credentials, which many MCP clients log verbatim. Prefer\n`docker login` on the host so the `docker` module reuses credentials cached in\n`~/.docker/config.json`, and leave `auth_config` unset.\n\nArgs:\n    tag: The image tag (ignored when all_tags=True)\n    all_tags: Pull all tags from the repository\n    platform: Platform in os/arch format\n    auth_config: Per-call registry credentials under the keys `username` and `password`;\n        overrides the cached credential for this pull only\n\nReturns:\n    dict | list: The pulled image's full inspect payload, or one per image if all_tags=True\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "all_tags",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        },
+        {
+          "name": "auth_config",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_commits",
+      "title": null,
+      "description": "Get list of commits of a branch in a GitHub repository. Returns at least 30 results per page by default, but can return more if specified using the perPage parameter (up to 100).",
+      "parameters": [
+        {
+          "name": "author",
+          "description": "Author username or email address to filter commits by"
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each commit. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields, e.g. just 'sha' and 'html_url'."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "path",
+          "description": "Only commits containing this file path will be returned"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Commit SHA, branch or tag name to list commits of. If not provided, uses the default branch of the repository. If a commit SHA is provided, will list commits up to that SHA."
+        },
+        {
+          "name": "since",
+          "description": "Only commits after this date will be returned (ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ or YYYY-MM-DD)"
+        },
+        {
+          "name": "until",
+          "description": "Only commits before this date will be returned (ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ or YYYY-MM-DD)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_network_requests",
+      "title": null,
+      "description": "Returns a numbered list of network requests since loading the page. Use browser_network_request with the number to get full details.",
+      "parameters": [
+        {
+          "name": "static",
+          "description": "Whether to include successful static resources like images, fonts, scripts, etc. Defaults to false."
+        },
+        {
+          "name": "filter",
+          "description": "Only return requests whose URL matches this regexp (e.g. \"/api/.*user\")."
+        },
+        {
+          "name": "all",
+          "description": "Return all network requests since the beginning of the session, not just since the last navigation. Defaults to false."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the network requests to. Relative file names are resolved against the workspace root. If not provided, requests are returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_review_write",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "pull_request_review_write",
+      "title": null,
+      "description": "Create and/or submit, delete review of a pull request.\n\nAvailable methods:\n- create: Create a new review of a pull request. If \"event\" parameter is provided, the review is submitted. If \"event\" is omitted, a pending review is created.\n- submit_pending: Submit an existing pending review of a pull request. This requires that a pending review exists for the current user on the specified pull request. The \"body\" and \"event\" parameters are used when submitting the review.\n- delete_pending: Delete an existing pending review of a pull request. This requires that a pending review exists for the current user on the specified pull request.\n- resolve_thread: Resolve a review thread. Requires only \"threadId\" parameter with the thread's node ID (e.g., PRRT_kwDOxxx). The owner, repo, and pullNumber parameters are not used for this method. Resolving an already-resolved thread is a no-op.\n- unresolve_thread: Unresolve a previously resolved review thread. Requires only \"threadId\" parameter. The owner, repo, and pullNumber parameters are not used for this method. Unresolving an already-unresolved thread is a no-op.\n",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "Review comment text"
+        },
+        {
+          "name": "commitID",
+          "description": "SHA of commit to review"
+        },
+        {
+          "name": "event",
+          "description": "Review action to perform."
+        },
+        {
+          "name": "method",
+          "description": "The write operation to perform on pull request review."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "threadId",
+          "description": "The node ID of the review thread (e.g., PRRT_kwDOxxx). Required for resolve_thread and unresolve_thread methods. Get thread IDs from pull_request_read with method get_review_comments."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_branches",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_branches",
+      "title": null,
+      "description": "List branches in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_install",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "plugin_install",
+      "title": null,
+      "description": "\nInstall a plugin from a registry, or with `dry_run=True` only show the host privileges it would get.\n\nThe daemon grants every privilege a plugin requests without prompting, so for anything not\nalready trusted call this with `dry_run=True` first: plugins routinely ask for host mounts,\ndevices and elevated capabilities, and a granted privilege is host-level access, not\ncontainer-scoped. A dry run reads the plugin from its registry and installs nothing; for a plugin\nalready installed, read `Config` from `plugin_inspect` instead. Credentials come from\n`system_login`, or from `~/.docker/config.json` if the host ran `docker login`. After installing,\n`plugin_inspect` shows whether it is enabled; `plugin_configure` any settings it declares, then\n`plugin_enable` it. `plugin_list` lists every plugin and `plugin_remove` uninstalls.\n\nArgs:\n    remote: Registry plugin reference, `author/name:tag`, e.g. \"vieux/sshfs:latest\"; the `:latest` tag is optional\n        and is the default if omitted\n    local_name: Alias to refer to the plugin locally; defaults to remote\n    dry_run: Return the privileges the plugin requests and install nothing\n\nReturns:\n    dict: The installed plugin's full document ({\"Id\", \"Name\", \"Enabled\", \"Settings\", \"Config\"}); with `dry_run`,\n        {\"remote\", \"privileges\"} where `privileges` holds one {\"Name\", \"Description\", \"Value\"} per requested\n        privilege, e.g. Name \"mount\" with Value [\"/data\"], and is empty if the plugin requests none\n",
+      "parameters": [
+        {
+          "name": "remote",
+          "description": null
+        },
+        {
+          "name": "local_name",
+          "description": null
+        },
+        {
+          "name": "dry_run",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_releases",
+      "title": null,
+      "description": "List releases in a GitHub repository",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each release. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-release data."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_me",
+      "title": null,
+      "description": "Get details of the authenticated GitHub user. Use this when a request is about the user's own profile for GitHub. Or when information is missing to build other tool calls.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::request_copilot_review",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "request_copilot_review",
+      "title": null,
+      "description": "Request a GitHub Copilot code review for a pull request. Use this for automated feedback on pull requests, usually before requesting a human reviewer.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_pull",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_pull",
+      "title": "Git Pull",
+      "description": "Pull changes from a remote repository. Fetches and integrates changes into the current branch.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "remote",
+          "description": "Remote name (default: origin)."
+        },
+        {
+          "name": "branch",
+          "description": "Branch name (default: current branch)."
+        },
+        {
+          "name": "rebase",
+          "description": "Use rebase instead of merge when integrating changes."
+        },
+        {
+          "name": "fastForwardOnly",
+          "description": "Fail if can't fast-forward (no merge commit)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_network_request",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "get_network_request",
+      "title": null,
+      "description": "Gets a network request by an optional reqid, if omitted returns the currently selected request in the DevTools Network panel. Useful for inspecting request headers (including 'Cookie') and response headers (including 'Set-Cookie' and directives).",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "reqid",
+          "description": "The reqid of the network request. If omitted returns the currently selected request in the DevTools Network panel."
+        },
+        {
+          "name": "requestFilePath",
+          "description": "The absolute or relative path to a .network-request file to save the request body to. If omitted, the body is returned inline."
+        },
+        {
+          "name": "responseFilePath",
+          "description": "The absolute or relative path to a .network-response file to save the response body to. If omitted, the body is returned inline."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "update_pull_request",
+      "title": null,
+      "description": "Update an existing pull request in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "New base branch name"
+        },
+        {
+          "name": "body",
+          "description": "New description"
+        },
+        {
+          "name": "draft",
+          "description": "Mark pull request as draft (true) or ready for review (false)"
+        },
+        {
+          "name": "maintainer_can_modify",
+          "description": "Allow maintainer edits"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number to update"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "reviewers",
+          "description": "GitHub usernames or ORG/team-slug team reviewers to request reviews from"
+        },
+        {
+          "name": "state",
+          "description": "New state"
+        },
+        {
+          "name": "title",
+          "description": "New title"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_issues",
+      "title": null,
+      "description": "List issues in a GitHub repository. For pagination, use the 'endCursor' from the previous response's 'pageInfo' in the 'after' parameter.",
+      "parameters": [
+        {
+          "name": "after",
+          "description": "Cursor for pagination. Use the cursor from the previous response."
+        },
+        {
+          "name": "direction",
+          "description": "Order direction. If provided, the 'orderBy' also needs to be provided."
+        },
+        {
+          "name": "field_filters",
+          "description": "Filter by custom issue field values. Each entry takes a field_name and a value; the server looks up the field and coerces the value to its type (single-select option name, text, number, or YYYY-MM-DD date)."
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each issue. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' and 'field_values' in particular drops the largest per-result data."
+        },
+        {
+          "name": "labels",
+          "description": "Filter by labels"
+        },
+        {
+          "name": "orderBy",
+          "description": "Order issues by field. If provided, the 'direction' also needs to be provided."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "since",
+          "description": "Filter by date (ISO 8601 timestamp)"
+        },
+        {
+          "name": "state",
+          "description": "Filter by state, by default both open and closed issues are returned when not provided"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "hub_repo_info",
+      "title": null,
+      "description": "\nFetch Docker Hub metadata for a repository.\n\nPublic repos only: sends no auth and does NOT read the local Docker credential store;\nprivate repos return 404/401. Hub-only metadata (stars, pulls, description) - use\n`registry_tags` for tag lists on any OCI registry and `hub_tags` for Hub tag details.\n\nArgs:\n    repository: Hub repository, e.g. \"library/alpine\" or \"myorg/myimage\"\n\nReturns:\n    dict: The Hub /v2/repositories/<repo>/ response (description, star_count, pull_count, last_updated, is_private,\n        etc.)\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::merge_pull_request",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "merge_pull_request",
+      "title": null,
+      "description": "Merge a pull request in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "commit_message",
+          "description": "Extra detail for merge commit"
+        },
+        {
+          "name": "commit_title",
+          "description": "Title for merge commit"
+        },
+        {
+          "name": "expectedHeadSha",
+          "description": "The expected SHA of the pull request's HEAD ref"
+        },
+        {
+          "name": "merge_method",
+          "description": "Merge method"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "assign_copilot_to_issue",
+      "title": null,
+      "description": "Assign Copilot to a specific issue in a GitHub repository.\n\nThis tool can help with the following outcomes:\n- a Pull Request created with source code changes to resolve the issue\n\n\nMore information can be found at:\n- https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent\n",
+      "parameters": [
+        {
+          "name": "base_ref",
+          "description": "Git reference (e.g., branch) that the agent will start its work from. If not specified, defaults to the repository's default branch"
+        },
+        {
+          "name": "custom_instructions",
+          "description": "Optional custom instructions to guide the agent beyond the issue body. Use this to provide additional context, constraints, or guidance that is not captured in the issue description"
+        },
+        {
+          "name": "issue_number",
+          "description": "Issue number"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::wait_for",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "wait_for",
+      "title": null,
+      "description": "Wait for the specified text to appear on the selected page. By default, hidden text is also matched. Set visible to true to wait until the matched text is visible.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "text",
+          "description": "Non-empty list of texts. Resolves when any value matches an accessible name exactly or is a substring of DOM text. Matching is case-sensitive. DOM text preserves spaces and newlines, unlike snapshot text which may normalize whitespace. Use the original whitespace or a shorter distinctive substring."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        },
+        {
+          "name": "visible",
+          "description": "If true, wait until the matching text is visible. By default, hidden text also counts."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_up",
+      "title": null,
+      "description": "\nBring up a Docker Compose project, detached.\n\nAlways runs detached (`-d`), so it returns once the containers are started. To wait for them, call\n`system_wait(kind=\"compose\", target=<project name>, until=\"healthy\")` (or `until=\"running\"`);\n`compose_ps` shows their state without waiting.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd, copied to the target host if no local plugin; paths\n        verbatim, no shell expansion)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to bring up (default: all)\n    build: Build images before starting\n    pull: Pull strategy; omit to use each service's own `pull_policy`\n    remove_orphans: Remove containers for services not in the compose file\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "build",
+          "description": null
+        },
+        {
+          "name": "pull",
+          "description": null
+        },
+        {
+          "name": "remove_orphans",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_request",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_network_request",
+      "title": null,
+      "description": "Returns full details (headers and body) of a single network request, or a single part if `part` is set. Use the number from browser_network_requests.",
+      "parameters": [
+        {
+          "name": "index",
+          "description": "1-based index of the request, as printed by browser_network_requests."
+        },
+        {
+          "name": "part",
+          "description": "Return only this part of the request. Omit to return full details."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the result to. Relative file names are resolved against the workspace root. If not provided, output is returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request_branch",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "update_pull_request_branch",
+      "title": null,
+      "description": "Update the branch of a pull request with the latest changes from the base branch.",
+      "parameters": [
+        {
+          "name": "expectedHeadSha",
+          "description": "The expected SHA of the pull request's HEAD ref"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_upgrade",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "plugin_upgrade",
+      "title": null,
+      "description": "\nUpgrade an installed plugin to a newer version, or with `dry_run=True` only show the privileges it would get.\n\nThe daemon grants whatever privileges the new version requests without prompting, exactly as\n`plugin_install` does, so a dry run first shows them and changes nothing. Returns only once the\nupgrade has finished, and raises if the daemon reports a failure partway or it runs too long. The plugin must be\ndisabled first - call `plugin_disable` before this, then `plugin_enable` afterwards to bring it\nback up. `remote` lets you upgrade to a different reference (e.g. a newer tag) than the plugin's\ncurrent name; omit it to re-pull the same reference. Existing settings and volumes created by the\nplugin persist across the upgrade.\n\nArgs:\n    remote: Reference to upgrade to, e.g. \"vieux/sshfs:next\" (default: same as name)\n    dry_run: Return the privileges the upgrade would grant and change nothing\n\nReturns:\n    bool | dict: True after the upgrade completes; with `dry_run`, {\"remote\", \"privileges\"} where `privileges`\n        holds one {\"Name\", \"Description\", \"Value\"} per requested privilege\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "remote",
+          "description": null
+        },
+        {
+          "name": "dry_run",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_comment_to_pending_review",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "add_comment_to_pending_review",
+      "title": null,
+      "description": "Add review comment to the requester's latest pending pull request review. A pending review needs to already exist to call this (check with the user if not sure).",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "The text of the review comment"
+        },
+        {
+          "name": "line",
+          "description": "The line of the blob in the pull request diff that the comment applies to. For multi-line comments, the last line of the range"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "path",
+          "description": "The relative path to the file that necessitates a comment"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "side",
+          "description": "The side of the diff to comment on. LEFT indicates the previous state, RIGHT indicates the new state"
+        },
+        {
+          "name": "startLine",
+          "description": "For multi-line comments, the first line of the range that the comment applies to"
+        },
+        {
+          "name": "startSide",
+          "description": "For multi-line comments, the starting side of the diff that the comment applies to. LEFT indicates the previous state, RIGHT indicates the new state"
+        },
+        {
+          "name": "subjectType",
+          "description": "The level at which the comment is targeted"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_inspect_locks",
+      "title": "Inspect blocking locks",
+      "description": "Show current lock contention: which sessions are blocked and who is blocking them. Returns blocked PID, blocking PID, lock types, relation being contested, and the queries involved. Use this first when a tool call hangs or the app feels stuck - it's the fastest way to identify a long-held transaction holding a lock. Row shape: one row per (blocked_pid, blocking_pid) pair. A session waiting on multiple blockers appears on multiple rows -- group/deduplicate by `blocked_pid` if you want a per-blocked-session count. Scope: CLUSTER-WIDE, unlike `pg_health` active_queries, which is filtered to the database in DATABASE_URL. Lock waits cross databases (a shared catalog, a long transaction in a sibling database), so the blocker is not always somewhere this connection could see -- but it does mean a row here may name a pid in another database entirely. `relation` is only resolved for locks in the CURRENT database or on a cluster-shared catalog (pg_authid, pg_database, ...); it is NULL for a lock held in another database, because a pg_class OID is only meaningful within its own database. A NULL `relation` has TWO unrelated causes, and `lock_type` is what tells them apart. When the wait is ON a relation (`lock_type` relation / extend / page / tuple), NULL means the lock is held in another database and cannot be named from here. When the wait is on something else (`transactionid` / `virtualxid` / `advisory`), `relation` was only ever a best-effort hint -- an alphabetical guess among the blocker's held write-intent locks, not authoritative -- so NULL there means the guess found no candidate, and the blocker is very likely LOCAL. Do not read that second case as 'somewhere else': use `blocking_pid` and `blocking_query`, which are populated either way. Note also that pg_cancel_backend / pg_terminate_backend signal by PID across the whole cluster, so even a genuinely cross-database blocker is actionable via `pg_kill`. Use the blocked/blocking query text to disambiguate which table is actually contested.",
+      "parameters": [
+        {
+          "name": "limit",
+          "description": "Max blocked/blocker pairs (default 50)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_pull_request",
+      "title": null,
+      "description": "Create a new pull request in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "Branch to merge into"
+        },
+        {
+          "name": "body",
+          "description": "PR description"
+        },
+        {
+          "name": "draft",
+          "description": "Create as draft PR"
+        },
+        {
+          "name": "head",
+          "description": "Branch containing changes"
+        },
+        {
+          "name": "maintainer_can_modify",
+          "description": "Allow maintainer edits"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "reviewers",
+          "description": "GitHub usernames or ORG/team-slug team reviewers to request reviews from"
+        },
+        {
+          "name": "title",
+          "description": "PR title"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_reply_to_pull_request_comment",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "add_reply_to_pull_request_comment",
+      "title": null,
+      "description": "Add a reply and/or reaction to an existing pull request comment. This can create a new comment linked as a reply to the specified comment, add an emoji reaction to the specified comment, or do both. At least one of body or reaction is required.",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "The text of the reply. Required unless reaction is provided."
+        },
+        {
+          "name": "commentId",
+          "description": "The numeric ID of the pull request review comment to reply or react to. Use the number from a #discussion_r... anchor, not the GraphQL thread node ID (PRRT_...)."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number. Required when body is provided."
+        },
+        {
+          "name": "reaction",
+          "description": "Emoji reaction to add. Required unless body is provided."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    }
+  ]
+}

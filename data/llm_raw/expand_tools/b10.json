@@ -1,0 +1,284 @@
+{
+  "tools": [
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::create_directory",
+      "examples": [
+        "Create a folder called components/ui under the src folder.",
+        "Make a new directory path at logs/archive/2024.",
+        "Set up a folder named tests/fixtures for our project.",
+        "Ensure the output/reports folder exists in the project root.",
+        "Make a directory called build/cache."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::directory_tree",
+      "examples": [
+        "Give me a recursive JSON tree view of the src folder.",
+        "Show the folder structure of ./backend up to 2 levels deep.",
+        "Display the project tree structure excluding node_modules.",
+        "Generate a complete hierarchy of files and directories inside docs.",
+        "Show a tree map of the client directory with depth 3."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "examples": [
+        "In src/config.ts, replace port 3000 with port 8080.",
+        "Update the timeout setting from 5000 to 10000 in api.js.",
+        "Change the function signature in utils.py from old_calc to new_calc.",
+        "Replace the import statement on line 5 of main.go.",
+        "Apply these text changes to the package.json dependency versions."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::get_file_info",
+      "examples": [
+        "Check the file size and last modified date of build/app.bundle.js.",
+        "Show me metadata and permissions for /var/log/app.log.",
+        "What are the file attributes and creation timestamp of database.sqlite?",
+        "Inspect the metadata of README.md without reading its contents.",
+        "Get permissions and link count for the scripts/deploy.sh file."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_allowed_directories",
+      "examples": [
+        "Which directories do you currently have permission to access?",
+        "Show me the list of allowed filesystem paths for this session.",
+        "What root locations are accessible to you right now?",
+        "Check which filesystem folders you are authorized to view.",
+        "Print all permitted directory paths."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory",
+      "examples": [
+        "List all files and folders directly inside ./src.",
+        "What items are located in the public directory?",
+        "Show me the immediate contents of the root folder.",
+        "List the entries found under /var/log.",
+        "Show files and subdirectories located directly inside tests."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory_with_sizes",
+      "examples": [
+        "Show the contents of dist sorted by file size, largest first.",
+        "List everything in assets along with their file sizes.",
+        "Find which files in the build folder take up the most space.",
+        "Display items in uploads sorted by file size descending.",
+        "Show directory contents of ./logs with sizes for every file."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "examples": [
+        "Rename old_config.json to config.json in the current folder.",
+        "Move data.csv from downloads/ to data/processed/.",
+        "Rename the directory src/components/old to src/components/legacy.",
+        "Relocate temp.log into the archive directory.",
+        "Move image.png to public/images/avatar.png."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_file",
+      "examples": [
+        "Load the full text content of config/database.yml.",
+        "Read everything inside the file /etc/hosts.",
+        "Fetch the content of requirements.txt.",
+        "Read the last 20 lines of server.log using read_file.",
+        "Retrieve the first 50 lines of data/dump.sql."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_media_file",
+      "examples": [
+        "Fetch the base64 content of public/logo.png.",
+        "Load the audio file assets/notification.mp3 as base64 data.",
+        "Read icon.svg and return its base64 data with MIME type.",
+        "Get the base64 binary encoding for images/hero.jpg.",
+        "Retrieve the base64 representation of sound.wav."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_multiple_files",
+      "examples": [
+        "Load the contents of package.json and tsconfig.json together.",
+        "Read both index.html and styles.css at once.",
+        "Fetch the text of all files in this list: app.py, models.py.",
+        "Read src/header.jsx and src/footer.jsx in one call.",
+        "Grab the contents of config.env and docker-compose.yml simultaneously."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_text_file",
+      "examples": [
+        "Show me the entire contents of src/index.ts.",
+        "Read the first 30 lines of logs/access.log.",
+        "Display the last 50 lines of error.log.",
+        "Read the text inside README.md.",
+        "Inspect the complete code of server.js."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::search_files",
+      "examples": [
+        "Find all *.ts files inside the src directory.",
+        "Search for any file named Dockerfile in the project.",
+        "Locate all markdown files matching **/*.md under docs.",
+        "Find paths of all test files matching **/*.spec.js.",
+        "Look for files matching *.config.json across the repository."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::write_file",
+      "examples": [
+        "Create a new .gitignore file ignoring node_modules and dist.",
+        "Overwrite README.md with updated project installation instructions.",
+        "Write this JSON data into config/settings.json.",
+        "Save this boilerplate code to src/App.tsx.",
+        "Create a script named setup.sh with this bash code."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_add",
+      "examples": [
+        "Stage src/index.js and src/styles.css for the next commit.",
+        "Add package.json to the git staging area.",
+        "Stage all modified files under the components folder.",
+        "Add README.md to staging in repo /workspace/app.",
+        "Stage the newly created test file tests/app.test.js."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_branch",
+      "examples": [
+        "List all local branches in the repository.",
+        "Show me all remote and local git branches.",
+        "Which branches contain the commit 7a8b9c?",
+        "Check what branches exist in /path/to/repo.",
+        "List branches that do not contain the feature branch."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_checkout",
+      "examples": [
+        "Switch to the main branch.",
+        "Check out branch feature/login-page in /repo.",
+        "Switch git to the develop branch.",
+        "Change my current branch to release-v1.0.",
+        "Switch back to the staging branch."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "examples": [
+        "Commit the staged changes with message 'Fix login validation bug'.",
+        "Make a git commit saying 'Update documentation'.",
+        "Commit staged files with the message 'feat: add payment gateway'.",
+        "Record staged changes with commit note 'Refactor user authentication service'.",
+        "Create a commit titled 'Bump version to 2.1.0'."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_create_branch",
+      "examples": [
+        "Create a new branch named feature/user-profile from main.",
+        "Make a branch called bugfix/header-typo.",
+        "Create branch hotfix-101 based off commit d3b1f4.",
+        "Spawn a new branch named experiment-v2 from develop.",
+        "Create a new git branch named staging-test."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff",
+      "examples": [
+        "Show the differences between branch main and branch feature.",
+        "Compare commits a1b2c3d and e4f5g6h in this repo.",
+        "Display the diff across the range main..develop.",
+        "Show what changed between tag v1.0 and v2.0.",
+        "Inspect the git difference between HEAD and HEAD~3."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_staged",
+      "examples": [
+        "Show me what changes are currently staged for commit.",
+        "View the diff of all staged files in repo /app.",
+        "Check the staged diff with 5 lines of context.",
+        "What code modifications are in the staging index right now?",
+        "Inspect the staged changes before I write the commit message."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_unstaged",
+      "examples": [
+        "Show my unstaged modifications in the working tree.",
+        "What changes have I made that are not yet staged?",
+        "View the unstaged diff for this repository.",
+        "Display unstaged changes with 3 lines of context.",
+        "Show what is dirty in my working directory without staging."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_log",
+      "examples": [
+        "Show the last 10 git commits in this repository.",
+        "Display the commit history starting from yesterday.",
+        "List recent commit messages in /workspace/project.",
+        "Show the latest 5 commits with author and date.",
+        "Get commit logs between timestamp 1700000000 and 1700050000."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_merge",
+      "examples": [
+        "Merge branch feature-auth into current branch with fast-forward only.",
+        "Perform a fast-forward merge of develop into main.",
+        "Merge the bugfix-nav branch into the active branch.",
+        "Integrate hotfix-2 into current branch, allowing non-fast-forward.",
+        "Merge branch release/1.2 into the current checked-out branch."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_remote",
+      "examples": [
+        "List all configured git remotes and their push/fetch URLs.",
+        "Show the remote repositories configured for this project.",
+        "What is the fetch URL of origin in this repo?",
+        "Display remote settings like git remote -v.",
+        "Check which git remotes are linked to this local repository."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_reset",
+      "examples": [
+        "Unstage all currently staged files in the repository.",
+        "Reset the staging area back to HEAD.",
+        "Remove all staged changes from the git index.",
+        "Unstage everything I previously added to git.",
+        "Clear all staged modifications in repo /workspace."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "examples": [
+        "Show commit details and diff for commit hash a1b2c3d.",
+        "Show the contents of package.json from commit HEAD~2.",
+        "Display the contents of revision v1.0.0:src/index.js.",
+        "Inspect the latest commit HEAD using git show.",
+        "Show what was changed in commit 9f8e7d."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "examples": [
+        "Check the git working tree status of the repository.",
+        "Show me which files are untracked, modified, or staged.",
+        "Is the current git repository clean or dirty?",
+        "Check git status in /home/user/project.",
+        "Display current branch status and pending modifications."
+      ]
+    }
+  ]
+}

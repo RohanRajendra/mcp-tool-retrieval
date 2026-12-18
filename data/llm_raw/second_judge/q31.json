@@ -1,0 +1,274 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_wrapup_instructions",
+      "grade": 0,
+      "reason": "Git wrap-up protocol tool; unrelated to finding Next.js middleware documentation."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "grade": 0,
+      "reason": "Git blame inspection tool; unrelated to finding Next.js middleware documentation."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "grade": 0,
+      "reason": "Git inspection tool; unrelated to finding Next.js middleware documentation."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "grade": 0,
+      "reason": "Git diff tool; unrelated to finding Next.js middleware documentation."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "grade": 0,
+      "reason": "GitHub tag lookup tool; cannot fetch or search Next.js middleware documentation."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_heapsnapshot",
+      "grade": 0,
+      "reason": "DevTools memory inspection tool; unrelated to finding documentation."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_configure",
+      "grade": 0,
+      "reason": "Docker plugin configuration tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_inspect",
+      "grade": 0,
+      "reason": "Docker plugin inspection tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_set_working_dir",
+      "grade": 0,
+      "reason": "Sets working directory for git; unrelated to documentation lookup."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_latest_release",
+      "grade": 1,
+      "reason": "Can find the latest release of Next.js, but does not provide documentation."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_list",
+      "grade": 0,
+      "reason": "Docker context tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_create",
+      "grade": 0,
+      "reason": "Docker buildx tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_create",
+      "grade": 0,
+      "reason": "Docker container creation tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_use",
+      "grade": 0,
+      "reason": "Docker buildx tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_compare",
+      "grade": 0,
+      "reason": "Docker Scout CVE comparison tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_update",
+      "grade": 0,
+      "reason": "Docker swarm node tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_install",
+      "grade": 0,
+      "reason": "Docker plugin installation tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_tags",
+      "grade": 0,
+      "reason": "Docker Hub tag lookup tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_create",
+      "grade": 0,
+      "reason": "Docker swarm config tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "grade": 0,
+      "reason": "Local filesystem listing tool; unrelated to finding current online docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_create",
+      "grade": 0,
+      "reason": "Docker service creation tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_repository_collaborators",
+      "grade": 0,
+      "reason": "GitHub collaborator listing tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_branches",
+      "grade": 0,
+      "reason": "GitHub branch listing tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_upgrade",
+      "grade": 0,
+      "reason": "Docker plugin upgrade tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "grade": 0,
+      "reason": "Local file diff tool; unrelated to finding current online docs."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "grade": 1,
+      "reason": "Lists repository releases, but cannot provide documentation on middleware."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_add",
+      "grade": 0,
+      "reason": "Git add tool; unrelated to documentation lookup."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "grade": 0,
+      "reason": "Lists Docker MCP server tools; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_create",
+      "grade": 0,
+      "reason": "Docker secret creation tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "grade": 0,
+      "reason": "GitHub file editing tool; unrelated to documentation lookup."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::set_logpoints",
+      "grade": 0,
+      "reason": "DevTools debugging logpoints tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::find_files",
+      "grade": 0,
+      "reason": "Local file search tool; unrelated to documentation lookup."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_registry_data",
+      "grade": 0,
+      "reason": "Docker image registry data tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::navigate_page",
+      "grade": 2,
+      "reason": "Browser tool that can navigate to the Next.js middleware documentation URL with extra steps."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::resolve-library-id",
+      "grade": 2,
+      "reason": "Helper step to look up the Next.js library ID required by query-docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_events",
+      "grade": 0,
+      "reason": "Docker events tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "grade": 2,
+      "reason": "Browser tool that can open and load a Next.js documentation URL with extra steps."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_add",
+      "grade": 0,
+      "reason": "Git add tool; unrelated to documentation lookup."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_use",
+      "grade": 0,
+      "reason": "Docker context tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "grade": 0,
+      "reason": "GitHub Copilot issue assignment tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_snapshot",
+      "grade": 2,
+      "reason": "Browser tool to read page content after navigating to the documentation page."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_list",
+      "grade": 0,
+      "reason": "Docker config tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "grade": 3,
+      "reason": "Directly queries and retrieves up-to-date documentation and code examples for Next.js middleware."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "grade": 0,
+      "reason": "Local filesystem undo tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::stat",
+      "grade": 0,
+      "reason": "Local filesystem stat tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "grade": 0,
+      "reason": "Docker container commit tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "grade": 1,
+      "reason": "Searches GitHub code repositories; related to Next.js codebase but not official documentation retrieval."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "grade": 0,
+      "reason": "Only looks up Docker reference documentation; unrelated to Next.js."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 0,
+      "reason": "GitHub pull request inspection tool; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_create",
+      "grade": 0,
+      "reason": "Docker context tool; completely unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::search_files",
+      "grade": 0,
+      "reason": "Local filesystem file name search tool; unrelated to online documentation."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "grade": 1,
+      "reason": "Finds GitHub repositories; related to finding Next.js repository but cannot read current docs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_create",
+      "grade": 0,
+      "reason": "Docker network creation tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_import",
+      "grade": 0,
+      "reason": "Docker image import tool; completely unrelated."
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::query",
+      "grade": 3,
+      "reason": "Directly runs read-only SQL queries to find customers meeting the criteria."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "grade": 0,
+      "reason": "Inspects git commit history, unrelated to querying databases or saving CSV files."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_text_file",
+      "grade": 0,
+      "reason": "Reads text files; does not query the database or write/save CSV files."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "grade": 0,
+      "reason": "Queries library documentation; unrelated to executing queries or saving user files."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "grade": 0,
+      "reason": "Searches GitHub issues, unrelated to querying customer data or CSV generation."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::upload_file",
+      "grade": 0,
+      "reason": "Uploads files via browser automation, irrelevant to this task."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "grade": 0,
+      "reason": "Recommends PostgreSQL indexes; not needed for querying data or saving CSV."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "grade": 0,
+      "reason": "Inspects lock contention in PostgreSQL; not relevant to querying customer orders."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_advisor",
+      "grade": 0,
+      "reason": "Runs DBA health checks and lints; irrelevant to running queries."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 0,
+      "reason": "Edits existing text snippets in files; does not create/save new CSV files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_save",
+      "grade": 0,
+      "reason": "Saves Docker images as tar archives; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "grade": 0,
+      "reason": "Copies files between Docker containers and host; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "grade": 0,
+      "reason": "Retrieves Docker container logs; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "grade": 0,
+      "reason": "Retrieves Docker Compose logs; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_query",
+      "grade": 3,
+      "reason": "Directly executes SQL queries to fetch the requested customer order data."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "grade": 1,
+      "reason": "Explains a SQL query plan without returning data, unless using analyze."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_io_stats",
+      "grade": 0,
+      "reason": "Shows PostgreSQL I/O statistics; irrelevant to fetching customer data."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_df",
+      "grade": 0,
+      "reason": "Shows Docker disk usage; unrelated to task."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_stop",
+      "grade": 0,
+      "reason": "Stops Docker Compose services; unrelated to task."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "grade": 0,
+      "reason": "Reads files; does not query data or write/save new CSV files."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "grade": 3,
+      "reason": "Directly runs read-only SQL queries to retrieve the customer order data."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_top_queries",
+      "grade": 0,
+      "reason": "Lists slowest database queries; unrelated to customer data retrieval."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "grade": 0,
+      "reason": "Computes differences between two files; unrelated to task."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_drop",
+      "grade": 0,
+      "reason": "Browser automation tool for drag-and-drop; unrelated."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::describe_table",
+      "grade": 2,
+      "reason": "Helps inspect schema and column names needed to construct the customer query."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_unused_indexes",
+      "grade": 0,
+      "reason": "Lists unused database indexes; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_seq_scan_tables",
+      "grade": 0,
+      "reason": "Shows tables with heavy sequential scans; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_stop_trace",
+      "grade": 0,
+      "reason": "Stops DevTools performance trace; unrelated to task."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::find_files",
+      "grade": 0,
+      "reason": "Finds files matching glob patterns; does not query database or write CSV."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_bloat",
+      "grade": 0,
+      "reason": "Estimates table bloat; irrelevant to fetching customer data."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "grade": 0,
+      "reason": "Shows git blame information; unrelated to task."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_network_request",
+      "grade": 0,
+      "reason": "Inspects network requests in DevTools; not relevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "grade": 0,
+      "reason": "Lists files in directories; does not query database or save CSV."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "grade": 0,
+      "reason": "Shows table permissions; irrelevant to querying customer records."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_start_trace",
+      "grade": 0,
+      "reason": "Starts DevTools performance trace; not relevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_file",
+      "grade": 0,
+      "reason": "Reads files from filesystem; does not query database or save CSV."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_list",
+      "grade": 0,
+      "reason": "Lists Docker swarm services; unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "grade": 0,
+      "reason": "Lists GitHub releases; unrelated to task."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_du",
+      "grade": 0,
+      "reason": "Reports Docker buildx cache usage; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "grade": 0,
+      "reason": "Shows Docker Compose processes; unrelated."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_logs",
+      "grade": 0,
+      "reason": "Retrieves Docker container logs; unrelated."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "grade": 0,
+      "reason": "Captures browser network requests; unrelated."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "grade": 0,
+      "reason": "Finds text in browser snapshots; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 0,
+      "reason": "Inspects container filesystem changes; unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "grade": 0,
+      "reason": "Reverts filesystem modifications; unrelated to task."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_logs",
+      "grade": 0,
+      "reason": "Retrieves swarm service logs; unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::search_text",
+      "grade": 0,
+      "reason": "Searches text inside files; does not execute database queries or write CSV."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_load",
+      "grade": 0,
+      "reason": "Loads Docker images from tarballs; unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "grade": 0,
+      "reason": "Moves or renames files; does not create/write a new CSV file."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_console_messages",
+      "grade": 0,
+      "reason": "Returns browser console messages; unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_describe_table",
+      "grade": 2,
+      "reason": "Describes columns and schema needed to write the SQL query."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "grade": 0,
+      "reason": "Lists Docker server tools; unrelated to the task."
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_latest_release",
+      "grade": 0,
+      "reason": "Unrelated GitHub release management tool."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "grade": 0,
+      "reason": "Unrelated GitHub issue management tool."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "grade": 0,
+      "reason": "Unrelated Git inspection tool."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_wait_for",
+      "grade": 1,
+      "reason": "Browser automation tool, but does not perform opening, resizing, or screenshotting."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "grade": 0,
+      "reason": "Unrelated filesystem tool."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::fill",
+      "grade": 0,
+      "reason": "Form-filling tool; not needed for viewing homepage layout."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "grade": 0,
+      "reason": "Unrelated Docker tool."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_inspect",
+      "grade": 0,
+      "reason": "Unrelated Docker tool."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::wait_for",
+      "grade": 1,
+      "reason": "Waits for text in browser, but does not navigate, resize, or screenshot."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_evaluate",
+      "grade": 1,
+      "reason": "Executes JavaScript in browser; does not directly resize or screenshot."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::resize_page",
+      "grade": 3,
+      "reason": "Resizes the page window to specified dimensions (step 2)."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::hover",
+      "grade": 0,
+      "reason": "Mouse hover tool; not required for taking a mobile layout screenshot."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "grade": 3,
+      "reason": "Opens a new page and loads a specified URL (step 1)."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::lighthouse_audit",
+      "grade": 0,
+      "reason": "Auditing tool; does not provide a visual screenshot."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_recommendations",
+      "grade": 0,
+      "reason": "Unrelated Docker Scout tool."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "grade": 0,
+      "reason": "Unrelated Docker compose tool."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "grade": 0,
+      "reason": "Unrelated Docker image tool."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_screenshot",
+      "grade": 3,
+      "reason": "Takes a screenshot of the page (step 3)."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_network_requests",
+      "grade": 0,
+      "reason": "Network inspection tool; not related to visual layout screenshot."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "grade": 3,
+      "reason": "Navigates to a URL in the browser (step 1)."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "grade": 0,
+      "reason": "Unrelated PostgreSQL tool."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "grade": 0,
+      "reason": "Unrelated Git tool."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_emulate_media",
+      "grade": 1,
+      "reason": "Emulates CSS media features, but does not resize screen or take screenshots."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_resize",
+      "grade": 3,
+      "reason": "Resizes the browser window to phone dimensions (step 2)."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_status",
+      "grade": 0,
+      "reason": "Unrelated Git tool."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_show",
+      "grade": 0,
+      "reason": "Unrelated Git tool."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::describe_table",
+      "grade": 0,
+      "reason": "Unrelated PostgreSQL tool."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::evaluate_script",
+      "grade": 1,
+      "reason": "Executes JavaScript in the page; does not directly handle resize or screenshots."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "grade": 1,
+      "reason": "Searches page snapshot text; cannot take visual screenshots."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_branch",
+      "grade": 0,
+      "reason": "Unrelated Git tool."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_types",
+      "grade": 0,
+      "reason": "Unrelated GitHub tool."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::click",
+      "grade": 0,
+      "reason": "Element interaction tool; not required for the task."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_hover",
+      "grade": 0,
+      "reason": "Hover interaction tool; not required for the task."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "grade": 0,
+      "reason": "Unrelated Git tool."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::emulate",
+      "grade": 3,
+      "reason": "Emulates device viewports to set phone-sized dimensions (step 2)."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory_with_sizes",
+      "grade": 0,
+      "reason": "Unrelated filesystem tool."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::screencast_start",
+      "grade": 1,
+      "reason": "Records video of the page, but does not take a screenshot."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "grade": 0,
+      "reason": "Unrelated GitHub tool."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_css_styles",
+      "grade": 0,
+      "reason": "Inspects CSS styles of elements, not for capturing a layout view."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_pages",
+      "grade": 2,
+      "reason": "Lists open browser pages to find pageId needed for other steps."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_take_screenshot",
+      "grade": 3,
+      "reason": "Takes a screenshot of the current page (step 3)."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_snapshot",
+      "grade": 1,
+      "reason": "Accessibility text snapshot; the narrative explicitly states text snapshots are not pictures."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_run_code_unsafe",
+      "grade": 2,
+      "reason": "Executes Playwright code which can perform resize/navigation/screenshots via custom code."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::navigate_page",
+      "grade": 3,
+      "reason": "Navigates to the homepage URL (step 1)."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_request",
+      "grade": 0,
+      "reason": "Network request inspector; unrelated to capturing a visual page layout."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::select_page",
+      "grade": 2,
+      "reason": "Selects a page context required to run subsequent Chrome DevTools commands."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate_back",
+      "grade": 1,
+      "reason": "Navigates back in browser history; does not open the homepage URL."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_analyze_insight",
+      "grade": 0,
+      "reason": "Performance analysis tool; unrelated to visual page viewing."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::list_images",
+      "grade": 0,
+      "reason": "Unrelated Docker tool."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "grade": 0,
+      "reason": "Network request tool; unrelated to visual page viewing."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_inspect",
+      "grade": 0,
+      "reason": "Unrelated Docker buildx tool."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_snapshot",
+      "grade": 1,
+      "reason": "Accessibility text snapshot; narrative explicitly notes text snapshots are not pictures."
+    }
+  ]
+}

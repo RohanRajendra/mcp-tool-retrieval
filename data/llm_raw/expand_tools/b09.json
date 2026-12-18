@@ -1,0 +1,404 @@
+{
+  "tools": [
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_click",
+      "examples": [
+        "Click the submit button on the current page.",
+        "Double click on the item labeled 'My Document'.",
+        "Perform a right click on the context menu target.",
+        "Shift click the second checkbox on the list.",
+        "Click the link with the text 'Read More'."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_close",
+      "examples": [
+        "Close the current browser tab.",
+        "Shut down the active page.",
+        "Close this web page now.",
+        "Dismiss the current page.",
+        "Exit the open browser view."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_console_messages",
+      "examples": [
+        "Show me all console errors from the page.",
+        "Dump the browser console output to console.log.",
+        "Check if there are any warnings in the console.",
+        "Get all console messages printed by the web application.",
+        "Retrieve the latest browser console log entries."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_drag",
+      "examples": [
+        "Drag item 1 and drop it onto the trash icon.",
+        "Move card A to column B in the board.",
+        "Drag the slider handle to the target offset marker.",
+        "Drag task item #5 into the completed section.",
+        "Perform drag and drop from the source list to the destination list."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_drop",
+      "examples": [
+        "Drop the file ./data.csv onto the file dropzone element.",
+        "Simulate dropping image.png from outside onto the upload container.",
+        "Drop text/plain payload data directly onto the drop area.",
+        "Simulate external file drag and drop for report.pdf onto the target element.",
+        "Drop invoice.pdf onto the document upload box."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_emulate_media",
+      "examples": [
+        "Switch the page CSS theme to dark mode.",
+        "Emulate prefers-reduced-motion: reduce on the page.",
+        "Set the color scheme override back to light mode.",
+        "Enable high contrast media emulation for accessibility testing.",
+        "Emulate print media CSS styling on this page."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_evaluate",
+      "examples": [
+        "Run `window.localStorage.getItem('token')` on the page.",
+        "Evaluate document.title in the browser context.",
+        "Execute `return document.querySelectorAll('img').length` on the page.",
+        "Get the window.scrollY position using browser evaluation.",
+        "Check the value of window.innerWidth on the active page."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_file_upload",
+      "examples": [
+        "Upload ./profile.jpg to the file input on the page.",
+        "Attach ./document.pdf to the current file picker.",
+        "Upload files a.txt and b.txt to the file field.",
+        "Select ./avatar.png for the file input element.",
+        "Upload the test image ./test.png into the web form."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_fill_form",
+      "examples": [
+        "Fill out username with 'alice' and password with 'secret123'.",
+        "Populate the address, city, and zip code fields in the checkout form.",
+        "Fill the registration inputs with my name, email, and company details.",
+        "Complete the signup form fields with test user data.",
+        "Input values for first_name, last_name, and phone in the contact form."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "examples": [
+        "Search the accessibility snapshot for the 'Check Out' button.",
+        "Find elements matching the regex /Sign [iI]n/ in the tree.",
+        "Locate where 'Forgot Password' appears in the accessibility structure.",
+        "Find the snapshot node containing the text 'Add to Cart'.",
+        "Search for the reference ID of the heading with text 'Dashboard'."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_handle_dialog",
+      "examples": [
+        "Accept the alert dialog that just popped up.",
+        "Dismiss the browser confirmation prompt.",
+        "Accept the prompt dialog and enter 'confirmed' as text.",
+        "Click cancel on the confirm alert.",
+        "Type 'yes' into the active browser prompt and accept it."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_hover",
+      "examples": [
+        "Hover the cursor over the navigation dropdown menu.",
+        "Move the mouse over the profile avatar icon.",
+        "Hover over the tooltip trigger element.",
+        "Place the mouse pointer over the 'Services' link.",
+        "Hover over row 3 in the data table."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "examples": [
+        "Go to https://example.com in the browser.",
+        "Open http://localhost:3000/dashboard in the active session.",
+        "Browse to https://news.ycombinator.com.",
+        "Navigate the current page to https://github.com/login.",
+        "Open the staging URL https://staging.myapp.com."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate_back",
+      "examples": [
+        "Go back to the previous page.",
+        "Click the browser back button.",
+        "Return to the last visited URL in the session history.",
+        "Navigate back in browser history.",
+        "Step back to the previous screen in the browser."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_request",
+      "examples": [
+        "Show details and response body for network request #4.",
+        "Get the headers and payload of request index 12.",
+        "Inspect network request 3 from the list.",
+        "Retrieve the response body for request number 7.",
+        "Fetch the full request and response details for entry 1."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "examples": [
+        "List all recent network requests made by the page.",
+        "Show network activity, filtering for xhr requests.",
+        "Get a numbered list of all requests excluding static assets.",
+        "Display all API network calls captured since page load.",
+        "Show me the network traffic log for this tab."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_press_key",
+      "examples": [
+        "Press the Enter key in the browser.",
+        "Send the Escape key stroke to the page.",
+        "Press Tab to switch element focus.",
+        "Hit the ArrowDown key.",
+        "Press Backspace on the keyboard."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_resize",
+      "examples": [
+        "Resize the browser window to 1280 by 720.",
+        "Change the viewport dimensions to 375x812 for mobile testing.",
+        "Set the window width to 1920 and height to 1080.",
+        "Adjust browser viewport size to 1024x768.",
+        "Resize the screen to width 800 and height 600."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_run_code_unsafe",
+      "examples": [
+        "Run `await page.mouse.wheel(0, 500)` via Playwright code snippet.",
+        "Execute `await page.waitForNavigation()` using Playwright code.",
+        "Run arbitrary Playwright script: `await page.keyboard.down('Shift')`.",
+        "Execute custom Playwright code to set cookies on the browser context.",
+        "Run Playwright snippet to grant geolocation permissions to the page."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_select_option",
+      "examples": [
+        "Select 'California' from the state dropdown.",
+        "Pick option value 'USD' in the currency selector.",
+        "Select the 'Enterprise' plan in the subscription select menu.",
+        "Choose 'Option 2' from the target dropdown menu.",
+        "Set the select element value to 'weekly'."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_snapshot",
+      "examples": [
+        "Capture the accessibility snapshot of this webpage.",
+        "Get the full accessibility tree of the current page.",
+        "Inspect the accessible DOM structure of the active tab.",
+        "Take an accessibility snapshot including bounding boxes.",
+        "Dump the accessibility nodes of the current screen to inspect refs."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_tabs",
+      "examples": [
+        "List all open tabs in the browser.",
+        "Open a new tab with https://example.com.",
+        "Switch to the third browser tab.",
+        "Close tab index 1.",
+        "Create an isolated new tab context."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_take_screenshot",
+      "examples": [
+        "Take a full-page screenshot and save it to full.png.",
+        "Capture a screenshot of the current viewport as screen.png.",
+        "Save a screenshot of the navigation header element.",
+        "Take a jpeg screenshot of the current page.",
+        "Capture an image of the current screen and save to output.png."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_type",
+      "examples": [
+        "Type 'hello world' into the search input and hit enter.",
+        "Type 'john_doe' into the username field slowly.",
+        "Enter 'query string' into the focused text box.",
+        "Type 'admin@example.com' into the email input element.",
+        "Write 'Automated test message' in the comment text area."
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_wait_for",
+      "examples": [
+        "Wait 5 seconds for background tasks to finish.",
+        "Wait until the text 'Payment Successful' appears on the screen.",
+        "Wait for the 'Loading...' spinner text to disappear.",
+        "Pause execution for 3000 milliseconds.",
+        "Wait until 'Welcome, Alice' is displayed on the page."
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_logs",
+      "examples": [
+        "Show the logs for container web-server.",
+        "Tail the last 50 lines of logs from container 8a9b2c3d.",
+        "Get output logs for the postgres container.",
+        "Fetch the recent console logs of container my-api.",
+        "Show the latest stdout/stderr for container redis-cache."
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_stats",
+      "examples": [
+        "Get CPU and memory stats for container api-service.",
+        "Check resource usage of container db-replica.",
+        "Show current CPU and network consumption for container web-app.",
+        "Get live memory usage for container 5c4d3e2f.",
+        "Check how much CPU the redis container is using right now."
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::exec_command",
+      "examples": [
+        "Run `ls -la /app` inside container backend-api.",
+        "Execute `npm test` inside the frontend container.",
+        "Run `ps aux` in container web-prod.",
+        "Execute `cat /etc/hosts` in container 9f8e7d6c.",
+        "Run `python manage.py migrate` inside the django container."
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::list_containers",
+      "examples": [
+        "List all running containers on the system.",
+        "Show all Docker containers including stopped ones.",
+        "List active Docker containers.",
+        "Check which containers are currently up.",
+        "Get the full list of stopped and running containers."
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::list_images",
+      "examples": [
+        "List all Docker images installed on this machine.",
+        "Show available local container images.",
+        "What Docker images do I currently have downloaded?",
+        "Display all local Docker images with their tags.",
+        "List the image repository cache on the Docker host."
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::remove_container",
+      "examples": [
+        "Remove container test-runner.",
+        "Force delete container 4a5b6c7d.",
+        "Delete the stopped redis-old container.",
+        "Force remove the running container temp-worker.",
+        "Clean up and remove container obsolete-service."
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::remove_image",
+      "examples": [
+        "Delete Docker image node:18-alpine.",
+        "Force remove the untagged image sha256:7b8c9d0e.",
+        "Remove image python:3.10 from local storage.",
+        "Force delete the image my-old-app:v1.",
+        "Clean up the unused image nginx:alpine."
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::restart_container",
+      "examples": [
+        "Restart the nginx container.",
+        "Reboot container api-gateway.",
+        "Restart container 3d2e1f0a.",
+        "Trigger a restart for the postgresql database container.",
+        "Restart our redis caching container."
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::start_container",
+      "examples": [
+        "Start container dev-db.",
+        "Bring up the stopped container 1a2b3c4d.",
+        "Start the redis container that was stopped earlier.",
+        "Spin up container local-smtp.",
+        "Turn on container staging-api."
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::stop_container",
+      "examples": [
+        "Stop the backend container.",
+        "Shut down container web-service.",
+        "Stop running container 8f7e6d5c.",
+        "Halt the worker container gracefully.",
+        "Stop the local mysql database container."
+      ]
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "examples": [
+        "Get Next.js 14 documentation for server actions from /vercel/nextjs.",
+        "Search /facebook/react for useEffect cleanup examples in TypeScript.",
+        "Look up prisma schema migrations docs in /prisma/prisma.",
+        "Find express middleware usage documentation from /expressjs/express.",
+        "Query /tailwindlabs/tailwindcss for flexbox layout examples."
+      ]
+    },
+    {
+      "tool_id": "io.github.upstash/context7::resolve-library-id",
+      "examples": [
+        "Find the Context7 library ID for pydantic.",
+        "Look up the library identifier for fastify.",
+        "Resolve the library ID for LangChain in Python.",
+        "What is the library ID for shadcn/ui?",
+        "Find the Context7 ID for the Zod schema validation library."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/fetch::fetch",
+      "examples": [
+        "Fetch the content of https://example.com as markdown.",
+        "Download webpage text from https://news.ycombinator.com/item?id=12345.",
+        "Fetch raw HTML content from https://api.github.com/zen.",
+        "Retrieve the text content of https://docs.rs/tokio/latest/tokio/.",
+        "Fetch the markdown representation of https://en.wikipedia.org/wiki/Rust_(programming_language)."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::append_file",
+      "examples": [
+        "Append 'export const DEBUG = true;' to the end of config.ts.",
+        "Add a new log line to debug.log.",
+        "Append '.env.local\n' to the .gitignore file.",
+        "Add error message text to logs/errors.txt.",
+        "Append new user configuration settings to settings.json."
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::copy_file",
+      "examples": [
+        "Copy .env.example to .env without overwriting.",
+        "Duplicate src/index.ts to src/index.backup.ts.",
+        "Copy config/dev.json to config/test.json.",
+        "Make a copy of Dockerfile named Dockerfile.prod.",
+        "Copy assets/logo.png to public/logo.png."
+      ]
+    }
+  ]
+}

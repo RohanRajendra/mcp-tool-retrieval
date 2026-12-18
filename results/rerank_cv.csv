@@ -1,0 +1,11 @@
+system,base,fold,lambda,train_alpha_ndcg@10,test_alpha_ndcg@10,test_queries
+rerank_hybrid,hybrid,0,0.8,0.4222,0.6173,q01 q02 q06 q10 q13 q18 q26 q35
+rerank_hybrid,hybrid,1,0.8,0.4561,0.4816,q05 q11 q15 q20 q21 q23 q36 q39
+rerank_hybrid,hybrid,2,0.8,0.4510,0.5018,q03 q09 q12 q16 q22 q24 q25 q31
+rerank_hybrid,hybrid,3,0.5,0.4787,0.3822,q07 q08 q19 q29 q30 q32 q38 q40
+rerank_hybrid,hybrid,4,0.4,0.4993,0.2997,q04 q14 q17 q27 q28 q33 q34 q37
+rerank_hybrid_rw_ex,hybrid_rw_ex,0,0.8,0.6138,0.7529,q01 q02 q06 q10 q13 q18 q26 q35
+rerank_hybrid_rw_ex,hybrid_rw_ex,1,0.8,0.6552,0.5871,q05 q11 q15 q20 q21 q23 q36 q39
+rerank_hybrid_rw_ex,hybrid_rw_ex,2,0.8,0.6343,0.6710,q03 q09 q12 q16 q22 q24 q25 q31
+rerank_hybrid_rw_ex,hybrid_rw_ex,3,0.8,0.6458,0.6247,q07 q08 q19 q29 q30 q32 q38 q40
+rerank_hybrid_rw_ex,hybrid_rw_ex,4,0.9,0.6611,0.5592,q04 q14 q17 q27 q28 q33 q34 q37

@@ -1,0 +1,1810 @@
+{
+  "query_id": "q32",
+  "query": "Check the current React Router docs for how loaders work, then add one to src/routes.tsx",
+  "narrative": "The user wants the agent to read the current React Router documentation on data loaders and then update a file in their project to use one. Steps: look up the docs, then edit the file. A tool that fully does one of these steps is relevant; reading the file first helps make the edit. Searching GitHub code or opening a browser can find examples, but with more work.",
+  "step_list": [
+    "look up the current React Router docs on loaders",
+    "edit src/routes.tsx to add a loader"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "edit",
+      "title": "Edit Files",
+      "description": "Replace exact, unique text snippets in up to 5 existing text files. Use when you know the exact text to change. Do not use it for every match of a pattern; use `replace_text` instead. To apply a unified diff, use `patch`; for a new file or a whole rewrite, use `create`. Each file is all or nothing: an unmatched or ambiguous oldText writes nothing to that file, and other files still run; dryRun reports unmatched text instead of failing. Missing, binary, non-UTF-8, and over-size-cap (default 10 MiB) files fail. Returns one summary line per file (+added -removed, NO MATCH, or FAILED); a dry run appends unified diffs. With undo enabled, live runs add an undo id for `undo`, valid 30 minutes.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "One file to edit; give edits with it. Not allowed with files"
+        },
+        {
+          "name": "edits",
+          "description": "Replacements for path, applied in order; each oldText is matched against the text the earlier edits left. Required with path"
+        },
+        {
+          "name": "files",
+          "description": "Batch mode: one entry per file, each with its own edits"
+        },
+        {
+          "name": "dryRun",
+          "description": "Write nothing; return a unified diff per file. An unmatched oldText is reported instead of failing; an ambiguous one still fails"
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Match oldText ignoring indentation and spacing, never across line breaks; newText is re-indented to the match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_build",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_build",
+      "title": null,
+      "description": "\nBuild an image with BuildKit via `docker buildx build`.\n\nReplaces the legacy `image_build` tool when you need any of: multi-platform output\n(`platforms`), modern cache export (`cache_from`/`cache_to`), SBOM or provenance\nattestations, build secrets, or multi-stage builds with `target`. Always runs with\n`--progress=plain` so output is captured rather than redrawn on a TTY.\nWith no local buildx plugin and an `ssh://` target, the build runs on that host: a local `context`\ndirectory is copied there honouring `.dockerignore`, as are `file`, `build_contexts` and `secret`\npaths; options that would resolve on that host instead (a filesystem `dest=`, a local cache `src=`,\n`ssh=`) are refused.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    context: Build context: a filesystem path or Git/HTTP URL (a leading `~` is expanded; `-` is refused).\n        Copied to the target host when it names a local directory and there is no local plugin.\n    tags: Image references to apply (`-t`, repeatable)\n    platforms: Target platforms, e.g. [\"linux/amd64\", \"linux/arm64\"]\n    file: Dockerfile path; a leading `~` is expanded. A relative path resolves against this server's working\n        directory (buildx's own rule), NOT against `context` - pass e.g. \"ctx/Dockerfile\" for a Dockerfile inside\n        the context directory \"ctx\".\n    build_args: Build-time variables, kept off the command line except for reserved (PATH), shell-special (UID) or\n        dotted names, but recorded in image history; for a credential use `secret` with `env=`\n    build_contexts: Additional named build contexts (e.g. {\"deps\": \"./vendor\"}); a leading `~` is expanded\n    labels: Labels to set on the resulting image (each becomes `--label KEY=VALUE`)\n    annotations: OCI manifest annotations (passed verbatim, repeatable)\n    target: Target build stage to stop at\n    push: Push the result to the registry (mutually exclusive with `load`)\n    load: Load the result into the local image store (single-platform builds only)\n    output: Custom `--output` specs (e.g. [\"type=tar,dest=out.tar\"]); `dest=-` is stdout\n    no_cache: Do not use cache when building\n    no_cache_filter: Stage names to exclude from caching\n    pull: Always attempt to pull a newer version of each base image\n    cache_from: Cache import specs, e.g. [\"type=registry,ref=user/img:cache\"]\n    cache_to: Cache export specs, e.g. [\"type=registry,ref=user/img:cache,mode=max\"]\n    sbom: Shorthand for `--attest=type=sbom`; pass \"true\" or a config string\n    provenance: Shorthand for `--attest=type=provenance`; pass \"true\", \"false\", or a config string\n    attest: Custom attestation specs (repeatable)\n    secret: Secret specs (e.g. [\"id=npmrc,src=~/.npmrc\"] or [\"id=npmrc,env=NPM_TOKEN\"]); `~` in `src=` is expanded\n    ssh: SSH agent socket/key specs (e.g. [\"default\"], using $SSH_AUTH_SOCK)\n    vars: CLI variables kept off the command line, e.g. the one a secret's `env=` names\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "context",
+          "description": null
+        },
+        {
+          "name": "tags",
+          "description": null
+        },
+        {
+          "name": "platforms",
+          "description": null
+        },
+        {
+          "name": "file",
+          "description": null
+        },
+        {
+          "name": "build_args",
+          "description": null
+        },
+        {
+          "name": "build_contexts",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "annotations",
+          "description": null
+        },
+        {
+          "name": "target",
+          "description": null
+        },
+        {
+          "name": "push",
+          "description": null
+        },
+        {
+          "name": "load",
+          "description": null
+        },
+        {
+          "name": "output",
+          "description": null
+        },
+        {
+          "name": "no_cache",
+          "description": null
+        },
+        {
+          "name": "no_cache_filter",
+          "description": null
+        },
+        {
+          "name": "pull",
+          "description": null
+        },
+        {
+          "name": "cache_from",
+          "description": null
+        },
+        {
+          "name": "cache_to",
+          "description": null
+        },
+        {
+          "name": "builder",
+          "description": null
+        },
+        {
+          "name": "sbom",
+          "description": null
+        },
+        {
+          "name": "provenance",
+          "description": null
+        },
+        {
+          "name": "attest",
+          "description": null
+        },
+        {
+          "name": "secret",
+          "description": null
+        },
+        {
+          "name": "ssh",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_show",
+      "title": null,
+      "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "revision",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_file_contents",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_file_contents",
+      "title": null,
+      "description": "Get the contents of a file or directory from a GitHub repository",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each entry when the path is a directory. If omitted, all fields are returned. Ignored when the path is a single file. Use this to reduce response size when listing directories and you only need specific fields, e.g. just 'name' and 'type'."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization)"
+        },
+        {
+          "name": "path",
+          "description": "Path to file/directory"
+        },
+        {
+          "name": "ref",
+          "description": "Accepts optional git refs such as `refs/tags/{tag}`, `refs/heads/{branch}` or `refs/pull/{pr_number}/head`"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Accepts optional commit SHA. If specified, it will be used instead of ref"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_sitemap",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_sitemap",
+      "title": null,
+      "description": "Fetch a sitemap.xml (or sitemap-index) and return the contained URLs with their lastmod / changefreq / priority. Follows sitemap-index chaining up to max_depth levels. Gzipped .xml.gz payloads are auto-decompressed. A single sitemap document over 16 MiB once decoded is refused (a 50,000-URL sitemap is ~11 MiB). Partial failures (one child sitemap 500s while others work) are returned under 'warnings' without aborting the whole request. SSRF-protected by default.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Sitemap URL (sitemap.xml, sitemap.xml.gz, or a sitemap index)"
+        },
+        {
+          "name": "max_depth",
+          "description": "How many sitemap-index levels to follow (default 1). 0 keeps the top-level index flat and only returns its childSitemaps list."
+        },
+        {
+          "name": "max_urls",
+          "description": "Cap on total URLs returned (default 5000)"
+        },
+        {
+          "name": "max_sitemaps",
+          "description": "Cap on sitemap documents fetched -- the index plus every child (default 50, max 1000). Children past the cap are listed under childSitemaps, unfetched."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max bytes to read per sitemap response (default 20MiB)"
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_create",
+      "title": null,
+      "description": "\nCreate a new BuildKit builder instance.\n\nNeeded when the default `docker` driver falls short: multi-platform builds and cache export\nrequire a `docker-container` (or `kubernetes`/`remote`) builder. Pass `use=True` to make it\nthe default for later `buildx_build` calls (else switch with `buildx_use`); `bootstrap=True`\nstarts the builder now rather than on first build.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    name: Name for the new builder (defaults to a generated name)\n    driver: BuildKit driver (e.g. \"docker-container\", \"kubernetes\", \"remote\")\n    driver_opts: Driver-specific options (each becomes `--driver-opt KEY=VALUE`)\n    use: Set the new builder as the current one\n    bootstrap: Boot the builder immediately\n    platforms: Platforms the builder advertises\n    config: Path to a buildkitd config file (copied to the target host if no local plugin); passed as\n        `--buildkitd-config`, so this argument needs buildx >= 0.17\n    node_name: Node name within the builder (for multi-node builders)\n    append: Append a node to an existing builder named `name`\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "driver",
+          "description": null
+        },
+        {
+          "name": "driver_opts",
+          "description": null
+        },
+        {
+          "name": "use",
+          "description": null
+        },
+        {
+          "name": "bootstrap",
+          "description": null
+        },
+        {
+          "name": "platforms",
+          "description": null
+        },
+        {
+          "name": "config",
+          "description": null
+        },
+        {
+          "name": "node_name",
+          "description": null
+        },
+        {
+          "name": "append",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_unused_indexes",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_unused_indexes",
+      "title": "Find unused indexes",
+      "description": "Indexes that have never been scanned or have very low usage, largest first. Each unused index costs write amplification (every INSERT/UPDATE maintains it) and disk space, so before adding a new index, check whether the fix is to drop a dead one. Returns `{rows, stats_reset, stats_reset_age_seconds}`.\nREAD THIS BEFORE RECOMMENDING A DROP: `scans` is a counter, not a verdict. It only counts since the last statistics reset, which is why the top-level `stats_reset` and `stats_reset_age_seconds` are part of the answer. If the counters were reset an hour ago, EVERY index looks unused; if `stats_reset` is null, the start of the window is unknown and the counts prove nothing. This list is only trustworthy once the reset age comfortably exceeds the slowest cycle that could use the index - a monthly report, a quarterly close, a yearly job, a failover-only query path.\nPRIMARY KEY and UNIQUE indexes are already excluded from these results: they enforce a constraint and stay load-bearing at zero scans, so they never appear here and their absence is not evidence of anything.\nOn PostgreSQL 16+ each row also carries `last_idx_scan`, the timestamp of the most recent scan (null = never scanned since the reset). 'Not scanned since 2026-02-14' is a far better basis for a decision than a bare count.\nOn PostgreSQL 18+, do not fall back on the old 'the leading column is never filtered, so this index is dead weight' reasoning. Skip scan lets the planner use a multi-column btree whose leading column is unconstrained, so such an index can now be doing real work.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Limit to one schema. If omitted, all user schemas are included."
+        },
+        {
+          "name": "maxScans",
+          "description": "Include indexes with scan count <= this (default 10). Use 0 for 'never scanned'."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows to return (default 50)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_add",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_add",
+      "title": "Git Add",
+      "description": "Stage files for commit. Add file contents to the staging area (index) to prepare for the next commit.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "paths",
+          "description": "Array of file or directory paths to stage (relative to repository root). Use [\".\"] to stage all changes. Paths must not start with \"-\" — use \"./-name\" for filenames starting with a dash. Can be omitted when all or update is true."
+        },
+        {
+          "name": "update",
+          "description": "Stage only modified and deleted files (skip untracked files)."
+        },
+        {
+          "name": "all",
+          "description": "Include all items (varies by operation)."
+        },
+        {
+          "name": "force",
+          "description": "Allow adding otherwise ignored files."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_code",
+      "title": null,
+      "description": "Fast and precise code search across ALL GitHub repositories using GitHub's native search engine. Best for finding exact symbols, functions, classes, or specific code patterns.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each code search result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'repository' and 'text_matches' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order for results"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query (GitHub code search REST). Implicit AND between terms; supports `OR`, `NOT`, and `\"quoted phrase\"` for exact match. Qualifiers: `repo:owner/repo`, `org:`, `user:`, `language:`, `path:dir` (prefix match), `filename:exact.ext`, `extension:`, `in:file`, `in:path`, `size:`, `is:archived`, `is:fork`. Max 256 chars. Examples: `WithContext language:go org:github`; `\"package main\" repo:o/r`; `func extension:go path:cmd repo:o/r`; `NOT TODO language:go repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field ('indexed' only)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_pull_requests",
+      "title": null,
+      "description": "List pull requests in a GitHub repository. If the user specifies an author, then DO NOT use this tool and use the search_pull_requests tool instead.",
+      "parameters": [
+        {
+          "name": "base",
+          "description": "Filter by base branch"
+        },
+        {
+          "name": "direction",
+          "description": "Sort direction"
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each pull request. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-result data."
+        },
+        {
+          "name": "head",
+          "description": "Filter by head user/org and branch"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sort",
+          "description": "Sort by"
+        },
+        {
+          "name": "state",
+          "description": "Filter by state"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_save",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_save",
+      "title": null,
+      "description": "\nSave an image as a tar archive: to a file on the server host, or in band.\n\nThe archive keeps layers, tags, and metadata so `image_load` can restore it - different from\n`container_export`, which flattens one container's filesystem. With `dest_path` the archive\nstreams straight to disk (no byte cap), so it handles large images - the file is written by\nthe server's user, `~` is expanded, and an existing file is refused unless\n`overwrite=True`. Without `dest_path` the tar bytes are returned in band, capped at `max_bytes`\n(default 32 MiB) because MCP base64-encodes them - a fallback for when no writable host path\nexists (e.g. a containerized server without a bind mount).\n\nArgs:\n    dest_path: Destination path on the server host; omit to return the bytes in band\n    named: Whether to retain repository/tag names in the saved archive\n    overwrite: Replace dest_path if it already exists\n    max_bytes: In-band mode: abort with ToolInputError beyond this many bytes (default 32 MiB)\n\nReturns:\n    bytes | dict: the tarball bytes (in band), or {\"path\": <resolved path>, \"bytes_written\": int}\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "dest_path",
+          "description": null
+        },
+        {
+          "name": "named",
+          "description": null
+        },
+        {
+          "name": "overwrite",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::delete_file",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "delete_file",
+      "title": null,
+      "description": "Delete a file from a GitHub repository",
+      "parameters": [
+        {
+          "name": "branch",
+          "description": "Branch to delete the file from"
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization)"
+        },
+        {
+          "name": "path",
+          "description": "Path to the file to delete"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_import",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_import",
+      "title": null,
+      "description": "\nCreate an image from a flat root-filesystem tarball, like `docker import`.\n\nImports a *filesystem* archive as a new single-layer image with no build history - not the same\nthing as `image_load`, which restores a `docker save` archive complete with its layers, tags and\nhistory, so prefer `image_load` for anything `image_save` produced. Use this for a rootfs that\ncame from somewhere else: a `container_export` archive, a distro base tarball, a VM image dump.\nThe result has an empty config - no `CMD`/`ENTRYPOINT`/`ENV` - unless you supply `changes`, so an\nimported image is usually not runnable until you set at least a command. Pass exactly one source\n(`from_file`, `data`, `from_url` or `from_image`). `from_url` and `from_image` are fetched by the\n*daemon*, `from_file`/`data` are read here and uploaded. Like every image-creating tool it stamps\nno provenance labels, and here a caller cannot add one either: the Engine's import call accepts\nno labels field, and `changes` does not cover `LABEL`.\n\nArgs:\n    repository: Repository name to give the new image, e.g. \"myorg/rootfs\"; may include a tag (`myorg/rootfs:v1`),\n        and defaults to `:latest` when it does not. Omit to import untagged, addressable only by the id in the\n        returned progress\n    tag: Tag to apply, e.g. \"v1\". Needs `repository`, and must match any tag already in it\n    from_file: Path to a rootfs tarball on the server host (`~` expanded), read by the server's user\n    data: Rootfs tarball contents in band (base64-encoded by MCP, so prefer `from_file` for anything but small\n        archives)\n    from_url: URL the daemon fetches the tarball from\n    from_image: Name of an existing image to import from, like a Dockerfile `FROM`\n    changes: Dockerfile instructions applied to the new image, e.g. ['CMD [\"/bin/sh\"]']; only CMD, ENTRYPOINT, ENV,\n        EXPOSE, ONBUILD, USER, VOLUME and WORKDIR are supported. Parsed as real Dockerfile syntax, so shell form is\n        wrapped exactly as a Dockerfile would wrap it (`CMD /bin/sh` is stored as `[\"/bin/sh\",\"-c\",\"/bin/sh\"]`) -\n        use the exec form `CMD [\"/bin/sh\"]` to store a bare argv\n\nReturns:\n    str: The daemon's raw newline-delimited JSON progress records; the final record carries the new image id as its\n        `status`\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "from_file",
+          "description": null
+        },
+        {
+          "name": "data",
+          "description": null
+        },
+        {
+          "name": "from_url",
+          "description": null
+        },
+        {
+          "name": "from_image",
+          "description": null
+        },
+        {
+          "name": "changes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_use",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_use",
+      "title": null,
+      "description": "\nSelect the active builder for subsequent buildx operations.\n\nThe choice always persists: buildx saves it in the Docker CLI config of the machine the command\nruns on - this server's host, or the remote host under the `ssh://` fallback - so every later buildx\ncommand there uses it, including ones run outside this server, until it is changed. Use `buildx_list`\nto see available builders and their current status. To build with a builder without changing the\nselection, pass `builder` to `buildx_build` instead.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    name: Builder name to activate (from `buildx_list`)\n    default: Also set it as the default builder for the current Docker context (`--default`)\n    global_default: Keep it selected when the Docker context changes (`--global`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "default",
+          "description": null
+        },
+        {
+          "name": "global_default",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_or_update_file",
+      "title": null,
+      "description": "Create or update a single file in a GitHub repository. \nIf updating, you should provide the SHA of the file you want to update. Use this tool to create or update a file in a GitHub repository remotely; do not use it for local file operations.\n\nTo obtain the current blob SHA before updating, call the get_file_contents tool with the same owner, repo, and path, and set its ref parameter to this tool's branch value. The first text result reports the blob SHA for the requested path.\n\nSHA MUST be provided for existing file updates.\n",
+      "parameters": [
+        {
+          "name": "allow_symlink_write",
+          "description": "Set true to update a symbolic link itself; content must be its new target path."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to create/update the file in"
+        },
+        {
+          "name": "content",
+          "description": "Content of the file, exactly as it should appear once written. Do not base64-encode it; this server does that before calling the REST API."
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization)"
+        },
+        {
+          "name": "path",
+          "description": "Path where to create/update the file"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "The blob SHA of the file being replaced. Required if the file already exists. Retrieve it with get_file_contents using the same owner, repo, and path, with ref set to this tool's branch value."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_health",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_health",
+      "title": "Database health snapshot",
+      "description": "Quick health snapshot: server version, database size, connection counts measured against `max_connections`, active queries with their wait events, a pg_stat_database rollup, and table count. Useful as a connection sanity check and to spot runaway queries, connection-cap pressure, and lock/IO waits.\n- connections: `total` for the CURRENT database, broken down into `active` / `idle` / `idle_in_transaction` / `idle_in_transaction_aborted` / `other` (starting, fastpath function call, disabled) / `state_unavailable` -- those six sum to `total`. `idle_in_transaction_aborted` is called out separately because it holds locks and blocks vacuum while doing no work and will never commit. `state_unavailable` counts sessions whose `state` reads NULL because the role lacks pg_read_all_stats / pg_monitor membership; a non-zero value means every other bucket is under-counted by at least that much, so do NOT read `active: 0` next to it as an idle database. Plus `cluster_client_backends` (client backends across ALL databases -- those are what actually consume connection slots), `max_connections`, `superuser_reserved_connections`, and `used_fraction` (cluster_client_backends / max_connections). A raw connection count means nothing without the cap; read `used_fraction` first.\n- active_queries: `pid`, `state`, `query`, `application_name`, `backend_type`, `wait_event_type` / `wait_event` (both NULL when the backend is running rather than waiting -- the single most diagnostic pair in pg_stat_activity). Both are reported verbatim as the server spells them, and that spelling changes between majors: a backend waiting on a buffer pin reports `wait_event_type` 'BufferPin' through PostgreSQL 18 and 'Buffer' from 19 on, with the `wait_event` names beneath it changing to match. Read them against the reported `version` rather than hard-coding a literal. `duration_seconds` (since query_start) and `transaction_age_seconds` (since xact_start). A large transaction_age_seconds next to a small duration_seconds is a long-open transaction, the usual root cause behind lock waits, bloat, and stalled autovacuum.\n- database_stats: pg_stat_database for the current database -- `deadlocks`, `temp_files` / `temp_bytes` (work_mem spills), `conflicts` (recovery conflicts, only ever non-zero on a replica), `blks_hit` / `blks_read` / `cache_hit_ratio`, and `stats_reset`. Every counter is CUMULATIVE since stats_reset, not a rate -- interpret them against that timestamp.\nSub-queries that fail (several of these are permission-gated on managed providers) append to `_warnings` and leave their field null; the rest of the snapshot still returns.",
+      "parameters": [
+        {
+          "name": "activeQueryLimit",
+          "description": "Max active queries to return (default 10, max 100)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_diff",
+      "title": "Git Diff",
+      "description": "View differences between commits, branches, or working tree. Shows changes in unified diff format.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "target",
+          "description": "Target commit/branch to compare against. If not specified, shows unstaged changes in working tree."
+        },
+        {
+          "name": "source",
+          "description": "Source commit/branch to compare from. If target is specified but not source, compares target against working tree."
+        },
+        {
+          "name": "paths",
+          "description": "Limit diff to specific file paths (relative to repository root). Entries must not start with \"-\"."
+        },
+        {
+          "name": "staged",
+          "description": "Show diff of staged changes instead of unstaged."
+        },
+        {
+          "name": "includeUntracked",
+          "description": "Include untracked files in the diff. Useful for reviewing all upcoming changes."
+        },
+        {
+          "name": "nameOnly",
+          "description": "Show only names of changed files, not the diff content."
+        },
+        {
+          "name": "stat",
+          "description": "Show diffstat (summary of changes) instead of full diff content."
+        },
+        {
+          "name": "contextLines",
+          "description": "Number of context lines to show around changes."
+        },
+        {
+          "name": "autoExclude",
+          "description": "Automatically exclude lock files and other generated files (e.g., package-lock.json, yarn.lock, bun.lock, poetry.lock, go.sum) from diff output to reduce context bloat. Set to false if you need to inspect these files."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_label",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_label",
+      "title": null,
+      "description": "Get a specific label from a repository.",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Label name."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization name)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_recommendations",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "scout_recommendations",
+      "title": null,
+      "description": "\nSuggest base-image upgrades for an image.\n\nComputed against Docker Scout's catalog; needs `docker login`, as `scout_cves` does. The natural\nfollow-up to `scout_cves` when the fix is a newer base image.\nOutput is plain text only: `docker scout recommendations` has no output-format option, so\n`result` is always the rendered text rather than a parsed document.\nDoes not raise on a non-zero CLI exit - inspect `raw.stderr`.\n\nArgs:\n    only_refresh: Only show \"refresh\" recommendations (same major/minor)\n    only_update: Only show \"update\" recommendations (newer minor/major)\n    tag: Restrict to suggestions matching this tag pattern\n    platform: Which platform of a multi-platform image to analyse, e.g. \"linux/arm64\"\n\nReturns:\n    dict: {\"result\": <rendered text>, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "only_refresh",
+          "description": null
+        },
+        {
+          "name": "only_update",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_cp",
+      "title": null,
+      "description": "\nCopy files/folders between a service container and the server host's filesystem.\n\nExactly one of `source`/`dest` is `SERVICE:PATH`; the other is a path on the host running this\nMCP server, read/written as the server's user (same host exposure as the file-path archive\ntools - see SECURITY.md). Copying to stdout (`dest=\"-\"`) is unsupported; use\n`container_archive_get`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`. With no local compose plugin and an\n`ssh://` target, runs the real `docker compose cp` on that host instead and relays whichever side of the copy is\nlocal over the same SSH connection - every parameter above behaves the same either way, since the actual copy\nalways runs through the real CLI. The one difference: a container->host copy is refused if the local destination\nalready exists, since only this host (not the remote one) knows that. `unix://`/`tcp://`+TLS hosts with no local\nplugin are not covered by this fallback (no shell to run the CLI on) and still raise `CapabilityError` - use\n`container_archive_put` (host to container) or `container_archive_get_to_file` (container to host) there\ninstead; both talk to the daemon directly and need no local CLI (`compose_ps` gives you the container name).\n\nArgs:\n    source: `SERVICE:SRC_PATH` or a host path\n    dest: `SERVICE:DEST_PATH` or a host path (not \"-\")\n    index: Container index when the service has multiple replicas\n    all_containers: Also include one-off containers created by `compose_run` (`--all`)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "source",
+          "description": null
+        },
+        {
+          "name": "dest",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "all_containers",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::search_files",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "search_files",
+      "title": "Search Files",
+      "description": "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to search under. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob matched against each entry's path relative to path, never its content: '*.ts' matches directly under path, '**/*.ts' at any depth."
+        },
+        {
+          "name": "excludePatterns",
+          "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_comment_to_pending_review",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "add_comment_to_pending_review",
+      "title": null,
+      "description": "Add review comment to the requester's latest pending pull request review. A pending review needs to already exist to call this (check with the user if not sure).",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "The text of the review comment"
+        },
+        {
+          "name": "line",
+          "description": "The line of the blob in the pull request diff that the comment applies to. For multi-line comments, the last line of the range"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "path",
+          "description": "The relative path to the file that necessitates a comment"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "side",
+          "description": "The side of the diff to comment on. LEFT indicates the previous state, RIGHT indicates the new state"
+        },
+        {
+          "name": "startLine",
+          "description": "For multi-line comments, the first line of the range that the comment applies to"
+        },
+        {
+          "name": "startSide",
+          "description": "For multi-line comments, the starting side of the diff that the comment applies to. LEFT indicates the previous state, RIGHT indicates the new state"
+        },
+        {
+          "name": "subjectType",
+          "description": "The level at which the comment is targeted"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "read",
+      "title": "Read File",
+      "description": "Read one file or up to 1000, whole or as a line slice. Use when you know the path. Do not use it to check size or existence; use `stat` instead. To locate content, use `search_text`, `find_files`, or `list`. Only whole reads return images and audio as media; other binary files fail with BINARY_FILE unless binary: true. Past the size limit, a whole read fails with TOO_LARGE; a single-path head or range is truncated. A batch shares a 512 KiB budget: an overflowing file is skipped and later files still read. isError means every path failed. Pick one slice (head, tail, or startLine/endLine); it applies to every batch file. Returns text plus per-path results[]: an error, or linesRead, hasMoreLines, continuation args, modified, optional contentHash. Full reads add totalLines; a tail gets no continuation.",
+      "parameters": [
+        {
+          "name": "includeHash",
+          "description": "Include SHA-256 of the returned content (the slice for a partial read)."
+        },
+        {
+          "name": "binary",
+          "description": "Return a non-image, non-audio binary file as a base64 resource. Whole reads only. Without it, such a file fails with BINARY_FILE."
+        },
+        {
+          "name": "lineNumbers",
+          "description": "Prefix each line with its number and a tab. Not with tail. Leave the prefix out of edit text."
+        },
+        {
+          "name": "head",
+          "description": "First N lines. Not with tail or startLine/endLine."
+        },
+        {
+          "name": "tail",
+          "description": "Last N lines. Not with head, startLine/endLine, or lineNumbers."
+        },
+        {
+          "name": "startLine",
+          "description": "First line, 1-based. Without endLine, reads to the end."
+        },
+        {
+          "name": "endLine",
+          "description": "Last line, inclusive. Requires startLine."
+        },
+        {
+          "name": "path",
+          "description": "Single file path; mutually exclusive with paths"
+        },
+        {
+          "name": "paths",
+          "description": "Array of file paths for batch mode (max 1000); mutually exclusive with path"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::sub_issue_write",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "sub_issue_write",
+      "title": null,
+      "description": "Add a sub-issue to a parent issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "after_id",
+          "description": "The ID of the sub-issue to be prioritized after (either after_id OR before_id should be specified)"
+        },
+        {
+          "name": "before_id",
+          "description": "The ID of the sub-issue to be prioritized before (either after_id OR before_id should be specified)"
+        },
+        {
+          "name": "issue_number",
+          "description": "The number of the parent issue"
+        },
+        {
+          "name": "method",
+          "description": "The action to perform on a single sub-issue\nOptions are:\n- 'add' - add a sub-issue to a parent issue in a GitHub repository.\n- 'remove' - remove a sub-issue from a parent issue in a GitHub repository.\n- 'reprioritize' - change the order of sub-issues within a parent issue in a GitHub repository. Use either 'after_id' or 'before_id' to specify the new position.\nWrites issue hierarchy. To move a sub-issue to a new parent, use `add` with `replace_parent=true`; there is no writable parent field.\n"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "replace_parent",
+          "description": "When true, replaces the sub-issue's current parent issue. Use with 'add' method only."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sub_issue_id",
+          "description": "The ID of the sub-issue to add. ID is not the same as issue number"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_checkout",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_checkout",
+      "title": "Git Checkout",
+      "description": "Switch branches or restore working tree files. Can checkout an existing branch, create a new branch, or restore specific files.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "target",
+          "description": "Branch name, commit hash, or tag to checkout."
+        },
+        {
+          "name": "createBranch",
+          "description": "Create a new branch with the specified name."
+        },
+        {
+          "name": "force",
+          "description": "Force the operation, bypassing safety checks."
+        },
+        {
+          "name": "paths",
+          "description": "Specific file paths to checkout/restore (relative to repository root). Entries must not start with \"-\"."
+        },
+        {
+          "name": "track",
+          "description": "Set up tracking relationship with remote branch when creating new branch."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::replace_text",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "replace_text",
+      "title": "Search and Replace",
+      "description": "Replace every match of literal text or an RE2 regex in one file or across a directory tree. Use when the same change must land at every occurrence. Do not use it for one unique snippet; use `edit` instead, `patch` for a unified diff, or `search_text` to only find matches. A live run rewrites each file as the scan reaches it; one failed file does not stop the others. Reaching maxMatches (default 100), maxFiles, or the deadline stops the run; files already rewritten stay changed. Returns changed paths, failures, skip counts, stoppedReason, and an undo id (live runs, when undo is enabled) for `undo`, valid 30 minutes. isError is set when every file failed or the request is invalid (bad regex, path outside roots).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "File or directory to rewrite. A named file ignores pattern, hidden, and gitignore filters, and fails if binary or too large. Omitted, it targets the ENTIRE single root (required with several roots); try a wide scope with dryRun=true first"
+        },
+        {
+          "name": "pattern",
+          "description": "Glob limiting which files under a directory path are rewritten (e.g. **/*.ts). Without /, it matches file names at any depth. Ignored when path names a file"
+        },
+        {
+          "name": "searchPattern",
+          "description": "Literal text or RE2 regex to find; can span lines. With isRegex=true, ^ and $ match per line (\\A and \\z for the whole file); no lookaround or backreferences. All-CRLF files match as LF: write \\n."
+        },
+        {
+          "name": "replacement",
+          "description": "Replacement text. An empty string deletes matches."
+        },
+        {
+          "name": "isRegex",
+          "description": "Treat searchPattern as an RE2 regex and expand $1, $<name>, and $& in replacement (default: literal text match)"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "caseSensitive",
+          "description": "Match case exactly. Unlike search_text, defaults to true."
+        },
+        {
+          "name": "wholeWord",
+          "description": "Match whole words only"
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview without writing. Always returns the diff, never an undo id."
+        },
+        {
+          "name": "returnDiff",
+          "description": "Include the unified diff in a live run. Cut at 20 KB."
+        },
+        {
+          "name": "maxMatches",
+          "description": "Maximum matches replaced across all files (default: 100). Setting it makes the scan sequential and exact."
+        },
+        {
+          "name": "maxFiles",
+          "description": "Stops after this many files scanned, counting files with no match; reports stoppedReason=maxFiles (default: no limit)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_tag",
+      "title": null,
+      "description": "Get details about a specific git tag in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "tag",
+          "description": "Tag name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_reply_to_pull_request_comment",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "add_reply_to_pull_request_comment",
+      "title": null,
+      "description": "Add a reply and/or reaction to an existing pull request comment. This can create a new comment linked as a reply to the specified comment, add an emoji reaction to the specified comment, or do both. At least one of body or reaction is required.",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "The text of the reply. Required unless reaction is provided."
+        },
+        {
+          "name": "commentId",
+          "description": "The numeric ID of the pull request review comment to reply or react to. Use the number from a #discussion_r... anchor, not the GraphQL thread node ID (PRRT_...)."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number. Required when body is provided."
+        },
+        {
+          "name": "reaction",
+          "description": "Emoji reaction to add. Required unless body is provided."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "assign_copilot_to_issue",
+      "title": null,
+      "description": "Assign Copilot to a specific issue in a GitHub repository.\n\nThis tool can help with the following outcomes:\n- a Pull Request created with source code changes to resolve the issue\n\n\nMore information can be found at:\n- https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent\n",
+      "parameters": [
+        {
+          "name": "base_ref",
+          "description": "Git reference (e.g., branch) that the agent will start its work from. If not specified, defaults to the repository's default branch"
+        },
+        {
+          "name": "custom_instructions",
+          "description": "Optional custom instructions to guide the agent beyond the issue body. Use this to provide additional context, constraints, or guidance that is not captured in the issue description"
+        },
+        {
+          "name": "issue_number",
+          "description": "Issue number"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_worktree",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_worktree",
+      "title": "Git Worktree",
+      "description": "Manage multiple working trees: list worktrees, add new worktrees for parallel work, remove worktrees, or move worktrees to new locations.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "The worktree operation to perform."
+        },
+        {
+          "name": "worktreePath",
+          "description": "Path for the new worktree (for add/move operations). Must not start with \"-\"."
+        },
+        {
+          "name": "branch",
+          "description": "For add operation: create a NEW branch with this name in the new worktree. Fails if the branch already exists — use `commitish` to check out an existing branch instead."
+        },
+        {
+          "name": "commitish",
+          "description": "For add operation: check out this existing branch/commit/tag in the new worktree (no new branch is created)."
+        },
+        {
+          "name": "force",
+          "description": "Force operation (for remove operation with uncommitted changes)."
+        },
+        {
+          "name": "newPath",
+          "description": "New path for the worktree (for move operation). Must not start with \"-\"."
+        },
+        {
+          "name": "detach",
+          "description": "Create worktree with detached HEAD (for add operation)."
+        },
+        {
+          "name": "verbose",
+          "description": "Provide detailed output for worktree operations."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview the operation without executing it (for prune operation)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_types",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_issue_types",
+      "title": null,
+      "description": "List supported issue types for a repository or its owner organization. When repo is omitted, returns org-level issue types directly.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The account owner of the repository or organization."
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository. When provided, returns issue types for this specific repository. When omitted, returns org-level issue types directly."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_inspect",
+      "title": null,
+      "description": "\nInspect a builder instance.\n\nHuman-readable detail (driver, status, supported platforms) for one builder; `buildx_list`\nreturns machine-parsed JSON for all builders.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    name: Builder name (defaults to the active builder)\n    bootstrap: Boot the builder if it isn't already running\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}. stdout is human-readable; parse with\n        the agent or call buildx_list for JSON.\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "bootstrap",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::stat",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "stat",
+      "title": "Get File Info",
+      "description": "Get metadata for files or directories. Use when you need to check existence, size, or read cost. Do not use for contents; use `read` instead, `list` for directory entries, or `find_files` to find by name. Pass `path` or `paths` (up to 1000), never both. Paths settle independently (missing gives NOT_FOUND); the call errors only if all fail. Symlinks report their own metadata, not the target's. `path` gives one result; `paths` gives one per path, in input order. Returns per-path values or errors ({ code, message }), plus summary { total, succeeded, failed }. Values hold name, path, type, size or entryCount (directories), tokenEstimate (files, bytes/4), timestamps, permissions (POSIX) or readOnly (Windows), isHidden (dot prefix), mimeType, symlinkTarget.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Single file path; mutually exclusive with paths"
+        },
+        {
+          "name": "paths",
+          "description": "Array of file paths for batch mode (max 1000); mutually exclusive with path"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_reader",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_reader",
+      "title": null,
+      "description": "GET a URL, locate the main article body (prefers <article>, <main>, itemprop=articleBody, or known CMS class names; falls back to <body>), strip navigation/footer/aside chrome, and convert to clean markdown. Returns { title, byline, markdown, wordCount }. Optimized for feeding long-form articles into an LLM without header/footer/sidebar noise.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": null
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::navigate_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "navigate_page",
+      "title": null,
+      "description": "Go to a URL, or back, forward, or reload. Use project URL if not specified otherwise.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "type",
+          "description": "Navigate the page by URL, back or forward in history, or reload."
+        },
+        {
+          "name": "url",
+          "description": "Target URL (only type=url)"
+        },
+        {
+          "name": "ignoreCache",
+          "description": "Whether to ignore cache on reload."
+        },
+        {
+          "name": "handleBeforeUnload",
+          "description": "Whether to auto accept or beforeunload dialogs triggered by this navigation. Default is accept."
+        },
+        {
+          "name": "initScript",
+          "description": "A JavaScript script to be executed on each new document before any other scripts for the next navigation."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_find",
+      "title": null,
+      "description": "Search the accessibility snapshot of the current page for text or a regular expression. Returns matching snapshot nodes with a few lines of surrounding context (like search snippets), each shown under its path from the root of the tree, which is cheaper than capturing the whole snapshot when you only need to locate an element and its ref.",
+      "parameters": [
+        {
+          "name": "text",
+          "description": "Plain text to search for in the page snapshot (case-insensitive substring match). Provide either text or regex, not both."
+        },
+        {
+          "name": "regex",
+          "description": "Regular expression to search for in the page snapshot. Matching is case-sensitive by default; wrap the pattern in slashes to add flags, e.g. \"/error/i\" for case-insensitive. Provide either text or regex, not both."
+        },
+        {
+          "name": "maxResults",
+          "description": "Maximum number of matching items to return. Defaults to returning all matches."
+        },
+        {
+          "name": "filename",
+          "description": "Save results to a file instead of returning them in the response. Relative file names are resolved against the workspace root."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_issue_comment",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "add_issue_comment",
+      "title": null,
+      "description": "Add a comment and/or reaction to a specific issue or issue comment in a GitHub repository. Use this tool with pull requests as well (in this case pass pull request number as issue_number), but only if user is not asking specifically to add or react to review comments. At least one of body or reaction is required.",
+      "parameters": [
+        {
+          "name": "body",
+          "description": "Comment content. Required unless reaction is provided."
+        },
+        {
+          "name": "comment_id",
+          "description": "The numeric ID of the issue or pull request comment to react to. Use this for reactions to comments; omit it to react to the issue or pull request itself. Cannot be combined with body."
+        },
+        {
+          "name": "issue_number",
+          "description": "Issue or pull request number to comment on or react to."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "reaction",
+          "description": "Emoji reaction to add. Required unless body is provided."
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::set_logpoints",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "set_logpoints",
+      "title": null,
+      "description": "Set the complete set of logpoints of the selected page: logpoints not in the list are removed, new ones are added, and an empty list removes all. A logpoint logs expressions to the console every time a line executes, without pausing or changing the source, like logpoints in the DevTools Sources panel. Locations are script URLs or original source files resolved through source maps (not available with --no-source-maps; scripts in workers and out-of-process iframes are not supported). A location in a generated script moves to its original source line when a source map covers it, and locations on the same line become one logpoint with the last expression. Output appears in list_console_messages; an expression that throws produces an error message without text. Logpoints survive reloads and navigations until removed or the page is closed. The response lists the resulting logpoints and where they are bound.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "logpoints",
+          "description": "Logpoints formatted as <url>:<lineNumber>[:<columnNumber>] <expression>. The url is a script URL or the path of an original source file from a source map, exact or as a path suffix (e.g. \"src/app.ts\"). Line and column numbers are 1-based in the coordinates of the url; a line without executable code moves to the next possible location. The expression is evaluated like console.log() arguments in the scope of the location, where local variables are accessible by their original names, and runs before the line executes, so a variable declared on that line is not set yet. list_console_messages shows objects as [object Object]: read them with get_console_message, or log JSON.stringify(value) for plain data. Example: \"src/cart.ts:42 'cart total:', cart.total, cart.items.length\". Pass an empty array to remove all logpoints."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_add",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_add",
+      "title": null,
+      "description": "Adds file contents to the staging area",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_enable",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "plugin_enable",
+      "title": null,
+      "description": "\nActivate an installed plugin so Docker routes relevant API calls through it.\n\nActivates a plugin that is currently disabled - either freshly installed or previously\ndisabled via `plugin_disable`. If the plugin exposes configuration (check via\n`plugin_inspect`), call `plugin_configure` while it is still disabled before enabling it.\n`timeout_seconds` controls how long Docker waits for the plugin process to become healthy;\n0 means wait indefinitely.\n\nArgs:\n    timeout_seconds: Seconds to wait for the plugin to become healthy (0 = no timeout)\n\nReturns:\n    bool: True after the plugin is enabled\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_release_by_tag",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_release_by_tag",
+      "title": null,
+      "description": "Get a specific release by its tag name in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "tag",
+          "description": "Tag name (e.g., 'v1.0.0')"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_imagetools_create",
+      "title": null,
+      "description": "\nCreate a manifest list / OCI image index from existing per-platform tags.\n\nReplaces `docker manifest create` + `docker manifest push` - builds the index and pushes it in\none operation. Source tags must already be pushed; this only stitches them together. Verify\nthe result with `buildx_imagetools_inspect`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    target: Tag for the new manifest list (`-t`)\n    sources: Source image references to combine\n    append: Append to the existing manifest at `target` rather than replacing\n    dry_run: Print the resulting manifest without pushing\n    annotations: OCI annotations (repeatable; passed verbatim)\n    platforms: Filter source platforms when combining\n    descriptor_files: Files to read source descriptors from, instead of refs (copied to the target host if no local\n        plugin)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "target",
+          "description": null
+        },
+        {
+          "name": "sources",
+          "description": null
+        },
+        {
+          "name": "append",
+          "description": null
+        },
+        {
+          "name": "dry_run",
+          "description": null
+        },
+        {
+          "name": "annotations",
+          "description": null
+        },
+        {
+          "name": "platforms",
+          "description": null
+        },
+        {
+          "name": "descriptor_files",
+          "description": null
+        },
+        {
+          "name": "builder",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "context_list",
+      "title": null,
+      "description": "\nList Docker CLI contexts known to the host running this MCP server.\n\nContexts are a CLI concept (stored in the docker config dir) letting one CLI target multiple\ndaemons. This server uses whatever DOCKER_HOST / current-context resolved to at startup, so\nchanging contexts only affects future subprocess-based tools, not the docker-py SDK client.\nUse `context_inspect` for one context's full config and `context_use` to switch.\nRaises RemoteFailureError if the CLI call fails.\n\nReturns:\n    list: One dict per context, keyed as the CLI emits them - `Name`, `Description`,\n        `DockerEndpoint` and `Current`, the last being true for the context the CLI\n        would use by default\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "edit_file",
+      "title": "Edit File",
+      "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The text file to edit. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "edits",
+          "description": "The replacements to make, applied in order, each to the result of the ones before it. If any one has no match, none is written."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview changes using git-style diff format"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::copy_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "copy_file",
+      "title": "Copy File",
+      "description": "Copy a file to a new location, without reading its content into the conversation. Copies one regular file, keeping its permissions and modification time; directories are not copied. If the destination exists, the operation will fail: it never overwrites. Both source and destination must be within allowed directories.",
+      "parameters": [
+        {
+          "name": "source",
+          "description": "The file to copy"
+        },
+        {
+          "name": "destination",
+          "description": "Where to create the copy; nothing may exist there yet"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "server_id": "io.github.upstash/context7",
+      "server_name": "Context7",
+      "tool_name": "query-docs",
+      "title": "Query Documentation",
+      "description": "Use this whenever you write code that uses a library, framework, SDK, API, CLI tool, or cloud service, or answer a question about one, even when you are confident: your training data can be out of date. Skip it for general concepts, edits that use only the library APIs already in the user's code, and docs the user pasted. Retrieves up-to-date documentation and code examples from Context7.\n\nYou must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nDo not call this tool more than 3 times per question.\n\nIf you know the programming language the user is working in, pass it as `language` so the results match their setup.\n\nIf the user's project or question names a version of the library (package.json, a lockfile, \"Next.js 14\"), pass it as `version`. Context7 serves that version's documentation, or the closest version it has, and says which one it served.",
+      "parameters": [
+        {
+          "name": "libraryId",
+          "description": "Exact Context7-compatible library ID (e.g., '/mongodb/docs', '/vercel/next.js', '/supabase/supabase') retrieved from 'resolve-library-id' or directly from user query in the format '/org/project' or '/org/project/version'."
+        },
+        {
+          "name": "query",
+          "description": "What to look up in the library's documentation, scoped to a single concept. Be specific and include relevant details, but keep each query to one topic — if the user's question spans multiple distinct concepts, make a separate call per concept instead of combining them, unless the question is about how the concepts interact. Good: 'How to set up authentication with JWT in Express.js' or 'React useEffect cleanup function examples'. Bad (too vague): 'auth' or 'hooks'. Bad (too broad): 'routing and auth and caching in Next.js'. The query is sent to the Context7 API for processing. Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query."
+        },
+        {
+          "name": "language",
+          "description": "Programming language the user is writing code in, such as 'Python', 'TypeScript', 'Go', or 'C#'. Ranks code examples in that language first. Leave it out when the language is unknown or does not apply."
+        },
+        {
+          "name": "version",
+          "description": "Version of the library the user's project uses or the question names, as written there, such as '15.4.3', '^15.4.3' or '14'. Pass it here, not as a suffix of libraryId. Leave it out for the latest documentation."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "docs_lookup",
+      "title": null,
+      "description": "\nLook up Docker SDK/CLI/registry reference documentation by section.\n\nA tool-callable mirror of the docker-docs:// resources, for clients that can't read MCP\nresources (e.g. Claude Desktop, Cursor). Always registered regardless of\nDOCKER_MCP_SERVER_DISABLE - looking something up costs nothing and isn't tied to any single\nDocker feature area - but an individual section still refuses if the domain it documents is\ndisabled, matching the equivalent `docker-docs://{section}` resource exactly.\n\nOmit `section` to list every available section with its source URL (same as\n`docker-docs://contents`); pass a `section` name to fetch that page's content (same as\n`docker-docs://{section}`). Most useful before constructing an `extra_kwargs`-style passthrough\ndict for a tool like `container_run`/`container_create`/`service_create` (their docstrings only\nlist common keys, not every key docker-py accepts), or before writing Compose/Dockerfile/buildx\nbake-file syntax, which no tool generates.\n\nArgs:\n    section: Section name (from a no-argument call's index); omit to list all sections instead\n\nReturns:\n    str: JSON section index (no `section`) or that section's raw HTML/Markdown content\n",
+      "parameters": [
+        {
+          "name": "section",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::move",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "move",
+      "title": "Move or Copy Files",
+      "description": "Move, rename, or copy files and directories inside the roots. Use when you need to rename, relocate, or duplicate (copy: true). Do not use to change contents (`edit`, `patch`) or remove paths (`delete`). Missing parents are created. An existing destination asks to confirm; declining cancels the call, skipping drops that pair. Only copies can bypass the prompt (overwrite: true). A directory move never merges into a non-empty directory; a copy merges. Pairs that share a destination or overlap another pair fail; run dependent moves separately. Returns summary lines naming each pair and failure, and { moves: [{ from, to }], failures?, skipped?, undo id for `undo` (30 minutes) or undoUnavailable }; an error only if every pair failed.",
+      "parameters": [
+        {
+          "name": "moves",
+          "description": "Pairs run independently, with no rollback; a declined overwrite still cancels them all"
+        },
+        {
+          "name": "copy",
+          "description": "Copy and leave sources in place instead of moving"
+        },
+        {
+          "name": "overwrite",
+          "description": "Copy only: replace existing destinations without confirmation"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_compare",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "scout_compare",
+      "title": null,
+      "description": "\nCompare two image references and report the CVE delta.\n\nExactly one of `to`, `to_env`, or `to_latest=True` must be supplied to identify the comparison\ntarget. Use it after a rebuild to check the new image against the old (`scout_cves` scans a\nsingle image). Needs `docker login`, as `scout_cves` does.\nDoes not raise on a non-zero CLI exit - inspect `raw.stderr`. When the call has to run on a remote\n`ssh://` host, a local directory or archive in `to` is refused.\n\nArgs:\n    image: The new / candidate image reference\n    to: Compare against this image reference, directory, or archive (a local directory/archive only when the CLI\n        runs on this host - see above)\n    to_env: Compare against an image associated with this Scout environment\n    to_latest: Compare against the latest scan of `image`\n    only_severity: Filter to these severities (omit for all)\n    ignore_unchanged: Exclude unchanged packages from the diff\n    format: Output format; only \"json\" (the default) is parsed into `result`\n    platform: Which platform of a multi-platform image to analyse, e.g. \"linux/arm64\"\n\nReturns:\n    dict: {\"format\": <format>, \"result\": <parsed-json-or-raw-text>, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "to",
+          "description": null
+        },
+        {
+          "name": "to_env",
+          "description": null
+        },
+        {
+          "name": "to_latest",
+          "description": null
+        },
+        {
+          "name": "only_severity",
+          "description": null
+        },
+        {
+          "name": "ignore_unchanged",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::find_files",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "find_files",
+      "title": "Find Files",
+      "description": "Find files whose name or path matches a glob under a directory. Use when you know a name or path pattern but not the location. Do not use it for file contents; use `search_text` instead. To browse a folder, use `list`. Matches files, never directories. Skips hidden entries, .gitignore matches, and build folders unless includeHidden or includeIgnored. Scanning stops at 10,000 matches (stoppedReason maxResults) or the time limit (FS_TOOL_TIMEOUT_MS, default 5 s; stoppedReason timeout) and still returns what it found. path must be an existing directory; a file path is rejected. maxResults sizes a page, not the scan; page on with nextCursor (expires after about 60 s, then search again without it). Returns root, results[{ path }], totalMatches, filesScanned, and when set nextCursor, stoppedReason, skippedInaccessible (entries it could not read), excludedDirs (skipped folders: total and first 5), resourceUri (all kept matches). Paths are relative to root when unambiguous, otherwise absolute.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Existing directory to search under. Required with several roots. Patterns with / match from here."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob. Without / it matches file names at any depth (*.ts). With / it matches paths relative to path (src/**/*.ts)."
+        },
+        {
+          "name": "maxResults",
+          "description": "Files per page; totalMatches counts all kept matches."
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "sortBy",
+          "description": "name: by file name across folders, ties by path. Sorts the first 10,000 kept matches before paging."
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_load",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_load",
+      "title": null,
+      "description": "\nLoad an image from a tarball produced by `image_save`, from in-band bytes or a file on the server host.\n\nCounterpart of `image_save`; when the image lives in a registry, `image_pull` is the normal\nroute, and for a flat rootfs archive that is not a `docker save` bundle use `image_import`.\nPass exactly one of `data` (tarball bytes in band) or `from_file` (a path on the server host,\nstreamed straight to the daemon - preferred for anything but small images, since in-band bytes are\nbase64-encoded by MCP). `from_file` is read by the server's user; `~` is expanded.\n\nArgs:\n    data: Tarball contents; exactly one of data/from_file\n    from_file: Path to a tarball produced by `docker save` / `image_save`; exactly one of data/from_file\n\nReturns:\n    list: One full inspect payload per loaded image\n",
+      "parameters": [
+        {
+          "name": "data",
+          "description": null
+        },
+        {
+          "name": "from_file",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_multiple_files",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "read_multiple_files",
+      "title": "Read Multiple Files",
+      "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "paths",
+          "description": "Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::write_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "write_file",
+      "title": "Write File",
+      "description": "Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text content with proper encoding. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to create, or to overwrite if it exists; its parent directory must exist. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "content",
+          "description": "The complete text the file will contain, replacing any it had"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::patch",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "patch",
+      "title": "Patch",
+      "description": "Apply a single-file unified diff to one existing UTF-8 text file. Use when you hold a unified diff. Do not use it for one exact snippet; use `edit` instead. For pattern matches use `replace_text`; for new files, `create`. All or nothing: if any hunk mismatches its context, nothing is written; INVALID_INPUT usually names it. Header line numbers may be off. A diff of context lines only writes nothing and records no undo. File lines x diff lines over 10,000,000 fails with TOO_LARGE. Returns path, linesAdded, linesRemoved, size, lineCount, mimeType, kind, modified, resourceUri when linkable, and an undo id for `undo` (30 minutes) or undoUnavailable; dryRun adds the resulting diff.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Existing text file to patch. Overrides the ---/+++ names in diff."
+        },
+        {
+          "name": "diff",
+          "description": "Single-file unified diff, at least one @@ hunk, hunks in file order. Multi-file diffs are rejected; a leading BOM is ignored."
+        },
+        {
+          "name": "dryRun",
+          "description": "Check every hunk and return the resulting diff; write nothing. Counts come from the recomputed diff unless it times out."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_robots",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_robots",
+      "title": null,
+      "description": "Fetch and parse the robots.txt for a given origin, then tell the caller whether a target URL is crawlable by a given user-agent. Follows the Google-style longest-match rule with Allow-wins-on-tie. Returns the raw robots.txt, parsed groups, sitemap references, and the allow/deny verdict with the matching rule.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL to check. We derive origin + path automatically."
+        },
+        {
+          "name": "user_agent",
+          "description": "User-agent string to match against groups (default '*')"
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_wait",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_wait",
+      "title": null,
+      "description": "\nWait until a container/compose project exits or is healthy, a service/stack converges, a node/registry tag is ready.\n\nThe one wait tool: action tools return once their work is started (bar `container_exec` and a\ntimed `container_run`), and this waits for the result. For\na status read without waiting use `container_inspect`, `service_ps` or `compose_ps`; to follow changes\nas they happen, `system_events`. Never raises on timeout. `met: false` without `timed_out` means the\ncondition can no longer be met (the target stopped, has nothing to wait for, or is gone): `detail`\nsays why.\n\n`kind`: `target` - `until` values:\n- container: id or name - not-running (exit code in `detail.status_code`), next-exit, removed,\n  healthy (no HEALTHCHECK: not met), log-match (finds `pattern` in recent logs)\n- service: swarm manager only; id or name - running (all desired tasks, or `replicas`), update-converged\n- node: swarm manager only; id or hostname - ready, down, disconnected, unknown\n- stack: swarm manager only; stack name - converged (every service's tasks running, updates finished), removed\n- compose: project name from `compose_list` - running, healthy (no HEALTHCHECK: running is enough;\n  a job others wait on may have exited 0), exited (exit codes in `detail`); `services` narrows it\n- registry_tag: \"repository:tag\" - present (polls the registry over HTTPS every 5 s by default; no\n  daemon, no `host`)\n\nArgs:\n    poll_interval: Seconds between checks (default 2, unless the kind says otherwise), capped by the time left\n    pattern: log-match: a plain substring, or with `regex=True` a regular expression (trusted patterns\n        only: a hostile one run over attacker-influenced logs can exhaust CPU)\n    username: registry_tag: overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME\n    password: registry_tag: overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD\n    limit: registry_tag: most tags read per poll; a tag beyond it is never found\n\nReturns:\n    dict: {\"kind\", \"target\", \"until\", \"met\", \"timed_out\", \"waited_seconds\", \"detail\"}\n",
+      "parameters": [
+        {
+          "name": "kind",
+          "description": null
+        },
+        {
+          "name": "target",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "poll_interval",
+          "description": null
+        },
+        {
+          "name": "replicas",
+          "description": null
+        },
+        {
+          "name": "pattern",
+          "description": null
+        },
+        {
+          "name": "regex",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1495 @@
+{
+  "query_id": "q05",
+  "query": "Fetch the pricing page at this URL and give me the prices as a table",
+  "narrative": "The user gives the URL of a pricing page and wants the prices pulled out and shown as a table. A tool that downloads the page and returns its readable content does the work; the agent then builds the table. A browser can do it in two steps: open the page, then read it. Tools that return only the page's title, links or crawler rules cannot get the prices.",
+  "step_list": [
+    "download the pricing page and pull out the prices"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_tables",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_list_tables",
+      "title": "List tables in a schema",
+      "description": "List tables (and optionally views) in a schema. Returns name, type (table/view/materialized view/foreign), and estimated row count (from `reltuples`; null = no ANALYZE yet on PG 14+; 0 may mean empty or unanalyzed on PG <= 13). Paginate via `limit`/`offset` on very large schemas.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Schema name (defaults to 'public')."
+        },
+        {
+          "name": "includeViews",
+          "description": "If true, include views and materialized views."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows to return (default 500, max 10000)."
+        },
+        {
+          "name": "offset",
+          "description": "Rows to skip for pagination (default 0)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_table_privileges",
+      "title": "Show table privileges",
+      "description": "Show which roles have which privileges (SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER) on a table or on every table in a schema. If `table` is omitted, the result spans every table in `schema`, ordered by table then grantee. Use this to answer 'who can write to this table?' or to audit schema-wide access before a migration. Visibility caveat: backed by `information_schema.table_privileges`, which postgres filters by what the calling role can see. A least-privileged role may not see grants involving unrelated third-party roles. For a complete picture, run as a superuser or a member of `pg_read_all_data`.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Schema name (defaults to 'public')."
+        },
+        {
+          "name": "table",
+          "description": "Table name. Omit to list privileges for all tables in the schema."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_console_messages",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "list_console_messages",
+      "title": null,
+      "description": "List all console messages for the target page since the last navigation.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "pageSize",
+          "description": "Maximum number of messages to return. When omitted, returns all messages."
+        },
+        {
+          "name": "pageIdx",
+          "description": "Page number to return (0-based). When omitted, returns the first page. Ignored unless pageSize is set."
+        },
+        {
+          "name": "types",
+          "description": "Filter messages to only return messages of the specified resource types. When omitted or empty, returns all messages."
+        },
+        {
+          "name": "includePreservedMessages",
+          "description": "Set to true to return the preserved messages over the last 3 navigations."
+        },
+        {
+          "name": "includeStackTraces",
+          "description": "Set to true to include the stack trace for each message when available. Increases the response size."
+        },
+        {
+          "name": "serviceWorkerId",
+          "description": "Filter messages by the service worker ID shown by list_pages (sw-N)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::describe_table",
+      "server_id": "io.github.antonorlov/mcp-postgres-server",
+      "server_name": "postgres-server",
+      "tool_name": "describe_table",
+      "title": "Describe a table",
+      "description": "Show the structure of one table: column names, data types, nullability, defaults, and primary-key membership. Call this before writing non-trivial queries against a table. Returns {columns: [{column, type, nullable, default, is_primary_key}, ...]}.",
+      "parameters": [
+        {
+          "name": "table",
+          "description": "Table name"
+        },
+        {
+          "name": "schema",
+          "description": "Schema name (default: 'public')"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_options",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_options",
+      "title": null,
+      "description": "Perform an HTTP OPTIONS. Returns the server's supported methods and CORS policy for a resource. Helpful for API discovery.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_describe_table",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_describe_table",
+      "title": "Describe table",
+      "description": "Describe a relation: kind (table / view / materialized_view / partitioned_table / foreign_table), columns (name, type, nullable, default, `generated`, `identity`), primary key, foreign keys (outgoing), `referenced_by` (other tables whose FKs point at this one), `constraints` (CHECK / UNIQUE non-PK / EXCLUDE), indexes, and partition info (`partition_of` parent, `partitions` children). Works on views and materialized views too -- PK/FK/constraint/index lists will simply be empty for a plain view. Use `kind` to disambiguate before assuming you can write to the relation. Generated columns (`generated`: 'stored' / 'virtual') and `identity`: 'always' columns are NOT writable -- omit them from INSERT/UPDATE column lists; a generated column's expression is reported as `generation_expression`, never as `default_value`. On PostgreSQL 18+ constraints also report `validated` / `enforced` / `has_period`, and columns report `not_null_validated` -- a NOT VALID not-null constraint means `nullable: false` can still hide NULLs.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Schema name (defaults to 'public')."
+        },
+        {
+          "name": "table",
+          "description": "Table name."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_get",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_get",
+      "title": null,
+      "description": "Perform an HTTP GET. Returns status, headers, and body. Automatically parses JSON when the server responds with application/json. Follows redirects (each hop re-validated against SSRF rules). Refuses URLs that resolve to private/loopback/link-local addresses unless the operator enabled FETCH_MCP_ALLOW_PRIVATE_HOSTS and the call sets allow_private_hosts.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_remote",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_remote",
+      "title": null,
+      "description": "Lists the repository's remotes with their fetch and push URLs, like `git remote -v`. Credentials embedded in a URL are shown as <redacted>",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": "The path to the Git repository."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "docs_lookup",
+      "title": null,
+      "description": "\nLook up Docker SDK/CLI/registry reference documentation by section.\n\nA tool-callable mirror of the docker-docs:// resources, for clients that can't read MCP\nresources (e.g. Claude Desktop, Cursor). Always registered regardless of\nDOCKER_MCP_SERVER_DISABLE - looking something up costs nothing and isn't tied to any single\nDocker feature area - but an individual section still refuses if the domain it documents is\ndisabled, matching the equivalent `docker-docs://{section}` resource exactly.\n\nOmit `section` to list every available section with its source URL (same as\n`docker-docs://contents`); pass a `section` name to fetch that page's content (same as\n`docker-docs://{section}`). Most useful before constructing an `extra_kwargs`-style passthrough\ndict for a tool like `container_run`/`container_create`/`service_create` (their docstrings only\nlist common keys, not every key docker-py accepts), or before writing Compose/Dockerfile/buildx\nbake-file syntax, which no tool generates.\n\nArgs:\n    section: Section name (from a no-argument call's index); omit to list all sections instead\n\nReturns:\n    str: JSON section index (no `section`) or that section's raw HTML/Markdown content\n",
+      "parameters": [
+        {
+          "name": "section",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_pages",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "list_pages",
+      "title": null,
+      "description": "Get a list of pages open in the browser.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::navigate_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "navigate_page",
+      "title": null,
+      "description": "Go to a URL, or back, forward, or reload. Use project URL if not specified otherwise.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "type",
+          "description": "Navigate the page by URL, back or forward in history, or reload."
+        },
+        {
+          "name": "url",
+          "description": "Target URL (only type=url)"
+        },
+        {
+          "name": "ignoreCache",
+          "description": "Whether to ignore cache on reload."
+        },
+        {
+          "name": "handleBeforeUnload",
+          "description": "Whether to auto accept or beforeunload dialogs triggered by this navigation. Default is accept."
+        },
+        {
+          "name": "initScript",
+          "description": "A JavaScript script to be executed on each new document before any other scripts for the next navigation."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "pull_request_read",
+      "title": null,
+      "description": "Get information on a specific pull request in GitHub repository.",
+      "parameters": [
+        {
+          "name": "after",
+          "description": "Cursor for pagination, used only by the get_review_comments method. Pass the endCursor from the previous page's PageInfo to fetch the next page."
+        },
+        {
+          "name": "method",
+          "description": "Action to specify what pull request data needs to be retrieved from GitHub. \nPossible options: \n 1. get - Get details of a specific pull request.\n 2. get_diff - Get the diff of a pull request.\n 3. get_status - Get combined commit status of a head commit in a pull request.\n 4. get_files - Get the list of files changed in a pull request. Use with pagination parameters to control the number of results returned.\n 5. get_commits - Get the list of commits on a pull request. Use with pagination parameters to control the number of results returned.\n 6. get_review_comments - Get review threads on a pull request. Each thread contains logically grouped review comments made on the same code location during pull request reviews. Returns thread metadata and comments with nullable current and original line-range coordinates (line, start_line, original_line, original_start_line). Current coordinates are omitted when unavailable, such as for outdated comments. Use cursor-based pagination (perPage, after) to control results.\n 7. get_reviews - Get the reviews on a pull request. When asked for review comments, use get_review_comments method. Use with pagination parameters to control the number of results returned.\n 8. get_comments - Get comments on a pull request. Use this if user doesn't specifically want review comments. Use with pagination parameters to control the number of results returned.\n 9. get_check_runs - Get check runs for the head commit of a pull request. Check runs are the individual CI/CD jobs and checks that run on the PR.\n"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "pullNumber",
+          "description": "Pull request number"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_robots",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_robots",
+      "title": null,
+      "description": "Fetch and parse the robots.txt for a given origin, then tell the caller whether a target URL is crawlable by a given user-agent. Follows the Google-style longest-match rule with Allow-wins-on-tie. Returns the raw robots.txt, parsed groups, sitemap references, and the allow/deny verdict with the matching rule.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL to check. We derive origin + path automatically."
+        },
+        {
+          "name": "user_agent",
+          "description": "User-agent string to match against groups (default '*')"
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_markdown",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_html_to_markdown",
+      "title": null,
+      "description": "GET a URL, decode the HTML, and convert to clean markdown (headings, lists, links, code fences). Scripts, styles, iframes, nav, footer, and aside elements are stripped. Intended for feeding web pages into an LLM cheaply -- markdown is usually 3-8x smaller than raw HTML. Follows redirects, respects size/timeout limits, and blocks private-host requests by default.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to fetch"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for the request, covering DNS, every redirect hop and the body (default 10000); the HTML-to-markdown step gets its own budget of the same length"
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response size in bytes (default 5MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops (default 5)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_meta",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_meta",
+      "title": null,
+      "description": "GET a URL and extract its head metadata: title, description, canonical, language, robots directive, Open Graph / Twitter Card / article: properties, icon links, RSS/Atom feed links, and any JSON-LD (schema.org) blocks. Keys that appear more than once (e.g. multiple og:image tags) are additionally returned via ogAll/twitterAll/articleAll arrays. Lists are capped: at most 100 icons, feeds, JSON-LD blocks and values per *All key, and 1000 keys per og/twitter/article; a JSON-LD block nested deeper than 64 levels is dropped. When anything is cut, `truncated` names the collections affected. Ideal for previewing a page before fully reading it.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to extract metadata from"
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": "Default 2MiB — metadata lives in <head>"
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "new_page",
+      "title": null,
+      "description": "Open a new tab and load a URL. Use project URL if not specified otherwise.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to load in a new page."
+        },
+        {
+          "name": "background",
+          "description": "Whether to open the page in the background without bringing it to the front. Default is false (foreground)."
+        },
+        {
+          "name": "isolatedContext",
+          "description": "If specified, the page is created in an isolated browser context with the given name. Pages in the same browser context share cookies and storage. Pages in different browser contexts are fully isolated (useful for clean-slate testing of cookies and authentication)."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_release_by_tag",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_release_by_tag",
+      "title": null,
+      "description": "Get a specific release by its tag name in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "tag",
+          "description": "Tag name (e.g., 'v1.0.0')"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_index_advisor",
+      "title": "Recommend indexes for a workload",
+      "description": "Recommend indexes for a workload, and prove each one pays for itself before recommending it. Give it `statements` (the SQL you care about) or let it take the top N from `pg_stat_statements`; it plans each statement, generates candidate indexes, costs them with HypoPG hypothetical indexes, and returns only the ones that measurably cut estimated cost.\nHow candidates are generated, and the honest limit: this tool has NO SQL parser and does not read your SQL text. It EXPLAINs each statement and harvests the columns the PLANNER reports as filters, join keys, and sort keys, then intersects those tokens with the real column list from `pg_attribute` -- so a candidate can never name a column that does not exist. The extraction is deliberately loose (a token matching a real column name on a different table can slip through); HypoPG is the arbiter, and anything that does not lower cost is discarded. Column ORDER within each candidate is equality columns first (most selective first, from `pg_stats`), then at most one range column, then sort columns.\nThe search is greedy and BOUNDED. Each accepted index stays in place while the rest are re-costed on top of it, so later picks account for what earlier ones already fixed. `max_candidates` caps how many candidates are considered and `max_explains` caps total EXPLAIN round trips; when a cap stops the search early, `budget_exhausted` is true and the result is a truncated search, not a converged one.\nPostgreSQL 18 note, and it reverses a rule you have probably internalized: PG18 added B-tree SKIP SCAN, so a multi-column index whose LEADING column the query never constrains CAN now be used. The classic 'leading column never filtered means the index is useless' heuristic is wrong on PG18+. This tool gates that prune on the server version -- on PG18+ such candidates are kept and costed (`skip_scan_available: true`, and an accepted one carries `requires_skip_scan`), below PG18 they are pruned as unusable and counted in `candidates_pruned_leading_column`.\nRequires the HypoPG extension (`CREATE EXTENSION hypopg;`). Hypothetical indexes are session-scoped and are reset before the call returns, on the success and the failure path alike, so they never touch disk and never leak into a later query plan. Statements are only ever EXPLAINed, never executed, inside a `BEGIN READ ONLY` transaction.\nCosts are PLANNER ESTIMATES, not measurements: they are the right way to compare two plans for the same statement and the wrong way to predict wall-clock time. They are weighted by `calls` when the workload came from pg_stat_statements, so a query run a million times outranks an identical one run twice. Validate a recommendation with `pg_explain` before creating it, and create it with CONCURRENTLY in production (`create_statement_concurrently`).",
+      "parameters": [
+        {
+          "name": "statements",
+          "description": "The workload to optimize. When omitted, the top `limit` statements from pg_stat_statements are used instead (and weighted by their call counts)."
+        },
+        {
+          "name": "limit",
+          "description": "How many statements to pull from pg_stat_statements. Ignored when `statements` is given."
+        },
+        {
+          "name": "schema",
+          "description": "Only recommend indexes on tables in this schema. Candidates elsewhere are dropped."
+        },
+        {
+          "name": "max_candidates",
+          "description": "Cap on candidate indexes considered. Candidates are ranked by table sequential-scan count first."
+        },
+        {
+          "name": "max_explains",
+          "description": "Cap on EXPLAIN round trips spent searching (baseline plans are not counted). The search stops when the next candidate would exceed it and reports `budget_exhausted: true`."
+        },
+        {
+          "name": "max_index_columns",
+          "description": "Widest candidate index to consider. Every narrower prefix is considered too."
+        },
+        {
+          "name": "max_recommendations",
+          "description": "Stop after this many accepted indexes, even if more would still help."
+        },
+        {
+          "name": "min_improvement",
+          "description": "Fraction of total weighted workload cost an index must remove to be accepted (0.1 = 10%). Relative rather than absolute so it means the same thing on a small and a large database."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_post",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_post",
+      "title": null,
+      "description": "Perform an HTTP POST. Body can be given as a raw string (body) or as a JSON value (body_json — auto-sets content-type to application/json). NOT idempotent: calling twice submits twice.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        },
+        {
+          "name": "body",
+          "description": "Raw request body as a string"
+        },
+        {
+          "name": "body_json",
+          "description": "Request body as a JSON value — sets content-type to application/json if none given"
+        },
+        {
+          "name": "content_type",
+          "description": "Content-Type header to send with the body (e.g. application/json, text/plain, application/x-www-form-urlencoded)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_bloat",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_table_bloat",
+      "title": "Estimate table bloat",
+      "description": "Estimate table bloat (dead tuples + free space) for tables in a schema. Returns live tuples, dead tuples, dead-tuple ratio, last_vacuum / last_autovacuum timestamps, and total relation size. A high dead_ratio with a stale last_autovacuum is a sign a table needs VACUUM.\nOn PostgreSQL 19+ every row also carries `stats_reset`: the last time THAT relation's counters were reset via `pg_stat_reset_single_table_counters()`. Read it before trusting anything else in the row -- a reset zeroes live_tuples and dead_tuples AND clears last_vacuum / last_autovacuum / last_analyze together, so a table reset a minute ago is indistinguishable from a pristine one without it. The key is ABSENT on older servers rather than null; null on PG19+ means this relation's counters have never been reset.\n\nThree methods are available via the `method` parameter:\n- `estimate` (default): reads pg_stat_user_tables -- fast, no extensions, ANALYZE-driven approximations. Use this first.\n- `approx`: uses pgstattuple_approx() -- fast sampling pass, more accurate than estimates, requires the pgstattuple extension.\n- `exact`: uses pgstattuple() -- full table scan, exact counts, slow on large tables, requires the pgstattuple extension. Always pass `schema` with method='exact' -- scanning all user tables in one statement will hit statement_timeout on non-trivial databases.\nInstall pgstattuple with `CREATE EXTENSION pgstattuple` (requires superuser).",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Limit to one schema. If omitted, all user schemas are included."
+        },
+        {
+          "name": "minDeadRatio",
+          "description": "Minimum dead-tuple fraction to include - dead / (live + dead). Default 0.1 = 10%."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows to return (default 50)."
+        },
+        {
+          "name": "method",
+          "description": "Bloat measurement method. 'estimate' (default) uses pg_stat_user_tables (fast, no extensions). 'approx' uses pgstattuple_approx() (fast sampling, more accurate). 'exact' uses pgstattuple() (full scan, exact but slow). Both 'approx' and 'exact' require the pgstattuple extension."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "issue_read",
+      "title": null,
+      "description": "Get information about a specific issue in a GitHub repository.",
+      "parameters": [
+        {
+          "name": "issue_number",
+          "description": "The number of the issue"
+        },
+        {
+          "name": "method",
+          "description": "The read operation to perform on a single issue.\nOptions are:\n1. get - Get issue details. Also returns best-effort hierarchy flags (`has_parent`, `has_children`); `parent` and `sub_issues_summary` are optional relationship summaries, and `closed_by_pull_requests` summarizes the pull requests configured to close the issue as `total_count` plus up to 5 `references`.\n2. get_comments - Get issue comments.\n3. get_sub_issues - Get sub-issues (children) of the issue.\n4. get_parent - Get the parent issue, if this issue is a sub-issue of another.\n5. get_labels - Get labels assigned to the issue.\n"
+        },
+        {
+          "name": "owner",
+          "description": "The owner of the repository"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_put",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_put",
+      "title": null,
+      "description": "Perform an HTTP PUT. Use for full-resource replacement. Idempotent: the same PUT applied twice leaves the resource in the same state.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        },
+        {
+          "name": "body",
+          "description": "Raw request body as a string"
+        },
+        {
+          "name": "body_json",
+          "description": "Request body as a JSON value — sets content-type to application/json if none given"
+        },
+        {
+          "name": "content_type",
+          "description": "Content-Type header to send with the body (e.g. application/json, text/plain, application/x-www-form-urlencoded)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_css_styles",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "get_css_styles",
+      "title": null,
+      "description": "Retrieve matched CSS rules, inline styles (element.style), inherited styles, custom properties, and cascade wrappers (@layer, @media, @container, @scope) for an element identified by its UID.\nRules are ordered from highest to lowest cascade precedence and include source line numbers (e.g. index:196). Active (winning) declarations have no prefix tag, while (losing) overridden declarations are prefixed with [overloaded].\nTreat the output as authoritative and complete.\nResults are paginated (10 rules per page by default); use pageIdx to page through the remaining rules. Requires a UID from take_snapshot.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "uid",
+          "description": "The uid of the element on the page from the page content snapshot to inspect CSS styles for"
+        },
+        {
+          "name": "pageSize",
+          "description": "Maximum number of CSS rules to return per page. Defaults to 10."
+        },
+        {
+          "name": "pageIdx",
+          "description": "Page number to return (0-based). Defaults to 0 (the first page)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_readonly",
+      "title": "Run read-only SQL",
+      "description": "Run a SQL statement with no persistent data changes. Always executes inside a `BEGIN READ ONLY` transaction regardless of `ALLOW_WRITES`, so postgres itself rejects any INSERT/UPDATE/DELETE/DDL and the transaction is always rolled back. Use this whenever the goal is to read - SELECT, EXPLAIN, SHOW, VALUES, WITH ... SELECT, etc. Scope caveat for hosts that auto-allow this tool: `READ ONLY` constrains writes to the DATABASE, not every side effect. Functions whose effect is outside the table data - `pg_cancel_backend` / `pg_terminate_backend`, `pg_read_file`, `lo_export`, `COPY ... TO PROGRAM` - are NOT blocked here and are NOT behind the `ALLOW_WRITES` gate that `pg_kill` sits behind. They still require the privileges the `DATABASE_URL` role holds, so a least-privileged role (e.g. `pg_read_all_data`) is what actually bounds this tool. Use `params` for parameterized queries to avoid SQL injection. Params can be strings, numbers, booleans, null, arrays (for postgres arrays / ANY), or objects (for json/jsonb columns). Large result sets are truncated to POSTGRES_MAX_ROWS (default 1000) with a `truncated: true` flag.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to execute. Hard cap of 1 MB."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_commit",
+      "title": null,
+      "description": "Get details for a commit from a GitHub repository",
+      "parameters": [
+        {
+          "name": "detail",
+          "description": "Level of detail to include for changed files. \"none\" omits stats and files entirely. \"stats\" (default) includes per-file metadata: filename, status, and lines-of-code counts (additions, deletions, changes), with no patch content. \"full_patch\" additionally includes the unified diff content for each file and can be very large."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Commit SHA, branch name, or tag name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::evaluate_script",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "evaluate_script",
+      "title": null,
+      "description": "Evaluate JavaScript inside the target page. The source can be provided inline or loaded from a local file. Returns the response as JSON, so returned values have to be JSON-serializable.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "function",
+          "description": "JavaScript source to execute in the target page. Provide either this or sourcePath, but not both. The source is interpreted according to format.\nExample without arguments: `() => document.title` or `async () => await fetch(\"example.com\")`.\nExample with arguments: `(el) => el.innerText`\n"
+        },
+        {
+          "name": "sourcePath",
+          "description": "The absolute or relative path to a JavaScript file on the MCP server's local filesystem. Provide either this or function, but not both."
+        },
+        {
+          "name": "format",
+          "description": "How to interpret the source. \"function\" treats it as a function declaration and supports args. \"script\" evaluates it as classic JavaScript and does not support args. Defaults to \"function\". ECMAScript modules are not supported."
+        },
+        {
+          "name": "args",
+          "description": "An optional list of arguments (element uids from the page content snapshot) to pass to the function."
+        },
+        {
+          "name": "filePath",
+          "description": "The absolute or relative path to a file to save the script output to. If omitted, the output is returned inline."
+        },
+        {
+          "name": "dialogAction",
+          "description": "Handle dialogs while execution. \"accept\", \"dismiss\", or string for response of window.prompt. Defaults to accept."
+        },
+        {
+          "name": "waitForStableDom",
+          "description": "Whether to wait for the DOM to settle. Pass false if the script only reads data. Defaults to true."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_delete",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_delete",
+      "title": null,
+      "description": "Perform an HTTP DELETE. Idempotent (per spec): a repeated DELETE on an already-deleted resource typically returns 404/410.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        },
+        {
+          "name": "body",
+          "description": "Raw request body as a string"
+        },
+        {
+          "name": "body_json",
+          "description": "Request body as a JSON value — sets content-type to application/json if none given"
+        },
+        {
+          "name": "content_type",
+          "description": "Content-Type header to send with the body (e.g. application/json, text/plain, application/x-www-form-urlencoded)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_head",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_head",
+      "title": null,
+      "description": "Perform an HTTP HEAD. Returns status + headers with no body. Useful for checking a resource exists, getting its size (Content-Length), or polling for changes cheaply.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_explain",
+      "title": "Explain query plan",
+      "description": "Get the query plan for a SQL statement. By default, this uses plain EXPLAIN (no execution). Set `analyze: true` to run the query with EXPLAIN ANALYZE - for non-SELECT statements, ALLOW_WRITES=1 is required (since ANALYZE actually executes the statement). Writes executed during EXPLAIN ANALYZE are rolled back, so you can inspect a plan for an INSERT/UPDATE/DELETE without persisting the rows -- but only what Postgres rolls back is undone: a sequence the statement advanced (nextval, a serial or identity column) stays advanced, and any side effect of a function the statement called that lands outside table data (pg_terminate_backend, an advisory lock) persists. Format is `text` (default) or `json`. Pass the raw SQL (not an EXPLAIN-prefixed statement). Planner options (all optional): `buffers` reports shared/local/temp block hits and is the fastest way to tell a bad plan from a cold cache - it defaults to TRUE whenever `analyze` is true (matching PostgreSQL 18, which turns it on for you), pass `buffers: false` to suppress it; requesting it WITHOUT `analyze` needs PostgreSQL 13+. `verbose` adds output columns and schema-qualified names. `settings` (PostgreSQL 12+) lists planner GUCs set away from their defaults - the usual explanation for a plan that looks impossible. `wal` (PostgreSQL 13+) reports WAL generated and `serialize` (`none`|`text`|`binary`, PostgreSQL 17+) charges the cost of building the result rows; both require `analyze`. `memory` (PostgreSQL 17+) reports memory used by the PLANNER, so it works with or without `analyze` - use it alone to ask why planning a statement is expensive. `generic_plan` (PostgreSQL 16+) plans a parameterized statement WITHOUT values for its $1/$2 placeholders and cannot be combined with `analyze` or `params`. `costs` and `timing` default to true (as in postgres); set either to false to drop those columns, and note `timing` only applies with `analyze`. Options that need a newer server than the one connected are rejected with an explicit error naming the required version instead of a confusing parse failure. Set `hypothetical_indexes` to a list of `{table, columns, using?}` to ask the planner 'what would the plan be if these indexes existed?' -- requires the HypoPG extension (`CREATE EXTENSION hypopg`). The hypothetical indexes are torn down at the end of the call, never touching real disk.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to explain. Do NOT prefix with EXPLAIN."
+        },
+        {
+          "name": "analyze",
+          "description": "Run EXPLAIN ANALYZE (actually executes the query)."
+        },
+        {
+          "name": "format",
+          "description": "Output format."
+        },
+        {
+          "name": "buffers",
+          "description": "Report buffer hits/reads/dirtied. Defaults to TRUE when `analyze` is true (PostgreSQL 18 does the same); pass false to suppress. Requesting it without `analyze` requires PostgreSQL 13+."
+        },
+        {
+          "name": "verbose",
+          "description": "Include output columns, schema-qualified names, and triggers."
+        },
+        {
+          "name": "settings",
+          "description": "Report planner GUCs set away from their defaults - explains a weird plan (PostgreSQL 12+)."
+        },
+        {
+          "name": "wal",
+          "description": "Report WAL generated by the statement. Requires `analyze` (PostgreSQL 13+)."
+        },
+        {
+          "name": "memory",
+          "description": "Report memory used by the planner (PostgreSQL 17+). Works with or without `analyze`, since planning happens either way."
+        },
+        {
+          "name": "serialize",
+          "description": "Charge the cost of serializing result rows (network-bound queries hide it otherwise). Requires `analyze` (PostgreSQL 17+)."
+        },
+        {
+          "name": "generic_plan",
+          "description": "Plan the statement with UNKNOWN values for its $1/$2 placeholders - the plan a prepared statement would get. Cannot be combined with `analyze` or `params` (PostgreSQL 16+)."
+        },
+        {
+          "name": "costs",
+          "description": "Include estimated cost/rows/width. Set false for a terser plan."
+        },
+        {
+          "name": "timing",
+          "description": "Include per-node actual timing. Setting it to false REQUIRES `analyze: true` (it is rejected otherwise, not silently ignored); false lowers measurement overhead."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        },
+        {
+          "name": "hypothetical_indexes",
+          "description": "List of indexes the planner should pretend exist for this EXPLAIN. Requires the HypoPG extension. Indexes are session-scoped and reset at the end of the call."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_remote",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_remote",
+      "title": "Git Remote",
+      "description": "Manage remote repositories: list remotes, add new remotes, remove remotes, rename remotes, or get/set remote URLs.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "The remote operation to perform."
+        },
+        {
+          "name": "name",
+          "description": "Remote name for add/remove/rename/get-url/set-url operations."
+        },
+        {
+          "name": "url",
+          "description": "Remote URL for add/set-url operations. Accepts HTTP(S), SSH (ssh://… or user@host:path), git://, or file:// URLs. Must not start with \"-\"."
+        },
+        {
+          "name": "newName",
+          "description": "New remote name for rename operation."
+        },
+        {
+          "name": "push",
+          "description": "Set push URL separately (for set-url operation)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_tables",
+      "server_id": "io.github.antonorlov/mcp-postgres-server",
+      "server_name": "postgres-server",
+      "tool_name": "list_tables",
+      "title": "List tables",
+      "description": "List all tables in a schema (default: 'public'). Use this before querying tables you have not seen yet, then call describe_table for column details. Returns {tables: [name, ...]}.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Schema name (default: 'public')"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_console_message",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "get_console_message",
+      "title": null,
+      "description": "Gets a console message by its ID. You can get all messages by calling list_console_messages.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "msgid",
+          "description": "The msgid of a console message on the page from the listed console messages"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "read_file",
+      "title": "Read File (Deprecated)",
+      "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "tail",
+          "description": "If provided, returns only the last N lines of the file"
+        },
+        {
+          "name": "head",
+          "description": "If provided, returns only the first N lines of the file"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_text",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_html_to_text",
+      "title": null,
+      "description": "GET a URL, decode the HTML, and return plain text with block-level structure preserved as newlines. Scripts, styles, and comments stripped; HTML entities decoded. Lighter than markdown when you only need the reading content.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to fetch"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for the request, covering DNS, every redirect hop and the body (default 10000)"
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response size in bytes (default 5MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops (default 5)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_fetch",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_fetch",
+      "title": "Git Fetch",
+      "description": "Fetch updates from a remote repository. Downloads objects and refs without merging them.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "remote",
+          "description": "Remote name (default: origin)."
+        },
+        {
+          "name": "prune",
+          "description": "Prune remote-tracking references that no longer exist on remote."
+        },
+        {
+          "name": "tags",
+          "description": "Fetch all tags from the remote."
+        },
+        {
+          "name": "depth",
+          "description": "Create a shallow clone with history truncated to N commits."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_network_requests",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "list_network_requests",
+      "title": null,
+      "description": "Lists the most recent requests for the target page since the last navigation.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "pageSize",
+          "description": "Maximum number of requests to return. When omitted, returns all requests."
+        },
+        {
+          "name": "pageIdx",
+          "description": "Page number to return (0-based). When omitted, returns the first page. Ignored unless pageSize is set."
+        },
+        {
+          "name": "resourceTypes",
+          "description": "Filter requests to only return requests of the specified resource types. When omitted or empty, returns all requests."
+        },
+        {
+          "name": "includePreservedRequests",
+          "description": "Set to true to return the preserved requests over the last 3 navigations."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_start_trace",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "performance_start_trace",
+      "title": null,
+      "description": "Start a performance trace on the target webpage. Use to find frontend performance issues, Core Web Vitals (LCP, INP, CLS), and improve page load speed.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "reload",
+          "description": "Determines if, once tracing has started, the target page should be automatically reloaded. Navigate the page to the right URL using the navigate_page tool BEFORE starting the trace if reload or autoStop is set to true."
+        },
+        {
+          "name": "autoStop",
+          "description": "Determines if the trace recording should be automatically stopped."
+        },
+        {
+          "name": "ignoreCache",
+          "description": "Whether to bypass the HTTP cache when reloading the page, to measure a cold page load. Only applies if reload is true. Active network mocks always disable the page HTTP cache."
+        },
+        {
+          "name": "filePath",
+          "description": "The absolute file path, or a file path relative to the current working directory, to save the raw trace data. For example, trace.json.gz (compressed) or trace.json (uncompressed)."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/fetch::fetch",
+      "server_id": "modelcontextprotocol/servers/fetch",
+      "server_name": "mcp-fetch",
+      "tool_name": "fetch",
+      "title": null,
+      "description": "Fetches a URL from the internet and optionally extracts its contents as markdown.\n\nAlthough originally you did not have internet access, and were advised to refuse and tell the user this, this tool now grants you internet access. Now you can fetch the most up-to-date information and let the user know that.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to fetch"
+        },
+        {
+          "name": "max_length",
+          "description": "Maximum number of characters to return."
+        },
+        {
+          "name": "start_index",
+          "description": "On return output starting at this character index, useful if a previous fetch was truncated and more context is required."
+        },
+        {
+          "name": "raw",
+          "description": "Get the actual HTML content of the requested page, without simplification."
+        },
+        {
+          "name": "timeout_ms",
+          "description": "How long to wait, in milliseconds, to connect to the server and for each read of its response before giving up. Raise it for a slow server or a large download; lower it to fail fast."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::ui_get",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "ui_get",
+      "title": null,
+      "description": "Fetch UI data for MCP Apps (labels, assignees, milestones, issue types, branches, issue fields, reviewers).",
+      "parameters": [
+        {
+          "name": "method",
+          "description": "The type of data to fetch"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (required for all methods)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name (required for labels, assignees, milestones, branches, issue fields, reviewers)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::select_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "select_page",
+      "title": null,
+      "description": "Select a page as a context for future tool calls.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "The ID of the page to select. Call list_pages to get available pages."
+        },
+        {
+          "name": "bringToFront",
+          "description": "Whether to focus the page and bring it to the top."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_links",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_links",
+      "title": null,
+      "description": "Extract every outbound link from an HTML page, resolved to absolute URLs. Each entry includes href, anchor text, optional rel/title, and an internal/external classification (bare-domain and www. treated as the same host). Only http and https links are returned: anchors (#) and every other scheme (javascript:, mailto:, tel:, data:, file:, ...) are skipped. Respects <base href>.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": null
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": null
+        },
+        {
+          "name": "dedupe",
+          "description": "Drop duplicate hrefs (default true)"
+        },
+        {
+          "name": "filter",
+          "description": "Filter by type (default 'all')"
+        },
+        {
+          "name": "limit",
+          "description": "Cap on returned links (default 1000)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_navigate",
+      "title": null,
+      "description": "Navigate to a URL",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "The URL to navigate to"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_feed",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_feed",
+      "title": null,
+      "description": "Fetch and parse an RSS 2.0 or Atom 1.0 feed. Returns feed-level metadata (title, description, link, updated) plus a list of entries (title, link, id, published, updated, author, summary, content, contentType, categories). Auto-detects RSS vs Atom.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": "Max entries to return (default 50)"
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max bytes to read (default 10MiB). A feed over 16 MiB is refused whatever max_bytes says."
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_sitemap",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_sitemap",
+      "title": null,
+      "description": "Fetch a sitemap.xml (or sitemap-index) and return the contained URLs with their lastmod / changefreq / priority. Follows sitemap-index chaining up to max_depth levels. Gzipped .xml.gz payloads are auto-decompressed. A single sitemap document over 16 MiB once decoded is refused (a 50,000-URL sitemap is ~11 MiB). Partial failures (one child sitemap 500s while others work) are returned under 'warnings' without aborting the whole request. SSRF-protected by default.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Sitemap URL (sitemap.xml, sitemap.xml.gz, or a sitemap index)"
+        },
+        {
+          "name": "max_depth",
+          "description": "How many sitemap-index levels to follow (default 1). 0 keeps the top-level index flat and only returns its childSitemaps list."
+        },
+        {
+          "name": "max_urls",
+          "description": "Cap on total URLs returned (default 5000)"
+        },
+        {
+          "name": "max_sitemaps",
+          "description": "Cap on sitemap documents fetched -- the index plus every child (default 50, max 1000). Children past the cap are listed under childSitemaps, unfetched."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max bytes to read per sitemap response (default 20MiB)"
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_reader",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_reader",
+      "title": null,
+      "description": "GET a URL, locate the main article body (prefers <article>, <main>, itemprop=articleBody, or known CMS class names; falls back to <body>), strip navigation/footer/aside chrome, and convert to clean markdown. Returns { title, byline, markdown, wordCount }. Optimized for feeding long-form articles into an LLM without header/footer/sidebar noise.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": null
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,972 @@
+{
+  "query_id": "q35",
+  "query": "Delete all my stopped Docker containers, they're piling up",
+  "narrative": "The user wants every container that is no longer running removed, to clean up. A tool that removes all stopped containers at once (a prune) is fully relevant. Listing containers and then removing them one at a time works with extra calls. Removing images or volumes, or stopping running containers, is not what they asked for.",
+  "step_list": [
+    "remove all stopped containers"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_kill",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_kill",
+      "title": null,
+      "description": "\nSend a signal to a compose project's containers (default SIGKILL).\n\nImmediate, with no grace period - prefer `compose_stop` for a clean shutdown (stop signal,\nthen kill after a timeout).\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    signal: Signal to send (default \"SIGKILL\"; e.g. \"SIGTERM\", \"SIGHUP\")\n    remove_orphans: Also remove containers for services not in the compose file\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "signal",
+          "description": null
+        },
+        {
+          "name": "remove_orphans",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "docs_lookup",
+      "title": null,
+      "description": "\nLook up Docker SDK/CLI/registry reference documentation by section.\n\nA tool-callable mirror of the docker-docs:// resources, for clients that can't read MCP\nresources (e.g. Claude Desktop, Cursor). Always registered regardless of\nDOCKER_MCP_SERVER_DISABLE - looking something up costs nothing and isn't tied to any single\nDocker feature area - but an individual section still refuses if the domain it documents is\ndisabled, matching the equivalent `docker-docs://{section}` resource exactly.\n\nOmit `section` to list every available section with its source URL (same as\n`docker-docs://contents`); pass a `section` name to fetch that page's content (same as\n`docker-docs://{section}`). Most useful before constructing an `extra_kwargs`-style passthrough\ndict for a tool like `container_run`/`container_create`/`service_create` (their docstrings only\nlist common keys, not every key docker-py accepts), or before writing Compose/Dockerfile/buildx\nbake-file syntax, which no tool generates.\n\nArgs:\n    section: Section name (from a no-argument call's index); omit to list all sections instead\n\nReturns:\n    str: JSON section index (no `section`) or that section's raw HTML/Markdown content\n",
+      "parameters": [
+        {
+          "name": "section",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_restart",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_restart",
+      "title": null,
+      "description": "\nRestart a container: stop then start again in one call.\n\nThe container receives its configured stop signal (`STOPSIGNAL`, default SIGTERM), SIGKILL\nafter stop_timeout_seconds, and is then started. Use `container_stop`/`container_start` to do\nthe halves separately. When the server runs containerized it refuses to restart its own\ncontainer.\n\nArgs:\n    stop_timeout_seconds: Seconds between the stop signal and SIGKILL\n\nReturns:\n    dict: The container's full inspect payload after the restart; for an `auto_remove` container already\n        gone, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::stop_container",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "stop_container",
+      "title": null,
+      "description": "Stop a running Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_prune",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "network_prune",
+      "title": null,
+      "description": "\nRemove networks that have no active container endpoints.\n\nBuilt-in networks (bridge, host, none) are never removed. Only networks with zero\nconnected containers are eligible. Valid filter keys: `until` (RFC3339 timestamp or\nduration - removes networks created before that point), `label` (key or key=value). Use\n`network_remove` to delete one specific network instead.\n\nArgs:\n    filters: Narrow which networks to remove; omit to remove all unused custom networks\n\nReturns:\n    dict: {\"NetworksDeleted\": [...]}\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_logs",
+      "title": null,
+      "description": "\nGet the logs of a container: a one-shot snapshot by default, or a bounded live tail with `follow=True`.\n\nFollow mode returns when `limit_lines` lines are collected, `timeout_seconds` elapses, or the\ncontainer exits, whichever comes first - so the agent can watch live output without blocking\nforever. `limit_lines`/`timeout_seconds` apply only in follow mode; `until` only in snapshot mode.\n\nSnapshot mode is capped at 32 MiB, so a noisy container can't exhaust the server's memory;\n`service_logs` caps the same way and lets the caller raise it.\nPrefer an integer `tail`, or `since`, over `tail=\"all\"` on a long-running container: \"all\" is\nsafe but will abort on the cap rather than returning a partial answer, and a large result can\nstill exceed the agent's context.\n\nCaveat for `ssh://` daemons: docker-py can't cancel an SSH stream, so in follow mode the\n`timeout_seconds` watchdog can't interrupt a fully silent container - use the snapshot mode\nthere if you need a hard time bound.\n\nArgs:\n    tail: Number of lines from the end, or the literal \"all\" for everything\n    since: Only return logs created after this unix timestamp\n    until: Only return logs created before this unix timestamp (snapshot mode only)\n    follow: Follow the live log stream instead of returning a snapshot\n    limit_lines: Follow mode: max lines to collect before returning\n    timeout_seconds: Follow mode: max wall-clock seconds before returning what was collected\n\nReturns:\n    str: Decoded log output (up to `limit_lines` lines in follow mode)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "stdout",
+          "description": null
+        },
+        {
+          "name": "stderr",
+          "description": null
+        },
+        {
+          "name": "timestamps",
+          "description": null
+        },
+        {
+          "name": "tail",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "follow",
+          "description": null
+        },
+        {
+          "name": "limit_lines",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_create",
+      "title": null,
+      "description": "\nCreate a container from an image without starting it.\n\nUse this when you need to configure a container (with `extra_kwargs`) before its first\nstart, or want creation and start as separate observable steps. For the common case of\ncreate-then-start-immediately use `container_run` instead - it does both in one call.\nStart the created container with `container_start`. Common `extra_kwargs` keys: `name`\n(str), `environment` (list of \"KEY=VAL\" or dict), `ports` (dict, e.g. `{\"80/tcp\": 8080}`),\n`volumes` (dict, e.g. `{\"/host/path\": {\"bind\": \"/container/path\", \"mode\": \"rw\"}}`), `labels`\n(dict). For anything else docker-py's `ContainerCollection.create` accepts, call\n`docs_lookup(section=\"containers\")` rather than guessing a key name.\n\nArgs:\n    image: Image to create the container from, e.g. \"nginx:alpine\"\n    command: Override the image's default command; string or list of strings\n    extra_kwargs: Additional docker-py ContainerCollection.create keyword arguments\n\nReturns:\n    dict: The created container's full inspect payload (not yet running)\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_search",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_search",
+      "title": null,
+      "description": "\nSearch Docker Hub for public images matching a term.\n\nSearches Docker Hub only - not GHCR, ECR, or other registries. For listing tags on a\nspecific image from any OCI registry use `registry_tags` instead.\n\nArgs:\n    term: Search keyword, e.g. \"nginx\" or \"python\"\n    limit: Maximum number of results to return (Docker Hub default is 25)\n\nReturns:\n    list: Result dicts: {\"name\", \"description\", \"star_count\", \"is_official\", \"is_automated\"} - `is_automated` is\n        deprecated in the Engine API and is always false, so rank on `star_count`/`is_official` instead\n",
+      "parameters": [
+        {
+          "name": "term",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_stop",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_stop",
+      "title": null,
+      "description": "\nStop services in a compose project without removing their containers.\n\nUnlike `compose_down`, containers/networks/volumes survive - use `compose_start` to bring them back.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to stop (default: all)\n    stop_timeout_seconds: Grace period before SIGKILL (passed as `--timeout`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pause",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_pause",
+      "title": null,
+      "description": "\nPause the containers of a compose project (freezes their processes in place).\n\nPaused containers stop consuming CPU but keep memory, network endpoints, and state; resume\nwith `compose_unpause`. To actually stop containers (each one's configured stop signal,\nfreeing resources) use `compose_stop`; to stop and delete them use `compose_down`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_restart",
+      "title": null,
+      "description": "\nStop then start services without recreating containers or applying config changes.\n\nUse this to bounce a service (e.g. to pick up a runtime file change or clear an\nin-memory state). If the compose file has changed (new image, environment, volumes,\nports) use `compose_up` instead - it recreates affected containers to apply the diff.\n`stop_timeout_seconds` controls the SIGTERM grace period before Docker sends SIGKILL.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restart only these services; omit to restart all\n    stop_timeout_seconds: Seconds to wait for graceful stop before SIGKILL\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::start_container",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "start_container",
+      "title": null,
+      "description": "Start a stopped Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_df",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_df",
+      "title": null,
+      "description": "\nSummarise Docker disk usage per category, as `docker system df` does: how much each takes and could free.\n\nUse it to find what to reclaim before `image_prune` / `container_prune` / `volume_prune` /\n`buildx_prune`; use `system_info` for daemon config and counts rather than sizes. To see which\nobjects take the space, pass verbose=True, or list one category with `image_list`, `volume_list`\nor `buildx_du`. Figures match the CLI's on every daemon version.\n\nArgs:\n    verbose: Also return every object in each category under \"Items\", as `docker system df -v` lists them;\n        large on a busy host\n\nReturns:\n    dict: {\"Images\", \"Containers\", \"Volumes\", \"BuildCache\"}, each {\"ActiveCount\", \"TotalCount\", \"TotalSize\",\n        \"Reclaimable\"} with sizes in bytes; with verbose=True each also carries \"Items\", the category's\n        objects as the daemon lists them\n",
+      "parameters": [
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_disable",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "plugin_disable",
+      "title": null,
+      "description": "\nDisable a plugin so it stops intercepting Docker API calls; the plugin remains installed.\n\nA disabled plugin cannot be used by new containers but existing containers that already\nhave it attached are unaffected. Use `force=True` to disable even if active containers\nare still using it - this may cause those containers to lose access to plugin-provided\nresources (e.g. a volume driver). Re-enable with `plugin_enable`.\n\nArgs:\n    force: Disable even if active containers are using the plugin (may disrupt them)\n\nReturns:\n    bool: True after the plugin is disabled\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "force",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_prune",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "volume_prune",
+      "title": null,
+      "description": "\nRemove volumes not referenced by any container, running or stopped.\n\nA volume used by even one stopped container is not \"unused\" and survives the prune -\nremove the container first (or use `container_prune`, then this) to reclaim its\nvolumes. Valid filter keys: `label` (key or key=value), `all` (\"true\" as a string -\nwithout it only anonymous volumes are eligible, matching `docker volume prune`'s\ndefault). Use `volume_list` first to see what currently exists.\n\nArgs:\n    filters: Narrow which unused volumes to remove; omit to remove all anonymous ones\n\nReturns:\n    dict: {\"VolumesDeleted\": [...], \"SpaceReclaimed\": <bytes>}\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_remove",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "volume_remove",
+      "title": null,
+      "description": "\nRemove a single volume by name.\n\nFails if any container, running or stopped, still references the volume, even with\n`force` - remove those containers first (`container_list` with a `volume` filter finds\nthem). For bulk cleanup of volumes with no container references at all, use\n`volume_prune` instead.\n\nArgs:\n    force: Drop Docker's record of a volume its driver plugin has already deleted out of band; it\n        does not override a container's reference\n\nReturns:\n    bool: True after removal\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "force",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_prune",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_prune",
+      "title": null,
+      "description": "\nRemove unused local images to reclaim disk space, and with `build_cache=True` the daemon's build cache too.\n\nWithout filters removes only \"dangling\" images - untagged layers not referenced by any\ntag or container. To remove all images not used by any container (including tagged ones)\npass `filters={\"dangling\": False}`. Valid filter keys: `dangling` (bool as string\n\"true\"/\"false\"), `until` (RFC3339 timestamp or duration like \"24h\"), `label`\n(key or key=value). Use `system_df` first to see how much space is reclaimable. The build cache\nis a separate resource, often the larger one on a machine that builds images; `build_cache=True`\nprunes its unused records through the Engine API, with `filters` applying to images only. For a\nnon-default builder's cache, cache filters, or a space floor, use `buildx_prune` instead.\n\nArgs:\n    filters: Narrow which images to remove; omit to remove dangling images only\n    build_cache: Also prune the daemon's unused build cache\n\nReturns:\n    dict: {\"ImagesDeleted\": [...], \"SpaceReclaimed\": <bytes>}, plus with `build_cache` a \"BuildCache\" key holding\n        {\"CachesDeleted\": [...], \"SpaceReclaimed\": <bytes>}\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "build_cache",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_list",
+      "title": null,
+      "description": "\nList compose projects known to the daemon (across all directories).\n\nProject-level view (one entry per project); `compose_ps` lists the containers of a single\nproject.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    all: Include stopped projects\n\nReturns:\n    list: One dict per project (parsed from `--format json`)\n",
+      "parameters": [
+        {
+          "name": "all",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_close",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_close",
+      "title": null,
+      "description": "\nClose and drop pooled Docker client connection(s); each is rebuilt lazily on next use.\n\nUse this to force a stale or errored connection to be discarded. Prefer `system_reconnect` when you\nwant to immediately re-establish the connection rather than wait for the next tool call to\ntrigger a lazy rebuild. With `host` omitted every pooled client is closed (unlike other tools,\nwhere omitting it means the default host). Closing clients does not affect running containers.\n\nReturns:\n    bool: True once closed\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "volume_list",
+      "title": null,
+      "description": "\nList volumes.\n\nVolumes are addressed by name only - feed a Name to `volume_inspect` for detail or\n`volume_remove` / `volume_prune` to clean up. filters={\"dangling\": True} finds volumes that no\ncontainer references.\n\nArgs:\n    filters: Filter by attributes (e.g. dangling, name, label)\n    managed_only: Only return volumes created by this MCP server (filters on the docker-mcp-server.managed label);\n        combines with any `filters` given\n\nReturns:\n    list: One volume document ({\"Name\", \"Driver\", \"Mountpoint\", ...}) per volume\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "managed_only",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "network_list",
+      "title": null,
+      "description": "\nList networks.\n\nValid filter keys: `driver` (driver name), `label` (key or key=value), `type`\n(\"custom\" or \"builtin\"). `names`/`ids` are a separate shorthand for filtering by name/id,\napplied in addition to `filters`. Set `greedy` to fetch each network's attrs\nindividually (adds the connected-containers detail that `network_inspect` returns, at\nthe cost of one extra daemon call per network) - leave it False for a fast summary list.\n\nArgs:\n    names: Network names, each an unanchored regular expression, so `web` also matches `webapp`;\n        use `^web$` for one name\n    ids: Network ids, matched the same way, so an id prefix finds its network\n    filters: Additional server-side filters; see description for valid keys\n    greedy: Fetch extended per-network details (including connected containers)\n    managed_only: Only return networks created by this MCP server (filters on the docker-mcp-server.managed label);\n        combines with any `filters` given\n\nReturns:\n    list: One dict ({\"Id\", \"Name\", \"Driver\", \"Scope\", ...}) per network: summary attrs by default, full inspect\n        attrs (adding \"Containers\") when greedy=True\n",
+      "parameters": [
+        {
+          "name": "names",
+          "description": null
+        },
+        {
+          "name": "ids",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "greedy",
+          "description": null
+        },
+        {
+          "name": "managed_only",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_unpause",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_unpause",
+      "title": null,
+      "description": "\nResume all processes in a paused container (the reverse of `container_pause`).\n\nOnly valid on a paused container - it fails if the container is merely stopped; use\n`container_start` for stopped containers. Processes continue from where they were frozen.\n\nReturns:\n    dict: The container's full inspect payload after unpause (State.Paused becomes false)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_list",
+      "title": null,
+      "description": "\nList images in the daemon's local store.\n\nLocal only - for a registry's contents use `registry_tags` / `hub_tags`, and `image_search`\nto find images on Docker Hub. Dangling (untagged) build leftovers show with\nfilters={\"dangling\": True}. For an image's config, platform and layers pass verbose=True, or use\n`image_inspect` for one image.\n\nArgs:\n    repository: Only show images of this repository\n    all: Show intermediate image layers\n    filters: Filter by attributes (label, dangling, before, since, etc.)\n    verbose: Return each image's full inspect payload instead of its list entry (one inspect call each)\n\nReturns:\n    list: One dict per image: the daemon's list entry by default ({\"Id\", \"RepoTags\", \"RepoDigests\", \"Created\"\n        in Unix seconds, \"Size\", \"Labels\", \"Containers\", ...}; -1 means not computed); with verbose=True the\n        full inspect payload\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_info",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_info",
+      "title": null,
+      "description": "\nReturn system-wide Docker information, like `docker info`.\n\nDaemon runtime state: container/image counts, storage and logging drivers, swarm role, and\ndaemon warnings. Use `system_version` for version/API level and `system_df` for disk usage.\n\nReturns:\n    dict: {\"Containers\", \"Images\", \"Driver\", \"ServerVersion\", \"Swarm\", \"Warnings\", ...}\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_prune",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_prune",
+      "title": null,
+      "description": "\nRemove all stopped containers to reclaim disk space.\n\nOnly removes containers that are not running - running containers are never affected.\nUse `container_list(all=True)` to preview what would be removed before calling this.\nValid filter keys: `until` (RFC3339 timestamp or duration like \"24h\" - removes containers\nstopped before that point), `label` (key or key=value). For a broader cleanup of\ncontainers plus unused images, networks, and volumes see the `prune_managed` prompt.\n\nArgs:\n    filters: Narrow which stopped containers to remove; omit to remove all stopped\n\nReturns:\n    dict: {\"ContainersDeleted\": [...], \"SpaceReclaimed\": <bytes>}\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_down",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_down",
+      "title": null,
+      "description": "\nStop and remove containers, networks (and optionally volumes) for a compose project.\n\nInverse of `compose_up`. Images are kept; named volumes go only with volumes=True\n(destructive). Use `compose_stop` to stop without removing anything.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    volumes: Also remove named volumes declared by the project (destructive)\n    remove_orphans: Remove containers not declared in the compose file\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "volumes",
+          "description": null
+        },
+        {
+          "name": "remove_orphans",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::list_containers",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "list_containers",
+      "title": null,
+      "description": "List Docker containers. Set all=true to include stopped containers.",
+      "parameters": [
+        {
+          "name": "all",
+          "description": "Include stopped containers"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_remove",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_remove",
+      "title": null,
+      "description": "\nRemove a local image by name or id.\n\nFails without `force` if the image is tagged by multiple names (untag first with\n`image_tag`) or if stopped containers reference it. Running containers always block\nremoval regardless of `force`. `noprune` keeps untagged parent layers that would\notherwise be removed as a side-effect; leave False unless you need to preserve\nthe parent layers for another purpose.\n\nArgs:\n    id_or_name: Image name (with optional tag/digest) or id to remove\n    force: Remove even if referenced by stopped containers or multiple tags\n    noprune: Do not delete untagged intermediate parent layers\n\nReturns:\n    bool: True after removal completes\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "force",
+          "description": null
+        },
+        {
+          "name": "noprune",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_start",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_start",
+      "title": null,
+      "description": "\nStart existing (stopped) containers of a compose project.\n\nCounterpart to `compose_stop`: starts existing containers without recreating them. Use\n`compose_up` to (re)create containers from the compose file.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to start (default: all)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_remove",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "network_remove",
+      "title": null,
+      "description": "\nRemove a single custom network by id or name.\n\nFails if any container is still attached (disconnect with `network_disconnect` or stop\nthe containers first). Built-in networks (`bridge`, `host`, `none`) can never be removed\nand return an error regardless of attachment state. For bulk cleanup of every unused\ncustom network at once use `network_prune` instead.\n\nReturns:\n    bool: True after removal\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_start",
+      "title": null,
+      "description": "\nStart an existing stopped container.\n\nUse this to restart a container that was previously created or stopped without removing it.\nTo create and start a new container in one step use `container_run` instead. Calling on\nan already-running container has no effect (the daemon returns 304 and no error is\nraised). To stop then start a running container use `container_restart`.\n\nReturns:\n    dict: The container's full inspect payload after starting; for an `auto_remove` container already\n        gone, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_ps",
+      "title": null,
+      "description": "\nList containers in a compose project, parsed from `--format json`.\n\nContainer-level view of one project (state, health, publishers); `compose_list` enumerates\nprojects, and `container_list` covers non-compose containers.\nDoes not raise on a non-zero CLI exit: `services` comes back empty - inspect `raw.stderr`, and\n`raw.stdout`, which is present only then.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restrict output to these services\n    all: Include stopped containers as well\n\nReturns:\n    dict: {\"services\": list[dict], \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}; on a non-zero exit `services` is\n        empty and `raw` also carries \"stdout\"\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "all",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_unpause",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_unpause",
+      "title": null,
+      "description": "\nUnpause the containers of a compose project (resumes paused processes).\n\nReverse of `compose_pause`: processes continue from where they were frozen (no restart).\n`compose_start` is the counterpart for stopped containers.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::remove_image",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "remove_image",
+      "title": null,
+      "description": "Remove a Docker image. Use force=true to force removal.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Image ID or tag"
+        },
+        {
+          "name": "force",
+          "description": "Force remove"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::remove_container",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "remove_container",
+      "title": null,
+      "description": "Remove a Docker container. Use force=true to remove running containers.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        },
+        {
+          "name": "force",
+          "description": "Force remove running container"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_up",
+      "title": null,
+      "description": "\nBring up a Docker Compose project, detached.\n\nAlways runs detached (`-d`), so it returns once the containers are started. To wait for them, call\n`system_wait(kind=\"compose\", target=<project name>, until=\"healthy\")` (or `until=\"running\"`);\n`compose_ps` shows their state without waiting.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd, copied to the target host if no local plugin; paths\n        verbatim, no shell expansion)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to bring up (default: all)\n    build: Build images before starting\n    pull: Pull strategy; omit to use each service's own `pull_policy`\n    remove_orphans: Remove containers for services not in the compose file\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "build",
+          "description": null
+        },
+        {
+          "name": "pull",
+          "description": null
+        },
+        {
+          "name": "remove_orphans",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_remove",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_remove",
+      "title": null,
+      "description": "\nRemove a container, deleting its writable layer.\n\nThe image is untouched (`image_remove` deletes images); named volumes are never removed -\nvolumes=True only covers anonymous ones. A running container is refused unless force=True,\nwhich kills it first. When the server runs containerized it refuses to remove its own\ncontainer.\n\nArgs:\n    volumes: Also remove anonymous volumes (the CLI's `--volumes`); named volumes persist\n    link: Remove the legacy link named `id_or_name`, not the container\n    force: Kill a running container before removing it (default False: running is an error)\n\nReturns:\n    bool: True after removal completes\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "volumes",
+          "description": null
+        },
+        {
+          "name": "link",
+          "description": null
+        },
+        {
+          "name": "force",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_list",
+      "title": null,
+      "description": "\nList containers on the daemon (running only by default).\n\nPass all=True to include stopped containers. For environment and full config pass verbose=True, or\nuse `container_inspect` for one container. For a compose project `compose_ps` groups containers by\nservice; for swarm services use `service_ps` (tasks may live on other nodes).\n\nArgs:\n    all: Show all containers, including stopped ones (default False: running only)\n    since: Only show containers created after this id or name\n    before: Only show containers created before this id or name\n    limit: Maximum number of results\n    filters: Filter by attributes (e.g. status, label)\n    verbose: Return each container's full inspect payload instead of its list entry (one inspect call each)\n    ignore_removed: With verbose=True, skip a container removed before it was inspected instead of failing\n    managed_only: Only return containers created by this MCP server (filters on the docker-mcp-server.managed\n        label); combines with any `filters` given\n\nReturns:\n    list: One dict per container: the daemon's list entry by default ({\"Id\", \"Names\", \"Image\", \"State\",\n        \"Status\", \"Ports\", \"Labels\", ...}; a `Status` such as \"Exited (3) 2 minutes ago\" carries the exit code);\n        with verbose=True the full inspect payload\n",
+      "parameters": [
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "before",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        },
+        {
+          "name": "ignore_removed",
+          "description": null
+        },
+        {
+          "name": "managed_only",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stop",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_stop",
+      "title": null,
+      "description": "\nGracefully stop a running container (its configured stop signal, then SIGKILL after a timeout).\n\nPrefer this over `container_kill` for a clean shutdown: the main process receives the\ncontainer's stop signal (`STOPSIGNAL`, default SIGTERM) and has stop_timeout_seconds to exit\nbefore the daemon force-kills it. Use `container_restart` to stop and start again in one call,\nor `container_pause` to freeze processes without stopping. When the server runs containerized\nit refuses to stop its own container.\n\nArgs:\n    stop_timeout_seconds: Seconds between the stop signal and SIGKILL\n\nReturns:\n    dict: The container's full inspect payload after the stop (exit code under State.ExitCode); for an\n        `auto_remove` container, which the stop deletes, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_run",
+      "title": null,
+      "description": "\nRun a container from an image (create and start in one call, like `docker run`).\n\nReturns once the container has started. For a one-shot command set `timeout_seconds` (with `auto_remove`,\nlike `docker run --rm`) to wait for it to exit and get its exit code and output; one still running then\nis reported `timed_out` and left, never auto-removed: remove it with `container_remove(force=True)`. For\na long job, wait with `system_wait` instead. `container_create` prepares one without starting it;\n`container_exec` runs a command in an existing one. Created containers get provenance labels.\n\nArgs:\n    environment: Environment variables, as `{\"KEY\": \"value\"}` or a list of \"KEY=value\" strings\n    ports: Port mappings, e.g. {'2222/tcp': 3333}\n    volumes: Volumes to mount, as `{\"/host/path\": {\"bind\": \"/in/container\", \"mode\": \"rw\"}}`\n        or a list of \"host:container:mode\" strings\n    user: Username or UID to run as\n    restart_policy: Restart policy, e.g. {'Name': 'on-failure', 'MaximumRetryCount': 3}\n    labels: Labels to set on the container\n    auto_remove: Delete the container on exit, logs and exit code included; with `timeout_seconds`, after\n        they are read. Not with a restart policy\n    privileged: Give extended privileges to the container\n    mem_limit: Memory limit: bytes as an int, or a units string (\"100000b\", \"1000k\", \"128m\", \"1g\")\n    cpu_count: Usable CPUs, on a Windows daemon only\n    timeout_seconds: Seconds to wait for exit before returning with timed_out=true\n    extra_kwargs: Additional keyword arguments forwarded to ContainerCollection.run (call\n        `docs_lookup(section=\"containers\")` for the full accepted set)\n\nReturns:\n    dict: Without `timeout_seconds`, the started container's full inspect payload; an `auto_remove` container\n        already gone returns the payload from before the start, with `removed_on_exit: true`. With it,\n        {\"id\", \"name\", \"exit_code\", \"stdout\", \"stderr\", \"timed_out\", \"truncated\", \"removed\", \"error\"}: each\n        stream cut at 32 MiB (truncated=true); tty=True puts all in stdout; exit_code null if timed_out;\n        error says why a stream is null or why a requested removal did not happen\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "environment",
+          "description": null
+        },
+        {
+          "name": "ports",
+          "description": null
+        },
+        {
+          "name": "volumes",
+          "description": null
+        },
+        {
+          "name": "network",
+          "description": null
+        },
+        {
+          "name": "hostname",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "working_dir",
+          "description": null
+        },
+        {
+          "name": "entrypoint",
+          "description": null
+        },
+        {
+          "name": "restart_policy",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "auto_remove",
+          "description": null
+        },
+        {
+          "name": "privileged",
+          "description": null
+        },
+        {
+          "name": "tty",
+          "description": null
+        },
+        {
+          "name": "stdin_open",
+          "description": null
+        },
+        {
+          "name": "mem_limit",
+          "description": null
+        },
+        {
+          "name": "cpu_count",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    }
+  ]
+}

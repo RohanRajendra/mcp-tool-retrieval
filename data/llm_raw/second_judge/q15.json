@@ -1,0 +1,264 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "grade": 0,
+      "reason": "Shows git diffs, not filesystem metadata like file size and last modified date."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 0,
+      "reason": "Gets GitHub commit details, unrelated to local file size and modified timestamp."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "grade": 0,
+      "reason": "Shows git objects or file contents, not file size and modification timestamps."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::get_file_info",
+      "grade": 3,
+      "reason": "Returns detailed file metadata including size and last modified time."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "grade": 0,
+      "reason": "Lists GitHub releases, not local file metadata."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_prune",
+      "grade": 0,
+      "reason": "Prunes Docker build cache, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_update",
+      "grade": 0,
+      "reason": "Updates Docker swarm nodes, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_sbom",
+      "grade": 0,
+      "reason": "Generates Docker image SBOMs, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_push",
+      "grade": 0,
+      "reason": "Pushes Docker images to a registry, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::delete",
+      "grade": 0,
+      "reason": "Deletes files instead of inspecting file metadata."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_update",
+      "grade": 0,
+      "reason": "Updates container resources, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "grade": 0,
+      "reason": "Restarts compose services, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_export",
+      "grade": 0,
+      "reason": "Exports container filesystems as tar archives, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker swarm configs, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker swarm secrets, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_tag",
+      "grade": 0,
+      "reason": "Tags Docker images, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_create",
+      "grade": 0,
+      "reason": "Creates Docker swarm secrets, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_history",
+      "grade": 0,
+      "reason": "Returns Docker image layer history, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "grade": 0,
+      "reason": "Extracts files from a Docker container, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::move",
+      "grade": 0,
+      "reason": "Moves or copies files, does not inspect metadata."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_df",
+      "grade": 0,
+      "reason": "Summarises Docker disk usage, not specific local file metadata."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_seq_scan_tables",
+      "grade": 0,
+      "reason": "Postgres database diagnostic tool, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "grade": 0,
+      "reason": "Creates files or directories, does not inspect existing file metadata."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "grade": 0,
+      "reason": "Reverts filesystem modifications, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "grade": 0,
+      "reason": "Blames lines in git files, does not provide file size or modified timestamp."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_bloat",
+      "grade": 0,
+      "reason": "Estimates Postgres table bloat, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_create",
+      "grade": 0,
+      "reason": "Creates Docker volumes, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_du",
+      "grade": 0,
+      "reason": "Reports Docker build cache usage, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "grade": 0,
+      "reason": "Diffs text files, cannot return zip metadata."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker volumes, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "grade": 0,
+      "reason": "Views git commit history, not filesystem file metadata."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::close_page",
+      "grade": 0,
+      "reason": "Controls browser pages, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "grade": 1,
+      "reason": "Lists directory entries with optional sizes, but does not provide modified timestamps."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_head",
+      "grade": 0,
+      "reason": "Performs an HTTP HEAD request on a URL, not local filesystem files."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_network_requests",
+      "grade": 0,
+      "reason": "Lists browser network requests, completely irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_text_file",
+      "grade": 0,
+      "reason": "Reads file contents as text, which does not answer size or modification time."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "grade": 0,
+      "reason": "Fetches Docker Hub repo info, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "grade": 0,
+      "reason": "Lists GitHub issues, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "grade": 0,
+      "reason": "Copies files between compose service and host, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get_to_file",
+      "grade": 0,
+      "reason": "Extracts files from a container to disk, completely irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::directory_tree",
+      "grade": 0,
+      "reason": "Lists directory structure without file sizes or modification timestamps."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::copy_file",
+      "grade": 0,
+      "reason": "Copies files, does not inspect metadata."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::append_file",
+      "grade": 0,
+      "reason": "Appends content to a file, does not inspect metadata."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 0,
+      "reason": "Lists container filesystem changes, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::replace_text",
+      "grade": 0,
+      "reason": "Performs search and replace in files, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_tags",
+      "grade": 0,
+      "reason": "Lists Docker Hub tags, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "grade": 1,
+      "reason": "Returns modified time but not file size, and reading binary zip content is wrong."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_rename",
+      "grade": 0,
+      "reason": "Renames a Docker container, completely irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory_with_sizes",
+      "grade": 1,
+      "reason": "Shows file sizes in a directory listing but omits modification timestamps."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::stat",
+      "grade": 3,
+      "reason": "Retrieves file metadata including size and timestamps in one call."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_save",
+      "grade": 0,
+      "reason": "Saves Docker images as tar archives, completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_load",
+      "grade": 0,
+      "reason": "Loads Docker images from archives, completely irrelevant."
+    }
+  ]
+}

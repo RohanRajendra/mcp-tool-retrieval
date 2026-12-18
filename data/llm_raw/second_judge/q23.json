@@ -1,0 +1,239 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_create",
+      "grade": 1,
+      "reason": "Creates a Swarm service rather than a simple standalone throwaway container."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "grade": 0,
+      "reason": "Database tool; the database container does not exist yet."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_run",
+      "grade": 1,
+      "reason": "Runs commands via Docker Compose, requiring existing compose files not mentioned."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_io_stats",
+      "grade": 0,
+      "reason": "Database tool; irrelevant for spinning up a container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_inspect",
+      "grade": 1,
+      "reason": "Inspects local images, cannot run a container or map ports."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_connect",
+      "grade": 0,
+      "reason": "Connects containers to networks; does not create or start containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "grade": 0,
+      "reason": "Documentation lookup tool; does not run containers."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "grade": 0,
+      "reason": "Edits files on the filesystem; irrelevant to spinning up a container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_create",
+      "grade": 2,
+      "reason": "Can create a Postgres container with port mapping, but requires a separate start call."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_unpause",
+      "grade": 0,
+      "reason": "Unpauses compose services; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "grade": 1,
+      "reason": "Requires a compose file, which is not present or requested."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::query",
+      "grade": 0,
+      "reason": "Database query tool; the database has not been created yet."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "grade": 2,
+      "reason": "Starts an existing stopped container; can complete creation if used after container_create."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_exec",
+      "grade": 0,
+      "reason": "Executes commands inside an already running container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_rename",
+      "grade": 0,
+      "reason": "Renames existing containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "grade": 0,
+      "reason": "Retrieves files from a container."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_top_queries",
+      "grade": 0,
+      "reason": "Database query statistics tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_cves",
+      "grade": 0,
+      "reason": "Checks vulnerabilities; does not run containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "grade": 2,
+      "reason": "Pulls the Postgres 16 image beforehand, an optional helpful step."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_health",
+      "grade": 0,
+      "reason": "Database health monitoring tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_schemas",
+      "grade": 0,
+      "reason": "Lists schemas in an existing database; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_save",
+      "grade": 0,
+      "reason": "Saves Docker images to archives; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_port",
+      "grade": 0,
+      "reason": "Resolves compose port bindings; does not create containers."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "grade": 0,
+      "reason": "Explains SQL query execution plans; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_replication_status",
+      "grade": 0,
+      "reason": "Inspects Postgres replication; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "grade": 0,
+      "reason": "Copies files between compose services; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_create",
+      "grade": 0,
+      "reason": "Manages Docker CLI contexts; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_tags",
+      "grade": 1,
+      "reason": "Lists tags on Docker Hub, but does not pull images or run containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_image_config",
+      "grade": 0,
+      "reason": "Fetches remote image configs without pulling; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "grade": 0,
+      "reason": "Runs read-only SQL queries; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_kill",
+      "grade": 0,
+      "reason": "Terminates Postgres backend connections; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "grade": 0,
+      "reason": "Executes commands in compose containers; not relevant."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::start_container",
+      "grade": 2,
+      "reason": "Starts an existing stopped container, needing a container to be created first."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_kill",
+      "grade": 0,
+      "reason": "Kills a running container; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_query",
+      "grade": 0,
+      "reason": "Runs SQL queries; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_start",
+      "grade": 0,
+      "reason": "Starts existing compose project containers; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get_to_file",
+      "grade": 0,
+      "reason": "Retrieves files from containers; not relevant."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_stats",
+      "grade": 0,
+      "reason": "Retrieves stats for containers; not relevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 0,
+      "reason": "Edits local text files; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "grade": 0,
+      "reason": "Commits a container into an image; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "grade": 0,
+      "reason": "Reads logs from a container; not relevant."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_logs",
+      "grade": 0,
+      "reason": "Reads logs from a container; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 0,
+      "reason": "Inspects container filesystem changes; not relevant."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::restart_container",
+      "grade": 0,
+      "reason": "Restarts existing containers; not relevant."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::remove_container",
+      "grade": 0,
+      "reason": "Removes containers; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_top",
+      "grade": 0,
+      "reason": "Lists processes running inside a container; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "grade": 3,
+      "reason": "Runs a new Postgres container from an image with ports and auto_remove configured directly."
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 0,
+      "reason": "Reads pull request information, not secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "grade": 0,
+      "reason": "Searches repository code directly rather than secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_list",
+      "grade": 0,
+      "reason": "Manages Docker swarm secrets, not GitHub secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 0,
+      "reason": "Searches commit messages, not secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "grade": 0,
+      "reason": "Reads GitHub issues; secret alerts are not standard issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "grade": 3,
+      "reason": "Directly finds open secret scanning alerts in the repository, supporting secret_type filtering."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_secret_scanning_alert",
+      "grade": 3,
+      "reason": "Directly gets details of a secret scanning alert including file location and commit."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "grade": 0,
+      "reason": "Checks local working tree status; irrelevant to secret alerts."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "grade": 0,
+      "reason": "Views local git commit history, not repository secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_meta",
+      "grade": 0,
+      "reason": "Fetches web URL metadata; irrelevant to repository secret alerts."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_robots",
+      "grade": 0,
+      "reason": "Parses robots.txt files; completely irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_create_branch",
+      "grade": 0,
+      "reason": "Creates local git branches; completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_label",
+      "grade": 0,
+      "reason": "Gets issue labels; irrelevant to secret scanning."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_tag",
+      "grade": 0,
+      "reason": "Manages git tags; irrelevant to secret alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 1,
+      "reason": "Can inspect the commit once identified, but does not find secret alerts."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "grade": 0,
+      "reason": "Shows local file blame; does not access secret scanning alerts."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_branch",
+      "grade": 0,
+      "reason": "Lists git branches; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::merge_pull_request",
+      "grade": 0,
+      "reason": "Merges PRs; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "grade": 0,
+      "reason": "Lists commits in a branch; does not find secret alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "grade": 0,
+      "reason": "Pushes files to GitHub; irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "grade": 0,
+      "reason": "Records local git commits; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_repository_collaborators",
+      "grade": 0,
+      "reason": "Lists collaborators; irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::secret_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker swarm secret metadata; completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_review_write",
+      "grade": 0,
+      "reason": "Writes PR reviews; irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_add",
+      "grade": 0,
+      "reason": "Stages local git files; irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "grade": 0,
+      "reason": "Creates Docker images from containers; completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_release_by_tag",
+      "grade": 0,
+      "reason": "Gets repository releases; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "grade": 0,
+      "reason": "Gets git tag info; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_tags",
+      "grade": 0,
+      "reason": "Lists git tags; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_users",
+      "grade": 0,
+      "reason": "Searches GitHub users; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "grade": 0,
+      "reason": "Searches pull requests; irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "grade": 0,
+      "reason": "Fetches Docker Hub repo metadata; irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "grade": 0,
+      "reason": "Shows local git objects; irrelevant to secret scanning alerts."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "grade": 0,
+      "reason": "Modifies files remotely; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "grade": 0,
+      "reason": "Searches repositories; irrelevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_markdown",
+      "grade": 0,
+      "reason": "Fetches web pages into markdown; irrelevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "grade": 0,
+      "reason": "Analyzes changelogs; irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_log",
+      "grade": 0,
+      "reason": "Shows local commit logs; irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_staged",
+      "grade": 0,
+      "reason": "Shows staged changes; irrelevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_commit",
+      "grade": 0,
+      "reason": "Creates local git commits; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::delete_file",
+      "grade": 0,
+      "reason": "Deletes files on GitHub; irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_unstaged",
+      "grade": 0,
+      "reason": "Shows unstaged changes; irrelevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_show",
+      "grade": 0,
+      "reason": "Shows local git objects; irrelevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_merge",
+      "grade": 0,
+      "reason": "Merges local git branches; irrelevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "grade": 2,
+      "reason": "Can look up the authenticated user/owner needed for repository alert queries."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_file_contents",
+      "grade": 1,
+      "reason": "Can read file contents once the file and commit are found, adding context."
+    }
+  ]
+}

@@ -1,0 +1,1421 @@
+{
+  "query_id": "q40",
+  "query": "Show me how my homepage looks on a phone-sized screen",
+  "narrative": "The user wants to see their homepage as it would appear on a mobile phone. Steps: open the page, set the browser window to a phone-sized width and height, then take a screenshot. A tool that fully does one of these steps is relevant. Text snapshots are not pictures, and fetch tools return HTML that does not show the layout.",
+  "step_list": [
+    "open the homepage in a browser",
+    "resize the window to a phone screen size",
+    "take a screenshot"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_latest_release",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_latest_release",
+      "title": null,
+      "description": "Get the latest release in a GitHub repository",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_issues",
+      "title": null,
+      "description": "List issues in a GitHub repository. For pagination, use the 'endCursor' from the previous response's 'pageInfo' in the 'after' parameter.",
+      "parameters": [
+        {
+          "name": "after",
+          "description": "Cursor for pagination. Use the cursor from the previous response."
+        },
+        {
+          "name": "direction",
+          "description": "Order direction. If provided, the 'orderBy' also needs to be provided."
+        },
+        {
+          "name": "field_filters",
+          "description": "Filter by custom issue field values. Each entry takes a field_name and a value; the server looks up the field and coerces the value to its type (single-select option name, text, number, or YYYY-MM-DD date)."
+        },
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each issue. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' and 'field_values' in particular drops the largest per-result data."
+        },
+        {
+          "name": "labels",
+          "description": "Filter by labels"
+        },
+        {
+          "name": "orderBy",
+          "description": "Order issues by field. If provided, the 'direction' also needs to be provided."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "since",
+          "description": "Filter by date (ISO 8601 timestamp)"
+        },
+        {
+          "name": "state",
+          "description": "Filter by state, by default both open and closed issues are returned when not provided"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_show",
+      "title": null,
+      "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "revision",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_wait_for",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_wait_for",
+      "title": null,
+      "description": "Wait for text to appear or disappear or a specified time to pass. When both text and textGone are provided, waits for the first one to happen",
+      "parameters": [
+        {
+          "name": "time",
+          "description": "The time to wait in seconds, at most 30. When combined with text or textGone, serves as a timeout for them instead of the default action timeout"
+        },
+        {
+          "name": "text",
+          "description": "The text to wait for"
+        },
+        {
+          "name": "textGone",
+          "description": "The text to wait for to disappear"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "list",
+      "title": "List",
+      "description": "List a directory inside the roots as a name tree, walking up to maxDepth levels. Use when you need to see what a folder holds. Do not use it to find files by name or glob; use `find_files` instead, `read` or `search_text` for contents, `stat` for one path. Skips hidden entries, .gitignore matches, and build and tool folders unless includeHidden or includeIgnored is set, naming the ignore-rule folders it hid. Folders at maxDepth are shown, but their contents are not listed or counted. At most 20,000 entries are kept. A timeout returns a partial result with stoppedReason. Errors: NOT_DIRECTORY for a file, ACCESS_DENIED outside the roots. Returns tree text, entries[{name, relativePath, type, size?}], totalEntries/Files/Directories, unexpandedDirectories, skippedInaccessible, and when cut nextCursor and resourceUri (about 60 s).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Directory to list (default: the only root; required with several roots)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Levels to walk; 1 = direct children. Directories at the limit are shown, not expanded."
+        },
+        {
+          "name": "maxEntries",
+          "description": "Entries per page; changing it keeps a cursor valid"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include .gitignore matches and build and tool folders (node_modules, .git, dist, build, out, tmp, coverage)"
+        },
+        {
+          "name": "includeSizes",
+          "description": "Show file sizes and a totals line in the tree (stats every file, slower on big trees)"
+        },
+        {
+          "name": "sortBy",
+          "description": "Order within each directory, after directories (size: largest file first; sizes appear only with includeSizes)"
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::fill",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "fill",
+      "title": null,
+      "description": "Type text into an input, text area or select an option from a <select> element.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "uid",
+          "description": "The uid of an element on the page from the page content snapshot"
+        },
+        {
+          "name": "value",
+          "description": "The value to fill in. \"true\" or \"false\" for checkboxes and toggles, \"true\" for radio buttons."
+        },
+        {
+          "name": "includeSnapshot",
+          "description": "Whether to include a snapshot in the response. Default is false."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_list",
+      "title": null,
+      "description": "\nList containers on the daemon (running only by default).\n\nPass all=True to include stopped containers. For environment and full config pass verbose=True, or\nuse `container_inspect` for one container. For a compose project `compose_ps` groups containers by\nservice; for swarm services use `service_ps` (tasks may live on other nodes).\n\nArgs:\n    all: Show all containers, including stopped ones (default False: running only)\n    since: Only show containers created after this id or name\n    before: Only show containers created before this id or name\n    limit: Maximum number of results\n    filters: Filter by attributes (e.g. status, label)\n    verbose: Return each container's full inspect payload instead of its list entry (one inspect call each)\n    ignore_removed: With verbose=True, skip a container removed before it was inspected instead of failing\n    managed_only: Only return containers created by this MCP server (filters on the docker-mcp-server.managed\n        label); combines with any `filters` given\n\nReturns:\n    list: One dict per container: the daemon's list entry by default ({\"Id\", \"Names\", \"Image\", \"State\",\n        \"Status\", \"Ports\", \"Labels\", ...}; a `Status` such as \"Exited (3) 2 minutes ago\" carries the exit code);\n        with verbose=True the full inspect payload\n",
+      "parameters": [
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "before",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        },
+        {
+          "name": "ignore_removed",
+          "description": null
+        },
+        {
+          "name": "managed_only",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_inspect",
+      "title": null,
+      "description": "\nReturn the full inspect detail for a single local image.\n\nIncludes config (env, entrypoint, exposed ports), size, layer digests (`RootFS.Layers`),\nand all tags/digests referencing it (`RepoTags`/`RepoDigests`). For a quick overview of\nmany images use `image_list` instead. For the per-layer build history (which command\nproduced each layer) use `image_history`. Only inspects images already present locally -\nfor a remote image's manifest without pulling it use `image_registry_data` or\n`registry_manifest`.\n\nArgs:\n    id_or_name: Image name (with optional tag/digest) or id\n\nReturns:\n    dict: Full image inspect attrs (equivalent to `docker inspect` on an image)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::wait_for",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "wait_for",
+      "title": null,
+      "description": "Wait for the specified text to appear on the selected page. By default, hidden text is also matched. Set visible to true to wait until the matched text is visible.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "text",
+          "description": "Non-empty list of texts. Resolves when any value matches an accessible name exactly or is a substring of DOM text. Matching is case-sensitive. DOM text preserves spaces and newlines, unlike snapshot text which may normalize whitespace. Use the original whitespace or a shorter distinctive substring."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        },
+        {
+          "name": "visible",
+          "description": "If true, wait until the matching text is visible. By default, hidden text also counts."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_evaluate",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_evaluate",
+      "title": null,
+      "description": "Evaluate JavaScript expression on page or element",
+      "parameters": [
+        {
+          "name": "element",
+          "description": "Human-readable element description used to obtain permission to interact with the element"
+        },
+        {
+          "name": "target",
+          "description": "Exact target element reference from the page snapshot, or a unique element selector"
+        },
+        {
+          "name": "function",
+          "description": "() => { /* code */ } or (element) => { /* code */ } when element is provided"
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the result to. Relative file names are resolved against the workspace root. If not provided, result is returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::resize_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "resize_page",
+      "title": null,
+      "description": "Resizes the page's window so that the page has specified dimension",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "width",
+          "description": "Page width"
+        },
+        {
+          "name": "height",
+          "description": "Page height"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::hover",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "hover",
+      "title": null,
+      "description": "Hover over the provided element",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "uid",
+          "description": "The uid of an element on the page from the page content snapshot"
+        },
+        {
+          "name": "includeSnapshot",
+          "description": "Whether to include a snapshot in the response. Default is false."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "new_page",
+      "title": null,
+      "description": "Open a new tab and load a URL. Use project URL if not specified otherwise.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to load in a new page."
+        },
+        {
+          "name": "background",
+          "description": "Whether to open the page in the background without bringing it to the front. Default is false (foreground)."
+        },
+        {
+          "name": "isolatedContext",
+          "description": "If specified, the page is created in an isolated browser context with the given name. Pages in the same browser context share cookies and storage. Pages in different browser contexts are fully isolated (useful for clean-slate testing of cookies and authentication)."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::lighthouse_audit",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "lighthouse_audit",
+      "title": null,
+      "description": "Get Lighthouse scores, failing audits, and the DOM nodes they flag for accessibility, SEO, best practices, and agentic browsing. Full reports are saved to disk. This excludes performance. For performance audits, run performance_start_trace",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "mode",
+          "description": "\"navigation\" reloads & audits. \"snapshot\" analyzes current state."
+        },
+        {
+          "name": "device",
+          "description": "Device to emulate."
+        },
+        {
+          "name": "outputDirPath",
+          "description": "Directory for reports. If omitted, uses temporary files."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_recommendations",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "scout_recommendations",
+      "title": null,
+      "description": "\nSuggest base-image upgrades for an image.\n\nComputed against Docker Scout's catalog; needs `docker login`, as `scout_cves` does. The natural\nfollow-up to `scout_cves` when the fix is a newer base image.\nOutput is plain text only: `docker scout recommendations` has no output-format option, so\n`result` is always the rendered text rather than a parsed document.\nDoes not raise on a non-zero CLI exit - inspect `raw.stderr`.\n\nArgs:\n    only_refresh: Only show \"refresh\" recommendations (same major/minor)\n    only_update: Only show \"update\" recommendations (newer minor/major)\n    tag: Restrict to suggestions matching this tag pattern\n    platform: Which platform of a multi-platform image to analyse, e.g. \"linux/arm64\"\n\nReturns:\n    dict: {\"result\": <rendered text>, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "only_refresh",
+          "description": null
+        },
+        {
+          "name": "only_update",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_top",
+      "title": null,
+      "description": "\nShow the running processes of a compose project's containers.\n\nOutput is the `ps`-style process table per service (not JSON); read it from `stdout`. The\nper-container equivalent is `container_top`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_list",
+      "title": null,
+      "description": "\nList images in the daemon's local store.\n\nLocal only - for a registry's contents use `registry_tags` / `hub_tags`, and `image_search`\nto find images on Docker Hub. Dangling (untagged) build leftovers show with\nfilters={\"dangling\": True}. For an image's config, platform and layers pass verbose=True, or use\n`image_inspect` for one image.\n\nArgs:\n    repository: Only show images of this repository\n    all: Show intermediate image layers\n    filters: Filter by attributes (label, dangling, before, since, etc.)\n    verbose: Return each image's full inspect payload instead of its list entry (one inspect call each)\n\nReturns:\n    list: One dict per image: the daemon's list entry by default ({\"Id\", \"RepoTags\", \"RepoDigests\", \"Created\"\n        in Unix seconds, \"Size\", \"Labels\", \"Containers\", ...}; -1 means not computed); with verbose=True the\n        full inspect payload\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_screenshot",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "take_screenshot",
+      "title": null,
+      "description": "Take a screenshot of the page or element.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "format",
+          "description": "Type of format to save the screenshot as. Default is \"png\""
+        },
+        {
+          "name": "quality",
+          "description": "Compression quality for JPEG and WebP formats (0-100). Higher values mean better quality but larger file sizes. Ignored for PNG format."
+        },
+        {
+          "name": "uid",
+          "description": "The uid of an element on the page from the page content snapshot. If omitted, takes a page screenshot."
+        },
+        {
+          "name": "fullPage",
+          "description": "If set to true takes a screenshot of the full page instead of the currently visible viewport. Incompatible with uid."
+        },
+        {
+          "name": "filePath",
+          "description": "The absolute path, or a path relative to the current working directory, to save the screenshot to instead of attaching it to the response."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_network_requests",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "list_network_requests",
+      "title": null,
+      "description": "Lists the most recent requests for the target page since the last navigation.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "pageSize",
+          "description": "Maximum number of requests to return. When omitted, returns all requests."
+        },
+        {
+          "name": "pageIdx",
+          "description": "Page number to return (0-based). When omitted, returns the first page. Ignored unless pageSize is set."
+        },
+        {
+          "name": "resourceTypes",
+          "description": "Filter requests to only return requests of the specified resource types. When omitted or empty, returns all requests."
+        },
+        {
+          "name": "includePreservedRequests",
+          "description": "Set to true to return the preserved requests over the last 3 navigations."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_navigate",
+      "title": null,
+      "description": "Navigate to a URL",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "The URL to navigate to"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_table_privileges",
+      "title": "Show table privileges",
+      "description": "Show which roles have which privileges (SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER) on a table or on every table in a schema. If `table` is omitted, the result spans every table in `schema`, ordered by table then grantee. Use this to answer 'who can write to this table?' or to audit schema-wide access before a migration. Visibility caveat: backed by `information_schema.table_privileges`, which postgres filters by what the calling role can see. A least-privileged role may not see grants involving unrelated third-party roles. For a complete picture, run as a superuser or a member of `pg_read_all_data`.",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Schema name (defaults to 'public')."
+        },
+        {
+          "name": "table",
+          "description": "Table name. Omit to list privileges for all tables in the schema."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_log",
+      "title": "Git Log",
+      "description": "View commit history with optional filtering by author, date range, file path, or commit message pattern.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "maxCount",
+          "description": "Maximum number of items to return (1-1000)."
+        },
+        {
+          "name": "skip",
+          "description": "Number of items to skip for pagination."
+        },
+        {
+          "name": "since",
+          "description": "Show commits more recent than a specific date (ISO 8601 format)."
+        },
+        {
+          "name": "until",
+          "description": "Show commits older than a specific date (ISO 8601 format)."
+        },
+        {
+          "name": "author",
+          "description": "Filter commits by author name or email pattern."
+        },
+        {
+          "name": "grep",
+          "description": "Filter commits by message pattern (regex supported)."
+        },
+        {
+          "name": "branch",
+          "description": "Show commits from a specific branch or ref (defaults to current branch)."
+        },
+        {
+          "name": "filePath",
+          "description": "Show commits that affected a specific file path. Must not start with \"-\"."
+        },
+        {
+          "name": "oneline",
+          "description": "Abbreviated output: return only hash, shortHash, and subject per commit. Significantly reduces response size."
+        },
+        {
+          "name": "stat",
+          "description": "Include file change statistics for each commit."
+        },
+        {
+          "name": "patch",
+          "description": "Include the full diff patch for each commit."
+        },
+        {
+          "name": "showSignature",
+          "description": "Show GPG signature verification information for each commit."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_emulate_media",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_emulate_media",
+      "title": null,
+      "description": "Emulate CSS media features for the page, for example switch between the light and dark color scheme. Omitted parameters are left unchanged; null clears an override.",
+      "parameters": [
+        {
+          "name": "colorScheme",
+          "description": "Emulates the prefers-color-scheme media feature"
+        },
+        {
+          "name": "reducedMotion",
+          "description": "Emulates the prefers-reduced-motion media feature"
+        },
+        {
+          "name": "forcedColors",
+          "description": "Emulates the forced-colors media feature"
+        },
+        {
+          "name": "contrast",
+          "description": "Emulates the prefers-contrast media feature"
+        },
+        {
+          "name": "media",
+          "description": "Changes the CSS media type of the page"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_resize",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_resize",
+      "title": null,
+      "description": "Resize the browser window",
+      "parameters": [
+        {
+          "name": "width",
+          "description": "Width of the browser window"
+        },
+        {
+          "name": "height",
+          "description": "Height of the browser window"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_status",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_status",
+      "title": "Git Status",
+      "description": "Show the working tree status including staged, unstaged, and untracked files.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "includeUntracked",
+          "description": "Include untracked files in the output."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_show",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_show",
+      "title": "Git Show",
+      "description": "Show details of a git object (commit, tree, blob, or tag). Displays commit information and the diff of changes introduced.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "object",
+          "description": "Git object to show (commit hash, branch, tag, tree, or blob)."
+        },
+        {
+          "name": "format",
+          "description": "Output format for the git object. Use \"raw\" for unprocessed git output."
+        },
+        {
+          "name": "stat",
+          "description": "Show diffstat instead of full diff."
+        },
+        {
+          "name": "filePath",
+          "description": "View specific file at a given commit reference. When provided, shows the file content from the specified object. Must not start with \"-\"."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::describe_table",
+      "server_id": "io.github.antonorlov/mcp-postgres-server",
+      "server_name": "postgres-server",
+      "tool_name": "describe_table",
+      "title": "Describe a table",
+      "description": "Show the structure of one table: column names, data types, nullability, defaults, and primary-key membership. Call this before writing non-trivial queries against a table. Returns {columns: [{column, type, nullable, default, is_primary_key}, ...]}.",
+      "parameters": [
+        {
+          "name": "table",
+          "description": "Table name"
+        },
+        {
+          "name": "schema",
+          "description": "Schema name (default: 'public')"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::evaluate_script",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "evaluate_script",
+      "title": null,
+      "description": "Evaluate JavaScript inside the target page. The source can be provided inline or loaded from a local file. Returns the response as JSON, so returned values have to be JSON-serializable.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "function",
+          "description": "JavaScript source to execute in the target page. Provide either this or sourcePath, but not both. The source is interpreted according to format.\nExample without arguments: `() => document.title` or `async () => await fetch(\"example.com\")`.\nExample with arguments: `(el) => el.innerText`\n"
+        },
+        {
+          "name": "sourcePath",
+          "description": "The absolute or relative path to a JavaScript file on the MCP server's local filesystem. Provide either this or function, but not both."
+        },
+        {
+          "name": "format",
+          "description": "How to interpret the source. \"function\" treats it as a function declaration and supports args. \"script\" evaluates it as classic JavaScript and does not support args. Defaults to \"function\". ECMAScript modules are not supported."
+        },
+        {
+          "name": "args",
+          "description": "An optional list of arguments (element uids from the page content snapshot) to pass to the function."
+        },
+        {
+          "name": "filePath",
+          "description": "The absolute or relative path to a file to save the script output to. If omitted, the output is returned inline."
+        },
+        {
+          "name": "dialogAction",
+          "description": "Handle dialogs while execution. \"accept\", \"dismiss\", or string for response of window.prompt. Defaults to accept."
+        },
+        {
+          "name": "waitForStableDom",
+          "description": "Whether to wait for the DOM to settle. Pass false if the script only reads data. Defaults to true."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_find",
+      "title": null,
+      "description": "Search the accessibility snapshot of the current page for text or a regular expression. Returns matching snapshot nodes with a few lines of surrounding context (like search snippets), each shown under its path from the root of the tree, which is cheaper than capturing the whole snapshot when you only need to locate an element and its ref.",
+      "parameters": [
+        {
+          "name": "text",
+          "description": "Plain text to search for in the page snapshot (case-insensitive substring match). Provide either text or regex, not both."
+        },
+        {
+          "name": "regex",
+          "description": "Regular expression to search for in the page snapshot. Matching is case-sensitive by default; wrap the pattern in slashes to add flags, e.g. \"/error/i\" for case-insensitive. Provide either text or regex, not both."
+        },
+        {
+          "name": "maxResults",
+          "description": "Maximum number of matching items to return. Defaults to returning all matches."
+        },
+        {
+          "name": "filename",
+          "description": "Save results to a file instead of returning them in the response. Relative file names are resolved against the workspace root."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_branch",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_branch",
+      "title": "Git Branch",
+      "description": "Manage branches: list all branches, show current branch, create a new branch, delete a branch, or rename a branch.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "The branch operation to perform."
+        },
+        {
+          "name": "branchName",
+          "description": "Branch name for create/delete/rename operations."
+        },
+        {
+          "name": "newBranchName",
+          "description": "New branch name for rename operation."
+        },
+        {
+          "name": "startPoint",
+          "description": "Starting point (commit/branch) for new branch creation."
+        },
+        {
+          "name": "force",
+          "description": "Force the operation, bypassing safety checks."
+        },
+        {
+          "name": "all",
+          "description": "For list mode: show both local and remote branches."
+        },
+        {
+          "name": "remote",
+          "description": "For list mode: show only remote branches."
+        },
+        {
+          "name": "merged",
+          "description": "For list mode: show only branches merged into HEAD (true) or specified commit (string)."
+        },
+        {
+          "name": "noMerged",
+          "description": "For list mode: show only branches not merged into HEAD (true) or specified commit (string)."
+        },
+        {
+          "name": "limit",
+          "description": "For list mode: cap the number of branches returned (applied at the git command). Use on repos with many branches."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_types",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "list_issue_types",
+      "title": null,
+      "description": "List supported issue types for a repository or its owner organization. When repo is omitted, returns org-level issue types directly.",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "The account owner of the repository or organization."
+        },
+        {
+          "name": "repo",
+          "description": "The name of the repository. When provided, returns issue types for this specific repository. When omitted, returns org-level issue types directly."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::click",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "click",
+      "title": null,
+      "description": "Clicks on the provided element",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "uid",
+          "description": "The uid of an element on the page from the page content snapshot"
+        },
+        {
+          "name": "dblClick",
+          "description": "Set to true for double clicks. Default is false."
+        },
+        {
+          "name": "includeSnapshot",
+          "description": "Whether to include a snapshot in the response. Default is false."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_hover",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_hover",
+      "title": null,
+      "description": "Hover over element on page",
+      "parameters": [
+        {
+          "name": "element",
+          "description": "Human-readable element description used to obtain permission to interact with the element"
+        },
+        {
+          "name": "target",
+          "description": "Exact target element reference from the page snapshot, or a unique element selector"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_diff",
+      "title": "Git Diff",
+      "description": "View differences between commits, branches, or working tree. Shows changes in unified diff format.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "target",
+          "description": "Target commit/branch to compare against. If not specified, shows unstaged changes in working tree."
+        },
+        {
+          "name": "source",
+          "description": "Source commit/branch to compare from. If target is specified but not source, compares target against working tree."
+        },
+        {
+          "name": "paths",
+          "description": "Limit diff to specific file paths (relative to repository root). Entries must not start with \"-\"."
+        },
+        {
+          "name": "staged",
+          "description": "Show diff of staged changes instead of unstaged."
+        },
+        {
+          "name": "includeUntracked",
+          "description": "Include untracked files in the diff. Useful for reviewing all upcoming changes."
+        },
+        {
+          "name": "nameOnly",
+          "description": "Show only names of changed files, not the diff content."
+        },
+        {
+          "name": "stat",
+          "description": "Show diffstat (summary of changes) instead of full diff content."
+        },
+        {
+          "name": "contextLines",
+          "description": "Number of context lines to show around changes."
+        },
+        {
+          "name": "autoExclude",
+          "description": "Automatically exclude lock files and other generated files (e.g., package-lock.json, yarn.lock, bun.lock, poetry.lock, go.sum) from diff output to reduce context bloat. Set to false if you need to inspect these files."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::emulate",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "emulate",
+      "title": null,
+      "description": "Emulates various features on the target page. Each call replaces all emulation settings (except extraHttpHeaders), so pass all desired settings in a single call.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "networkConditions",
+          "description": "Throttle network. Omit to disable throttling."
+        },
+        {
+          "name": "cpuThrottlingRate",
+          "description": "Represents the CPU slowdown factor. Omit or set the rate to 1 to disable throttling"
+        },
+        {
+          "name": "geolocation",
+          "description": "Geolocation (`<latitude>,<longitude>`) to emulate. Latitude between -90 and 90. Longitude between -180 and 180. Omit to clear the geolocation override."
+        },
+        {
+          "name": "userAgent",
+          "description": "User agent to emulate. Omit or set to empty string to clear the user agent override."
+        },
+        {
+          "name": "colorScheme",
+          "description": "Emulate the dark or the light mode. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "forcedColors",
+          "description": "Emulate the `forced-colors` CSS media feature. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "prefersContrast",
+          "description": "Emulate the `prefers-contrast` CSS media feature. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "prefersReducedMotion",
+          "description": "Emulate the `prefers-reduced-motion` CSS media feature. Omit or set to \"auto\" to reset to the default."
+        },
+        {
+          "name": "viewport",
+          "description": "Emulate device viewports '<width>x<height>x<devicePixelRatio>[,mobile][,touch][,landscape]'. 'touch' and 'mobile' to emulate mobile devices. 'landscape' to emulate landscape mode. Omit to clear the viewport override."
+        },
+        {
+          "name": "extraHttpHeaders",
+          "description": "Extra HTTP headers as a JSON string object, e.g. {\"X-Custom\": \"value\", \"Authorization\": \"Bearer token\"}. Headers are included into every HTTP request originating from the page and persist across navigations until cleared. Pass an empty string to clear all extra headers."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory_with_sizes",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "list_directory_with_sizes",
+      "title": "List Directory with Sizes",
+      "description": "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "sortBy",
+          "description": "Sort entries by name or size"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::screencast_start",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "screencast_start",
+      "title": null,
+      "description": "Starts recording a screencast (video) of the target page.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "filePath",
+          "description": "Output file path (.mp4). Uses mkdtemp to generate a unique path if not provided."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_issues",
+      "title": null,
+      "description": "Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (e.g. \"login fails after password reset\"). Already scoped to is:issue.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each issue result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only issues for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "The search query, as natural language. When the user gives alternative wordings, include them as plain words rather than joining them with OR."
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only issues for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_css_styles",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "get_css_styles",
+      "title": null,
+      "description": "Retrieve matched CSS rules, inline styles (element.style), inherited styles, custom properties, and cascade wrappers (@layer, @media, @container, @scope) for an element identified by its UID.\nRules are ordered from highest to lowest cascade precedence and include source line numbers (e.g. index:196). Active (winning) declarations have no prefix tag, while (losing) overridden declarations are prefixed with [overloaded].\nTreat the output as authoritative and complete.\nResults are paginated (10 rules per page by default); use pageIdx to page through the remaining rules. Requires a UID from take_snapshot.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "uid",
+          "description": "The uid of the element on the page from the page content snapshot to inspect CSS styles for"
+        },
+        {
+          "name": "pageSize",
+          "description": "Maximum number of CSS rules to return per page. Defaults to 10."
+        },
+        {
+          "name": "pageIdx",
+          "description": "Page number to return (0-based). Defaults to 0 (the first page)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_pages",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "list_pages",
+      "title": null,
+      "description": "Get a list of pages open in the browser.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_take_screenshot",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_take_screenshot",
+      "title": null,
+      "description": "Take a screenshot of the current page. Use browser_snapshot for actions by default. With the vision capability enabled, use screenshot coordinates with the coordinate-based mouse tools for elements not exposed in the accessibility snapshot.",
+      "parameters": [
+        {
+          "name": "element",
+          "description": "Human-readable element description used to obtain permission to interact with the element"
+        },
+        {
+          "name": "target",
+          "description": "Exact target element reference from the page snapshot, or a unique element selector"
+        },
+        {
+          "name": "type",
+          "description": "Image format for the screenshot. If unset, inferred from the filename extension, otherwise png."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the screenshot to. Relative file names are resolved against the workspace root. If not specified, the screenshot is saved into the output directory as `page-{timestamp}.{png|jpeg|webp}`."
+        },
+        {
+          "name": "fullPage",
+          "description": "When true, takes a screenshot of the full scrollable page, instead of the currently visible viewport. Cannot be used with element screenshots."
+        },
+        {
+          "name": "scale",
+          "description": "Image resolution scale. \"css\" produces a screenshot sized in CSS pixels (smaller, consistent across devices). \"device\" produces a high-resolution screenshot using device pixels (larger, accounts for the device pixel ratio). Default is css."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_snapshot",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_snapshot",
+      "title": null,
+      "description": "Capture accessibility snapshot of the current page, this is better than screenshot",
+      "parameters": [
+        {
+          "name": "target",
+          "description": "Exact target element reference from the page snapshot, or a unique element selector"
+        },
+        {
+          "name": "filename",
+          "description": "Save snapshot to a file instead of returning it in the response. Relative file names are resolved against the workspace root."
+        },
+        {
+          "name": "depth",
+          "description": "Limit the depth of the snapshot tree"
+        },
+        {
+          "name": "boxes",
+          "description": "Include each element's bounding box as [box=x,y,width,height] in the snapshot. Coordinates are viewport-relative, in CSS pixels (Element.getBoundingClientRect)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_run_code_unsafe",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_run_code_unsafe",
+      "title": null,
+      "description": "Run a Playwright code snippet. Unsafe: executes arbitrary JavaScript in the Playwright server process and is RCE-equivalent.",
+      "parameters": [
+        {
+          "name": "code",
+          "description": "A JavaScript function containing Playwright code to execute. It will be invoked with a single argument, page, which you can use for any page interaction. For example: `async (page) => { await page.getByRole('button', { name: 'Submit' }).click(); return await page.title(); }`"
+        },
+        {
+          "name": "filename",
+          "description": "Load code from the specified file. Relative file names are resolved against the workspace root. If both code and filename are provided, code will be ignored."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::navigate_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "navigate_page",
+      "title": null,
+      "description": "Go to a URL, or back, forward, or reload. Use project URL if not specified otherwise.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "type",
+          "description": "Navigate the page by URL, back or forward in history, or reload."
+        },
+        {
+          "name": "url",
+          "description": "Target URL (only type=url)"
+        },
+        {
+          "name": "ignoreCache",
+          "description": "Whether to ignore cache on reload."
+        },
+        {
+          "name": "handleBeforeUnload",
+          "description": "Whether to auto accept or beforeunload dialogs triggered by this navigation. Default is accept."
+        },
+        {
+          "name": "initScript",
+          "description": "A JavaScript script to be executed on each new document before any other scripts for the next navigation."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_request",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_network_request",
+      "title": null,
+      "description": "Returns full details (headers and body) of a single network request, or a single part if `part` is set. Use the number from browser_network_requests.",
+      "parameters": [
+        {
+          "name": "index",
+          "description": "1-based index of the request, as printed by browser_network_requests."
+        },
+        {
+          "name": "part",
+          "description": "Return only this part of the request. Omit to return full details."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the result to. Relative file names are resolved against the workspace root. If not provided, output is returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::select_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "select_page",
+      "title": null,
+      "description": "Select a page as a context for future tool calls.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "The ID of the page to select. Call list_pages to get available pages."
+        },
+        {
+          "name": "bringToFront",
+          "description": "Whether to focus the page and bring it to the top."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate_back",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_navigate_back",
+      "title": null,
+      "description": "Go back to the previous page in the history",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_analyze_insight",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "performance_analyze_insight",
+      "title": null,
+      "description": "Provides more detailed information on a specific Performance Insight of an insight set that was highlighted in the results of a trace recording.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "insightSetId",
+          "description": "The id for the specific insight set. Only use the ids given in the \"Available insight sets\" list."
+        },
+        {
+          "name": "insightName",
+          "description": "The name of the Insight you want more information on. For example: \"DocumentLatency\" or \"LCPBreakdown\""
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::list_images",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "list_images",
+      "title": null,
+      "description": "List Docker images on the host.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_network_requests",
+      "title": null,
+      "description": "Returns a numbered list of network requests since loading the page. Use browser_network_request with the number to get full details.",
+      "parameters": [
+        {
+          "name": "static",
+          "description": "Whether to include successful static resources like images, fonts, scripts, etc. Defaults to false."
+        },
+        {
+          "name": "filter",
+          "description": "Only return requests whose URL matches this regexp (e.g. \"/api/.*user\")."
+        },
+        {
+          "name": "all",
+          "description": "Return all network requests since the beginning of the session, not just since the last navigation. Defaults to false."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the network requests to. Relative file names are resolved against the workspace root. If not provided, requests are returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_imagetools_inspect",
+      "title": null,
+      "description": "\nInspect a manifest in a registry without pulling.\n\nReplaces `docker manifest inspect`. The standalone `docker manifest` command is in\nmaintenance mode and lacks support for OCI image indexes, attestations, and\nannotations - `buildx imagetools inspect` is the path forward and handles both\nsingle-platform manifests and multi-platform manifest lists / OCI indexes. Uses the docker\nCLI's credential store; `registry_manifest` answers the same question over direct HTTPS\nwith no daemon or plugin.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    image: Image reference, e.g. \"alpine:3.19\" or \"ghcr.io/org/repo@sha256:...\"\n    raw: Return the raw manifest bytes (a JSON document) instead of the human-rendered tree\n    format: Go template format string (mutually exclusive with `raw`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}. With `raw=True` or\n        `format=\"{{json .}}\"`, `stdout` is a JSON document the caller can parse.\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "raw",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        },
+        {
+          "name": "builder",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_snapshot",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "take_snapshot",
+      "title": null,
+      "description": "Take a text snapshot of the target page based on the a11y tree. The snapshot lists page elements along with a unique\nidentifier (uid). Always use the latest snapshot. Prefer taking a snapshot over taking a screenshot. The snapshot indicates the element selected\nin the DevTools Elements panel (if any).",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "verbose",
+          "description": "Whether to include all possible information available in the full a11y tree. Default is false."
+        },
+        {
+          "name": "filePath",
+          "description": "The absolute path, or a path relative to the current working directory, to save the snapshot to instead of attaching it to the response."
+        }
+      ]
+    }
+  ]
+}

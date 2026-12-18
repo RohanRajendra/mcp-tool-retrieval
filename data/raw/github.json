@@ -10,15 +10,17 @@
     "image": "ghcr.io/github/github-mcp-server:2.1.0",
     "setup": null,
     "command": [],
-    "env": {}
+    "env": {
+      "GITHUB_TOOLSETS": "default,secret_protection"
+    }
   },
   "image_digest": "ghcr.io/github/github-mcp-server@sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a",
   "status": "ok",
-  "retrieved_at": "2026-11-14T01:53:41Z",
+  "retrieved_at": "2026-12-11T01:06:49Z",
   "server_name": "github-mcp-server",
   "server_version": "v2.1.0",
   "protocol_version": "2025-11-25",
-  "seconds": 0.5,
+  "seconds": 0.3,
   "tools": [
     {
       "name": "add_comment_to_pending_review",
@@ -946,6 +948,51 @@
       ],
       "annotations": {
         "title": "Get a release by tag name",
+        "readOnlyHint": true,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "get_secret_scanning_alert",
+      "description": "Get details of a specific secret scanning alert in a GitHub repository.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "alertNumber": {
+            "type": "number",
+            "description": "The number of the alert."
+          },
+          "owner": {
+            "type": "string",
+            "description": "The owner of the repository.",
+            "x-mcp-header": "owner"
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository.",
+            "x-mcp-header": "repo"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "alertNumber"
+        ]
+      },
+      "icons": [
+        {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABmJLR0QA/wD/AP+gvaeTAAAC40lEQVRIibWWyWtTURTGf+cmHbQW0Rq00ZV9NY2xJijisHBXnLpQo4LT0oUDdKEuxX9AcCEoogXBYaFGReqEKyd0U7SF2kZepRQparRSatK0Td5xYSsxzUuj6Lc6797vfN95553LffCfISVwTF1DZI0YjaI0T2S1qSOx3p43rwDnLwx2euoC79aLIQpsA/xAGuExAEoTUAkMALfVIdYbX/IUbmSLGRirIdyEaBRkK+ADUqjcF5xbRkfb4vH4MEAgEKh2pKJZMdsR3QzMBBKgd1CJ2T0djyff7JdBXTByTdDdwBCi98SRWLLK+3CgvT1VrAX+lStnViUzG9VoFJUtwGzgit3dsf83AysYHke5TCZ50Lbt0WKibrAsqwJv1TmEfXZ3RzmAydn3YqT/b8UBbNsexUg/UDa5Zorw/wm8pRIXLVo7o7I6uRcgPVx19cOHlyP/1KCyOnVtYrqoqE5tAqKl5OW2yFHVYi3bMBkIbHQjTWj8Og+5goMizHFLFHiY8/CgCG8u8K2AgSaAWrfE8ZGhPZNxJjW0r4iBH/g81UB4jbLGLbGvry9dKM6HwmqgfYqBOuYJsHBxQ2OjW/J0qA9FIoAf9OkUg0rP+E0gJZjDbgICzxWeuVbvOIeA5JhXY4UrWBo+bwXD6UBgeeCPq1+2ImgFw2krGDmbu/7bWDpePQH6PeuR1lAoVF6qeCgUKtds9iIwzLicdDXo7ez8jMghlHWjjrc1f98FJu2UXQLWYvSgbb9O5G568tmDiU9dNb7aEeBojW/B8tr58+4lEokxl8pnza5ZeF1Ed6hyvLe7szWfM8UAYPDLxxdzfbUJoCWrZtc8n7/n65eP73M59cFIU0bNXYRVIhyxuzvOFNIqeifXBxvXK+YCsAThkVFzCsAR5xjKBoW4R/TAu7edrpM17aVvWVaFlM1qUbSFn6cUYEBFT8tY6sx090cpfxXAz0kZy3qbAco9mbaurq6C3yUfPwDdEQsxFn27NgAAAABJRU5ErkJggg==",
+          "mimeType": "image/png",
+          "theme": "light"
+        },
+        {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABmJLR0QA/wD/AP+gvaeTAAABzUlEQVRIibWWz0pbQRTGv0liQiUuFFpQH0C6KLjTjYJgsYUuREWo9QGkW8UnEdEs3EjcSAsthWarbcGNuFWXghtTqotKbMT8XOQEBxzm3oR64MK5Z74/M3O5Z0Z64nBJACAjaVTSrKR3Vv4m6ZOkA+dco21XIAtMAGvAOc2oAV/tqVnt3DATQDZxpsAUUAIuTOAa2AXeAz0etsdqu4bBOCXTyIQMdgx4BZSBGaA7xWq7DVs2LsB2CHgLbAGFVPsYNiuYRr1V85eSk3TmnPvXqYFxzyR1hQyeJHJpgcAzSR/steycq/1XA0k7kqYtf6vmf5EY/hY1FN+yKS9/k6B5FzL4I6k3Qqx4+fcIrk/SZcigKqk/Qlzw8sUIbkDSRcjgSM2eEwzn3E0oD8SIpMOQwZ6kQeBVhBwNYFjNFeyHBvusr2xEBH4Aj8kP4yXgLxD+lsAmcAMMdTD7l8Zdj4FeAL+Bn0C+DfE88AuoAs+TwPNAA9gOtt3H+Ix14gYwl3ZGq9Z2PwPFCK4IfDHscipxj/zRWvgJMBkYfw2cAnVgqS1xT2TcDAAqwKQ9FasdA2MdiXsmBduy1tmM5StpDqfEW4VnlJd3q3DO1WP4VtwDOAHAyXAqGXMAAAAASUVORK5CYII=",
+          "mimeType": "image/png",
+          "theme": "dark"
+        }
+      ],
+      "annotations": {
+        "title": "Get secret scanning alert",
         "readOnlyHint": true,
         "idempotentHint": false
       }
@@ -1884,6 +1931,81 @@
       ],
       "annotations": {
         "title": "List repository collaborators",
+        "readOnlyHint": true,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "list_secret_scanning_alerts",
+      "description": "List secret scanning alerts in a GitHub repository.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "The owner of the repository.",
+            "x-mcp-header": "owner"
+          },
+          "page": {
+            "type": "number",
+            "description": "Page number for pagination (min 1)",
+            "minimum": 1
+          },
+          "perPage": {
+            "type": "number",
+            "description": "Results per page for pagination (min 1, max 100)",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "repo": {
+            "type": "string",
+            "description": "The name of the repository.",
+            "x-mcp-header": "repo"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Filter by resolution",
+            "enum": [
+              "false_positive",
+              "wont_fix",
+              "revoked",
+              "pattern_edited",
+              "pattern_deleted",
+              "used_in_tests"
+            ]
+          },
+          "secret_type": {
+            "type": "string",
+            "description": "A comma-separated list of secret types to return. All default secret patterns are returned. To return generic patterns, pass the token name(s) in the parameter."
+          },
+          "state": {
+            "type": "string",
+            "description": "Filter by state",
+            "enum": [
+              "open",
+              "resolved"
+            ]
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      },
+      "icons": [
+        {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABmJLR0QA/wD/AP+gvaeTAAAC40lEQVRIibWWyWtTURTGf+cmHbQW0Rq00ZV9NY2xJijisHBXnLpQo4LT0oUDdKEuxX9AcCEoogXBYaFGReqEKyd0U7SF2kZepRQparRSatK0Td5xYSsxzUuj6Lc6797vfN95553LffCfISVwTF1DZI0YjaI0T2S1qSOx3p43rwDnLwx2euoC79aLIQpsA/xAGuExAEoTUAkMALfVIdYbX/IUbmSLGRirIdyEaBRkK+ADUqjcF5xbRkfb4vH4MEAgEKh2pKJZMdsR3QzMBBKgd1CJ2T0djyff7JdBXTByTdDdwBCi98SRWLLK+3CgvT1VrAX+lStnViUzG9VoFJUtwGzgit3dsf83AysYHke5TCZ50Lbt0WKibrAsqwJv1TmEfXZ3RzmAydn3YqT/b8UBbNsexUg/UDa5Zorw/wm8pRIXLVo7o7I6uRcgPVx19cOHlyP/1KCyOnVtYrqoqE5tAqKl5OW2yFHVYi3bMBkIbHQjTWj8Og+5goMizHFLFHiY8/CgCG8u8K2AgSaAWrfE8ZGhPZNxJjW0r4iBH/g81UB4jbLGLbGvry9dKM6HwmqgfYqBOuYJsHBxQ2OjW/J0qA9FIoAf9OkUg0rP+E0gJZjDbgICzxWeuVbvOIeA5JhXY4UrWBo+bwXD6UBgeeCPq1+2ImgFw2krGDmbu/7bWDpePQH6PeuR1lAoVF6qeCgUKtds9iIwzLicdDXo7ez8jMghlHWjjrc1f98FJu2UXQLWYvSgbb9O5G568tmDiU9dNb7aEeBojW/B8tr58+4lEokxl8pnza5ZeF1Ed6hyvLe7szWfM8UAYPDLxxdzfbUJoCWrZtc8n7/n65eP73M59cFIU0bNXYRVIhyxuzvOFNIqeifXBxvXK+YCsAThkVFzCsAR5xjKBoW4R/TAu7edrpM17aVvWVaFlM1qUbSFn6cUYEBFT8tY6sx090cpfxXAz0kZy3qbAco9mbaurq6C3yUfPwDdEQsxFn27NgAAAABJRU5ErkJggg==",
+          "mimeType": "image/png",
+          "theme": "light"
+        },
+        {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABmJLR0QA/wD/AP+gvaeTAAABzUlEQVRIibWWz0pbQRTGv0liQiUuFFpQH0C6KLjTjYJgsYUuREWo9QGkW8UnEdEs3EjcSAsthWarbcGNuFWXghtTqotKbMT8XOQEBxzm3oR64MK5Z74/M3O5Z0Z64nBJACAjaVTSrKR3Vv4m6ZOkA+dco21XIAtMAGvAOc2oAV/tqVnt3DATQDZxpsAUUAIuTOAa2AXeAz0etsdqu4bBOCXTyIQMdgx4BZSBGaA7xWq7DVs2LsB2CHgLbAGFVPsYNiuYRr1V85eSk3TmnPvXqYFxzyR1hQyeJHJpgcAzSR/steycq/1XA0k7kqYtf6vmf5EY/hY1FN+yKS9/k6B5FzL4I6k3Qqx4+fcIrk/SZcigKqk/Qlzw8sUIbkDSRcjgSM2eEwzn3E0oD8SIpMOQwZ6kQeBVhBwNYFjNFeyHBvusr2xEBH4Aj8kP4yXgLxD+lsAmcAMMdTD7l8Zdj4FeAL+Bn0C+DfE88AuoAs+TwPNAA9gOtt3H+Ix14gYwl3ZGq9Z2PwPFCK4IfDHscipxj/zRWvgJMBkYfw2cAnVgqS1xT2TcDAAqwKQ9FasdA2MdiXsmBduy1tmM5StpDqfEW4VnlJd3q3DO1WP4VtwDOAHAyXAqGXMAAAAASUVORK5CYII=",
+          "mimeType": "image/png",
+          "theme": "dark"
+        }
+      ],
+      "annotations": {
+        "title": "List secret scanning alerts",
         "readOnlyHint": true,
         "idempotentHint": false
       }

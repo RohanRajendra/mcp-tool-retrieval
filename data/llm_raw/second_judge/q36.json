@@ -1,0 +1,229 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_console_messages",
+      "grade": 0,
+      "reason": "Inspects web browser console messages, unrelated to Docker containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_config",
+      "grade": 1,
+      "reason": "Renders compose configuration, but does not inspect container state or logs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "grade": 0,
+      "reason": "Runs commands inside a running compose service, but the container has crashed."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_images",
+      "grade": 0,
+      "reason": "Lists images used by compose services; does not explain container crash."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "grade": 3,
+      "reason": "Fetches logs from compose services/containers, addressing step 2."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pause",
+      "grade": 0,
+      "reason": "Pauses compose services, not relevant for diagnosing crashes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "grade": 1,
+      "reason": "Lists compose containers and high-level state, but lacks full settings."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "grade": 0,
+      "reason": "Restarts services; narrative notes restarting does not explain the crash."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_run",
+      "grade": 0,
+      "reason": "Runs a one-off command in a new container, not diagnosing the existing one."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "grade": 0,
+      "reason": "Creates an image from a container, irrelevant for crash diagnosis."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 1,
+      "reason": "Inspects container filesystem changes, but does not inspect settings or logs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_exec",
+      "grade": 0,
+      "reason": "Executes commands inside running containers; container is crashing/dead."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_inspect",
+      "grade": 3,
+      "reason": "Returns full container settings, configuration, and exit state (Step 1)."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_kill",
+      "grade": 0,
+      "reason": "Kills a running container; irrelevant to diagnosing crashes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "grade": 2,
+      "reason": "Lists containers; with verbose=True it returns full inspect payloads."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "grade": 3,
+      "reason": "Retrieves the container's recent logs directly, fulfilling step 2."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_pause",
+      "grade": 0,
+      "reason": "Pauses running container processes; irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_remove",
+      "grade": 0,
+      "reason": "Deletes the container; would destroy diagnostic info."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_rename",
+      "grade": 0,
+      "reason": "Renames a container; does not diagnose crashes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_restart",
+      "grade": 0,
+      "reason": "Restarts a container; narrative notes restart does not explain crash."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "grade": 0,
+      "reason": "Runs a new container; does not inspect the existing crashed worker."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "grade": 0,
+      "reason": "Starts a stopped container; does not diagnose crash reasons."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stats",
+      "grade": 2,
+      "reason": "Provides resource usage stats which provide context on crash behavior."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stop",
+      "grade": 0,
+      "reason": "Stops a container; irrelevant for diagnosing crashes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_top",
+      "grade": 0,
+      "reason": "Lists running processes inside a container; fails if container stopped."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_unpause",
+      "grade": 0,
+      "reason": "Resumes a paused container; irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_update",
+      "grade": 0,
+      "reason": "Updates container resource limits; does not inspect or retrieve logs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_use",
+      "grade": 0,
+      "reason": "Sets Docker CLI context; not relevant to container crash diagnosis."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "grade": 0,
+      "reason": "Looks up Docker documentation; irrelevant to container inspection."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_connect",
+      "grade": 0,
+      "reason": "Connects a container to a network; does not diagnose crashes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_create",
+      "grade": 0,
+      "reason": "Creates a Docker network; irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_inspect",
+      "grade": 0,
+      "reason": "Inspects a Docker network, not the worker container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_inspect",
+      "grade": 0,
+      "reason": "Inspects a Docker plugin; completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_logs",
+      "grade": 1,
+      "reason": "Reads swarm service logs; container logs are needed instead."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_ps",
+      "grade": 0,
+      "reason": "Lists swarm tasks; irrelevant to inspecting worker container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_join_tokens",
+      "grade": 0,
+      "reason": "Retrieves swarm join tokens; irrelevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_events",
+      "grade": 1,
+      "reason": "Streams Docker server events, but does not provide container config or past logs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_info",
+      "grade": 0,
+      "reason": "Returns system-wide Docker daemon info; irrelevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reset",
+      "grade": 0,
+      "reason": "Git reset tool; unrelated to Docker container debugging."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_wrapup_instructions",
+      "grade": 0,
+      "reason": "Git wrapup checklist tool; completely irrelevant."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_request",
+      "grade": 0,
+      "reason": "Browser request inspection tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_stats",
+      "grade": 2,
+      "reason": "Provides container resource usage stats for debugging context."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_logs",
+      "grade": 3,
+      "reason": "Gets logs from the worker container directly (Step 2)."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::remove_container",
+      "grade": 0,
+      "reason": "Removes a container; does not inspect or provide logs."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::stop_container",
+      "grade": 0,
+      "reason": "Stops a container; irrelevant for diagnosing crashes."
+    }
+  ]
+}

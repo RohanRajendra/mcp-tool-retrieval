@@ -1,0 +1,249 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_get",
+      "grade": 0,
+      "reason": "Performs HTTP GET requests; cannot edit local server config files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_create",
+      "grade": 0,
+      "reason": "Creates Docker Swarm services, not local file editing."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_create",
+      "grade": 0,
+      "reason": "Creates Docker containers; cannot modify local config files."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "grade": 0,
+      "reason": "Reverts filesystem changes from previous calls; does not perform the change."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_list",
+      "grade": 0,
+      "reason": "Lists Docker CLI contexts, completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_config",
+      "grade": 0,
+      "reason": "Renders Docker Compose configurations; does not edit local config files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_update",
+      "grade": 0,
+      "reason": "Updates Docker Swarm cluster settings; unrelated to editing files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_save",
+      "grade": 0,
+      "reason": "Saves Docker images to tar archives; cannot edit files."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "grade": 0,
+      "reason": "Shows git blame line authorship; cannot edit files."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_options",
+      "grade": 0,
+      "reason": "Performs HTTP OPTIONS requests; completely unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "grade": 0,
+      "reason": "Moves or renames files, which does not help modify file contents."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_configure",
+      "grade": 0,
+      "reason": "Configures Docker plugins, not local server config files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "grade": 0,
+      "reason": "Restarts Docker Compose services; cannot edit configuration files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_port",
+      "grade": 0,
+      "reason": "Resolves compose port bindings; cannot edit files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get_to_file",
+      "grade": 0,
+      "reason": "Retrieves files from containers as tar archives; does not edit files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_login",
+      "grade": 0,
+      "reason": "Authenticates with Docker registries; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "grade": 0,
+      "reason": "Runs Docker containers; does not edit local files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_create",
+      "grade": 0,
+      "reason": "Creates Docker Swarm config objects, not local file editing."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "grade": 0,
+      "reason": "Updates GitHub pull requests; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_image_config",
+      "grade": 0,
+      "reason": "Fetches remote image config blobs; cannot edit local files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_update",
+      "grade": 0,
+      "reason": "Updates Docker Swarm services, not local configuration files."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_put",
+      "grade": 0,
+      "reason": "Performs HTTP PUT requests; cannot modify local config files."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "grade": 2,
+      "reason": "Can rewrite the whole file with the updated port, though extra steps/content needed."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_ping",
+      "grade": 0,
+      "reason": "Docker daemon health check; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_use",
+      "grade": 0,
+      "reason": "Selects active Docker buildx builder; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "grade": 0,
+      "reason": "Updates files in remote GitHub repositories, not local files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_reconnect",
+      "grade": 0,
+      "reason": "Rebuilds Docker client connection; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::emulate",
+      "grade": 0,
+      "reason": "Emulates browser features; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_registry_data",
+      "grade": 0,
+      "reason": "Retrieves image registry metadata; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_connect",
+      "grade": 0,
+      "reason": "Connects containers to networks; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::stack_services",
+      "grade": 0,
+      "reason": "Lists swarm stack services; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_issue_comment",
+      "grade": 0,
+      "reason": "Updates GitHub issue comments; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_init",
+      "grade": 0,
+      "reason": "Initializes Docker Swarm; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_create",
+      "grade": 0,
+      "reason": "Creates BuildKit builder; completely unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "grade": 3,
+      "reason": "Replaces text in a file directly in place."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_export",
+      "grade": 0,
+      "reason": "Exports container filesystem as tar; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_patch",
+      "grade": 0,
+      "reason": "Performs HTTP PATCH requests; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "grade": 0,
+      "reason": "Copies files between Docker containers and host; does not edit files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_inspect",
+      "grade": 0,
+      "reason": "Inspects Swarm config objects; does not edit local files."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::replace_text",
+      "grade": 3,
+      "reason": "Replaces text directly in a file in place."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 3,
+      "reason": "Replaces exact text in a file directly in place."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "grade": 0,
+      "reason": "Retrieves files from a container; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_kill",
+      "grade": 0,
+      "reason": "Sends signals to containers; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::diff",
+      "grade": 0,
+      "reason": "Compares two files; does not modify file contents."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_put",
+      "grade": 0,
+      "reason": "Uploads archives into containers; does not edit local files."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::append_file",
+      "grade": 1,
+      "reason": "Appends text to a file, which cannot replace existing content."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "grade": 2,
+      "reason": "Reads the config file to find the line before editing."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_rate_limit",
+      "grade": 0,
+      "reason": "Checks Docker Hub rate limit; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_update",
+      "grade": 0,
+      "reason": "Updates container resource limits; completely unrelated."
+    }
+  ]
+}

@@ -1,0 +1,1090 @@
+{
+  "query_id": "q25",
+  "query": "What's eating up all the space in my downloads folder?",
+  "narrative": "The user wants to know which files or folders take up the most disk space in their downloads folder. A tool that lists a folder's contents with their sizes is fully relevant, since the agent can sort by size. Listing names only, or checking one file's size at a time, works with many extra calls. Tools that read or move files do not answer the question.",
+  "step_list": [
+    "find the biggest files and folders in the downloads folder"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "edit",
+      "title": "Edit Files",
+      "description": "Replace exact, unique text snippets in up to 5 existing text files. Use when you know the exact text to change. Do not use it for every match of a pattern; use `replace_text` instead. To apply a unified diff, use `patch`; for a new file or a whole rewrite, use `create`. Each file is all or nothing: an unmatched or ambiguous oldText writes nothing to that file, and other files still run; dryRun reports unmatched text instead of failing. Missing, binary, non-UTF-8, and over-size-cap (default 10 MiB) files fail. Returns one summary line per file (+added -removed, NO MATCH, or FAILED); a dry run appends unified diffs. With undo enabled, live runs add an undo id for `undo`, valid 30 minutes.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "One file to edit; give edits with it. Not allowed with files"
+        },
+        {
+          "name": "edits",
+          "description": "Replacements for path, applied in order; each oldText is matched against the text the earlier edits left. Required with path"
+        },
+        {
+          "name": "files",
+          "description": "Batch mode: one entry per file, each with its own edits"
+        },
+        {
+          "name": "dryRun",
+          "description": "Write nothing; return a unified diff per file. An unmatched oldText is reported instead of failing; an ambiguous one still fails"
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Match oldText ignoring indentation and spacing, never across line breaks; newText is re-indented to the match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::move",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "move",
+      "title": "Move or Copy Files",
+      "description": "Move, rename, or copy files and directories inside the roots. Use when you need to rename, relocate, or duplicate (copy: true). Do not use to change contents (`edit`, `patch`) or remove paths (`delete`). Missing parents are created. An existing destination asks to confirm; declining cancels the call, skipping drops that pair. Only copies can bypass the prompt (overwrite: true). A directory move never merges into a non-empty directory; a copy merges. Pairs that share a destination or overlap another pair fail; run dependent moves separately. Returns summary lines naming each pair and failure, and { moves: [{ from, to }], failures?, skipped?, undo id for `undo` (30 minutes) or undoUnavailable }; an error only if every pair failed.",
+      "parameters": [
+        {
+          "name": "moves",
+          "description": "Pairs run independently, with no rollback; a declined overwrite still cancels them all"
+        },
+        {
+          "name": "copy",
+          "description": "Copy and leave sources in place instead of moving"
+        },
+        {
+          "name": "overwrite",
+          "description": "Copy only: replace existing destinations without confirmation"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_down",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_down",
+      "title": null,
+      "description": "\nStop and remove containers, networks (and optionally volumes) for a compose project.\n\nInverse of `compose_up`. Images are kept; named volumes go only with volumes=True\n(destructive). Use `compose_stop` to stop without removing anything.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    volumes: Also remove named volumes declared by the project (destructive)\n    remove_orphans: Remove containers not declared in the compose file\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "volumes",
+          "description": null
+        },
+        {
+          "name": "remove_orphans",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "read",
+      "title": "Read File",
+      "description": "Read one file or up to 1000, whole or as a line slice. Use when you know the path. Do not use it to check size or existence; use `stat` instead. To locate content, use `search_text`, `find_files`, or `list`. Only whole reads return images and audio as media; other binary files fail with BINARY_FILE unless binary: true. Past the size limit, a whole read fails with TOO_LARGE; a single-path head or range is truncated. A batch shares a 512 KiB budget: an overflowing file is skipped and later files still read. isError means every path failed. Pick one slice (head, tail, or startLine/endLine); it applies to every batch file. Returns text plus per-path results[]: an error, or linesRead, hasMoreLines, continuation args, modified, optional contentHash. Full reads add totalLines; a tail gets no continuation.",
+      "parameters": [
+        {
+          "name": "includeHash",
+          "description": "Include SHA-256 of the returned content (the slice for a partial read)."
+        },
+        {
+          "name": "binary",
+          "description": "Return a non-image, non-audio binary file as a base64 resource. Whole reads only. Without it, such a file fails with BINARY_FILE."
+        },
+        {
+          "name": "lineNumbers",
+          "description": "Prefix each line with its number and a tab. Not with tail. Leave the prefix out of edit text."
+        },
+        {
+          "name": "head",
+          "description": "First N lines. Not with tail or startLine/endLine."
+        },
+        {
+          "name": "tail",
+          "description": "Last N lines. Not with head, startLine/endLine, or lineNumbers."
+        },
+        {
+          "name": "startLine",
+          "description": "First line, 1-based. Without endLine, reads to the end."
+        },
+        {
+          "name": "endLine",
+          "description": "Last line, inclusive. Requires startLine."
+        },
+        {
+          "name": "path",
+          "description": "Single file path; mutually exclusive with paths"
+        },
+        {
+          "name": "paths",
+          "description": "Array of file paths for batch mode (max 1000); mutually exclusive with path"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "volume_inspect",
+      "title": null,
+      "description": "\nGet a volume's full inspect payload by name.\n\nUse it after `volume_list` to see a volume's on-disk location, driver, and labels - e.g.\nbefore a backup or `volume_remove`. Volumes are addressed purely by name; they have no\nseparate id.\n\nArgs:\n    name: The volume name (volumes have no ids)\n\nReturns:\n    dict: The volume's full document (keys include Name, Driver, Mountpoint, CreatedAt, Labels,\n        Options, Scope)\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_fetch",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_fetch",
+      "title": "Git Fetch",
+      "description": "Fetch updates from a remote repository. Downloads objects and refs without merging them.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "remote",
+          "description": "Remote name (default: origin)."
+        },
+        {
+          "name": "prune",
+          "description": "Prune remote-tracking references that no longer exist on remote."
+        },
+        {
+          "name": "tags",
+          "description": "Fetch all tags from the remote."
+        },
+        {
+          "name": "depth",
+          "description": "Create a shallow clone with history truncated to N commits."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_info",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_info",
+      "title": null,
+      "description": "\nReturn system-wide Docker information, like `docker info`.\n\nDaemon runtime state: container/image counts, storage and logging drivers, swarm role, and\ndaemon warnings. Use `system_version` for version/API level and `system_df` for disk usage.\n\nReturns:\n    dict: {\"Containers\", \"Images\", \"Driver\", \"ServerVersion\", \"Swarm\", \"Warnings\", ...}\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::search_files",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "search_files",
+      "title": "Search Files",
+      "description": "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to search under. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob matched against each entry's path relative to path, never its content: '*.ts' matches directly under path, '**/*.ts' at any depth."
+        },
+        {
+          "name": "excludePatterns",
+          "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_archive_get",
+      "title": null,
+      "description": "\nRetrieve a file or directory from a container as a tar archive, returned in band.\n\nIn-band bytes are capped (default 32 MiB) because MCP base64-encodes them;\n`container_archive_get_to_file` streams to a host path instead.\n\nArgs:\n    path: Path inside the container\n    max_bytes: Abort with ToolInputError if the archive exceeds this many bytes (defaults to 32 MiB)\n\nReturns:\n    dict: Mapping with archive (bytes) and stat (dict) keys\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "path",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_images",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_images",
+      "title": null,
+      "description": "\nList the images used by a compose project's services, parsed from `--format json`.\n\nAnswers \"what image and tag does each service container actually run?\" - the containers must\nexist (`compose_up` first). Use `compose_ps` for container state and\n`image_list` for daemon-wide images.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restrict to these services (default: all)\n\nReturns:\n    list: One dict per container image (service, container, repository, tag, id, size)\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pause",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_pause",
+      "title": null,
+      "description": "\nPause the containers of a compose project (freezes their processes in place).\n\nPaused containers stop consuming CPU but keep memory, network endpoints, and state; resume\nwith `compose_unpause`. To actually stop containers (each one's configured stop signal,\nfreeing resources) use `compose_stop`; to stop and delete them use `compose_down`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_allowed_directories",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "list_allowed_directories",
+      "title": "List Allowed Directories",
+      "description": "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_prune",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_prune",
+      "title": null,
+      "description": "\nRemove unused local images to reclaim disk space, and with `build_cache=True` the daemon's build cache too.\n\nWithout filters removes only \"dangling\" images - untagged layers not referenced by any\ntag or container. To remove all images not used by any container (including tagged ones)\npass `filters={\"dangling\": False}`. Valid filter keys: `dangling` (bool as string\n\"true\"/\"false\"), `until` (RFC3339 timestamp or duration like \"24h\"), `label`\n(key or key=value). Use `system_df` first to see how much space is reclaimable. The build cache\nis a separate resource, often the larger one on a machine that builds images; `build_cache=True`\nprunes its unused records through the Engine API, with `filters` applying to images only. For a\nnon-default builder's cache, cache filters, or a space floor, use `buildx_prune` instead.\n\nArgs:\n    filters: Narrow which images to remove; omit to remove dangling images only\n    build_cache: Also prune the daemon's unused build cache\n\nReturns:\n    dict: {\"ImagesDeleted\": [...], \"SpaceReclaimed\": <bytes>}, plus with `build_cache` a \"BuildCache\" key holding\n        {\"CachesDeleted\": [...], \"SpaceReclaimed\": <bytes>}\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "build_cache",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_prune",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_prune",
+      "title": null,
+      "description": "\nRemove all stopped containers to reclaim disk space.\n\nOnly removes containers that are not running - running containers are never affected.\nUse `container_list(all=True)` to preview what would be removed before calling this.\nValid filter keys: `until` (RFC3339 timestamp or duration like \"24h\" - removes containers\nstopped before that point), `label` (key or key=value). For a broader cleanup of\ncontainers plus unused images, networks, and volumes see the `prune_managed` prompt.\n\nArgs:\n    filters: Narrow which stopped containers to remove; omit to remove all stopped\n\nReturns:\n    dict: {\"ContainersDeleted\": [...], \"SpaceReclaimed\": <bytes>}\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "docs_lookup",
+      "title": null,
+      "description": "\nLook up Docker SDK/CLI/registry reference documentation by section.\n\nA tool-callable mirror of the docker-docs:// resources, for clients that can't read MCP\nresources (e.g. Claude Desktop, Cursor). Always registered regardless of\nDOCKER_MCP_SERVER_DISABLE - looking something up costs nothing and isn't tied to any single\nDocker feature area - but an individual section still refuses if the domain it documents is\ndisabled, matching the equivalent `docker-docs://{section}` resource exactly.\n\nOmit `section` to list every available section with its source URL (same as\n`docker-docs://contents`); pass a `section` name to fetch that page's content (same as\n`docker-docs://{section}`). Most useful before constructing an `extra_kwargs`-style passthrough\ndict for a tool like `container_run`/`container_create`/`service_create` (their docstrings only\nlist common keys, not every key docker-py accepts), or before writing Compose/Dockerfile/buildx\nbake-file syntax, which no tool generates.\n\nArgs:\n    section: Section name (from a no-argument call's index); omit to list all sections instead\n\nReturns:\n    str: JSON section index (no `section`) or that section's raw HTML/Markdown content\n",
+      "parameters": [
+        {
+          "name": "section",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pull",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_pull",
+      "title": null,
+      "description": "\nPre-fetch images for a compose project's services without starting them.\n\nUse this to stage images before an outage window, to refresh cached images before\n`compose_up`, or to verify images are accessible without starting containers. For\nregistry-authenticated pulls ensure the daemon is logged in first with `system_login`.\n`compose_up --pull always` does the same as part of startup; use this tool when you\nwant to separate the pull step.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`; overrides auto-discovery)\n    services: Pull only these services; omit to pull all\n    ignore_pull_failures: Continue if an individual image pull fails\n    timeout_seconds: Subprocess timeout (default 1800s for large image pulls)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "ignore_pull_failures",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::directory_tree",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "directory_tree",
+      "title": "Directory Tree",
+      "description": "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty), except at the last level when 'depth' limits the tree: those directories are not read and have no children array. The output is formatted with 2-space indentation for readability. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory at the root of the tree. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "excludePatterns",
+          "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names."
+        },
+        {
+          "name": "depth",
+          "description": "How many levels to descend: 1 lists only the entries directly in path. Directories at the last level have no children array. Omit for the whole tree."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::delete",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "delete",
+      "title": "Delete Paths",
+      "description": "Delete files, directories, and symlinks. Use when a path should no longer exist. Do not use it to rename or relocate; use `move` instead, and `undo` to restore. A symlink is removed, never its target. A non-empty directory needs `recursive: true`, else that path fails INVALID_INPUT, and user confirmation; nothing is deleted until all are answered, and a client that cannot prompt fails the whole call INVALID_INPUT. Deleting a folder that holds protected files cannot be undone. Otherwise each path fails alone (ACCESS_DENIED: root, read-only, outside; CANCELLED: refused or changed; INVALID_INPUT: nested pair). Returns per-path { deleted } or { error } (a skipped prompt gives deleted: false), a summary, and an undo id valid 30 minutes, or undoUnavailable with the reason.",
+      "parameters": [
+        {
+          "name": "paths",
+          "description": "Exact paths (no globs): files, directories, or symlinks. Duplicates collapse"
+        },
+        {
+          "name": "recursive",
+          "description": "Required for a non-empty directory, else INVALID_INPUT."
+        },
+        {
+          "name": "ignoreIfNotExists",
+          "description": "True: a missing path returns deleted: true instead of failing NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_prune",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "volume_prune",
+      "title": null,
+      "description": "\nRemove volumes not referenced by any container, running or stopped.\n\nA volume used by even one stopped container is not \"unused\" and survives the prune -\nremove the container first (or use `container_prune`, then this) to reclaim its\nvolumes. Valid filter keys: `label` (key or key=value), `all` (\"true\" as a string -\nwithout it only anonymous volumes are eligible, matching `docker volume prune`'s\ndefault). Use `volume_list` first to see what currently exists.\n\nArgs:\n    filters: Narrow which unused volumes to remove; omit to remove all anonymous ones\n\nReturns:\n    dict: {\"VolumesDeleted\": [...], \"SpaceReclaimed\": <bytes>}\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "list",
+      "title": "List",
+      "description": "List a directory inside the roots as a name tree, walking up to maxDepth levels. Use when you need to see what a folder holds. Do not use it to find files by name or glob; use `find_files` instead, `read` or `search_text` for contents, `stat` for one path. Skips hidden entries, .gitignore matches, and build and tool folders unless includeHidden or includeIgnored is set, naming the ignore-rule folders it hid. Folders at maxDepth are shown, but their contents are not listed or counted. At most 20,000 entries are kept. A timeout returns a partial result with stoppedReason. Errors: NOT_DIRECTORY for a file, ACCESS_DENIED outside the roots. Returns tree text, entries[{name, relativePath, type, size?}], totalEntries/Files/Directories, unexpandedDirectories, skippedInaccessible, and when cut nextCursor and resourceUri (about 60 s).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Directory to list (default: the only root; required with several roots)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Levels to walk; 1 = direct children. Directories at the limit are shown, not expanded."
+        },
+        {
+          "name": "maxEntries",
+          "description": "Entries per page; changing it keeps a cursor valid"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include .gitignore matches and build and tool folders (node_modules, .git, dist, build, out, tmp, coverage)"
+        },
+        {
+          "name": "includeSizes",
+          "description": "Show file sizes and a totals line in the tree (stats every file, slower on big trees)"
+        },
+        {
+          "name": "sortBy",
+          "description": "Order within each directory, after directories (size: largest file first; sizes appear only with includeSizes)"
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::get_file_info",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "get_file_info",
+      "title": "Get File Info",
+      "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, type and hard-link count. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file or directory to describe. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_bloat",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_table_bloat",
+      "title": "Estimate table bloat",
+      "description": "Estimate table bloat (dead tuples + free space) for tables in a schema. Returns live tuples, dead tuples, dead-tuple ratio, last_vacuum / last_autovacuum timestamps, and total relation size. A high dead_ratio with a stale last_autovacuum is a sign a table needs VACUUM.\nOn PostgreSQL 19+ every row also carries `stats_reset`: the last time THAT relation's counters were reset via `pg_stat_reset_single_table_counters()`. Read it before trusting anything else in the row -- a reset zeroes live_tuples and dead_tuples AND clears last_vacuum / last_autovacuum / last_analyze together, so a table reset a minute ago is indistinguishable from a pristine one without it. The key is ABSENT on older servers rather than null; null on PG19+ means this relation's counters have never been reset.\n\nThree methods are available via the `method` parameter:\n- `estimate` (default): reads pg_stat_user_tables -- fast, no extensions, ANALYZE-driven approximations. Use this first.\n- `approx`: uses pgstattuple_approx() -- fast sampling pass, more accurate than estimates, requires the pgstattuple extension.\n- `exact`: uses pgstattuple() -- full table scan, exact counts, slow on large tables, requires the pgstattuple extension. Always pass `schema` with method='exact' -- scanning all user tables in one statement will hit statement_timeout on non-trivial databases.\nInstall pgstattuple with `CREATE EXTENSION pgstattuple` (requires superuser).",
+      "parameters": [
+        {
+          "name": "schema",
+          "description": "Limit to one schema. If omitted, all user schemas are included."
+        },
+        {
+          "name": "minDeadRatio",
+          "description": "Minimum dead-tuple fraction to include - dead / (live + dead). Default 0.1 = 10%."
+        },
+        {
+          "name": "limit",
+          "description": "Max rows to return (default 50)."
+        },
+        {
+          "name": "method",
+          "description": "Bloat measurement method. 'estimate' (default) uses pg_stat_user_tables (fast, no extensions). 'approx' uses pgstattuple_approx() (fast sampling, more accurate). 'exact' uses pgstattuple() (full scan, exact but slow). Both 'approx' and 'exact' require the pgstattuple extension."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_build",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_build",
+      "title": null,
+      "description": "\nBuild images for a compose project.\n\nBuilds the images declared by the project's `build:` sections without starting anything -\n`compose_up(build=True)` builds and starts in one step.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to build (default: all)\n    pull: Always attempt to pull a newer base image\n    no_cache: Do not use cache when building\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "pull",
+          "description": null
+        },
+        {
+          "name": "no_cache",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::find_files",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "find_files",
+      "title": "Find Files",
+      "description": "Find files whose name or path matches a glob under a directory. Use when you know a name or path pattern but not the location. Do not use it for file contents; use `search_text` instead. To browse a folder, use `list`. Matches files, never directories. Skips hidden entries, .gitignore matches, and build folders unless includeHidden or includeIgnored. Scanning stops at 10,000 matches (stoppedReason maxResults) or the time limit (FS_TOOL_TIMEOUT_MS, default 5 s; stoppedReason timeout) and still returns what it found. path must be an existing directory; a file path is rejected. maxResults sizes a page, not the scan; page on with nextCursor (expires after about 60 s, then search again without it). Returns root, results[{ path }], totalMatches, filesScanned, and when set nextCursor, stoppedReason, skippedInaccessible (entries it could not read), excludedDirs (skipped folders: total and first 5), resourceUri (all kept matches). Paths are relative to root when unambiguous, otherwise absolute.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Existing directory to search under. Required with several roots. Patterns with / match from here."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob. Without / it matches file names at any depth (*.ts). With / it matches paths relative to path (src/**/*.ts)."
+        },
+        {
+          "name": "maxResults",
+          "description": "Files per page; totalMatches counts all kept matches."
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "sortBy",
+          "description": "name: by file name across folders, ties by path. Sorts the first 10,000 kept matches before paging."
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::create_directory",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "create_directory",
+      "title": "Create Directory",
+      "description": "Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation will succeed silently. Perfect for setting up directory structures for projects or ensuring required paths exist. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to create, with any missing parents; an existing directory is left as is. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_du",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_du",
+      "title": null,
+      "description": "\nReport BuildKit cache disk usage as a list of records.\n\nA large cache can easily generate more output than MAX_CLI_OUTPUT_BYTES; if that happens the\ncaptured stdout is truncated and this tool drops the final (partial) record before parsing.\nFor an exhaustive accounting on a busy builder, run `docker buildx du --format '{{json .}}'`\non the host directly. Reclaim the cache with `buildx_prune`. `system_df`'s `BuildCache` reports\nthe same records for a `docker`-driver builder without needing buildx; a builder on another\ndriver keeps its own cache, which only this tool reports.\nRaises RemoteFailureError if the CLI call fails.\n\nReturns:\n    list: One dict per cache record (parsed from `--format '{{json .}}'`)\n",
+      "parameters": [
+        {
+          "name": "builder",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_df",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_df",
+      "title": null,
+      "description": "\nSummarise Docker disk usage per category, as `docker system df` does: how much each takes and could free.\n\nUse it to find what to reclaim before `image_prune` / `container_prune` / `volume_prune` /\n`buildx_prune`; use `system_info` for daemon config and counts rather than sizes. To see which\nobjects take the space, pass verbose=True, or list one category with `image_list`, `volume_list`\nor `buildx_du`. Figures match the CLI's on every daemon version.\n\nArgs:\n    verbose: Also return every object in each category under \"Items\", as `docker system df -v` lists them;\n        large on a busy host\n\nReturns:\n    dict: {\"Images\", \"Containers\", \"Volumes\", \"BuildCache\"}, each {\"ActiveCount\", \"TotalCount\", \"TotalSize\",\n        \"Reclaimable\"} with sizes in bytes; with verbose=True each also carries \"Items\", the category's\n        objects as the daemon lists them\n",
+      "parameters": [
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "tool_list",
+      "title": null,
+      "description": "\nFind this server's tools by a few words, or list them by domain or category, as compact rows.\n\nThe way to find a tool when your client's own search misses: pass the words for the job as\n`keyword` (\"logs one task\", \"prune build cache\") and every tool matching any of them comes back,\nthose matching the most words first. Each word is matched as a substring of tool names, summaries\nand parameter names, with common endings trimmed (\"failing\" also finds \"fail\") and filler words\nignored. `matched: 0` is a definite negative, which a client's fuzzy search cannot give. Also\nanswers what no per-tool search can express: `domain=\"buildx\"` briefs on an area in one line per\ntool, `category=\"destructive\"` shows the blast radius. Covers this server's own surface;\n`docs_lookup` covers external Docker reference documentation. Rows are summaries, not definitions -\nload a tool's own definition for its parameters. Read-only, never raises on a query matching\nnothing, and always registered even when DOCKER_MCP_SERVER_DISABLE drops every domain. A tool\ndropped by a switch or a disabled domain is absent rather than flagged; `hidden_by_configuration`\nreports how many each domain hides.\n\nArgs:\n    domain: Exact domain name (see any result's `domains` key); omit for every domain\n    category: Exact category; omit for all three\n    keyword: One or more words, case-insensitive; a tool matching any word is returned\n\nReturns:\n    dict: {\"matched\": int, \"tools\": [{\"name\", \"domain\", \"category\", \"summary\"}], \"domains\": {domain: count},\n        \"no_domain\": int, \"hidden_by_configuration\": {domain: count}, \"configuration_warnings\": [sentence],\n        \"switches\", \"filters\"}, with `tools` best match first. Every `domains` key is a value `domain` accepts;\n        `no_domain` counts the domain-less tools, whose rows carry `domain: null` and which no `domain` value\n        selects. `configuration_warnings` explains a switch that is misconfigured or weaker than it looks, empty\n        when all are sound. `filters.keyword_terms` lists the words actually searched for.\n",
+      "parameters": [
+        {
+          "name": "domain",
+          "description": null
+        },
+        {
+          "name": "category",
+          "description": null
+        },
+        {
+          "name": "keyword",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "create",
+      "title": "Create Files",
+      "description": "Write whole text files (new, overwrite, or append) and create empty directories, with missing parents. Use when you have full content or need folders. Do not use it for partial edits; use `edit`, `replace_text`, or `patch` instead, and `move` to copy or rename. Whole-file writes are atomic (temp file, then rename); appends are not. An existing file is replaced only with overwrite: true or after one user confirmation for the batch; nothing is written before the answer. Declined entries fail with CANCELLED; skipped ones land in skipped. Entries fail alone; the call errors only when all fail. Returns files (path, size, lineCount, mimeType, kind, resourceUri, created, modified), directories, failures, skipped, and an undo id for `undo` (30 min), or undoUnavailable.",
+      "parameters": [
+        {
+          "name": "files",
+          "description": "Files to write. Give files, directories, or both. Combined content per call is at most FS_MAX_FILE_SIZE (default 10 MiB)."
+        },
+        {
+          "name": "directories",
+          "description": "Empty directories, created recursively; an existing directory succeeds; a path also listed in files is rejected."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::stat",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "stat",
+      "title": "Get File Info",
+      "description": "Get metadata for files or directories. Use when you need to check existence, size, or read cost. Do not use for contents; use `read` instead, `list` for directory entries, or `find_files` to find by name. Pass `path` or `paths` (up to 1000), never both. Paths settle independently (missing gives NOT_FOUND); the call errors only if all fail. Symlinks report their own metadata, not the target's. `path` gives one result; `paths` gives one per path, in input order. Returns per-path values or errors ({ code, message }), plus summary { total, succeeded, failed }. Values hold name, path, type, size or entryCount (directories), tokenEstimate (files, bytes/4), timestamps, permissions (POSIX) or readOnly (Windows), isHidden (dot prefix), mimeType, symlinkTarget.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Single file path; mutually exclusive with paths"
+        },
+        {
+          "name": "paths",
+          "description": "Array of file paths for batch mode (max 1000); mutually exclusive with path"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::search_text",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "search_text",
+      "title": "Search Content",
+      "description": "Search file contents under the roots for literal text or an RE2 regex. Use when you need the files and lines that contain some text. Do not use it to find files by name; use `find_files` instead. A regex may span lines; the hit is on its first line. Skips hidden entries, .gitignore matches, and build folders unless includeHidden or includeIgnored. Lines over 1000 chars are clipped around the match. Stops early at 10000 matching lines or the timeout, setting stoppedReason. Returns root, `file:line: text` rows (a named file prints its path once), matches with column and context, totals, skip counts, nextCursor (expires after about 60 s), and resourceUri for a multi-page or stopped first page.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "File or directory to search (default: the only root). A named file is searched alone: pattern, maxDepth, and hidden/ignored filtering do not apply. Result paths are relative to the root, not to path."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob limiting which files are searched: *.ts matches names at any depth, src/**/*.ts matches paths relative to path. Default: all files."
+        },
+        {
+          "name": "searchPattern",
+          "description": "Text to find, literal unless isRegex is true. RE2 has no lookahead, lookbehind, or backreferences."
+        },
+        {
+          "name": "isRegex",
+          "description": "Treat searchPattern as an RE2 regex"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "caseSensitive",
+          "description": "Match case exactly. replace_text matches case by default, so pass true to preview what it will replace."
+        },
+        {
+          "name": "maxResults",
+          "description": "Matching lines per page; context lines do not count. Later pages come via cursor."
+        },
+        {
+          "name": "context",
+          "description": "Lines shown before and after each match, like grep -C."
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_prune",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_prune",
+      "title": null,
+      "description": "\nRemove BuildKit build cache entries to reclaim disk space.\n\nDestructive and immediate: later builds re-run the steps whose cache was removed. Always passes\n`--force`, since no interactive prompt is available under MCP. Inventory first with `buildx_du`\nor `system_df` (its `BuildCache` entry); build cache is separate from the images `image_prune`\nremoves, so run both to reclaim everything a build leaves behind. With no buildx plugin here and\na host not reached over ssh://, this prunes the daemon's default build cache through the Engine\nAPI instead: `builder` and the three space limits cannot be sent that way, so passing any of them\nthere raises rather than pruning without the limit. Does not raise on a non-zero CLI exit - inspect\n`returncode`/`stderr`.\n\nArgs:\n    all: Include internal/frontend images\n    filters: Filter by attributes (e.g. {\"until\": \"24h\", \"type\": \"exec.cachemount\"})\n    reserved_space: Amount of disk to always keep (e.g. \"10GB\")\n    max_used_space: Maximum disk space the cache may use (e.g. \"20GB\")\n    min_free_space: Target amount of free disk after pruning (e.g. \"5GB\")\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool} through the CLI; through the Engine\n        API, {\"CachesDeleted\": [...], \"SpaceReclaimed\": <bytes>}\n",
+      "parameters": [
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "reserved_space",
+          "description": null
+        },
+        {
+          "name": "max_used_space",
+          "description": null
+        },
+        {
+          "name": "min_free_space",
+          "description": null
+        },
+        {
+          "name": "builder",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "move_file",
+      "title": "Move File",
+      "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories.",
+      "parameters": [
+        {
+          "name": "source",
+          "description": "The file or directory to move or rename. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "destination",
+          "description": "Its new path, including the name; nothing may exist there yet. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stats",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_stats",
+      "title": null,
+      "description": "\nGet one point-in-time resource-usage snapshot for a container (non-streaming).\n\nReturns the raw engine stats payload; CPU percent must be computed from the delta between\n`cpu_stats` and `precpu_stats`. By default the daemon collects two cycles before answering,\nwhich is what fills `precpu_stats` - so the call takes about a second. `one_shot=True` returns\nafter a single collection instead, leaving `precpu_stats` zeroed and CPU percent uncomputable;\nuse it when only `memory_stats`/`pids_stats` matter. For a pre-computed human-readable summary\nprefer the `docker-stats://{id_or_name}` resource; for a process listing use `container_top`.\n\nArgs:\n    one_shot: Skip the second collection cycle for a faster answer, at the cost of an empty\n        `precpu_stats` (so no CPU percent); needs daemon API v1.41+\n\nReturns:\n    dict: Engine stats payload (read, cpu_stats, precpu_stats, memory_stats, networks, pids_stats, ...)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "one_shot",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_exec",
+      "title": null,
+      "description": "\nRun a command inside an already-running compose service container (see also `container_exec`).\n\nPrefer it for a service in a Compose project, which it finds by service name (and `index`);\nuse `container_exec` for a container you know by name or ID, or one outside a project, since\nthat needs no compose file. Always passes `-T` (no TTY). Pass an exec-form argv (e.g. `[\"python\", \"-V\"]`); a\n`[\"sh\", \"-c\", \"...\"]` form interprets shell metacharacters in untrusted substrings.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    service: Service name from the compose file\n    command: Argv to execute inside the container\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    index: Container index when the service has multiple replicas\n    workdir: Working directory inside the container\n    user: User to run as inside the container (uid or name)\n    env: Environment variables to set for the exec session; values kept off the command line except for reserved\n        (PATH), shell-special (UID) or dotted names\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "workdir",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "env",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_restart",
+      "title": null,
+      "description": "\nStop then start services without recreating containers or applying config changes.\n\nUse this to bounce a service (e.g. to pick up a runtime file change or clear an\nin-memory state). If the compose file has changed (new image, environment, volumes,\nports) use `compose_up` instead - it recreates affected containers to apply the diff.\n`stop_timeout_seconds` controls the SIGTERM grace period before Docker sends SIGKILL.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restart only these services; omit to restart all\n    stop_timeout_seconds: Seconds to wait for graceful stop before SIGKILL\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory_with_sizes",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "list_directory_with_sizes",
+      "title": "List Directory with Sizes",
+      "description": "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "sortBy",
+          "description": "Sort entries by name or size"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "list_directory",
+      "title": "List Directory",
+      "description": "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_up",
+      "title": null,
+      "description": "\nBring up a Docker Compose project, detached.\n\nAlways runs detached (`-d`), so it returns once the containers are started. To wait for them, call\n`system_wait(kind=\"compose\", target=<project name>, until=\"healthy\")` (or `until=\"running\"`);\n`compose_ps` shows their state without waiting.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd, copied to the target host if no local plugin; paths\n        verbatim, no shell expansion)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to bring up (default: all)\n    build: Build images before starting\n    pull: Pull strategy; omit to use each service's own `pull_policy`\n    remove_orphans: Remove containers for services not in the compose file\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "build",
+          "description": null
+        },
+        {
+          "name": "pull",
+          "description": null
+        },
+        {
+          "name": "remove_orphans",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_update",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_update",
+      "title": null,
+      "description": "\nUpdate resource limits on a container without recreating it.\n\nChanges take effect immediately on Linux (cgroups); not all fields are updatable on\nevery platform. Common `updates` keys: `mem_limit` (bytes, e.g. 134217728 for 128 MB),\n`memswap_limit` (memory+swap in bytes; -1 = unlimited), `cpu_shares` (relative weight,\ndefault 1024), `cpu_period` / `cpu_quota` (microseconds for CFS throttling),\n`cpuset_cpus` (e.g. \"0-1\"), `restart_policy` (dict with `Name` such as\n\"on-failure\"/\"always\"/\"unless-stopped\" and optional `MaximumRetryCount`). To change\nimage, env, or volumes the container must be recreated (`container_remove` +\n`container_run`).\n\nArgs:\n    updates: Resource fields to update; see description for valid keys\n\nReturns:\n    dict: The container's full inspect payload after the update\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "updates",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_diff",
+      "title": null,
+      "description": "\nList filesystem changes a container has made relative to its image.\n\nUse it to audit what a container wrote before `container_commit` or `container_archive_get`,\nor to debug unexpected writes. Only the writable container layer is compared - files in\nvolumes and bind mounts never show up.\n\nReturns:\n    list: Dicts of {\"Path\", \"Kind\"}; Kind 0=modified, 1=added, 2=deleted\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_recommendations",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "scout_recommendations",
+      "title": null,
+      "description": "\nSuggest base-image upgrades for an image.\n\nComputed against Docker Scout's catalog; needs `docker login`, as `scout_cves` does. The natural\nfollow-up to `scout_cves` when the fix is a newer base image.\nOutput is plain text only: `docker scout recommendations` has no output-format option, so\n`result` is always the rendered text rather than a parsed document.\nDoes not raise on a non-zero CLI exit - inspect `raw.stderr`.\n\nArgs:\n    only_refresh: Only show \"refresh\" recommendations (same major/minor)\n    only_update: Only show \"update\" recommendations (newer minor/major)\n    tag: Restrict to suggestions matching this tag pattern\n    platform: Which platform of a multi-platform image to analyse, e.g. \"linux/arm64\"\n\nReturns:\n    dict: {\"result\": <rendered text>, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "only_refresh",
+          "description": null
+        },
+        {
+          "name": "only_update",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_list",
+      "title": null,
+      "description": "\nList images in the daemon's local store.\n\nLocal only - for a registry's contents use `registry_tags` / `hub_tags`, and `image_search`\nto find images on Docker Hub. Dangling (untagged) build leftovers show with\nfilters={\"dangling\": True}. For an image's config, platform and layers pass verbose=True, or use\n`image_inspect` for one image.\n\nArgs:\n    repository: Only show images of this repository\n    all: Show intermediate image layers\n    filters: Filter by attributes (label, dangling, before, since, etc.)\n    verbose: Return each image's full inspect payload instead of its list entry (one inspect call each)\n\nReturns:\n    list: One dict per image: the daemon's list entry by default ({\"Id\", \"RepoTags\", \"RepoDigests\", \"Created\"\n        in Unix seconds, \"Size\", \"Labels\", \"Containers\", ...}; -1 means not computed); with verbose=True the\n        full inspect payload\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "all",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    }
+  ]
+}

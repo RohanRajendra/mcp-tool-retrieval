@@ -1,0 +1,14 @@
+{"query_id": "q01", "tool_id": "s1::a", "grade": 3, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q01", "tool_id": "s1::b", "grade": 2, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q01", "tool_id": "s2::c", "grade": 2, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q01", "tool_id": "s2::d", "grade": 0, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q01", "tool_id": "s3::e", "grade": 0, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q02", "tool_id": "s1::a", "grade": 0, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q02", "tool_id": "s1::b", "grade": 2, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q02", "tool_id": "s2::c", "grade": 3, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q02", "tool_id": "s2::d", "grade": 3, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q03", "tool_id": "s1::a", "grade": 0, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q03", "tool_id": "s1::b", "grade": 1, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q03", "tool_id": "s2::c", "grade": 0, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q03", "tool_id": "s2::d", "grade": 0, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}
+{"query_id": "q03", "tool_id": "s3::e", "grade": 0, "reason": "fixture", "model": "fixture", "prompt_file": "fixture", "created_at": "2026-12-10T00:00:00Z"}

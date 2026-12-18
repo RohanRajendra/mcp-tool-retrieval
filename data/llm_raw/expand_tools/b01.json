@@ -1,0 +1,404 @@
+{
+  "tools": [
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::click",
+      "examples": [
+        "Click the submit button with uid 42 on the current page.",
+        "Double click on the table row element uid 105.",
+        "Click the navigation link with uid 12 and include a snapshot.",
+        "Trigger a click on the dropdown toggle button uid 5.",
+        "Press the cancel button matching uid 88 on page 2."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::close_page",
+      "examples": [
+        "Close browser tab with index 1.",
+        "Shut down the second open tab using its pageId.",
+        "Close page index 3 now.",
+        "Terminate the browser tab at index 2.",
+        "Close the extra page with pageId 1."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::drag",
+      "examples": [
+        "Drag element uid 12 onto target container uid 34.",
+        "Move item with uid 5 to droppable area uid 9.",
+        "Drag the card uid 101 and drop it onto column uid 202.",
+        "Reorder the list item uid 4 into the slot uid 7.",
+        "Drag node 55 to node 60 on the current page."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::emulate",
+      "examples": [
+        "Emulate an iPhone screen viewport and mobile user agent on this page.",
+        "Set the page color scheme to dark mode and throttle CPU 4x.",
+        "Simulate offline network conditions and reduced motion on page 0.",
+        "Override the viewport to 375x812 and set geolocation to Tokyo.",
+        "Enable high contrast mode and emulate slow 3G network speed."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::evaluate_script",
+      "examples": [
+        "Run () => window.__INITIAL_STATE__ in the active page and return the result.",
+        "Execute document.title inside page 0 to see the current title.",
+        "Run the JavaScript snippet from ./scripts/extract-tokens.js on page 1.",
+        "Evaluate localStorage.getItem('auth_token') in the browser context.",
+        "Execute a script on page 0 to check if window.analytics is defined."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::fill",
+      "examples": [
+        "Type 'test@example.com' into the input field with uid 15.",
+        "Enter 'Secret123!' into the password field uid 23.",
+        "Select the 'California' option in the state dropdown uid 8.",
+        "Put 'Search query' into the search box element uid 4.",
+        "Set the value of textarea uid 67 to 'Sample description'."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::fill_form",
+      "examples": [
+        "Fill out the login form with username, password, and check remember me.",
+        "Populate the address, city, zip code, and country fields in one go.",
+        "Fill in the registration form inputs and select the subscription radio button.",
+        "Set first name, last name, email, and accept terms checkbox simultaneously.",
+        "Complete the checkout form fields across all inputs on page 0."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_console_message",
+      "examples": [
+        "Fetch details for console message with ID 405.",
+        "Get the full stack trace and text for message id 12.",
+        "Retrieve the console log details for msgid 77 on page 0.",
+        "Show me console entry id 99 from the target tab.",
+        "Inspect the specific console error with id 304."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_css_styles",
+      "examples": [
+        "Show the computed and matched CSS rules for element uid 45.",
+        "Get active and overridden CSS styles for element uid 10.",
+        "Check the inline and cascade styles on uid 88.",
+        "Inspect the CSS rules applied to button element uid 23.",
+        "Retrieve winning CSS declarations and media queries for element uid 12."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_network_request",
+      "examples": [
+        "Inspect the headers and cookies of network request req-401.",
+        "Show details for the currently selected network request in DevTools.",
+        "Get response headers and status for network request id 55.",
+        "Fetch the network request req-12 and save the payload to disk.",
+        "Retrieve the Set-Cookie directives from request req-89 on page 0."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::handle_dialog",
+      "examples": [
+        "Accept the browser alert dialog on page 0.",
+        "Dismiss the current confirmation popup prompt.",
+        "Enter 'Alice' into the prompt dialog and accept it.",
+        "Cancel the active modal dialog on the page.",
+        "Handle the open confirm box by accepting it."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::hover",
+      "examples": [
+        "Hover over the navigation menu item uid 14.",
+        "Move the cursor over tooltip target uid 52.",
+        "Hover on element uid 31 to trigger its hover state.",
+        "Position the pointer over profile avatar uid 8.",
+        "Hover over the preview card with uid 90."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::lighthouse_audit",
+      "examples": [
+        "Run an accessibility and SEO audit on the current page.",
+        "Check the site's best practices and accessibility using Lighthouse.",
+        "Audit the page for mobile SEO and accessibility issues.",
+        "Run an agentic browsing audit on page 0 and save reports.",
+        "Generate a Lighthouse report covering SEO and best practices."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_console_messages",
+      "examples": [
+        "Show all browser console errors and warnings since last navigation.",
+        "List recent console logs for the active tab.",
+        "Get console messages with stack traces from page 0.",
+        "Fetch page console output filtered by error types.",
+        "Display the console logs logged after reloading the current page."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_network_requests",
+      "examples": [
+        "List all recent network requests made by the page.",
+        "Show recent XHR and fetch requests since navigation on page 0.",
+        "Retrieve the list of recent resource requests including preserved ones.",
+        "List network requests filtered by script and stylesheet types.",
+        "Show what network requests fired on the current tab."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_pages",
+      "examples": [
+        "List all open tabs in the browser.",
+        "Which browser pages are currently open?",
+        "Show all available target pages and their IDs.",
+        "Get a list of every active tab.",
+        "Display all browser tabs currently open."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::navigate_page",
+      "examples": [
+        "Navigate page 0 to https://example.com.",
+        "Reload the current webpage ignoring the cache.",
+        "Go back to the previous page in history.",
+        "Navigate the active tab forward one page.",
+        "Open http://localhost:3000 in page 1."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "examples": [
+        "Open a new tab and load https://github.com.",
+        "Launch a background tab pointing to http://localhost:8080.",
+        "Create a new browser tab with the project homepage.",
+        "Open an isolated context tab for testing.",
+        "Spawn a new browser tab navigating to docs.docker.com."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_analyze_insight",
+      "examples": [
+        "Analyze the LCP insight for insight set 2 on page 0.",
+        "Show detailed analysis for the RenderBlocking insight in set 1.",
+        "Inspect the DocumentLatency insight from the recorded trace.",
+        "Get in-depth insight details for CLS in insight set 3.",
+        "Analyze the viewport insight flagged during the performance trace."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_start_trace",
+      "examples": [
+        "Start a performance trace on page 0 and reload automatically.",
+        "Begin recording Core Web Vitals performance metrics on this page.",
+        "Start capturing a performance trace to file ./trace.json.",
+        "Record page load performance ignoring cache on the target tab.",
+        "Start tracing performance on page 0 with autoStop enabled."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_stop_trace",
+      "examples": [
+        "Stop the current performance recording on page 0.",
+        "Halt the active performance trace and save results to ./trace.json.",
+        "End trace recording on the target webpage.",
+        "Finish the performance recording session on page 1.",
+        "Stop capturing the performance trace now."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::press_key",
+      "examples": [
+        "Press Enter on the current page.",
+        "Send the key combination Control+C to page 0.",
+        "Hit the Escape key on the active tab.",
+        "Press ArrowDown to navigate the menu.",
+        "Trigger the Tab key to switch focus."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::resize_page",
+      "examples": [
+        "Resize the window of page 0 to 1920x1080.",
+        "Change the viewport dimensions to width 1280 and height 720.",
+        "Set the page size to 375x667 for mobile testing.",
+        "Adjust the page width to 1440 and height to 900.",
+        "Resize current page window to 800 by 600."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::screencast_start",
+      "examples": [
+        "Start recording a video screencast to ./output.webm.",
+        "Begin video capture of page 0 to recording.mp4.",
+        "Start recording the page screen to ./artifacts/test.webm.",
+        "Initiate a screencast recording session on the active tab.",
+        "Record a video of page 1 saved to /tmp/screencast.webm."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::screencast_stop",
+      "examples": [
+        "Stop the active screencast recording on page 0.",
+        "End the video capture session on this tab.",
+        "Halt the screencast on page 1.",
+        "Stop recording video of the current page.",
+        "Finish the screencast recording now."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::select_page",
+      "examples": [
+        "Switch context to tab with pageId 2 and bring it to front.",
+        "Focus on page 1 for subsequent operations.",
+        "Select page index 0 as the active target context.",
+        "Make tab 3 the active page without bringing to front.",
+        "Set pageId 4 as the target for future tool calls."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::set_logpoints",
+      "examples": [
+        "Add a logpoint at app.js line 42 to print userId.",
+        "Set logpoints on main.ts line 15 to log variable status.",
+        "Clear all active logpoints on page 0.",
+        "Log cartItems at line 88 of checkout.js without pausing execution.",
+        "Configure logpoint in index.js:105 logging 'auth response:', res."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_heapsnapshot",
+      "examples": [
+        "Capture a heap snapshot of page 0 to debug memory leaks.",
+        "Save a JavaScript heap snapshot to ./heap.heapsnapshot.",
+        "Dump the current JS heap memory distribution for page 1.",
+        "Take a heap snapshot to analyze memory usage.",
+        "Record heap snapshot of the active page to /tmp/mem.heapsnapshot."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_screenshot",
+      "examples": [
+        "Take a full page screenshot and save to screenshot.png.",
+        "Capture a screenshot of element uid 55 in jpeg format.",
+        "Snap a photo of the current viewport to ./capture.png.",
+        "Take a screenshot of page 0 with 80 percent quality.",
+        "Capture an image of the header element uid 3."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_snapshot",
+      "examples": [
+        "Take an accessibility tree snapshot of the current page.",
+        "Get a text snapshot of page elements and their uids.",
+        "Capture a verbose DOM snapshot of page 0 to inspect elements.",
+        "Dump the page's current a11y tree snapshot.",
+        "Take a text snapshot of the tab and save to snapshot.txt."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::type_text",
+      "examples": [
+        "Type 'hello world' into the focused field and press enter.",
+        "Type my query text into the currently active search input.",
+        "Keyboard type 'npm run build' without sending a submit key.",
+        "Send keystrokes 'admin' into the focused element.",
+        "Type '42' into the active input and hit Tab."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::upload_file",
+      "examples": [
+        "Upload ./avatar.png through file input element uid 22.",
+        "Attach ./document.pdf to the file upload element uid 8.",
+        "Upload multiple files ['./a.txt', './b.txt'] via input uid 14.",
+        "Send ./receipt.jpg into the file input uid 45 on page 0.",
+        "Choose file ./data.csv for the upload button uid 19."
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::wait_for",
+      "examples": [
+        "Wait for the text 'Welcome back' to appear on the page.",
+        "Wait until the visible text 'Payment Successful' is rendered.",
+        "Wait for 'Loading complete' to appear on page 0 with timeout 5000.",
+        "Wait until the confirmation text 'Order Placed' shows up.",
+        "Wait for 'Error 404' to show up on the page."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_bake",
+      "examples": [
+        "Bake the default targets defined in docker-bake.hcl.",
+        "Build the 'frontend' and 'backend' targets from compose.yaml with bake.",
+        "Run bake with no cache and pull base images.",
+        "Execute bake file docker-bake.json and load images locally.",
+        "Bake targets with override app.platform=linux/amd64 using ./docker-bake.hcl."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_build",
+      "examples": [
+        "Build a multi-platform image for linux/amd64 and linux/arm64 from .",
+        "Build ./Dockerfile with BuildKit, tagging it as myrepo/myimage:v1 and pushing.",
+        "Build context ./app target 'production' with secret id=npmrc,src=~/.npmrc.",
+        "Build the image from current dir, attaching an SBOM attestation.",
+        "Run buildx for tag api:latest targeting stage 'runner' and load it."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_create",
+      "examples": [
+        "Create a new container builder named mybuilder and switch to it.",
+        "Initialize a new BuildKit builder using the docker-container driver.",
+        "Create and bootstrap a multi-platform builder instance named k8s-builder.",
+        "Create a builder instance with custom buildkitd.toml config.",
+        "Append a new node to existing builder cluster-builder."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_du",
+      "examples": [
+        "Check BuildKit cache disk usage.",
+        "Show cache storage consumption on the active builder.",
+        "Display disk space used by builder buildkit-container.",
+        "View the BuildKit cache breakdown and total size.",
+        "Report current builder cache disk usage."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_history_inspect",
+      "examples": [
+        "Inspect the most recent build record in detail.",
+        "Show error details and step durations for build ref ^0.",
+        "Inspect build record mybuilder/node0/abc12345.",
+        "Display the full JSON history details for build ref ^1.",
+        "Inspect build ref xyz789 on the active builder."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_history_list",
+      "examples": [
+        "List recent BuildKit builds and their status.",
+        "Show build history records on the active builder.",
+        "Display past builds with step counts and timestamps.",
+        "List recent build records on builder remote-builder.",
+        "View recent build history to find failed build refs."
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_create",
+      "examples": [
+        "Combine amd64 and arm64 image tags into multi-arch tag user/app:latest.",
+        "Create an OCI manifest list user/api:v1 from existing platform images.",
+        "Stitch together myrepo/web:arm64 and myrepo/web:amd64 into myrepo/web:latest.",
+        "Dry run creating a manifest index combining image tags app:amd64 and app:arm64.",
+        "Append a new platform tag to existing manifest list user/service:v2."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_repository_collaborators",
+      "grade": 0,
+      "reason": "Lists repository collaborators, not open issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_read",
+      "grade": 0,
+      "reason": "Reads pull requests, not repository issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "grade": 0,
+      "reason": "Docker tool; unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::pull_request_review_write",
+      "grade": 0,
+      "reason": "Deals with PR reviews, not searching or listing issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_commits",
+      "grade": 0,
+      "reason": "Lists git commits, not issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issues",
+      "grade": 2,
+      "reason": "Lists repository issues; requires extra filtering steps to find mentions/assignee."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_write",
+      "grade": 0,
+      "reason": "Modifies or creates issues rather than listing them."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_status",
+      "grade": 0,
+      "reason": "Checks local git status, not GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_comment_to_pending_review",
+      "grade": 0,
+      "reason": "Adds comments to pending reviews; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "grade": 0,
+      "reason": "Docker tool; unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_remove",
+      "grade": 0,
+      "reason": "Docker tool; unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::ui_get",
+      "grade": 0,
+      "reason": "Fetches UI metadata; does not list issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "grade": 0,
+      "reason": "Retrieves git tag info, not issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "grade": 0,
+      "reason": "Creates pull requests; irrelevant to listing issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "grade": 2,
+      "reason": "Looks up authenticated user's login, which helps construct issue search/filter queries."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_tag",
+      "grade": 0,
+      "reason": "Docker tool; unrelated to GitHub issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "grade": 0,
+      "reason": "Searches repositories, not issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_releases",
+      "grade": 0,
+      "reason": "Lists repository releases, not issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_fields",
+      "grade": 0,
+      "reason": "Lists issue fields, not issue instances."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_tags",
+      "grade": 0,
+      "reason": "Lists git tags, not issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::sub_issue_write",
+      "grade": 0,
+      "reason": "Modifies sub-issue relationships, does not search issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_issue_types",
+      "grade": 0,
+      "reason": "Lists supported issue types, not issues."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "grade": 0,
+      "reason": "Browser tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "grade": 0,
+      "reason": "Lists security alerts, not issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "grade": 0,
+      "reason": "Searches pull requests, not issues."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::close_page",
+      "grade": 0,
+      "reason": "Browser tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "grade": 1,
+      "reason": "Reads a specific issue, but cannot list or search repo issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_branches",
+      "grade": 0,
+      "reason": "Lists repository branches, not issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_pull_requests",
+      "grade": 0,
+      "reason": "Lists pull requests, not issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "grade": 3,
+      "reason": "Directly searches issues using search queries matching open issues where tagged."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 0,
+      "reason": "Searches git commits, not issues."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_pages",
+      "grade": 0,
+      "reason": "Browser tool; not relevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "grade": 0,
+      "reason": "Git tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_repository",
+      "grade": 0,
+      "reason": "Creates repositories; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_tags",
+      "grade": 0,
+      "reason": "Docker tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_tags",
+      "grade": 0,
+      "reason": "Docker tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "grade": 0,
+      "reason": "Browser tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_issue_comment",
+      "grade": 0,
+      "reason": "Updates comments; does not list issues."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_meta",
+      "grade": 0,
+      "reason": "Web fetching tool; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_latest_release",
+      "grade": 0,
+      "reason": "Fetches release data, not issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_issue_comment",
+      "grade": 0,
+      "reason": "Adds comments to issues; does not list issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_teams",
+      "grade": 0,
+      "reason": "Fetches team membership, not issues."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_release_by_tag",
+      "grade": 0,
+      "reason": "Fetches release details, not issues."
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_release_by_tag",
+      "grade": 0,
+      "reason": "Fetches a GitHub release by tag, not repository files or gitignore templates."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_secret_scanning_alerts",
+      "grade": 0,
+      "reason": "Lists secret scanning alerts, unrelated to fetching gitignore templates."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_remote",
+      "grade": 0,
+      "reason": "Lists Git remotes; does not download files or gitignore templates."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/fetch::fetch",
+      "grade": 3,
+      "reason": "Can fetch the raw Python .gitignore template directly from GitHub via URL."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::merge_pull_request",
+      "grade": 0,
+      "reason": "Merges a pull request; irrelevant to downloading or saving templates."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pause",
+      "grade": 0,
+      "reason": "Pauses Docker compose containers; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_fetch",
+      "grade": 0,
+      "reason": "Git fetch updates refs from a remote, cannot download individual external templates."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_init",
+      "grade": 0,
+      "reason": "Initializes a git repository, does not download or write templates."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clone",
+      "grade": 1,
+      "reason": "Could clone github/gitignore repo, but overly indirect and doesn't write project's file."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "grade": 2,
+      "reason": "Can search GitHub code to find the Python.gitignore file/template."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_search",
+      "grade": 0,
+      "reason": "Searches Docker images, not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "grade": 0,
+      "reason": "Docker Compose tool, not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_registry_data",
+      "grade": 0,
+      "reason": "Docker image registry inspection tool, not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get_to_file",
+      "grade": 0,
+      "reason": "Extracts files from Docker containers, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "grade": 1,
+      "reason": "Modifies files remotely on GitHub, not in the local project workspace."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "grade": 0,
+      "reason": "Shows git diffs, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_branch",
+      "grade": 0,
+      "reason": "Creates a remote GitHub branch, not relevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "grade": 0,
+      "reason": "Shows git blame info, not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "grade": 0,
+      "reason": "Snapshots Docker containers, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::update_pull_request",
+      "grade": 0,
+      "reason": "Updates GitHub PRs, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_pull_request",
+      "grade": 0,
+      "reason": "Creates GitHub PRs, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_file_contents",
+      "grade": 3,
+      "reason": "Can fetch the Python.gitignore template file contents from github/gitignore."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "grade": 1,
+      "reason": "Pushes files remotely to a GitHub repo, not local project files."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::search_text",
+      "grade": 0,
+      "reason": "Searches text in existing local files, not downloading or saving."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_me",
+      "grade": 0,
+      "reason": "Retrieves authenticated GitHub user info, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_latest_release",
+      "grade": 0,
+      "reason": "Gets latest GitHub release, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_repository",
+      "grade": 0,
+      "reason": "Creates a GitHub repository, not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "grade": 0,
+      "reason": "Executes commands inside Docker containers, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "grade": 0,
+      "reason": "Searches GitHub commit history, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::fork_repository",
+      "grade": 0,
+      "reason": "Forks a GitHub repository, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_tag",
+      "grade": 0,
+      "reason": "Gets tag details, not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_inspect",
+      "grade": 0,
+      "reason": "Docker registry inspection tool, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "grade": 2,
+      "reason": "Can find GitHub's official gitignore repository to locate the template."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "grade": 0,
+      "reason": "Gets commit details, not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_build",
+      "grade": 0,
+      "reason": "Docker Compose build tool, not relevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::write_file",
+      "grade": 3,
+      "reason": "Saves the template content as .gitignore in the local project."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_tags",
+      "grade": 0,
+      "reason": "Lists Docker registry tags, not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::list_tags",
+      "grade": 0,
+      "reason": "Lists Git tags in a repository, not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pull",
+      "grade": 0,
+      "reason": "Pulls Docker images, not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "grade": 0,
+      "reason": "Gets Docker Hub info, not relevant."
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "grade": 0,
+      "reason": "Queries library documentation, not relevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::replace_text",
+      "grade": 0,
+      "reason": "Replaces text in existing files; cannot create new .gitignore."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "grade": 0,
+      "reason": "Pulls Docker images, not relevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::find_files",
+      "grade": 0,
+      "reason": "Finds files matching glob patterns locally, not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_text",
+      "grade": 2,
+      "reason": "Fetches a URL, but converts HTML to text rather than raw text directly."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 0,
+      "reason": "Replaces snippets in existing files; does not create the .gitignore file."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_save",
+      "grade": 0,
+      "reason": "Saves Docker images as tar archives, not relevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::append_file",
+      "grade": 3,
+      "reason": "Creates .gitignore if nonexistent and writes content to it."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "grade": 0,
+      "reason": "Lists local directory tree, not relevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_commit",
+      "grade": 0,
+      "reason": "Commits staged changes; local git tools do not download external templates."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "grade": 0,
+      "reason": "Analyzes changelogs via git history, not relevant."
+    }
+  ]
+}

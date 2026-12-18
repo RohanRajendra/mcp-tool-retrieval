@@ -1,0 +1,184 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_schemas",
+      "grade": 1,
+      "reason": "Lists database schemas rather than tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_bloat",
+      "grade": 0,
+      "reason": "Measures table bloat metrics, not listing tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_query",
+      "grade": 2,
+      "reason": "Executes SQL, but requires formulating a catalog query to list tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "grade": 0,
+      "reason": "Explains query plans; does not list tables."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_tags",
+      "grade": 0,
+      "reason": "Docker Hub tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::query",
+      "grade": 2,
+      "reason": "Can query Postgres catalogs for tables, but requires writing SQL."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_branch",
+      "grade": 0,
+      "reason": "Git tool; unrelated to Postgres tables."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::list_containers",
+      "grade": 0,
+      "reason": "Docker container listing tool; unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_search_columns",
+      "grade": 1,
+      "reason": "Searches columns by name rather than listing tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_readonly",
+      "grade": 2,
+      "reason": "Runs read-only SQL queries; can list tables if supplied catalog SQL."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::describe_table",
+      "grade": 1,
+      "reason": "Describes columns of a specific table, does not list tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_extensions",
+      "grade": 0,
+      "reason": "Lists installed extensions, not tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "grade": 0,
+      "reason": "Advises on indexes; does not list tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_tables",
+      "grade": 3,
+      "reason": "Directly lists tables in a PostgreSQL schema."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "grade": 0,
+      "reason": "Docker Compose tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::list_images",
+      "grade": 0,
+      "reason": "Docker image tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_advisor",
+      "grade": 0,
+      "reason": "DBA linting tool; does not list tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_top_queries",
+      "grade": 0,
+      "reason": "Shows top slow queries; does not list tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_seq_scan_tables",
+      "grade": 0,
+      "reason": "Finds tables with heavy sequential scans; does not list all tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_inspect_locks",
+      "grade": 0,
+      "reason": "Inspects locks and blocking sessions; does not list tables."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_list",
+      "grade": 0,
+      "reason": "Docker Compose tool; unrelated."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::list_tables",
+      "grade": 3,
+      "reason": "Directly lists tables in the database."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "grade": 0,
+      "reason": "Pulls Docker images; unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_roles",
+      "grade": 0,
+      "reason": "Lists database roles, not tables."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "grade": 0,
+      "reason": "Lists Docker containers; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker images; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "grade": 0,
+      "reason": "Lists Docker images; unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_replication_status",
+      "grade": 0,
+      "reason": "Checks replication status; does not list tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_views",
+      "grade": 1,
+      "reason": "Lists views and materialized views, not tables."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker volumes; unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_table_privileges",
+      "grade": 1,
+      "reason": "Shows permissions on tables rather than listing tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_describe_table",
+      "grade": 1,
+      "reason": "Describes columns and structure of a specific table, not all tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_kill",
+      "grade": 0,
+      "reason": "Cancels queries or terminates backends; unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_health",
+      "grade": 1,
+      "reason": "Reports database health and table count, but does not list tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_schemas",
+      "grade": 1,
+      "reason": "Lists database schemas rather than tables."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_list_functions",
+      "grade": 0,
+      "reason": "Lists functions and procedures, not tables."
+    }
+  ]
+}

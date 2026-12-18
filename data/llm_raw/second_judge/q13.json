@@ -1,0 +1,229 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "grade": 0,
+      "reason": "Creates files and directories; does not list directory contents."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "grade": 3,
+      "reason": "Lists directory contents recursively as a name tree up to maxDepth levels."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "grade": 0,
+      "reason": "Runs commands inside a Docker container, not the project's local config folder."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::move",
+      "grade": 0,
+      "reason": "Moves or copies files; cannot list contents of a directory."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_build",
+      "grade": 0,
+      "reason": "Builds Docker images; unrelated to listing files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker plugins; not relevant to filesystem browsing."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "grade": 0,
+      "reason": "Lists Docker containers; unrelated to listing directory contents."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_add",
+      "grade": 0,
+      "reason": "Stages git changes; cannot list directory contents."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_run",
+      "grade": 0,
+      "reason": "Runs commands in Docker compose services; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_list",
+      "grade": 0,
+      "reason": "Lists Docker compose projects; not relevant to local project files."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "grade": 0,
+      "reason": "Fetches Docker logs; unrelated to listing files."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory_with_sizes",
+      "grade": 2,
+      "reason": "Lists direct children only; needs extra calls per subfolder to see everything."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_list",
+      "grade": 0,
+      "reason": "Lists Docker swarm configs, not filesystem directories."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_stop",
+      "grade": 0,
+      "reason": "Stops Docker compose services; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_create",
+      "grade": 0,
+      "reason": "Creates Docker swarm configs; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pause",
+      "grade": 0,
+      "reason": "Pauses Docker compose containers; unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_allowed_directories",
+      "grade": 1,
+      "reason": "Lists accessible root directories, but not the contents of the config folder."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_sbom",
+      "grade": 0,
+      "reason": "Generates SBOM for Docker images; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_list",
+      "grade": 0,
+      "reason": "Lists local Docker images; unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::find_files",
+      "grade": 1,
+      "reason": "Finds files matching a glob, but never directories and does not show structure."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::list_directory",
+      "grade": 2,
+      "reason": "Lists direct children only; requires multiple calls to inspect all subfolders."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_pull",
+      "grade": 0,
+      "reason": "Pulls Docker images; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "grade": 0,
+      "reason": "Copies files between Docker containers and host; unrelated."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::delete",
+      "grade": 0,
+      "reason": "Deletes paths; unrelated to listing contents."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::get_file_info",
+      "grade": 1,
+      "reason": "Returns metadata for a single path, not directory contents."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_build",
+      "grade": 0,
+      "reason": "Builds Docker compose images; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_put",
+      "grade": 0,
+      "reason": "Uploads archives to containers; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_list",
+      "grade": 0,
+      "reason": "Lists Docker contexts; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_image_config",
+      "grade": 0,
+      "reason": "Fetches remote Docker image config blobs; unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::directory_tree",
+      "grade": 3,
+      "reason": "Returns a recursive tree view of files and subdirectories in one call."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::stat",
+      "grade": 1,
+      "reason": "Returns metadata for specified paths; does not enumerate directory contents."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_config",
+      "grade": 0,
+      "reason": "Renders Docker compose configurations; unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::search_files",
+      "grade": 1,
+      "reason": "Searches files/directories by pattern matching; narrative states searching does not show structure."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "grade": 0,
+      "reason": "Shows processes running inside containers; unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::create_directory",
+      "grade": 0,
+      "reason": "Creates directories; cannot list contents."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_images",
+      "grade": 0,
+      "reason": "Lists images used in compose services; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "grade": 0,
+      "reason": "Lists containers in a compose project; unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_multiple_files",
+      "grade": 0,
+      "reason": "Reads file contents; narrative notes reading contents does not show structure."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::move_file",
+      "grade": 0,
+      "reason": "Moves or renames files; cannot list contents."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "grade": 0,
+      "reason": "Restarts compose services; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "grade": 0,
+      "reason": "Starts Docker compose projects; unrelated."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_file",
+      "grade": 0,
+      "reason": "Reads file contents; unrelated to listing directories."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_start",
+      "grade": 0,
+      "reason": "Starts stopped compose services; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "grade": 0,
+      "reason": "Gets archive from a Docker container; unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker swarm configs; unrelated."
+    }
+  ]
+}

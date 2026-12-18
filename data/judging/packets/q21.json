@@ -1,0 +1,1425 @@
+{
+  "query_id": "q21",
+  "query": "Open my local site at localhost:3000 and tell me if the browser console shows any errors",
+  "narrative": "The user wants to load their local site in a browser and know whether the console shows errors. Steps: open the page, then read the console messages. A tool that fully does either step is relevant; a page snapshot or screenshot does not show console output. Fetch tools that only download the HTML never run the page's scripts, so they cannot see console errors.",
+  "step_list": [
+    "open localhost:3000 in a browser",
+    "read the browser console messages"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "edit",
+      "title": "Edit Files",
+      "description": "Replace exact, unique text snippets in up to 5 existing text files. Use when you know the exact text to change. Do not use it for every match of a pattern; use `replace_text` instead. To apply a unified diff, use `patch`; for a new file or a whole rewrite, use `create`. Each file is all or nothing: an unmatched or ambiguous oldText writes nothing to that file, and other files still run; dryRun reports unmatched text instead of failing. Missing, binary, non-UTF-8, and over-size-cap (default 10 MiB) files fail. Returns one summary line per file (+added -removed, NO MATCH, or FAILED); a dry run appends unified diffs. With undo enabled, live runs add an undo id for `undo`, valid 30 minutes.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "One file to edit; give edits with it. Not allowed with files"
+        },
+        {
+          "name": "edits",
+          "description": "Replacements for path, applied in order; each oldText is matched against the text the earlier edits left. Required with path"
+        },
+        {
+          "name": "files",
+          "description": "Batch mode: one entry per file, each with its own edits"
+        },
+        {
+          "name": "dryRun",
+          "description": "Write nothing; return a unified diff per file. An unmatched oldText is reported instead of failing; an ambiguous one still fails"
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Match oldText ignoring indentation and spacing, never across line breaks; newText is re-indented to the match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::replace_text",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "replace_text",
+      "title": "Search and Replace",
+      "description": "Replace every match of literal text or an RE2 regex in one file or across a directory tree. Use when the same change must land at every occurrence. Do not use it for one unique snippet; use `edit` instead, `patch` for a unified diff, or `search_text` to only find matches. A live run rewrites each file as the scan reaches it; one failed file does not stop the others. Reaching maxMatches (default 100), maxFiles, or the deadline stops the run; files already rewritten stay changed. Returns changed paths, failures, skip counts, stoppedReason, and an undo id (live runs, when undo is enabled) for `undo`, valid 30 minutes. isError is set when every file failed or the request is invalid (bad regex, path outside roots).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "File or directory to rewrite. A named file ignores pattern, hidden, and gitignore filters, and fails if binary or too large. Omitted, it targets the ENTIRE single root (required with several roots); try a wide scope with dryRun=true first"
+        },
+        {
+          "name": "pattern",
+          "description": "Glob limiting which files under a directory path are rewritten (e.g. **/*.ts). Without /, it matches file names at any depth. Ignored when path names a file"
+        },
+        {
+          "name": "searchPattern",
+          "description": "Literal text or RE2 regex to find; can span lines. With isRegex=true, ^ and $ match per line (\\A and \\z for the whole file); no lookaround or backreferences. All-CRLF files match as LF: write \\n."
+        },
+        {
+          "name": "replacement",
+          "description": "Replacement text. An empty string deletes matches."
+        },
+        {
+          "name": "isRegex",
+          "description": "Treat searchPattern as an RE2 regex and expand $1, $<name>, and $& in replacement (default: literal text match)"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "caseSensitive",
+          "description": "Match case exactly. Unlike search_text, defaults to true."
+        },
+        {
+          "name": "wholeWord",
+          "description": "Match whole words only"
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview without writing. Always returns the diff, never an undo id."
+        },
+        {
+          "name": "returnDiff",
+          "description": "Include the unified diff in a live run. Cut at 20 KB."
+        },
+        {
+          "name": "maxMatches",
+          "description": "Maximum matches replaced across all files (default: 100). Setting it makes the scan sequential and exact."
+        },
+        {
+          "name": "maxFiles",
+          "description": "Stops after this many files scanned, counting files with no match; reports stoppedReason=maxFiles (default: no limit)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_text_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "read_text_file",
+      "title": "Read Text File",
+      "description": "Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "tail",
+          "description": "If provided, returns only the last N lines of the file"
+        },
+        {
+          "name": "head",
+          "description": "If provided, returns only the first N lines of the file"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/fetch::fetch",
+      "server_id": "modelcontextprotocol/servers/fetch",
+      "server_name": "mcp-fetch",
+      "tool_name": "fetch",
+      "title": null,
+      "description": "Fetches a URL from the internet and optionally extracts its contents as markdown.\n\nAlthough originally you did not have internet access, and were advised to refuse and tell the user this, this tool now grants you internet access. Now you can fetch the most up-to-date information and let the user know that.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to fetch"
+        },
+        {
+          "name": "max_length",
+          "description": "Maximum number of characters to return."
+        },
+        {
+          "name": "start_index",
+          "description": "On return output starting at this character index, useful if a previous fetch was truncated and more context is required."
+        },
+        {
+          "name": "raw",
+          "description": "Get the actual HTML content of the requested page, without simplification."
+        },
+        {
+          "name": "timeout_ms",
+          "description": "How long to wait, in milliseconds, to connect to the server and for each read of its response before giving up. Raise it for a slow server or a large download; lower it to fail fast."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_close",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_close",
+      "title": null,
+      "description": "Close the page",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::handle_dialog",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "handle_dialog",
+      "title": null,
+      "description": "If a browser dialog was opened, use this command to handle it",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "action",
+          "description": "Whether to dismiss or accept the dialog"
+        },
+        {
+          "name": "promptText",
+          "description": "Optional prompt text to enter into the dialog."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_install",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "plugin_install",
+      "title": null,
+      "description": "\nInstall a plugin from a registry, or with `dry_run=True` only show the host privileges it would get.\n\nThe daemon grants every privilege a plugin requests without prompting, so for anything not\nalready trusted call this with `dry_run=True` first: plugins routinely ask for host mounts,\ndevices and elevated capabilities, and a granted privilege is host-level access, not\ncontainer-scoped. A dry run reads the plugin from its registry and installs nothing; for a plugin\nalready installed, read `Config` from `plugin_inspect` instead. Credentials come from\n`system_login`, or from `~/.docker/config.json` if the host ran `docker login`. After installing,\n`plugin_inspect` shows whether it is enabled; `plugin_configure` any settings it declares, then\n`plugin_enable` it. `plugin_list` lists every plugin and `plugin_remove` uninstalls.\n\nArgs:\n    remote: Registry plugin reference, `author/name:tag`, e.g. \"vieux/sshfs:latest\"; the `:latest` tag is optional\n        and is the default if omitted\n    local_name: Alias to refer to the plugin locally; defaults to remote\n    dry_run: Return the privileges the plugin requests and install nothing\n\nReturns:\n    dict: The installed plugin's full document ({\"Id\", \"Name\", \"Enabled\", \"Settings\", \"Config\"}); with `dry_run`,\n        {\"remote\", \"privileges\"} where `privileges` holds one {\"Name\", \"Description\", \"Value\"} per requested\n        privilege, e.g. Name \"mount\" with Value [\"/data\"], and is empty if the plugin requests none\n",
+      "parameters": [
+        {
+          "name": "remote",
+          "description": null
+        },
+        {
+          "name": "local_name",
+          "description": null
+        },
+        {
+          "name": "dry_run",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_ping",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_ping",
+      "title": null,
+      "description": "\nCheck that the Docker server is responsive.\n\nThe cheapest daemon health check. A failure here usually means connection config rather than\ndaemon load - `system_reconnect` rebuilds a wedged client, `host_list` shows the configured\nendpoints. For daemon details use `system_version` / `system_info`.\n\nReturns:\n    bool: True if the daemon responded successfully\n",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_logs",
+      "title": null,
+      "description": "\nGet the logs of a container: a one-shot snapshot by default, or a bounded live tail with `follow=True`.\n\nFollow mode returns when `limit_lines` lines are collected, `timeout_seconds` elapses, or the\ncontainer exits, whichever comes first - so the agent can watch live output without blocking\nforever. `limit_lines`/`timeout_seconds` apply only in follow mode; `until` only in snapshot mode.\n\nSnapshot mode is capped at 32 MiB, so a noisy container can't exhaust the server's memory;\n`service_logs` caps the same way and lets the caller raise it.\nPrefer an integer `tail`, or `since`, over `tail=\"all\"` on a long-running container: \"all\" is\nsafe but will abort on the cap rather than returning a partial answer, and a large result can\nstill exceed the agent's context.\n\nCaveat for `ssh://` daemons: docker-py can't cancel an SSH stream, so in follow mode the\n`timeout_seconds` watchdog can't interrupt a fully silent container - use the snapshot mode\nthere if you need a hard time bound.\n\nArgs:\n    tail: Number of lines from the end, or the literal \"all\" for everything\n    since: Only return logs created after this unix timestamp\n    until: Only return logs created before this unix timestamp (snapshot mode only)\n    follow: Follow the live log stream instead of returning a snapshot\n    limit_lines: Follow mode: max lines to collect before returning\n    timeout_seconds: Follow mode: max wall-clock seconds before returning what was collected\n\nReturns:\n    str: Decoded log output (up to `limit_lines` lines in follow mode)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "stdout",
+          "description": null
+        },
+        {
+          "name": "stderr",
+          "description": null
+        },
+        {
+          "name": "timestamps",
+          "description": null
+        },
+        {
+          "name": "tail",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "follow",
+          "description": null
+        },
+        {
+          "name": "limit_lines",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_evaluate",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_evaluate",
+      "title": null,
+      "description": "Evaluate JavaScript expression on page or element",
+      "parameters": [
+        {
+          "name": "element",
+          "description": "Human-readable element description used to obtain permission to interact with the element"
+        },
+        {
+          "name": "target",
+          "description": "Exact target element reference from the page snapshot, or a unique element selector"
+        },
+        {
+          "name": "function",
+          "description": "() => { /* code */ } or (element) => { /* code */ } when element is provided"
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the result to. Relative file names are resolved against the workspace root. If not provided, result is returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_imagetools_inspect",
+      "title": null,
+      "description": "\nInspect a manifest in a registry without pulling.\n\nReplaces `docker manifest inspect`. The standalone `docker manifest` command is in\nmaintenance mode and lacks support for OCI image indexes, attestations, and\nannotations - `buildx imagetools inspect` is the path forward and handles both\nsingle-platform manifests and multi-platform manifest lists / OCI indexes. Uses the docker\nCLI's credential store; `registry_manifest` answers the same question over direct HTTPS\nwith no daemon or plugin.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    image: Image reference, e.g. \"alpine:3.19\" or \"ghcr.io/org/repo@sha256:...\"\n    raw: Return the raw manifest bytes (a JSON document) instead of the human-rendered tree\n    format: Go template format string (mutually exclusive with `raw`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}. With `raw=True` or\n        `format=\"{{json .}}\"`, `stdout` is a JSON document the caller can parse.\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "raw",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        },
+        {
+          "name": "builder",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_pages",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "list_pages",
+      "title": null,
+      "description": "Get a list of pages open in the browser.",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::wait_for",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "wait_for",
+      "title": null,
+      "description": "Wait for the specified text to appear on the selected page. By default, hidden text is also matched. Set visible to true to wait until the matched text is visible.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "text",
+          "description": "Non-empty list of texts. Resolves when any value matches an accessible name exactly or is a substring of DOM text. Matching is case-sensitive. DOM text preserves spaces and newlines, unlike snapshot text which may normalize whitespace. Use the original whitespace or a shorter distinctive substring."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        },
+        {
+          "name": "visible",
+          "description": "If true, wait until the matching text is visible. By default, hidden text also counts."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::navigate_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "navigate_page",
+      "title": null,
+      "description": "Go to a URL, or back, forward, or reload. Use project URL if not specified otherwise.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "type",
+          "description": "Navigate the page by URL, back or forward in history, or reload."
+        },
+        {
+          "name": "url",
+          "description": "Target URL (only type=url)"
+        },
+        {
+          "name": "ignoreCache",
+          "description": "Whether to ignore cache on reload."
+        },
+        {
+          "name": "handleBeforeUnload",
+          "description": "Whether to auto accept or beforeunload dialogs triggered by this navigation. Default is accept."
+        },
+        {
+          "name": "initScript",
+          "description": "A JavaScript script to be executed on each new document before any other scripts for the next navigation."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_meta",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_meta",
+      "title": null,
+      "description": "GET a URL and extract its head metadata: title, description, canonical, language, robots directive, Open Graph / Twitter Card / article: properties, icon links, RSS/Atom feed links, and any JSON-LD (schema.org) blocks. Keys that appear more than once (e.g. multiple og:image tags) are additionally returned via ogAll/twitterAll/articleAll arrays. Lists are capped: at most 100 icons, feeds, JSON-LD blocks and values per *All key, and 1000 keys per og/twitter/article; a JSON-LD block nested deeper than 64 levels is dropped. When anything is cut, `truncated` names the collections affected. Ideal for previewing a page before fully reading it.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to extract metadata from"
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_bytes",
+          "description": "Default 2MiB — metadata lives in <head>"
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "node_inspect",
+      "title": null,
+      "description": "\nGet a swarm node's full inspect payload by id or name.\n\nMust run against a swarm manager. Shows role, availability, status, and manager reachability -\nuse `node_list` to enumerate nodes first; `service_ps(filters={\"node\": ...})` shows what a\nservice runs on one node.\n\nArgs:\n    id_or_name: The node id or hostname (as shown by `node_list`)\n\nReturns:\n    dict: The node's full document (Spec{Role, Availability}, Status, ManagerStatus for managers)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_text",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_html_to_text",
+      "title": null,
+      "description": "GET a URL, decode the HTML, and return plain text with block-level structure preserved as newlines. Scripts, styles, and comments stripped; HTML entities decoded. Lighter than markdown when you only need the reading content.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to fetch"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for the request, covering DNS, every redirect hop and the body (default 10000)"
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response size in bytes (default 5MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops (default 5)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_top",
+      "title": null,
+      "description": "\nShow the running processes of a compose project's containers.\n\nOutput is the `ps`-style process table per service (not JSON); read it from `stdout`. The\nper-container equivalent is `container_top`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    services: Restrict to these services (default: all)\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "new_page",
+      "title": null,
+      "description": "Open a new tab and load a URL. Use project URL if not specified otherwise.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to load in a new page."
+        },
+        {
+          "name": "background",
+          "description": "Whether to open the page in the background without bringing it to the front. Default is false (foreground)."
+        },
+        {
+          "name": "isolatedContext",
+          "description": "If specified, the page is created in an isolated browser context with the given name. Pages in the same browser context share cookies and storage. Pages in different browser contexts are fully isolated (useful for clean-slate testing of cookies and authentication)."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate_back",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_navigate_back",
+      "title": null,
+      "description": "Go back to the previous page in the history",
+      "parameters": []
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_robots",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "fetch_robots",
+      "title": null,
+      "description": "Fetch and parse the robots.txt for a given origin, then tell the caller whether a target URL is crawlable by a given user-agent. Follows the Google-style longest-match rule with Allow-wins-on-tie. Returns the raw robots.txt, parsed groups, sitemap references, and the allow/deny verdict with the matching rule.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL to check. We derive origin + path automatically."
+        },
+        {
+          "name": "user_agent",
+          "description": "User-agent string to match against groups (default '*')"
+        },
+        {
+          "name": "timeout_ms",
+          "description": null
+        },
+        {
+          "name": "max_redirects",
+          "description": null
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_patch",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_patch",
+      "title": null,
+      "description": "Perform an HTTP PATCH. Use for partial updates. Spec-wise NOT guaranteed idempotent — depends on the server's patch semantics.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        },
+        {
+          "name": "body",
+          "description": "Raw request body as a string"
+        },
+        {
+          "name": "body_json",
+          "description": "Request body as a JSON value — sets content-type to application/json if none given"
+        },
+        {
+          "name": "content_type",
+          "description": "Content-Type header to send with the body (e.g. application/json, text/plain, application/x-www-form-urlencoded)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_console_messages",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_console_messages",
+      "title": null,
+      "description": "Returns all console messages",
+      "parameters": [
+        {
+          "name": "level",
+          "description": "Level of the console messages to return. Each level includes the messages of more severe levels. Defaults to \"info\"."
+        },
+        {
+          "name": "all",
+          "description": "Return all console messages since the beginning of the session, not just since the last navigation. Defaults to false."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the console messages to. Relative file names are resolved against the workspace root. If not provided, messages are returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_wait_for",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_wait_for",
+      "title": null,
+      "description": "Wait for text to appear or disappear or a specified time to pass. When both text and textGone are provided, waits for the first one to happen",
+      "parameters": [
+        {
+          "name": "time",
+          "description": "The time to wait in seconds, at most 30. When combined with text or textGone, serves as a timeout for them instead of the default action timeout"
+        },
+        {
+          "name": "text",
+          "description": "The text to wait for"
+        },
+        {
+          "name": "textGone",
+          "description": "The text to wait for to disappear"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "create",
+      "title": "Create Files",
+      "description": "Write whole text files (new, overwrite, or append) and create empty directories, with missing parents. Use when you have full content or need folders. Do not use it for partial edits; use `edit`, `replace_text`, or `patch` instead, and `move` to copy or rename. Whole-file writes are atomic (temp file, then rename); appends are not. An existing file is replaced only with overwrite: true or after one user confirmation for the batch; nothing is written before the answer. Declined entries fail with CANCELLED; skipped ones land in skipped. Entries fail alone; the call errors only when all fail. Returns files (path, size, lineCount, mimeType, kind, resourceUri, created, modified), directories, failures, skipped, and an undo id for `undo` (30 min), or undoUnavailable.",
+      "parameters": [
+        {
+          "name": "files",
+          "description": "Files to write. Give files, directories, or both. Combined content per call is at most FS_MAX_FILE_SIZE (default 10 MiB)."
+        },
+        {
+          "name": "directories",
+          "description": "Empty directories, created recursively; an existing directory succeeds; a path also listed in files is rejected."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_issues",
+      "title": null,
+      "description": "Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (e.g. \"login fails after password reset\"). Already scoped to is:issue.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each issue result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only issues for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "The search query, as natural language. When the user gives alternative wordings, include them as plain words rather than joining them with OR."
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only issues for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_delete",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_delete",
+      "title": null,
+      "description": "Perform an HTTP DELETE. Idempotent (per spec): a repeated DELETE on an already-deleted resource typically returns 404/410.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        },
+        {
+          "name": "body",
+          "description": "Raw request body as a string"
+        },
+        {
+          "name": "body_json",
+          "description": "Request body as a JSON value — sets content-type to application/json if none given"
+        },
+        {
+          "name": "content_type",
+          "description": "Content-Type header to send with the body (e.g. application/json, text/plain, application/x-www-form-urlencoded)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_console_message",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "get_console_message",
+      "title": null,
+      "description": "Gets a console message by its ID. You can get all messages by calling list_console_messages.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "msgid",
+          "description": "The msgid of a console message on the page from the listed console messages"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_find",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_find",
+      "title": null,
+      "description": "Search the accessibility snapshot of the current page for text or a regular expression. Returns matching snapshot nodes with a few lines of surrounding context (like search snippets), each shown under its path from the root of the tree, which is cheaper than capturing the whole snapshot when you only need to locate an element and its ref.",
+      "parameters": [
+        {
+          "name": "text",
+          "description": "Plain text to search for in the page snapshot (case-insensitive substring match). Provide either text or regex, not both."
+        },
+        {
+          "name": "regex",
+          "description": "Regular expression to search for in the page snapshot. Matching is case-sensitive by default; wrap the pattern in slashes to add flags, e.g. \"/error/i\" for case-insensitive. Provide either text or regex, not both."
+        },
+        {
+          "name": "maxResults",
+          "description": "Maximum number of matching items to return. Defaults to returning all matches."
+        },
+        {
+          "name": "filename",
+          "description": "Save results to a file instead of returning them in the response. Relative file names are resolved against the workspace root."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_get",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_get",
+      "title": null,
+      "description": "Perform an HTTP GET. Returns status, headers, and body. Automatically parses JSON when the server responds with application/json. Follows redirects (each hop re-validated against SSRF rules). Refuses URLs that resolve to private/loopback/link-local addresses unless the operator enabled FETCH_MCP_ALLOW_PRIVATE_HOSTS and the call sets allow_private_hosts.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "list",
+      "title": "List",
+      "description": "List a directory inside the roots as a name tree, walking up to maxDepth levels. Use when you need to see what a folder holds. Do not use it to find files by name or glob; use `find_files` instead, `read` or `search_text` for contents, `stat` for one path. Skips hidden entries, .gitignore matches, and build and tool folders unless includeHidden or includeIgnored is set, naming the ignore-rule folders it hid. Folders at maxDepth are shown, but their contents are not listed or counted. At most 20,000 entries are kept. A timeout returns a partial result with stoppedReason. Errors: NOT_DIRECTORY for a file, ACCESS_DENIED outside the roots. Returns tree text, entries[{name, relativePath, type, size?}], totalEntries/Files/Directories, unexpandedDirectories, skippedInaccessible, and when cut nextCursor and resourceUri (about 60 s).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Directory to list (default: the only root; required with several roots)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Levels to walk; 1 = direct children. Directories at the limit are shown, not expanded."
+        },
+        {
+          "name": "maxEntries",
+          "description": "Entries per page; changing it keeps a cursor valid"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include .gitignore matches and build and tool folders (node_modules, .git, dist, build, out, tmp, coverage)"
+        },
+        {
+          "name": "includeSizes",
+          "description": "Show file sizes and a totals line in the tree (stats every file, slower on big trees)"
+        },
+        {
+          "name": "sortBy",
+          "description": "Order within each directory, after directories (size: largest file first; sizes appear only with includeSizes)"
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::close_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "close_page",
+      "title": null,
+      "description": "Closes the page by its index. The last open page cannot be closed.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "The ID of the page to close. Call list_pages to list pages."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_navigate",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_navigate",
+      "title": null,
+      "description": "Navigate to a URL",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "The URL to navigate to"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_options",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_options",
+      "title": null,
+      "description": "Perform an HTTP OPTIONS. Returns the server's supported methods and CORS policy for a resource. Helpful for API discovery.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::evaluate_script",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "evaluate_script",
+      "title": null,
+      "description": "Evaluate JavaScript inside the target page. The source can be provided inline or loaded from a local file. Returns the response as JSON, so returned values have to be JSON-serializable.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "function",
+          "description": "JavaScript source to execute in the target page. Provide either this or sourcePath, but not both. The source is interpreted according to format.\nExample without arguments: `() => document.title` or `async () => await fetch(\"example.com\")`.\nExample with arguments: `(el) => el.innerText`\n"
+        },
+        {
+          "name": "sourcePath",
+          "description": "The absolute or relative path to a JavaScript file on the MCP server's local filesystem. Provide either this or function, but not both."
+        },
+        {
+          "name": "format",
+          "description": "How to interpret the source. \"function\" treats it as a function declaration and supports args. \"script\" evaluates it as classic JavaScript and does not support args. Defaults to \"function\". ECMAScript modules are not supported."
+        },
+        {
+          "name": "args",
+          "description": "An optional list of arguments (element uids from the page content snapshot) to pass to the function."
+        },
+        {
+          "name": "filePath",
+          "description": "The absolute or relative path to a file to save the script output to. If omitted, the output is returned inline."
+        },
+        {
+          "name": "dialogAction",
+          "description": "Handle dialogs while execution. \"accept\", \"dismiss\", or string for response of window.prompt. Defaults to accept."
+        },
+        {
+          "name": "waitForStableDom",
+          "description": "Whether to wait for the DOM to settle. Pass false if the script only reads data. Defaults to true."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "edit_file",
+      "title": "Edit File",
+      "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The text file to edit. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "edits",
+          "description": "The replacements to make, applied in order, each to the result of the ones before it. If any one has no match, none is written."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview changes using git-style diff format"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_inspect",
+      "title": null,
+      "description": "\nInspect a builder instance.\n\nHuman-readable detail (driver, status, supported platforms) for one builder; `buildx_list`\nreturns machine-parsed JSON for all builders.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    name: Builder name (defaults to the active builder)\n    bootstrap: Boot the builder if it isn't already running\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}. stdout is human-readable; parse with\n        the agent or call buildx_list for JSON.\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "bootstrap",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::stat",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "stat",
+      "title": "Get File Info",
+      "description": "Get metadata for files or directories. Use when you need to check existence, size, or read cost. Do not use for contents; use `read` instead, `list` for directory entries, or `find_files` to find by name. Pass `path` or `paths` (up to 1000), never both. Paths settle independently (missing gives NOT_FOUND); the call errors only if all fail. Symlinks report their own metadata, not the target's. `path` gives one result; `paths` gives one per path, in input order. Returns per-path values or errors ({ code, message }), plus summary { total, succeeded, failed }. Values hold name, path, type, size or entryCount (directories), tokenEstimate (files, bytes/4), timestamps, permissions (POSIX) or readOnly (Windows), isHidden (dot prefix), mimeType, symlinkTarget.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Single file path; mutually exclusive with paths"
+        },
+        {
+          "name": "paths",
+          "description": "Array of file paths for batch mode (max 1000); mutually exclusive with path"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_console_messages",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "list_console_messages",
+      "title": null,
+      "description": "List all console messages for the target page since the last navigation.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "pageSize",
+          "description": "Maximum number of messages to return. When omitted, returns all messages."
+        },
+        {
+          "name": "pageIdx",
+          "description": "Page number to return (0-based). When omitted, returns the first page. Ignored unless pageSize is set."
+        },
+        {
+          "name": "types",
+          "description": "Filter messages to only return messages of the specified resource types. When omitted or empty, returns all messages."
+        },
+        {
+          "name": "includePreservedMessages",
+          "description": "Set to true to return the preserved messages over the last 3 navigations."
+        },
+        {
+          "name": "includeStackTraces",
+          "description": "Set to true to include the stack trace for each message when available. Increases the response size."
+        },
+        {
+          "name": "serviceWorkerId",
+          "description": "Filter messages by the service worker ID shown by list_pages (sw-N)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::set_logpoints",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "set_logpoints",
+      "title": null,
+      "description": "Set the complete set of logpoints of the selected page: logpoints not in the list are removed, new ones are added, and an empty list removes all. A logpoint logs expressions to the console every time a line executes, without pausing or changing the source, like logpoints in the DevTools Sources panel. Locations are script URLs or original source files resolved through source maps (not available with --no-source-maps; scripts in workers and out-of-process iframes are not supported). A location in a generated script moves to its original source line when a source map covers it, and locations on the same line become one logpoint with the last expression. Output appears in list_console_messages; an expression that throws produces an error message without text. Logpoints survive reloads and navigations until removed or the page is closed. The response lists the resulting logpoints and where they are bound.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "logpoints",
+          "description": "Logpoints formatted as <url>:<lineNumber>[:<columnNumber>] <expression>. The url is a script URL or the path of an original source file from a source map, exact or as a path suffix (e.g. \"src/app.ts\"). Line and column numbers are 1-based in the coordinates of the url; a line without executable code moves to the next possible location. The expression is evaluated like console.log() arguments in the scope of the location, where local variables are accessible by their original names, and runs before the line executes, so a variable declared on that line is not set yet. list_console_messages shows objects as [object Object]: read them with get_console_message, or log JSON.stringify(value) for plain data. Example: \"src/cart.ts:42 'cart total:', cart.total, cart.items.length\". Pass an empty array to remove all logpoints."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_logs",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "container_logs",
+      "title": null,
+      "description": "Get logs from a Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        },
+        {
+          "name": "tail",
+          "description": "Number of lines from the end"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_tabs",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_tabs",
+      "title": null,
+      "description": "List, create, close, or select a browser tab.",
+      "parameters": [
+        {
+          "name": "action",
+          "description": "Operation to perform"
+        },
+        {
+          "name": "index",
+          "description": "Tab index, used for close/select. If omitted for close, current tab is closed."
+        },
+        {
+          "name": "url",
+          "description": "URL to navigate to in the new tab, used for new."
+        },
+        {
+          "name": "isolatedContext",
+          "description": "Name of an isolated browser context to create the new tab in, used for new. Tabs in the same isolated context share cookies and storage, tabs in different contexts are fully isolated. If omitted or \"default\", the tab is created in the default context."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::upload_file",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "upload_file",
+      "title": null,
+      "description": "Upload a file through a provided element.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "uid",
+          "description": "The uid of the file input element or an element that will open file chooser on the page from the page content snapshot"
+        },
+        {
+          "name": "filePaths",
+          "description": "One or more files paths to upload. File paths have to be local to the browser instance (not the MCP)."
+        },
+        {
+          "name": "includeSnapshot",
+          "description": "Whether to include a snapshot in the response. Default is false."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_requests",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_network_requests",
+      "title": null,
+      "description": "Returns a numbered list of network requests since loading the page. Use browser_network_request with the number to get full details.",
+      "parameters": [
+        {
+          "name": "static",
+          "description": "Whether to include successful static resources like images, fonts, scripts, etc. Defaults to false."
+        },
+        {
+          "name": "filter",
+          "description": "Only return requests whose URL matches this regexp (e.g. \"/api/.*user\")."
+        },
+        {
+          "name": "all",
+          "description": "Return all network requests since the beginning of the session, not just since the last navigation. Defaults to false."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the network requests to. Relative file names are resolved against the workspace root. If not provided, requests are returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_logs",
+      "title": null,
+      "description": "\nFetch a bounded slice of logs from a compose project (never follows).\n\nBounded and non-following by design, so it always returns promptly. For one container's logs\nuse `container_logs`; for a swarm service use `service_logs`. Log text arrives on `stdout`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restrict to these services (default: all)\n    tail: Lines per container, or the literal \"all\" (still capped at MAX_CLI_OUTPUT_BYTES)\n    since: Show logs since this timestamp/duration (e.g. \"10m\", \"2024-01-01T00:00:00\")\n    until: Show logs before this timestamp/duration\n    timestamps: Include per-line timestamps\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "tail",
+          "description": null
+        },
+        {
+          "name": "since",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "timestamps",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_network_request",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_network_request",
+      "title": null,
+      "description": "Returns full details (headers and body) of a single network request, or a single part if `part` is set. Use the number from browser_network_requests.",
+      "parameters": [
+        {
+          "name": "index",
+          "description": "1-based index of the request, as printed by browser_network_requests."
+        },
+        {
+          "name": "part",
+          "description": "Return only this part of the request. Omit to return full details."
+        },
+        {
+          "name": "filename",
+          "description": "File name to save the result to. Relative file names are resolved against the workspace root. If not provided, output is returned as text."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_history_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_history_inspect",
+      "title": null,
+      "description": "\nInspect a single build record by ref, parsed from `--format json`.\n\nReturns the full record for one build - duration, materials, attestations, error (if any) -\nfor debugging a failed or slow build found via `buildx_history_list`. Requires buildx >=\nv0.13.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    ref: Build record ref. Pass the `ref` field from `buildx_history_list` directly - it reports a qualified\n        \"<builder>/<node>/<id>\", but `history inspect` only accepts the bare id, so this reduces it to the id and\n        (unless `builder` is given) targets the builder named in the ref. Empty/omitted inspects the most recent\n        build; the `^N` syntax (e.g. \"^0\" = latest) is also valid.\n    builder: Builder instance the build ran on (defaults to the one in `ref`, else active)\n\nReturns:\n    dict: The parsed build record (or {\"raw\": <stdout>} if the output isn't a JSON object)\n",
+      "parameters": [
+        {
+          "name": "ref",
+          "description": null
+        },
+        {
+          "name": "builder",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::append_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "append_file",
+      "title": "Append File",
+      "description": "Append text to the end of a file, creating the file if it does not exist. The existing content is never changed or replaced. The text is appended exactly as given, with no newline added before or after it, so end it with a newline if the next append should start on a new line. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The file to append to; it is created if it does not exist. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "content",
+          "description": "Text to append, exactly as given. No newline is added: end it with \\n if the next append should start on a new line."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_run_code_unsafe",
+      "server_id": "io.github.microsoft/playwright-mcp",
+      "server_name": "Playwright",
+      "tool_name": "browser_run_code_unsafe",
+      "title": null,
+      "description": "Run a Playwright code snippet. Unsafe: executes arbitrary JavaScript in the Playwright server process and is RCE-equivalent.",
+      "parameters": [
+        {
+          "name": "code",
+          "description": "A JavaScript function containing Playwright code to execute. It will be invoked with a single argument, page, which you can use for any page interaction. For example: `async (page) => { await page.getByRole('button', { name: 'Submit' }).click(); return await page.title(); }`"
+        },
+        {
+          "name": "filename",
+          "description": "Load code from the specified file. Relative file names are resolved against the workspace root. If both code and filename are provided, code will be ignored."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_inspect",
+      "title": null,
+      "description": "\nReturn the full inspect detail for a single local image.\n\nIncludes config (env, entrypoint, exposed ports), size, layer digests (`RootFS.Layers`),\nand all tags/digests referencing it (`RepoTags`/`RepoDigests`). For a quick overview of\nmany images use `image_list` instead. For the per-layer build history (which command\nproduced each layer) use `image_history`. Only inspects images already present locally -\nfor a remote image's manifest without pulling it use `image_registry_data` or\n`registry_manifest`.\n\nArgs:\n    id_or_name: Image name (with optional tag/digest) or id\n\nReturns:\n    dict: Full image inspect attrs (equivalent to `docker inspect` on an image)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_inspect",
+      "title": null,
+      "description": "\nReturn the full inspect detail for a single container.\n\nUse this when you need complete information about one container - config, state,\nnetwork settings, mounts, environment variables, and resource limits. To enumerate many\ncontainers use `container_list`, which returns this same payload per container only with\nverbose=True. For just logs or stats use `container_logs` / `container_stats`.\n\nReturns:\n    dict: Full container inspect attrs (equivalent to `docker inspect`)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    }
+  ]
+}

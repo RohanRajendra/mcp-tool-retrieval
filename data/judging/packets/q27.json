@@ -1,0 +1,1260 @@
+{
+  "query_id": "q27",
+  "query": "Undo my last commit but keep the changes in my files",
+  "narrative": "The user made a commit too early and wants it taken back, while their edits stay in their files. A tool that resets the branch to an earlier commit and keeps the working files (a soft or mixed reset) is fully relevant. Showing the log helps find the previous commit. Reverting with a new commit, a hard reset that throws away the edits, or discarding file changes is not what they asked for.",
+  "step_list": [
+    "move the branch back one commit while keeping the file changes"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_cherry_pick",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_cherry_pick",
+      "title": "Git Cherry-Pick",
+      "description": "Cherry-pick commits from other branches. Apply specific commits to the current branch without merging entire branches.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "commits",
+          "description": "Commit hashes to cherry-pick."
+        },
+        {
+          "name": "noCommit",
+          "description": "Don't create commit (stage changes only)."
+        },
+        {
+          "name": "continueOperation",
+          "description": "Continue cherry-pick after resolving conflicts."
+        },
+        {
+          "name": "abort",
+          "description": "Abort cherry-pick operation."
+        },
+        {
+          "name": "mainline",
+          "description": "For merge commits, specify which parent to follow (1 for first parent, 2 for second, etc.)."
+        },
+        {
+          "name": "strategy",
+          "description": "Merge strategy to use for cherry-pick."
+        },
+        {
+          "name": "signoff",
+          "description": "Add Signed-off-by line to the commit message."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_show",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_show",
+      "title": null,
+      "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "revision",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_commit",
+      "title": null,
+      "description": "\nSnapshot a container's current filesystem state as a new image.\n\nUseful for capturing a debugging state or saving manual changes made inside a container.\nFor repeatable builds use `image_build` with a Dockerfile instead; publish the result with\n`image_tag` + `image_push`. The container is paused by default during\nthe snapshot to ensure filesystem consistency - set `pause=False` only if the container\ncannot be paused. `changes` accepts Dockerfile instructions to apply on top of the\nsnapshot, e.g. `[\"CMD [\"python\", \"app.py\"]\", \"ENV FOO=bar\"]`.\n\nArgs:\n    repository: Repository name for the new image, e.g. \"myorg/myimage\"\n    tag: Tag for the new image (default: \"latest\")\n    message: Commit message stored in the image metadata\n    pause: Pause the container during commit for consistency\n    changes: Dockerfile instructions (CMD, ENV, EXPOSE, etc.) to apply to the image\n    conf: Additional image configuration overrides as a dict\n\nReturns:\n    dict: The new image's full inspect payload (Id is the new image id)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "message",
+          "description": null
+        },
+        {
+          "name": "author",
+          "description": null
+        },
+        {
+          "name": "pause",
+          "description": null
+        },
+        {
+          "name": "changes",
+          "description": null
+        },
+        {
+          "name": "conf",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::move",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "move",
+      "title": "Move or Copy Files",
+      "description": "Move, rename, or copy files and directories inside the roots. Use when you need to rename, relocate, or duplicate (copy: true). Do not use to change contents (`edit`, `patch`) or remove paths (`delete`). Missing parents are created. An existing destination asks to confirm; declining cancels the call, skipping drops that pair. Only copies can bypass the prompt (overwrite: true). A directory move never merges into a non-empty directory; a copy merges. Pairs that share a destination or overlap another pair fail; run dependent moves separately. Returns summary lines naming each pair and failure, and { moves: [{ from, to }], failures?, skipped?, undo id for `undo` (30 minutes) or undoUnavailable }; an error only if every pair failed.",
+      "parameters": [
+        {
+          "name": "moves",
+          "description": "Pairs run independently, with no rollback; a declined overwrite still cancels them all"
+        },
+        {
+          "name": "copy",
+          "description": "Copy and leave sources in place instead of moving"
+        },
+        {
+          "name": "overwrite",
+          "description": "Copy only: replace existing destinations without confirmation"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_show",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_show",
+      "title": "Git Show",
+      "description": "Show details of a git object (commit, tree, blob, or tag). Displays commit information and the diff of changes introduced.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "object",
+          "description": "Git object to show (commit hash, branch, tag, tree, or blob)."
+        },
+        {
+          "name": "format",
+          "description": "Output format for the git object. Use \"raw\" for unprocessed git output."
+        },
+        {
+          "name": "stat",
+          "description": "Show diffstat instead of full diff."
+        },
+        {
+          "name": "filePath",
+          "description": "View specific file at a given commit reference. When provided, shows the file content from the specified object. Must not start with \"-\"."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::edit_file",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "edit_file",
+      "title": "Edit File",
+      "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The text file to edit. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "edits",
+          "description": "The replacements to make, applied in order, each to the result of the ones before it. If any one has no match, none is written."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview changes using git-style diff format"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_commit",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_commit",
+      "title": "Git Commit",
+      "description": "Create a new commit with staged changes in the repository. Records a snapshot of the staging area with a commit message.\n\n**Commit Message Format:**\nPass commit messages as JSON string parameters. Multi-line messages are supported using standard JSON string escaping.\n\n**Examples:**\n- Single line: { \"message\": \"feat: add user authentication\" }\n- Multi-line: { \"message\": \"feat: add user authentication\\n\\nImplemented OAuth2 flow with JWT tokens.\\nAdded tests for login and logout.\" }\n\nNote: Do not use bash heredoc syntax. Literal escape sequences (\\n, \\t) in the message string are automatically normalized to their actual characters.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "message",
+          "description": "Commit message."
+        },
+        {
+          "name": "author",
+          "description": "Override commit author (defaults to git config)."
+        },
+        {
+          "name": "amend",
+          "description": "Amend the previous commit instead of creating a new one. Use with caution."
+        },
+        {
+          "name": "allowEmpty",
+          "description": "Allow creating a commit with no changes."
+        },
+        {
+          "name": "noVerify",
+          "description": "Bypass pre-commit and commit-msg hooks."
+        },
+        {
+          "name": "filesToStage",
+          "description": "File paths to stage before committing (atomic stage+commit operation). Entries must not start with \"-\"."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_reset",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_reset",
+      "title": null,
+      "description": "Unstages all staged changes",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_blame",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_blame",
+      "title": "Git Blame",
+      "description": "Show line-by-line authorship information for a file, displaying who last modified each line and when. For large files, use startLine/endLine to limit output.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "filePath",
+          "description": "Path to the file to blame (relative to repository root). Must not start with \"-\"."
+        },
+        {
+          "name": "startLine",
+          "description": "Start line number (1-indexed)."
+        },
+        {
+          "name": "endLine",
+          "description": "End line number (1-indexed)."
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Ignore whitespace changes."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "edit",
+      "title": "Edit Files",
+      "description": "Replace exact, unique text snippets in up to 5 existing text files. Use when you know the exact text to change. Do not use it for every match of a pattern; use `replace_text` instead. To apply a unified diff, use `patch`; for a new file or a whole rewrite, use `create`. Each file is all or nothing: an unmatched or ambiguous oldText writes nothing to that file, and other files still run; dryRun reports unmatched text instead of failing. Missing, binary, non-UTF-8, and over-size-cap (default 10 MiB) files fail. Returns one summary line per file (+added -removed, NO MATCH, or FAILED); a dry run appends unified diffs. With undo enabled, live runs add an undo id for `undo`, valid 30 minutes.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "One file to edit; give edits with it. Not allowed with files"
+        },
+        {
+          "name": "edits",
+          "description": "Replacements for path, applied in order; each oldText is matched against the text the earlier edits left. Required with path"
+        },
+        {
+          "name": "files",
+          "description": "Batch mode: one entry per file, each with its own edits"
+        },
+        {
+          "name": "dryRun",
+          "description": "Write nothing; return a unified diff per file. An unmatched oldText is reported instead of failing; an ambiguous one still fails"
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Match oldText ignoring indentation and spacing, never across line breaks; newText is re-indented to the match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_merge",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_merge",
+      "title": "Git Merge",
+      "description": "Merge branches together. Integrates changes from another branch into the current branch with optional merge strategies.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to merge into current branch."
+        },
+        {
+          "name": "strategy",
+          "description": "Merge strategy to use (ort, recursive, octopus, ours, subtree)."
+        },
+        {
+          "name": "noFastForward",
+          "description": "Prevent fast-forward merge (create merge commit)."
+        },
+        {
+          "name": "squash",
+          "description": "Squash all commits from the branch into a single commit."
+        },
+        {
+          "name": "message",
+          "description": "Custom merge commit message."
+        },
+        {
+          "name": "abort",
+          "description": "Abort an in-progress merge that has conflicts."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_branch",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_branch",
+      "title": "Git Branch",
+      "description": "Manage branches: list all branches, show current branch, create a new branch, delete a branch, or rename a branch.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "The branch operation to perform."
+        },
+        {
+          "name": "branchName",
+          "description": "Branch name for create/delete/rename operations."
+        },
+        {
+          "name": "newBranchName",
+          "description": "New branch name for rename operation."
+        },
+        {
+          "name": "startPoint",
+          "description": "Starting point (commit/branch) for new branch creation."
+        },
+        {
+          "name": "force",
+          "description": "Force the operation, bypassing safety checks."
+        },
+        {
+          "name": "all",
+          "description": "For list mode: show both local and remote branches."
+        },
+        {
+          "name": "remote",
+          "description": "For list mode: show only remote branches."
+        },
+        {
+          "name": "merged",
+          "description": "For list mode: show only branches merged into HEAD (true) or specified commit (string)."
+        },
+        {
+          "name": "noMerged",
+          "description": "For list mode: show only branches not merged into HEAD (true) or specified commit (string)."
+        },
+        {
+          "name": "limit",
+          "description": "For list mode: cap the number of branches returned (applied at the git command). Use on repos with many branches."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_remove",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_remove",
+      "title": null,
+      "description": "\nStop and remove a swarm service.\n\nRequires a swarm manager. Deletes the service definition and shuts down its tasks - no\nconfirmation, no undo. To stop work but keep the definition, `service_scale` to 0 replicas.\n\nReturns:\n    bool: True after the service is removed\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_push",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_push",
+      "title": "Git Push",
+      "description": "Push changes to a remote repository. Uploads local commits to the remote branch.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "remote",
+          "description": "Remote name (default: origin)."
+        },
+        {
+          "name": "branch",
+          "description": "Branch name (default: current branch)."
+        },
+        {
+          "name": "force",
+          "description": "Force push (overwrites remote history)."
+        },
+        {
+          "name": "forceWithLease",
+          "description": "Safer force push - only succeeds if remote branch is at expected state."
+        },
+        {
+          "name": "setUpstream",
+          "description": "Set upstream tracking relationship for the branch."
+        },
+        {
+          "name": "tags",
+          "description": "Push all tags to the remote."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview the operation without executing it."
+        },
+        {
+          "name": "delete",
+          "description": "Delete the specified remote branch."
+        },
+        {
+          "name": "remoteBranch",
+          "description": "Remote branch name to push to (if different from local branch name)."
+        },
+        {
+          "name": "confirmed",
+          "description": "Explicit confirmation required for force push or branch deletion on protected branches (main, master, production, etc.)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_add",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_add",
+      "title": "Git Add",
+      "description": "Stage files for commit. Add file contents to the staging area (index) to prepare for the next commit.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "paths",
+          "description": "Array of file or directory paths to stage (relative to repository root). Use [\".\"] to stage all changes. Paths must not start with \"-\" — use \"./-name\" for filenames starting with a dash. Can be omitted when all or update is true."
+        },
+        {
+          "name": "update",
+          "description": "Stage only modified and deleted files (skip untracked files)."
+        },
+        {
+          "name": "all",
+          "description": "Include all items (varies by operation)."
+        },
+        {
+          "name": "force",
+          "description": "Allow adding otherwise ignored files."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_commit",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_commit",
+      "title": null,
+      "description": "Get details for a commit from a GitHub repository",
+      "parameters": [
+        {
+          "name": "detail",
+          "description": "Level of detail to include for changed files. \"none\" omits stats and files entirely. \"stats\" (default) includes per-file metadata: filename, status, and lines-of-code counts (additions, deletions, changes), with no patch content. \"full_patch\" additionally includes the unified diff content for each file and can be very large."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "Commit SHA, branch name, or tag name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::push_files",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "push_files",
+      "title": null,
+      "description": "Push multiple files to a GitHub repository in a single commit",
+      "parameters": [
+        {
+          "name": "branch",
+          "description": "Branch to push to"
+        },
+        {
+          "name": "files",
+          "description": "Array of file objects to push, each object with path (string) and content (string)"
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "create",
+      "title": "Create Files",
+      "description": "Write whole text files (new, overwrite, or append) and create empty directories, with missing parents. Use when you have full content or need folders. Do not use it for partial edits; use `edit`, `replace_text`, or `patch` instead, and `move` to copy or rename. Whole-file writes are atomic (temp file, then rename); appends are not. An existing file is replaced only with overwrite: true or after one user confirmation for the batch; nothing is written before the answer. Declined entries fail with CANCELLED; skipped ones land in skipped. Entries fail alone; the call errors only when all fail. Returns files (path, size, lineCount, mimeType, kind, resourceUri, created, modified), directories, failures, skipped, and an undo id for `undo` (30 min), or undoUnavailable.",
+      "parameters": [
+        {
+          "name": "files",
+          "description": "Files to write. Give files, directories, or both. Combined content per call is at most FS_MAX_FILE_SIZE (default 10 MiB)."
+        },
+        {
+          "name": "directories",
+          "description": "Empty directories, created recursively; an existing directory succeeds; a path also listed in files is rejected."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_commit",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_commit",
+      "title": null,
+      "description": "Records changes to the repository",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "message",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_status",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_status",
+      "title": "Git Status",
+      "description": "Show the working tree status including staged, unstaged, and untracked files.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "includeUntracked",
+          "description": "Include untracked files in the output."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_diff",
+      "title": null,
+      "description": "\nList filesystem changes a container has made relative to its image.\n\nUse it to audit what a container wrote before `container_commit` or `container_archive_get`,\nor to debug unexpected writes. Only the writable container layer is compared - files in\nvolumes and bind mounts never show up.\n\nReturns:\n    list: Dicts of {\"Path\", \"Kind\"}; Kind 0=modified, 1=added, 2=deleted\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_commits",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_commits",
+      "title": null,
+      "description": "Search for commits across GitHub repositories using GitHub's commit search syntax. Useful for finding specific changes, authors, or messages across one or many repositories. Searches the default branch only.",
+      "parameters": [
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Commit search query (GitHub commit search REST). Searches commit messages on the default branch only. Scope the search with `repo:owner/repo`, `org:`, or `user:` (queries without a scope qualifier match across all of GitHub and are usually not what you want). Other qualifiers: `author:`, `committer:`, `author-name:`, `committer-name:`, `author-email:`, `committer-email:`, `author-date:`, `committer-date:` (supports `>`, `<`, `>=`, `<=`, and `YYYY-MM-DD..YYYY-MM-DD` ranges), `merge:true|false`, `hash:`, `tree:`, `parent:`, `is:public`. Examples: `repo:owner/repo fix panic`; `org:github author:defunkt committer-date:>=2024-01-01`; `\"refactor cache\" repo:o/r`; `hash:abc1234 repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort by author or committer date (defaults to best match)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "undo",
+      "title": "Undo",
+      "description": "Revert create, edit, replace_text, patch, move, or delete calls by undo id or the newest N calls. Use when a change made by this server must be reverted. Do not use for outside changes or expired ids; rewrite those with `edit` or `create`. Preview with dryRun, which lists ids. A path changed since that call is skipped while the rest revert; it stays under its id for a retry. The in-memory journal keeps up to 64 calls for 30 minutes, fewer when FS_MAX_UNDO_BYTES fills. No redo. Unknown ids fail NOT_FOUND. Returns steps[] of {id, tool, results[]}, each path restored or with an error code. A long list is cut (failures kept), marked truncated with totalResults. Errors only if every path fails.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Undo id from a mutating tool result. Required over HTTP, where all clients share the journal."
+        },
+        {
+          "name": "steps",
+          "description": "Revert the newest N calls, newest first. Not with id; rejected over HTTP. Omit both to revert the newest call."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview without changing anything. With no id or steps, previews every journaled call and lists their ids."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::delete",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "delete",
+      "title": "Delete Paths",
+      "description": "Delete files, directories, and symlinks. Use when a path should no longer exist. Do not use it to rename or relocate; use `move` instead, and `undo` to restore. A symlink is removed, never its target. A non-empty directory needs `recursive: true`, else that path fails INVALID_INPUT, and user confirmation; nothing is deleted until all are answered, and a client that cannot prompt fails the whole call INVALID_INPUT. Deleting a folder that holds protected files cannot be undone. Otherwise each path fails alone (ACCESS_DENIED: root, read-only, outside; CANCELLED: refused or changed; INVALID_INPUT: nested pair). Returns per-path { deleted } or { error } (a skipped prompt gives deleted: false), a summary, and an undo id valid 30 minutes, or undoUnavailable with the reason.",
+      "parameters": [
+        {
+          "name": "paths",
+          "description": "Exact paths (no globs): files, directories, or symlinks. Duplicates collapse"
+        },
+        {
+          "name": "recursive",
+          "description": "Required for a non-empty directory, else INVALID_INPUT."
+        },
+        {
+          "name": "ignoreIfNotExists",
+          "description": "True: a missing path returns deleted: true instead of failing NOT_FOUND"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reset",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_reset",
+      "title": "Git Reset",
+      "description": "Reset current HEAD to specified state. Can be used to unstage files (soft), discard commits (mixed), or discard all changes (hard).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "Reset mode: soft (keep changes staged), mixed (unstage changes), hard (discard all changes), merge (reset and merge), keep (reset but keep local changes)."
+        },
+        {
+          "name": "target",
+          "description": "Target commit to reset to. Defaults to HEAD."
+        },
+        {
+          "name": "paths",
+          "description": "Specific file paths to reset (leaves HEAD unchanged). Entries must not start with \"-\"."
+        },
+        {
+          "name": "confirmed",
+          "description": "Explicit confirmation required for hard, merge, and keep reset modes on protected branches (main, master, production, etc.)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_stash",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_stash",
+      "title": "Git Stash",
+      "description": "Manage stashes: list stashes, save current changes (push), restore changes (pop/apply), or remove stashes (drop/clear).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "mode",
+          "description": "The stash operation to perform. Defaults to push (save current changes)."
+        },
+        {
+          "name": "message",
+          "description": "Stash message description (for push operation)."
+        },
+        {
+          "name": "stashRef",
+          "description": "Stash reference like stash@{0} (for pop/apply/drop operations). Must not start with \"-\"."
+        },
+        {
+          "name": "includeUntracked",
+          "description": "Include untracked files in the stash (for push operation)."
+        },
+        {
+          "name": "keepIndex",
+          "description": "Don't revert staged changes (for push operation)."
+        },
+        {
+          "name": "limit",
+          "description": "For list mode: cap the number of stash entries returned (applied at the git command)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::replace_text",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "replace_text",
+      "title": "Search and Replace",
+      "description": "Replace every match of literal text or an RE2 regex in one file or across a directory tree. Use when the same change must land at every occurrence. Do not use it for one unique snippet; use `edit` instead, `patch` for a unified diff, or `search_text` to only find matches. A live run rewrites each file as the scan reaches it; one failed file does not stop the others. Reaching maxMatches (default 100), maxFiles, or the deadline stops the run; files already rewritten stay changed. Returns changed paths, failures, skip counts, stoppedReason, and an undo id (live runs, when undo is enabled) for `undo`, valid 30 minutes. isError is set when every file failed or the request is invalid (bad regex, path outside roots).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "File or directory to rewrite. A named file ignores pattern, hidden, and gitignore filters, and fails if binary or too large. Omitted, it targets the ENTIRE single root (required with several roots); try a wide scope with dryRun=true first"
+        },
+        {
+          "name": "pattern",
+          "description": "Glob limiting which files under a directory path are rewritten (e.g. **/*.ts). Without /, it matches file names at any depth. Ignored when path names a file"
+        },
+        {
+          "name": "searchPattern",
+          "description": "Literal text or RE2 regex to find; can span lines. With isRegex=true, ^ and $ match per line (\\A and \\z for the whole file); no lookaround or backreferences. All-CRLF files match as LF: write \\n."
+        },
+        {
+          "name": "replacement",
+          "description": "Replacement text. An empty string deletes matches."
+        },
+        {
+          "name": "isRegex",
+          "description": "Treat searchPattern as an RE2 regex and expand $1, $<name>, and $& in replacement (default: literal text match)"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "caseSensitive",
+          "description": "Match case exactly. Unlike search_text, defaults to true."
+        },
+        {
+          "name": "wholeWord",
+          "description": "Match whole words only"
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview without writing. Always returns the diff, never an undo id."
+        },
+        {
+          "name": "returnDiff",
+          "description": "Include the unified diff in a live run. Cut at 20 KB."
+        },
+        {
+          "name": "maxMatches",
+          "description": "Maximum matches replaced across all files (default: 100). Setting it makes the scan sequential and exact."
+        },
+        {
+          "name": "maxFiles",
+          "description": "Stops after this many files scanned, counting files with no match; reports stoppedReason=maxFiles (default: no limit)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::patch",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "patch",
+      "title": "Patch",
+      "description": "Apply a single-file unified diff to one existing UTF-8 text file. Use when you hold a unified diff. Do not use it for one exact snippet; use `edit` instead. For pattern matches use `replace_text`; for new files, `create`. All or nothing: if any hunk mismatches its context, nothing is written; INVALID_INPUT usually names it. Header line numbers may be off. A diff of context lines only writes nothing and records no undo. File lines x diff lines over 10,000,000 fails with TOO_LARGE. Returns path, linesAdded, linesRemoved, size, lineCount, mimeType, kind, modified, resourceUri when linkable, and an undo id for `undo` (30 minutes) or undoUnavailable; dryRun adds the resulting diff.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Existing text file to patch. Overrides the ---/+++ names in diff."
+        },
+        {
+          "name": "diff",
+          "description": "Single-file unified diff, at least one @@ hunk, hunks in file order. Multi-file diffs are rejected; a leading BOM is ignored."
+        },
+        {
+          "name": "dryRun",
+          "description": "Check every hunk and return the resulting diff; write nothing. Counts come from the recomputed diff unless it times out."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_remove",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_remove",
+      "title": null,
+      "description": "\nRemove a builder instance.\n\nDeletes a builder made by `buildx_create`, including its build cache unless keep_state=True;\nuse `buildx_prune` to reclaim cache while keeping the builder.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    name: Builder name to remove (mutually exclusive with `all_inactive`)\n    all_inactive: Remove every inactive builder\n    keep_state: Keep the BuildKit state volume\n    keep_daemon: Keep the BuildKit daemon process running\n    force: Force removal even if the builder is in use\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "all_inactive",
+          "description": null
+        },
+        {
+          "name": "keep_state",
+          "description": null
+        },
+        {
+          "name": "keep_daemon",
+          "description": null
+        },
+        {
+          "name": "force",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_staged",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_diff_staged",
+      "title": null,
+      "description": "Shows changes that are staged for commit",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "context_lines",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::create_or_update_file",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "create_or_update_file",
+      "title": null,
+      "description": "Create or update a single file in a GitHub repository. \nIf updating, you should provide the SHA of the file you want to update. Use this tool to create or update a file in a GitHub repository remotely; do not use it for local file operations.\n\nTo obtain the current blob SHA before updating, call the get_file_contents tool with the same owner, repo, and path, and set its ref parameter to this tool's branch value. The first text result reports the blob SHA for the requested path.\n\nSHA MUST be provided for existing file updates.\n",
+      "parameters": [
+        {
+          "name": "allow_symlink_write",
+          "description": "Set true to update a symbolic link itself; content must be its new target path."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to create/update the file in"
+        },
+        {
+          "name": "content",
+          "description": "Content of the file, exactly as it should appear once written. Do not base64-encode it; this server does that before calling the REST API."
+        },
+        {
+          "name": "message",
+          "description": "Commit message"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization)"
+        },
+        {
+          "name": "path",
+          "description": "Path where to create/update the file"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        },
+        {
+          "name": "sha",
+          "description": "The blob SHA of the file being replaced. Required if the file already exists. Retrieve it with get_file_contents using the same owner, repo, and path, with ref set to this tool's branch value."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_diff",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_diff",
+      "title": "Git Diff",
+      "description": "View differences between commits, branches, or working tree. Shows changes in unified diff format.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "target",
+          "description": "Target commit/branch to compare against. If not specified, shows unstaged changes in working tree."
+        },
+        {
+          "name": "source",
+          "description": "Source commit/branch to compare from. If target is specified but not source, compares target against working tree."
+        },
+        {
+          "name": "paths",
+          "description": "Limit diff to specific file paths (relative to repository root). Entries must not start with \"-\"."
+        },
+        {
+          "name": "staged",
+          "description": "Show diff of staged changes instead of unstaged."
+        },
+        {
+          "name": "includeUntracked",
+          "description": "Include untracked files in the diff. Useful for reviewing all upcoming changes."
+        },
+        {
+          "name": "nameOnly",
+          "description": "Show only names of changed files, not the diff content."
+        },
+        {
+          "name": "stat",
+          "description": "Show diffstat (summary of changes) instead of full diff content."
+        },
+        {
+          "name": "contextLines",
+          "description": "Number of context lines to show around changes."
+        },
+        {
+          "name": "autoExclude",
+          "description": "Automatically exclude lock files and other generated files (e.g., package-lock.json, yarn.lock, bun.lock, poetry.lock, go.sum) from diff output to reduce context bloat. Set to false if you need to inspect these files."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_rollback",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_rollback",
+      "title": null,
+      "description": "\nRoll a swarm service back to its previous spec (the docker `service rollback` equivalent).\n\nRe-applies the service's `PreviousSpec` - the spec from before the most recent `service_update` /\n`service_scale`. Raises ToolInputError if the service has no PreviousSpec\n(it has never been updated, or was already rolled back). The high-level SDK exposes no rollback,\nso this reads the current version and previous spec via the low-level APIClient and submits them\nwith the low-level `update_service` API call.\n\nReturns:\n    dict: The daemon response (a dict with a \"Warnings\" key)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_changelog_analyze",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_changelog_analyze",
+      "title": "Git Changelog Analyze",
+      "description": "Gather git history context (commits, tags) and structured review instructions to support LLM-driven changelog analysis. Changelog file should be read separately; this tool provides the supporting git data and analysis framework. Pass one or more review types to control what kind of analysis to perform.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "reviewTypes",
+          "description": "Types of changelog review to perform. At least one required. Options: security, features, storyline, gaps, breaking_changes, quality."
+        },
+        {
+          "name": "maxCommits",
+          "description": "Maximum recent commits to fetch for cross-referencing (1-1000)."
+        },
+        {
+          "name": "maxTags",
+          "description": "Maximum recent tags to fetch for release context (1-1000). Applied at the git command so large tag catalogs do not bloat the response."
+        },
+        {
+          "name": "sinceTag",
+          "description": "Only include git history since this tag (e.g., \"v1.2.0\"). Narrows the analysis window. Must not start with \"-\"."
+        },
+        {
+          "name": "branch",
+          "description": "Branch to analyze (defaults to current branch)."
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_log",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_log",
+      "title": null,
+      "description": "Shows the commit logs",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "max_count",
+          "description": "Maximum number of commits to show. Must be at least 1."
+        },
+        {
+          "name": "start_timestamp",
+          "description": "Start timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')"
+        },
+        {
+          "name": "end_timestamp",
+          "description": "End timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')"
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/git::git_diff_unstaged",
+      "server_id": "modelcontextprotocol/servers/git",
+      "server_name": "mcp-git",
+      "tool_name": "git_diff_unstaged",
+      "title": null,
+      "description": "Shows changes in the working directory that are not yet staged",
+      "parameters": [
+        {
+          "name": "repo_path",
+          "description": null
+        },
+        {
+          "name": "context_lines",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_checkout",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_checkout",
+      "title": "Git Checkout",
+      "description": "Switch branches or restore working tree files. Can checkout an existing branch, create a new branch, or restore specific files.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "target",
+          "description": "Branch name, commit hash, or tag to checkout."
+        },
+        {
+          "name": "createBranch",
+          "description": "Create a new branch with the specified name."
+        },
+        {
+          "name": "force",
+          "description": "Force the operation, bypassing safety checks."
+        },
+        {
+          "name": "paths",
+          "description": "Specific file paths to checkout/restore (relative to repository root). Entries must not start with \"-\"."
+        },
+        {
+          "name": "track",
+          "description": "Set up tracking relationship with remote branch when creating new branch."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_log",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_log",
+      "title": "Git Log",
+      "description": "View commit history with optional filtering by author, date range, file path, or commit message pattern.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "maxCount",
+          "description": "Maximum number of items to return (1-1000)."
+        },
+        {
+          "name": "skip",
+          "description": "Number of items to skip for pagination."
+        },
+        {
+          "name": "since",
+          "description": "Show commits more recent than a specific date (ISO 8601 format)."
+        },
+        {
+          "name": "until",
+          "description": "Show commits older than a specific date (ISO 8601 format)."
+        },
+        {
+          "name": "author",
+          "description": "Filter commits by author name or email pattern."
+        },
+        {
+          "name": "grep",
+          "description": "Filter commits by message pattern (regex supported)."
+        },
+        {
+          "name": "branch",
+          "description": "Show commits from a specific branch or ref (defaults to current branch)."
+        },
+        {
+          "name": "filePath",
+          "description": "Show commits that affected a specific file path. Must not start with \"-\"."
+        },
+        {
+          "name": "oneline",
+          "description": "Abbreviated output: return only hash, shortHash, and subject per commit. Significantly reduces response size."
+        },
+        {
+          "name": "stat",
+          "description": "Include file change statistics for each commit."
+        },
+        {
+          "name": "patch",
+          "description": "Include the full diff patch for each commit."
+        },
+        {
+          "name": "showSignature",
+          "description": "Show GPG signature verification information for each commit."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_clean",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_clean",
+      "title": "Git Clean",
+      "description": "Remove untracked files from the working directory. Requires force flag for safety. Use dry-run to preview files that would be removed.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "force",
+          "description": "Force the operation, bypassing safety checks."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview the operation without executing it."
+        },
+        {
+          "name": "directories",
+          "description": "Remove untracked directories in addition to files."
+        },
+        {
+          "name": "ignored",
+          "description": "Remove ignored files as well."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_reflog",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_reflog",
+      "title": "Git Reflog",
+      "description": "View the reference logs (reflog) to track when branch tips and other references were updated. Useful for recovering lost commits.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "ref",
+          "description": "Reference whose reflog to show. Defaults to HEAD. Must not start with \"-\"."
+        },
+        {
+          "name": "maxCount",
+          "description": "Maximum number of items to return (1-1000)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_pull",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_pull",
+      "title": "Git Pull",
+      "description": "Pull changes from a remote repository. Fetches and integrates changes into the current branch.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "remote",
+          "description": "Remote name (default: origin)."
+        },
+        {
+          "name": "branch",
+          "description": "Branch name (default: current branch)."
+        },
+        {
+          "name": "rebase",
+          "description": "Use rebase instead of merge when integrating changes."
+        },
+        {
+          "name": "fastForwardOnly",
+          "description": "Fail if can't fast-forward (no merge commit)."
+        }
+      ]
+    }
+  ]
+}

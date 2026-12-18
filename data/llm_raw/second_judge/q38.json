@@ -1,0 +1,264 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_meta",
+      "grade": 1,
+      "reason": "Extracts only metadata from head, not the blog post body text."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_robots",
+      "grade": 0,
+      "reason": "Checks robots.txt crawlability; does not retrieve blog post content."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::read_file",
+      "grade": 0,
+      "reason": "Reads a local filesystem file, not a web URL."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "grade": 0,
+      "reason": "Edits local files; not relevant to fetching a blog post."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_options",
+      "grade": 0,
+      "reason": "Performs HTTP OPTIONS for CORS/method discovery, not content retrieval."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::emulate",
+      "grade": 0,
+      "reason": "Emulates browser environment settings, not fetching or reading text."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_screenshot",
+      "grade": 1,
+      "reason": "Captures an image, which does not provide readable text to summarize."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_snapshot",
+      "grade": 2,
+      "reason": "Reads the page text/accessibility tree, but requires opening the page first."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_stop_trace",
+      "grade": 0,
+      "reason": "Stops performance trace recording; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_advisor",
+      "grade": 0,
+      "reason": "Database lint tool; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_console_messages",
+      "grade": 0,
+      "reason": "Lists browser console messages, not page content."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::fill",
+      "grade": 0,
+      "reason": "Fills form inputs in a browser; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::hover",
+      "grade": 0,
+      "reason": "Hovers over a browser element; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::fill_form",
+      "grade": 0,
+      "reason": "Fills multiple form elements; not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_create",
+      "grade": 0,
+      "reason": "Manages Docker OCI manifests; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::take_heapsnapshot",
+      "grade": 0,
+      "reason": "Captures browser heap memory; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::upload_file",
+      "grade": 0,
+      "reason": "Uploads files to a web page element; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "grade": 2,
+      "reason": "Opens a URL in a browser tab; requires a snapshot step to read text."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_console_message",
+      "grade": 0,
+      "reason": "Gets console log details; not relevant."
+    },
+    {
+      "tool_id": "io.github.antonorlov/mcp-postgres-server::query",
+      "grade": 0,
+      "reason": "Executes PostgreSQL queries; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "grade": 0,
+      "reason": "Fetches Docker compose logs; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_markdown",
+      "grade": 3,
+      "reason": "Downloads the URL and returns clean markdown text ready for summarization."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_post",
+      "grade": 0,
+      "reason": "Performs an HTTP POST request, not fetching/reading a blog post."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_issue_comment",
+      "grade": 0,
+      "reason": "Adds comments to GitHub issues; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_links",
+      "grade": 1,
+      "reason": "Extracts outbound links only, not the blog post content."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_html_to_text",
+      "grade": 3,
+      "reason": "Downloads the URL and returns readable plain text of the post."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "grade": 0,
+      "reason": "Fetches container logs; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::drag",
+      "grade": 0,
+      "reason": "Drags browser elements; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "grade": 0,
+      "reason": "Explains Postgres query plans; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "grade": 0,
+      "reason": "Looks up Docker documentation; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_reader",
+      "grade": 3,
+      "reason": "Downloads article text and returns cleaned markdown content."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::click",
+      "grade": 0,
+      "reason": "Clicks page elements; not relevant."
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_index_advisor",
+      "grade": 0,
+      "reason": "Advises on Postgres indexes; completely unrelated."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_feed",
+      "grade": 0,
+      "reason": "Fetches RSS/Atom feeds, not a specific blog post URL."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::close_page",
+      "grade": 0,
+      "reason": "Closes a browser tab; not relevant."
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/fetch::fetch",
+      "grade": 3,
+      "reason": "Downloads a web page URL and extracts content as readable text/markdown."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::list_network_requests",
+      "grade": 0,
+      "reason": "Lists network requests; does not fetch readable text."
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::fetch_sitemap",
+      "grade": 0,
+      "reason": "Fetches sitemaps, not the text of a blog post."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::evaluate_script",
+      "grade": 2,
+      "reason": "Can extract page text via JavaScript, but requires page to be loaded first."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::get_css_styles",
+      "grade": 0,
+      "reason": "Retrieves CSS styles; not relevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::create",
+      "grade": 0,
+      "reason": "Creates local files; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::issue_read",
+      "grade": 0,
+      "reason": "Reads GitHub issue information; not relevant."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_reply_to_pull_request_comment",
+      "grade": 0,
+      "reason": "Replies to PR comments; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::handle_dialog",
+      "grade": 0,
+      "reason": "Handles browser dialogs; not relevant."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_tag",
+      "grade": 0,
+      "reason": "Manages Git tags; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::navigate_page",
+      "grade": 2,
+      "reason": "Navigates browser to URL; reading the text requires an additional step."
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_show",
+      "grade": 0,
+      "reason": "Shows Git object details; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::lighthouse_audit",
+      "grade": 0,
+      "reason": "Performs Lighthouse audits; not relevant."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "grade": 0,
+      "reason": "Reads local files, not a remote blog post URL."
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::add_comment_to_pending_review",
+      "grade": 0,
+      "reason": "Adds comments to PR reviews; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::press_key",
+      "grade": 0,
+      "reason": "Simulates key presses; not relevant."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_analyze_insight",
+      "grade": 0,
+      "reason": "Analyzes performance insights; not relevant."
+    }
+  ]
+}

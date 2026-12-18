@@ -1,0 +1,1694 @@
+{
+  "query_id": "q04",
+  "query": "Look up the Terraform getting-started docs",
+  "narrative": "The user wants to read HashiCorp's getting-started guide for Terraform. No URL is given, and this starter collection has no docs-lookup or web search tool, so no tool does this directly. Fetch tools and browsers can load the guide once the agent knows or finds its address. Docker's own documentation tool and tools unrelated to the web do not help.",
+  "step_list": [
+    "find and read the Terraform getting-started guide"
+  ],
+  "tools": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::volume_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "volume_create",
+      "title": null,
+      "description": "\nCreate a volume managed by Docker.\n\nNamed volumes persist after their containers stop or are removed; use them for\ndatabases, uploads, or any data that must outlive a container. Anonymous volumes\n(no `name`) are only removed automatically when the container was started with `--rm`\nor removed with `docker rm -v`; otherwise they accumulate and must be pruned manually.\nCommon `driver_opts` for the default `local` driver: bind-mount an existing host path\nwith `{\"type\": \"none\", \"device\": \"/host/path\", \"o\": \"bind\"}`, or mount an NFS share\nwith `{\"type\": \"nfs\", \"device\": \"server:/export\", \"o\": \"addr=server,rw\"}`. Third-party\ndrivers (e.g. `rexray`, `convoy`) accept their own option keys. List existing volumes with\n`volume_list`; reclaim unused ones with `volume_prune`. Created volumes are stamped with provenance\nlabels.\n\nArgs:\n    name: Volume name; auto-generated if omitted (creates an anonymous volume)\n    driver: Volume driver to use (default: \"local\")\n    driver_opts: Driver-specific options dict\n    labels: Labels to set on the volume\n\nReturns:\n    dict: The created volume's full document (keys include Name, Driver, Mountpoint, CreatedAt,\n        Labels, Options, Scope)\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "driver",
+          "description": null
+        },
+        {
+          "name": "driver_opts",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::stack_deploy",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "stack_deploy",
+      "title": null,
+      "description": "\nDeploy (or update) a stack to the swarm from one or more Compose files.\n\nRequires the target daemon to be a swarm manager. Re-running with the same `name` updates the\nstack in place. Returns once the service specs are submitted, never waiting for the rollout: wait\nfor it with `system_wait(kind=\"stack\", target=name, until=\"converged\")`, or see its state without\nwaiting with `stack_services` / `stack_ps`. The swarm analogue of `compose_up`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    name: Name of the stack to create or update\n    compose_files: One or more Compose file paths (repeated `-c`; later override earlier). At least one required.\n    with_registry_auth: Send registry credentials to swarm agents (needed for private images)\n    prune: Remove services no longer defined in the Compose file\n    resolve_image: Image-digest resolution; omit for the CLI default (\"always\")\n    cwd: Working directory for resolving relative Compose paths (defaults to the server's cwd; copied to the target\n        host if no local docker CLI)\n    vars: `${VAR}` values for the Compose files, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "compose_files",
+          "description": null
+        },
+        {
+          "name": "with_registry_auth",
+          "description": null
+        },
+        {
+          "name": "prune",
+          "description": null
+        },
+        {
+          "name": "resolve_image",
+          "description": null
+        },
+        {
+          "name": "cwd",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "modelcontextprotocol/servers/filesystem::search_files",
+      "server_id": "modelcontextprotocol/servers/filesystem",
+      "server_name": "secure-filesystem-server",
+      "tool_name": "search_files",
+      "title": "Search Files",
+      "description": "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "The directory to search under. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob matched against each entry's path relative to path, never its content: '*.ts' matches directly under path, '**/*.ts' at any depth."
+        },
+        {
+          "name": "excludePatterns",
+          "description": "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_wait",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "system_wait",
+      "title": null,
+      "description": "\nWait until a container/compose project exits or is healthy, a service/stack converges, a node/registry tag is ready.\n\nThe one wait tool: action tools return once their work is started (bar `container_exec` and a\ntimed `container_run`), and this waits for the result. For\na status read without waiting use `container_inspect`, `service_ps` or `compose_ps`; to follow changes\nas they happen, `system_events`. Never raises on timeout. `met: false` without `timed_out` means the\ncondition can no longer be met (the target stopped, has nothing to wait for, or is gone): `detail`\nsays why.\n\n`kind`: `target` - `until` values:\n- container: id or name - not-running (exit code in `detail.status_code`), next-exit, removed,\n  healthy (no HEALTHCHECK: not met), log-match (finds `pattern` in recent logs)\n- service: swarm manager only; id or name - running (all desired tasks, or `replicas`), update-converged\n- node: swarm manager only; id or hostname - ready, down, disconnected, unknown\n- stack: swarm manager only; stack name - converged (every service's tasks running, updates finished), removed\n- compose: project name from `compose_list` - running, healthy (no HEALTHCHECK: running is enough;\n  a job others wait on may have exited 0), exited (exit codes in `detail`); `services` narrows it\n- registry_tag: \"repository:tag\" - present (polls the registry over HTTPS every 5 s by default; no\n  daemon, no `host`)\n\nArgs:\n    poll_interval: Seconds between checks (default 2, unless the kind says otherwise), capped by the time left\n    pattern: log-match: a plain substring, or with `regex=True` a regular expression (trusted patterns\n        only: a hostile one run over attacker-influenced logs can exhaust CPU)\n    username: registry_tag: overrides DOCKER_MCP_SERVER_REGISTRY_USERNAME\n    password: registry_tag: overrides DOCKER_MCP_SERVER_REGISTRY_PASSWORD\n    limit: registry_tag: most tags read per poll; a tag beyond it is never found\n\nReturns:\n    dict: {\"kind\", \"target\", \"until\", \"met\", \"timed_out\", \"waited_seconds\", \"detail\"}\n",
+      "parameters": [
+        {
+          "name": "kind",
+          "description": null
+        },
+        {
+          "name": "target",
+          "description": null
+        },
+        {
+          "name": "until",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "poll_interval",
+          "description": null
+        },
+        {
+          "name": "replicas",
+          "description": null
+        },
+        {
+          "name": "pattern",
+          "description": null
+        },
+        {
+          "name": "regex",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "username",
+          "description": null
+        },
+        {
+          "name": "password",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_wrapup_instructions",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_wrapup_instructions",
+      "title": "Git Wrap-up Instructions",
+      "description": "Returns a Git wrap-up protocol: an acceptance-criteria checklist the agent must satisfy before the session is considered shipped. Uses the operator's custom instructions if configured, otherwise emits a generic goals-strict/mechanism-generic default. Enriches the response with a repository snapshot (status, recent commits, recent tags) so the agent has immediate orientation for the commit and release steps.",
+      "parameters": [
+        {
+          "name": "acknowledgement",
+          "description": "Acknowledgement to initiate the wrap-up workflow."
+        },
+        {
+          "name": "createTag",
+          "description": "Controls whether the tag criterion appears in the emitted protocol. Omit or set `true` to include the tag step. Set `false` to omit it entirely — e.g., when tagging is deferred to a separate release step."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_imagetools_inspect",
+      "title": null,
+      "description": "\nInspect a manifest in a registry without pulling.\n\nReplaces `docker manifest inspect`. The standalone `docker manifest` command is in\nmaintenance mode and lacks support for OCI image indexes, attestations, and\nannotations - `buildx imagetools inspect` is the path forward and handles both\nsingle-platform manifests and multi-platform manifest lists / OCI indexes. Uses the docker\nCLI's credential store; `registry_manifest` answers the same question over direct HTTPS\nwith no daemon or plugin.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    image: Image reference, e.g. \"alpine:3.19\" or \"ghcr.io/org/repo@sha256:...\"\n    raw: Return the raw manifest bytes (a JSON document) instead of the human-rendered tree\n    format: Go template format string (mutually exclusive with `raw`)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}. With `raw=True` or\n        `format=\"{{json .}}\"`, `stdout` is a JSON document the caller can parse.\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "raw",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        },
+        {
+          "name": "builder",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::docs_lookup",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "docs_lookup",
+      "title": null,
+      "description": "\nLook up Docker SDK/CLI/registry reference documentation by section.\n\nA tool-callable mirror of the docker-docs:// resources, for clients that can't read MCP\nresources (e.g. Claude Desktop, Cursor). Always registered regardless of\nDOCKER_MCP_SERVER_DISABLE - looking something up costs nothing and isn't tied to any single\nDocker feature area - but an individual section still refuses if the domain it documents is\ndisabled, matching the equivalent `docker-docs://{section}` resource exactly.\n\nOmit `section` to list every available section with its source URL (same as\n`docker-docs://contents`); pass a `section` name to fetch that page's content (same as\n`docker-docs://{section}`). Most useful before constructing an `extra_kwargs`-style passthrough\ndict for a tool like `container_run`/`container_create`/`service_create` (their docstrings only\nlist common keys, not every key docker-py accepts), or before writing Compose/Dockerfile/buildx\nbake-file syntax, which no tool generates.\n\nArgs:\n    section: Section name (from a no-argument call's index); omit to list all sections instead\n\nReturns:\n    str: JSON section index (no `section`) or that section's raw HTML/Markdown content\n",
+      "parameters": [
+        {
+          "name": "section",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::hub_repo_info",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "hub_repo_info",
+      "title": null,
+      "description": "\nFetch Docker Hub metadata for a repository.\n\nPublic repos only: sends no auth and does NOT read the local Docker credential store;\nprivate repos return 404/401. Hub-only metadata (stars, pulls, description) - use\n`registry_tags` for tag lists on any OCI registry and `hub_tags` for Hub tag details.\n\nArgs:\n    repository: Hub repository, e.g. \"library/alpine\" or \"myorg/myimage\"\n\nReturns:\n    dict: The Hub /v2/repositories/<repo>/ response (description, star_count, pull_count, last_updated, is_private,\n        etc.)\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::tool_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "tool_list",
+      "title": null,
+      "description": "\nFind this server's tools by a few words, or list them by domain or category, as compact rows.\n\nThe way to find a tool when your client's own search misses: pass the words for the job as\n`keyword` (\"logs one task\", \"prune build cache\") and every tool matching any of them comes back,\nthose matching the most words first. Each word is matched as a substring of tool names, summaries\nand parameter names, with common endings trimmed (\"failing\" also finds \"fail\") and filler words\nignored. `matched: 0` is a definite negative, which a client's fuzzy search cannot give. Also\nanswers what no per-tool search can express: `domain=\"buildx\"` briefs on an area in one line per\ntool, `category=\"destructive\"` shows the blast radius. Covers this server's own surface;\n`docs_lookup` covers external Docker reference documentation. Rows are summaries, not definitions -\nload a tool's own definition for its parameters. Read-only, never raises on a query matching\nnothing, and always registered even when DOCKER_MCP_SERVER_DISABLE drops every domain. A tool\ndropped by a switch or a disabled domain is absent rather than flagged; `hidden_by_configuration`\nreports how many each domain hides.\n\nArgs:\n    domain: Exact domain name (see any result's `domains` key); omit for every domain\n    category: Exact category; omit for all three\n    keyword: One or more words, case-insensitive; a tool matching any word is returned\n\nReturns:\n    dict: {\"matched\": int, \"tools\": [{\"name\", \"domain\", \"category\", \"summary\"}], \"domains\": {domain: count},\n        \"no_domain\": int, \"hidden_by_configuration\": {domain: count}, \"configuration_warnings\": [sentence],\n        \"switches\", \"filters\"}, with `tools` best match first. Every `domains` key is a value `domain` accepts;\n        `no_domain` counts the domain-less tools, whose rows carry `domain: null` and which no `domain` value\n        selects. `configuration_warnings` explains a switch that is misconfigured or weaker than it looks, empty\n        when all are sound. `filters.keyword_terms` lists the words actually searched for.\n",
+      "parameters": [
+        {
+          "name": "domain",
+          "description": null
+        },
+        {
+          "name": "category",
+          "description": null
+        },
+        {
+          "name": "keyword",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.cyanheads/git-mcp-server::git_commit",
+      "server_id": "io.github.cyanheads/git-mcp-server",
+      "server_name": "@cyanheads/git-mcp-server",
+      "tool_name": "git_commit",
+      "title": "Git Commit",
+      "description": "Create a new commit with staged changes in the repository. Records a snapshot of the staging area with a commit message.\n\n**Commit Message Format:**\nPass commit messages as JSON string parameters. Multi-line messages are supported using standard JSON string escaping.\n\n**Examples:**\n- Single line: { \"message\": \"feat: add user authentication\" }\n- Multi-line: { \"message\": \"feat: add user authentication\\n\\nImplemented OAuth2 flow with JWT tokens.\\nAdded tests for login and logout.\" }\n\nNote: Do not use bash heredoc syntax. Literal escape sequences (\\n, \\t) in the message string are automatically normalized to their actual characters.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Path to the Git repository. Defaults to session working directory set via git_set_working_dir."
+        },
+        {
+          "name": "message",
+          "description": "Commit message."
+        },
+        {
+          "name": "author",
+          "description": "Override commit author (defaults to git config)."
+        },
+        {
+          "name": "amend",
+          "description": "Amend the previous commit instead of creating a new one. Use with caution."
+        },
+        {
+          "name": "allowEmpty",
+          "description": "Allow creating a commit with no changes."
+        },
+        {
+          "name": "noVerify",
+          "description": "Bypass pre-commit and commit-msg hooks."
+        },
+        {
+          "name": "filesToStage",
+          "description": "File paths to stage before committing (atomic stage+commit operation). Entries must not start with \"-\"."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_list",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "config_list",
+      "title": null,
+      "description": "\nList swarm configs; requires a swarm manager.\n\nUnlike secrets, config attrs include the actual config data (`Spec.Data`, base64-encoded)\nsince configs are not treated as sensitive. Valid filter keys: `id`, `name`, `names`,\n`label` (key or key=value). Fetch a single config by id/name with `config_inspect`.\n\nArgs:\n    filters: Narrow the list; omit to return every config\n\nReturns:\n    list: One full config document ({\"ID\", \"Spec\", ...}) per config\n",
+      "parameters": [
+        {
+          "name": "filters",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_port",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_port",
+      "title": null,
+      "description": "\nResolve the host binding for a service's container port.\n\nThe compose equivalent of `docker port`: which host address/port a service's private port is\npublished on. `published` is None when the port isn't published. For non-compose containers\nread `container_inspect`'s NetworkSettings.Ports instead.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    service: Service name from the compose file\n    private_port: The container-internal port to look up\n    protocol: \"tcp\" (default) or \"udp\"\n    index: Container index when the service has multiple replicas\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n\nReturns:\n    dict: {\"service\", \"private_port\", \"protocol\", \"published\": \"host:port\"|None, \"host\": str|None, \"port\": int|None,\n        \"bindings\": list[str]}. `published`/`host`/`port` describe the first binding; `bindings` lists every line (a\n        port can be published on more than one address, e.g. IPv4 and IPv6).\n",
+      "parameters": [
+        {
+          "name": "service",
+          "description": null
+        },
+        {
+          "name": "private_port",
+          "description": null
+        },
+        {
+          "name": "protocol",
+          "description": null
+        },
+        {
+          "name": "index",
+          "description": null
+        },
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "config_create",
+      "title": null,
+      "description": "\nCreate an immutable Swarm config object; requires a swarm manager.\n\nConfigs store non-sensitive configuration files (nginx.conf, app.yaml, etc.) and mount\nthem into service containers at a specified path. Unlike secrets, config data is not\nencrypted at rest - use `secret_create` for credentials or keys. `data` is raw bytes;\nencode strings first (e.g. `\"my config\".encode()`). Once created, a config is immutable:\nto update it, create a new config with a new name and update the service to reference it,\nthen remove the old config with `config_remove`.\n\nArgs:\n    name: Unique config name within the swarm\n    data: Raw bytes content of the config file\n    labels: Labels to set on the config\n    templating: Templating driver config (e.g. {\"Name\": \"golang\"} for Go template syntax)\n\nReturns:\n    dict: The created config's full document ({\"ID\", \"Version\", \"CreatedAt\", \"Spec\", ...})\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "data",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "templating",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pull",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_pull",
+      "title": null,
+      "description": "\nPre-fetch images for a compose project's services without starting them.\n\nUse this to stage images before an outage window, to refresh cached images before\n`compose_up`, or to verify images are accessible without starting containers. For\nregistry-authenticated pulls ensure the daemon is logged in first with `system_login`.\n`compose_up --pull always` does the same as part of startup; use this tool when you\nwant to separate the pull step.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`; overrides auto-discovery)\n    services: Pull only these services; omit to pull all\n    ignore_pull_failures: Continue if an individual image pull fails\n    timeout_seconds: Subprocess timeout (default 1800s for large image pulls)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "ignore_pull_failures",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_search",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_search",
+      "title": null,
+      "description": "\nSearch Docker Hub for public images matching a term.\n\nSearches Docker Hub only - not GHCR, ECR, or other registries. For listing tags on a\nspecific image from any OCI registry use `registry_tags` instead.\n\nArgs:\n    term: Search keyword, e.g. \"nginx\" or \"python\"\n    limit: Maximum number of results to return (Docker Hub default is 25)\n\nReturns:\n    list: Result dicts: {\"name\", \"description\", \"star_count\", \"is_official\", \"is_automated\"} - `is_automated` is\n        deprecated in the Engine API and is always false, so rank on `star_count`/`is_official` instead\n",
+      "parameters": [
+        {
+          "name": "term",
+          "description": null
+        },
+        {
+          "name": "limit",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "context_inspect",
+      "title": null,
+      "description": "\nReturn the full configuration for a single Docker context.\n\nFull endpoint/TLS detail for one context; `context_list` gives the one-line summary of all.\nRaises RemoteFailureError if the CLI call fails.\n\nArgs:\n    name: Context name (use the `Name` field from `context_list`)\n\nReturns:\n    dict: The parsed `docker context inspect` entry (keys include \"Name\" and \"Endpoints\" with the daemon URL)\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_import",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_import",
+      "title": null,
+      "description": "\nCreate an image from a flat root-filesystem tarball, like `docker import`.\n\nImports a *filesystem* archive as a new single-layer image with no build history - not the same\nthing as `image_load`, which restores a `docker save` archive complete with its layers, tags and\nhistory, so prefer `image_load` for anything `image_save` produced. Use this for a rootfs that\ncame from somewhere else: a `container_export` archive, a distro base tarball, a VM image dump.\nThe result has an empty config - no `CMD`/`ENTRYPOINT`/`ENV` - unless you supply `changes`, so an\nimported image is usually not runnable until you set at least a command. Pass exactly one source\n(`from_file`, `data`, `from_url` or `from_image`). `from_url` and `from_image` are fetched by the\n*daemon*, `from_file`/`data` are read here and uploaded. Like every image-creating tool it stamps\nno provenance labels, and here a caller cannot add one either: the Engine's import call accepts\nno labels field, and `changes` does not cover `LABEL`.\n\nArgs:\n    repository: Repository name to give the new image, e.g. \"myorg/rootfs\"; may include a tag (`myorg/rootfs:v1`),\n        and defaults to `:latest` when it does not. Omit to import untagged, addressable only by the id in the\n        returned progress\n    tag: Tag to apply, e.g. \"v1\". Needs `repository`, and must match any tag already in it\n    from_file: Path to a rootfs tarball on the server host (`~` expanded), read by the server's user\n    data: Rootfs tarball contents in band (base64-encoded by MCP, so prefer `from_file` for anything but small\n        archives)\n    from_url: URL the daemon fetches the tarball from\n    from_image: Name of an existing image to import from, like a Dockerfile `FROM`\n    changes: Dockerfile instructions applied to the new image, e.g. ['CMD [\"/bin/sh\"]']; only CMD, ENTRYPOINT, ENV,\n        EXPOSE, ONBUILD, USER, VOLUME and WORKDIR are supported. Parsed as real Dockerfile syntax, so shell form is\n        wrapped exactly as a Dockerfile would wrap it (`CMD /bin/sh` is stored as `[\"/bin/sh\",\"-c\",\"/bin/sh\"]`) -\n        use the exec form `CMD [\"/bin/sh\"]` to store a bare argv\n\nReturns:\n    str: The daemon's raw newline-delimited JSON progress records; the final record carries the new image id as its\n        `status`\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "from_file",
+          "description": null
+        },
+        {
+          "name": "data",
+          "description": null
+        },
+        {
+          "name": "from_url",
+          "description": null
+        },
+        {
+          "name": "from_image",
+          "description": null
+        },
+        {
+          "name": "changes",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_restart",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_restart",
+      "title": null,
+      "description": "\nRestart a container: stop then start again in one call.\n\nThe container receives its configured stop signal (`STOPSIGNAL`, default SIGTERM), SIGKILL\nafter stop_timeout_seconds, and is then started. Use `container_stop`/`container_start` to do\nthe halves separately. When the server runs containerized it refuses to restart its own\ncontainer.\n\nArgs:\n    stop_timeout_seconds: Seconds between the stop signal and SIGKILL\n\nReturns:\n    dict: The container's full inspect payload after the restart; for an `auto_remove` container already\n        gone, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_restart",
+      "title": null,
+      "description": "\nStop then start services without recreating containers or applying config changes.\n\nUse this to bounce a service (e.g. to pick up a runtime file change or clear an\nin-memory state). If the compose file has changed (new image, environment, volumes,\nports) use `compose_up` instead - it recreates affected containers to apply the diff.\n`stop_timeout_seconds` controls the SIGTERM grace period before Docker sends SIGKILL.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Restart only these services; omit to restart all\n    stop_timeout_seconds: Seconds to wait for graceful stop before SIGKILL\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "stop_timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::list",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "list",
+      "title": "List",
+      "description": "List a directory inside the roots as a name tree, walking up to maxDepth levels. Use when you need to see what a folder holds. Do not use it to find files by name or glob; use `find_files` instead, `read` or `search_text` for contents, `stat` for one path. Skips hidden entries, .gitignore matches, and build and tool folders unless includeHidden or includeIgnored is set, naming the ignore-rule folders it hid. Folders at maxDepth are shown, but their contents are not listed or counted. At most 20,000 entries are kept. A timeout returns a partial result with stoppedReason. Errors: NOT_DIRECTORY for a file, ACCESS_DENIED outside the roots. Returns tree text, entries[{name, relativePath, type, size?}], totalEntries/Files/Directories, unexpandedDirectories, skippedInaccessible, and when cut nextCursor and resourceUri (about 60 s).",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "Directory to list (default: the only root; required with several roots)"
+        },
+        {
+          "name": "maxDepth",
+          "description": "Levels to walk; 1 = direct children. Directories at the limit are shown, not expanded."
+        },
+        {
+          "name": "maxEntries",
+          "description": "Entries per page; changing it keeps a cursor valid"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include .gitignore matches and build and tool folders (node_modules, .git, dist, build, out, tmp, coverage)"
+        },
+        {
+          "name": "includeSizes",
+          "description": "Show file sizes and a totals line in the tree (stats every file, slower on big trees)"
+        },
+        {
+          "name": "sortBy",
+          "description": "Order within each directory, after directories (size: largest file first; sizes appear only with includeSizes)"
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::node_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "node_inspect",
+      "title": null,
+      "description": "\nGet a swarm node's full inspect payload by id or name.\n\nMust run against a swarm manager. Shows role, availability, status, and manager reachability -\nuse `node_list` to enumerate nodes first; `service_ps(filters={\"node\": ...})` shows what a\nservice runs on one node.\n\nArgs:\n    id_or_name: The node id or hostname (as shown by `node_list`)\n\nReturns:\n    dict: The node's full document (Spec{Role, Availability}, Status, ManagerStatus for managers)\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_code",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_code",
+      "title": null,
+      "description": "Fast and precise code search across ALL GitHub repositories using GitHub's native search engine. Best for finding exact symbols, functions, classes, or specific code patterns.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each code search result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'repository' and 'text_matches' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order for results"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query (GitHub code search REST). Implicit AND between terms; supports `OR`, `NOT`, and `\"quoted phrase\"` for exact match. Qualifiers: `repo:owner/repo`, `org:`, `user:`, `language:`, `path:dir` (prefix match), `filename:exact.ext`, `extension:`, `in:file`, `in:path`, `size:`, `is:archived`, `is:fork`. Max 256 chars. Examples: `WithContext language:go org:github`; `\"package main\" repo:o/r`; `func extension:go path:cmd repo:o/r`; `NOT TODO language:go repo:o/r`."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field ('indexed' only)"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::assign_copilot_to_issue",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "assign_copilot_to_issue",
+      "title": null,
+      "description": "Assign Copilot to a specific issue in a GitHub repository.\n\nThis tool can help with the following outcomes:\n- a Pull Request created with source code changes to resolve the issue\n\n\nMore information can be found at:\n- https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent\n",
+      "parameters": [
+        {
+          "name": "base_ref",
+          "description": "Git reference (e.g., branch) that the agent will start its work from. If not specified, defaults to the repository's default branch"
+        },
+        {
+          "name": "custom_instructions",
+          "description": "Optional custom instructions to guide the agent beyond the issue body. Use this to provide additional context, constraints, or guidance that is not captured in the issue description"
+        },
+        {
+          "name": "issue_number",
+          "description": "Issue number"
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_registry_data",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "image_registry_data",
+      "title": null,
+      "description": "\nGet registry data for an image without pulling it, via the daemon's distribution endpoint.\n\nUses the daemon, with the credentials this server's docker client has cached, to resolve the remote\ndescriptor and platform list. For direct registry access without a daemon use `registry_manifest`.\n\nSecurity: `auth_config` carries registry credentials, which many MCP clients log verbatim. Prefer\n`docker login` on the host so the `docker` module reuses credentials cached in\n`~/.docker/config.json`, and leave `auth_config` unset.\n\nArgs:\n    repository: Image reference\n    auth_config: Per-call registry credentials under the keys `username` and `password`;\n        overrides the cached credential for this call only\n\nReturns:\n    dict: The registry data document {\"Descriptor\", \"Platforms\"} - the OCI descriptor and\n        the platforms available for the reference\n",
+      "parameters": [
+        {
+          "name": "repository",
+          "description": null
+        },
+        {
+          "name": "auth_config",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_users",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_users",
+      "title": null,
+      "description": "Find GitHub users by username, real name, or other profile information. Useful for locating developers, contributors, or team members.",
+      "parameters": [
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "User search query. Examples: 'john smith', 'location:seattle', 'followers:>100'. Search is automatically scoped to type:user."
+        },
+        {
+          "name": "sort",
+          "description": "Sort users by number of followers or repositories, or when the person joined GitHub."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::get_label",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "get_label",
+      "title": null,
+      "description": "Get a specific label from a repository.",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Label name."
+        },
+        {
+          "name": "owner",
+          "description": "Repository owner (username or organization name)"
+        },
+        {
+          "name": "repo",
+          "description": "Repository name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_ps",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_ps",
+      "title": null,
+      "description": "\nList swarm tasks: one service's, or with no service every task in the swarm, like `docker service ps`.\n\nOmit `id_or_name` for the cluster-wide view - what is failing anywhere, or with the `node` filter\none node's workload (the CLI's `docker node ps`) - in one call rather than one per service;\n`stack_ps` covers one stack. Find a single task with the `id` filter (full id or prefix) or\n`name` (the full `<service>.<slot>.<taskid>`, or `<service>.<slot>` for every task that slot has\nrun). Both match by prefix, so an ambiguous prefix returns several tasks rather than an error, and\n`web.1` also matches `web.10`. Only container tasks come back unless `runtime` is filtered (e.g.\n`attachment`). `service_logs(task=...)` reads what one task printed. Prefer this over\n`container_list` for services, whose tasks may run on other nodes. Read-only. Requires a swarm\nmanager: on any other node the daemon refuses, and its refusal is what comes back.\n\nArgs:\n    id_or_name: The service whose tasks to list; omit for every task in the swarm\n    filters: Filter dict; keys: id, name, service, node, label, desired-state (running|shutdown|accepted), runtime\n    verbose: Return each task's full document (adds `Spec`, `Status.Message`, the container's exit code)\n        instead of its summary row\n\nReturns:\n    list: One {\"id\", \"name\", \"service\", \"node\", \"image\", \"desired_state\", \"state\", \"error\", \"since\"} per task,\n        sorted by name; `node` is the hostname, `error` is null unless the task failed, and `since` is when it\n        entered its state. With verbose=True, the full task document ({\"ID\", \"ServiceID\", \"NodeID\", \"Slot\",\n        \"Spec\", \"Status\", \"DesiredState\", ...}) instead\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "filters",
+          "description": null
+        },
+        {
+          "name": "verbose",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "service_create",
+      "title": null,
+      "description": "\nCreate a Swarm service; requires a swarm manager node.\n\nUse this instead of `container_run` when you need replicated or global scheduling,\nrolling updates, or automatic restart across the swarm. Common `extra_kwargs` keys:\n`name` (str), `env` (list of \"KEY=VAL\"), `mode` ({\"Replicated\": {\"Replicas\": N}} or\n{\"Global\": {}}), `networks` (list of network names/ids), `endpoint_spec`\n({\"Ports\": [{\"PublishedPort\": 80, \"TargetPort\": 8080}]}), `labels` (dict),\n`restart_policy` ({\"Condition\": \"on-failure\", \"MaxAttempts\": 3}),\n`resources` ({\"Limits\": {\"NanoCPUs\": 500000000, \"MemoryBytes\": 134217728}}). For anything else\ndocker-py's `ServiceCollection.create` accepts, call `docs_lookup(section=\"services\")` rather\nthan guessing a key name.\n\nArgs:\n    image: Image to run service tasks from (e.g. \"nginx:alpine\")\n    command: Override the image's default command; string or list of strings\n    extra_kwargs: Additional docker-py ServiceCollection.create keyword arguments\n\nReturns:\n    dict: The created service's full document ({\"ID\", \"Version\", \"Spec\", ...})\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_connect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "network_connect",
+      "title": null,
+      "description": "\nAttach a running container to an additional network without restarting it.\n\nUse this to give a container access to services on a network it was not started with.\n`aliases` sets extra DNS names for this container within the network (other containers\ncan reach it by those names in addition to its container name). `ipv4_address` /\n`ipv6_address` assign a specific IP on the network; omit to let the driver assign one.\n`links` is a legacy feature (deprecated; prefer DNS aliases). Use `network_disconnect`\nto undo.\n\nArgs:\n    id_or_name: Network id or name to connect the container to\n    container: Container id or name to attach\n    aliases: Additional DNS names for this container within the network\n    links: Legacy container links (deprecated)\n    ipv4_address: Static IPv4 address to assign on this network\n    ipv6_address: Static IPv6 address to assign on this network\n    link_local_ips: Link-local IP addresses to assign\n    driver_opt: Driver-specific endpoint options\n    mac_address: Static MAC address for this endpoint, e.g. \"02:42:ac:11:00:04\"; per-network\n        rather than per-container, and a driver is free to ignore it\n\nReturns:\n    bool: True after the container is connected\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        },
+        {
+          "name": "container",
+          "description": null
+        },
+        {
+          "name": "aliases",
+          "description": null
+        },
+        {
+          "name": "links",
+          "description": null
+        },
+        {
+          "name": "ipv4_address",
+          "description": null
+        },
+        {
+          "name": "ipv6_address",
+          "description": null
+        },
+        {
+          "name": "link_local_ips",
+          "description": null
+        },
+        {
+          "name": "driver_opt",
+          "description": null
+        },
+        {
+          "name": "mac_address",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/postgres-mcp::pg_explain",
+      "server_id": "io.github.YawLabs/postgres-mcp",
+      "server_name": "@yawlabs/postgres-mcp",
+      "tool_name": "pg_explain",
+      "title": "Explain query plan",
+      "description": "Get the query plan for a SQL statement. By default, this uses plain EXPLAIN (no execution). Set `analyze: true` to run the query with EXPLAIN ANALYZE - for non-SELECT statements, ALLOW_WRITES=1 is required (since ANALYZE actually executes the statement). Writes executed during EXPLAIN ANALYZE are rolled back, so you can inspect a plan for an INSERT/UPDATE/DELETE without persisting the rows -- but only what Postgres rolls back is undone: a sequence the statement advanced (nextval, a serial or identity column) stays advanced, and any side effect of a function the statement called that lands outside table data (pg_terminate_backend, an advisory lock) persists. Format is `text` (default) or `json`. Pass the raw SQL (not an EXPLAIN-prefixed statement). Planner options (all optional): `buffers` reports shared/local/temp block hits and is the fastest way to tell a bad plan from a cold cache - it defaults to TRUE whenever `analyze` is true (matching PostgreSQL 18, which turns it on for you), pass `buffers: false` to suppress it; requesting it WITHOUT `analyze` needs PostgreSQL 13+. `verbose` adds output columns and schema-qualified names. `settings` (PostgreSQL 12+) lists planner GUCs set away from their defaults - the usual explanation for a plan that looks impossible. `wal` (PostgreSQL 13+) reports WAL generated and `serialize` (`none`|`text`|`binary`, PostgreSQL 17+) charges the cost of building the result rows; both require `analyze`. `memory` (PostgreSQL 17+) reports memory used by the PLANNER, so it works with or without `analyze` - use it alone to ask why planning a statement is expensive. `generic_plan` (PostgreSQL 16+) plans a parameterized statement WITHOUT values for its $1/$2 placeholders and cannot be combined with `analyze` or `params`. `costs` and `timing` default to true (as in postgres); set either to false to drop those columns, and note `timing` only applies with `analyze`. Options that need a newer server than the one connected are rejected with an explicit error naming the required version instead of a confusing parse failure. Set `hypothetical_indexes` to a list of `{table, columns, using?}` to ask the planner 'what would the plan be if these indexes existed?' -- requires the HypoPG extension (`CREATE EXTENSION hypopg`). The hypothetical indexes are torn down at the end of the call, never touching real disk.",
+      "parameters": [
+        {
+          "name": "sql",
+          "description": "The SQL statement to explain. Do NOT prefix with EXPLAIN."
+        },
+        {
+          "name": "analyze",
+          "description": "Run EXPLAIN ANALYZE (actually executes the query)."
+        },
+        {
+          "name": "format",
+          "description": "Output format."
+        },
+        {
+          "name": "buffers",
+          "description": "Report buffer hits/reads/dirtied. Defaults to TRUE when `analyze` is true (PostgreSQL 18 does the same); pass false to suppress. Requesting it without `analyze` requires PostgreSQL 13+."
+        },
+        {
+          "name": "verbose",
+          "description": "Include output columns, schema-qualified names, and triggers."
+        },
+        {
+          "name": "settings",
+          "description": "Report planner GUCs set away from their defaults - explains a weird plan (PostgreSQL 12+)."
+        },
+        {
+          "name": "wal",
+          "description": "Report WAL generated by the statement. Requires `analyze` (PostgreSQL 13+)."
+        },
+        {
+          "name": "memory",
+          "description": "Report memory used by the planner (PostgreSQL 17+). Works with or without `analyze`, since planning happens either way."
+        },
+        {
+          "name": "serialize",
+          "description": "Charge the cost of serializing result rows (network-bound queries hide it otherwise). Requires `analyze` (PostgreSQL 17+)."
+        },
+        {
+          "name": "generic_plan",
+          "description": "Plan the statement with UNKNOWN values for its $1/$2 placeholders - the plan a prepared statement would get. Cannot be combined with `analyze` or `params` (PostgreSQL 16+)."
+        },
+        {
+          "name": "costs",
+          "description": "Include estimated cost/rows/width. Set false for a terser plan."
+        },
+        {
+          "name": "timing",
+          "description": "Include per-node actual timing. Setting it to false REQUIRES `analyze: true` (it is rejected otherwise, not silently ignored); false lowers measurement overhead."
+        },
+        {
+          "name": "params",
+          "description": "Positional parameters referenced as $1, $2, ... in the SQL."
+        },
+        {
+          "name": "hypothetical_indexes",
+          "description": "List of indexes the planner should pretend exist for this EXPLAIN. Requires the HypoPG extension. Indexes are session-scoped and reset at the end of the call."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::buildx_imagetools_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "buildx_imagetools_create",
+      "title": null,
+      "description": "\nCreate a manifest list / OCI image index from existing per-platform tags.\n\nReplaces `docker manifest create` + `docker manifest push` - builds the index and pushes it in\none operation. Source tags must already be pushed; this only stitches them together. Verify\nthe result with `buildx_imagetools_inspect`.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    target: Tag for the new manifest list (`-t`)\n    sources: Source image references to combine\n    append: Append to the existing manifest at `target` rather than replacing\n    dry_run: Print the resulting manifest without pushing\n    annotations: OCI annotations (repeatable; passed verbatim)\n    platforms: Filter source platforms when combining\n    descriptor_files: Files to read source descriptors from, instead of refs (copied to the target host if no local\n        plugin)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "target",
+          "description": null
+        },
+        {
+          "name": "sources",
+          "description": null
+        },
+        {
+          "name": "append",
+          "description": null
+        },
+        {
+          "name": "dry_run",
+          "description": null
+        },
+        {
+          "name": "annotations",
+          "description": null
+        },
+        {
+          "name": "platforms",
+          "description": null
+        },
+        {
+          "name": "descriptor_files",
+          "description": null
+        },
+        {
+          "name": "builder",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::edit",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "edit",
+      "title": "Edit Files",
+      "description": "Replace exact, unique text snippets in up to 5 existing text files. Use when you know the exact text to change. Do not use it for every match of a pattern; use `replace_text` instead. To apply a unified diff, use `patch`; for a new file or a whole rewrite, use `create`. Each file is all or nothing: an unmatched or ambiguous oldText writes nothing to that file, and other files still run; dryRun reports unmatched text instead of failing. Missing, binary, non-UTF-8, and over-size-cap (default 10 MiB) files fail. Returns one summary line per file (+added -removed, NO MATCH, or FAILED); a dry run appends unified diffs. With undo enabled, live runs add an undo id for `undo`, valid 30 minutes.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "One file to edit; give edits with it. Not allowed with files"
+        },
+        {
+          "name": "edits",
+          "description": "Replacements for path, applied in order; each oldText is matched against the text the earlier edits left. Required with path"
+        },
+        {
+          "name": "files",
+          "description": "Batch mode: one entry per file, each with its own edits"
+        },
+        {
+          "name": "dryRun",
+          "description": "Write nothing; return a unified diff per file. An unmatched oldText is reported instead of failing; an ambiguous one still fails"
+        },
+        {
+          "name": "ignoreWhitespace",
+          "description": "Match oldText ignoring indentation and spacing, never across line breaks; newText is re-indented to the match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_start",
+      "title": null,
+      "description": "\nStart an existing stopped container.\n\nUse this to restart a container that was previously created or stopped without removing it.\nTo create and start a new container in one step use `container_run` instead. Calling on\nan already-running container has no effect (the daemon returns 304 and no error is\nraised). To stop then start a running container use `container_restart`.\n\nReturns:\n    dict: The container's full inspect payload after starting; for an `auto_remove` container already\n        gone, the one from before, with `removed_on_exit: true`\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "new_page",
+      "title": null,
+      "description": "Open a new tab and load a URL. Use project URL if not specified otherwise.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "URL to load in a new page."
+        },
+        {
+          "name": "background",
+          "description": "Whether to open the page in the background without bringing it to the front. Default is false (foreground)."
+        },
+        {
+          "name": "isolatedContext",
+          "description": "If specified, the page is created in an isolated browser context with the given name. Pages in the same browser context share cookies and storage. Pages in different browser contexts are fully isolated (useful for clean-slate testing of cookies and authentication)."
+        },
+        {
+          "name": "timeout",
+          "description": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::start_container",
+      "server_id": "io.github.ofershap/docker",
+      "server_name": "mcp-server-docker",
+      "tool_name": "start_container",
+      "title": null,
+      "description": "Start a stopped Docker container.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Container ID or name"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_recommendations",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "scout_recommendations",
+      "title": null,
+      "description": "\nSuggest base-image upgrades for an image.\n\nComputed against Docker Scout's catalog; needs `docker login`, as `scout_cves` does. The natural\nfollow-up to `scout_cves` when the fix is a newer base image.\nOutput is plain text only: `docker scout recommendations` has no output-format option, so\n`result` is always the rendered text rather than a parsed document.\nDoes not raise on a non-zero CLI exit - inspect `raw.stderr`.\n\nArgs:\n    only_refresh: Only show \"refresh\" recommendations (same major/minor)\n    only_update: Only show \"update\" recommendations (newer minor/major)\n    tag: Restrict to suggestions matching this tag pattern\n    platform: Which platform of a multi-platform image to analyse, e.g. \"linux/arm64\"\n\nReturns:\n    dict: {\"result\": <rendered text>, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "only_refresh",
+          "description": null
+        },
+        {
+          "name": "only_update",
+          "description": null
+        },
+        {
+          "name": "tag",
+          "description": null
+        },
+        {
+          "name": "platform",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::performance_start_trace",
+      "server_id": "io.github.ChromeDevTools/chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "tool_name": "performance_start_trace",
+      "title": null,
+      "description": "Start a performance trace on the target webpage. Use to find frontend performance issues, Core Web Vitals (LCP, INP, CLS), and improve page load speed.",
+      "parameters": [
+        {
+          "name": "pageId",
+          "description": "Targets a specific page by ID."
+        },
+        {
+          "name": "reload",
+          "description": "Determines if, once tracing has started, the target page should be automatically reloaded. Navigate the page to the right URL using the navigate_page tool BEFORE starting the trace if reload or autoStop is set to true."
+        },
+        {
+          "name": "autoStop",
+          "description": "Determines if the trace recording should be automatically stopped."
+        },
+        {
+          "name": "ignoreCache",
+          "description": "Whether to bypass the HTTP cache when reloading the page, to measure a cold page load. Only applies if reload is true. Active network mocks always disable the page HTTP cache."
+        },
+        {
+          "name": "filePath",
+          "description": "The absolute file path, or a file path relative to the current working directory, to save the raw trace data. For example, trace.json.gz (compressed) or trace.json (uncompressed)."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.upstash/context7::resolve-library-id",
+      "server_id": "io.github.upstash/context7",
+      "server_name": "Context7",
+      "tool_name": "resolve-library-id",
+      "title": "Resolve Context7 Library ID",
+      "description": "Call this first for a question about a library, SDK, API, or CLI tool, unless the user pasted its docs. Returns library IDs.\n\nYou MUST call this function before 'Query Documentation' tool to obtain a valid Context7-compatible library ID UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nEach result includes:\n- Library ID: Context7-compatible identifier (format: /org/project)\n- Name: Library or package name\n- Description: Short summary\n- Code Snippets: Number of available code examples\n- Source Reputation: Authority indicator (High, Medium, Low, or Unknown)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nFor best results, select libraries based on name match, source reputation, snippet coverage, benchmark score, and relevance to your use case.\n\nSelection Process:\n1. Analyze the query to understand what library/package the user is looking for\n2. Return the most relevant match based on:\n- Name similarity to the query (exact matches prioritized)\n- Description relevance to the query's intent\n- Documentation coverage (prioritize libraries with higher Code Snippet counts)\n- Source reputation (consider libraries with High or Medium reputation more authoritative)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nResponse Format:\n- Return the selected library ID in a clearly marked section\n- Provide a brief explanation for why this library was chosen\n- If multiple good matches exist, acknowledge this but proceed with the most relevant one\n- If no good matches exist, clearly state this and suggest query refinements\n\nFor ambiguous queries, request clarification before proceeding with a best-guess match.\n\nIMPORTANT: Do not call this tool more than 3 times per question. If you cannot find what you need after 3 calls, use the best result you have.",
+      "parameters": [
+        {
+          "name": "query",
+          "description": "What to look up in the library's documentation. This is used to rank library results by relevance to what the user is trying to accomplish. The query is sent to the Context7 API for processing. Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query."
+        },
+        {
+          "name": "libraryName",
+          "description": "Library name to search for and retrieve a Context7-compatible library ID. Use the official library name with proper punctuation — e.g., 'Next.js' instead of 'nextjs', 'Customer.io' instead of 'customerio', 'Three.js' instead of 'threejs'."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_create",
+      "title": null,
+      "description": "\nCreate a container from an image without starting it.\n\nUse this when you need to configure a container (with `extra_kwargs`) before its first\nstart, or want creation and start as separate observable steps. For the common case of\ncreate-then-start-immediately use `container_run` instead - it does both in one call.\nStart the created container with `container_start`. Common `extra_kwargs` keys: `name`\n(str), `environment` (list of \"KEY=VAL\" or dict), `ports` (dict, e.g. `{\"80/tcp\": 8080}`),\n`volumes` (dict, e.g. `{\"/host/path\": {\"bind\": \"/container/path\", \"mode\": \"rw\"}}`), `labels`\n(dict). For anything else docker-py's `ContainerCollection.create` accepts, call\n`docs_lookup(section=\"containers\")` rather than guessing a key name.\n\nArgs:\n    image: Image to create the container from, e.g. \"nginx:alpine\"\n    command: Override the image's default command; string or list of strings\n    extra_kwargs: Additional docker-py ContainerCollection.create keyword arguments\n\nReturns:\n    dict: The created container's full inspect payload (not yet running)\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.YawLabs/fetch-mcp::http_head",
+      "server_id": "io.github.YawLabs/fetch-mcp",
+      "server_name": "fetch-mcp",
+      "tool_name": "http_head",
+      "title": null,
+      "description": "Perform an HTTP HEAD. Returns status + headers with no body. Useful for checking a resource exists, getting its size (Content-Length), or polling for changes cheaply.",
+      "parameters": [
+        {
+          "name": "url",
+          "description": "Target URL (http:// or https://)"
+        },
+        {
+          "name": "headers",
+          "description": "Extra request headers as a key/value object"
+        },
+        {
+          "name": "timeout_ms",
+          "description": "Timeout in ms for each attempt, covering DNS, every redirect hop and the body (default 10000, max 120000). Retries get a fresh budget; a whole call is capped at 5 minutes."
+        },
+        {
+          "name": "max_bytes",
+          "description": "Max response body size in bytes before the body is truncated (default 5MiB, ceiling 100MiB)"
+        },
+        {
+          "name": "max_redirects",
+          "description": "Max redirect hops to follow (default 5)"
+        },
+        {
+          "name": "basic_auth",
+          "description": "HTTP Basic auth credentials"
+        },
+        {
+          "name": "bearer_token",
+          "description": "Bearer token sent as Authorization: Bearer <token>"
+        },
+        {
+          "name": "user_agent",
+          "description": "User-Agent override (default identifies as @yawlabs/fetch-mcp)"
+        },
+        {
+          "name": "retries",
+          "description": "Retries on 408/425/429/500/502/503/504 with exponential backoff (default 0)"
+        },
+        {
+          "name": "allow_private_hosts",
+          "description": "Allow loopback / private / link-local targets for this call (default false). Refused unless the server operator launched fetch-mcp with FETCH_MCP_ALLOW_PRIVATE_HOSTS=1 -- SSRF protection stays on by default either way."
+        },
+        {
+          "name": "decode_text",
+          "description": "Force text decoding (true) or binary base64 (false). Defaults to auto — text for text/*, json, xml, etc; binary otherwise."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_config",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_config",
+      "title": null,
+      "description": "\nRender the canonical compose configuration after merges, profiles, and variable substitution.\n\nUse it to validate compose files and see exactly what the CLI will run before `compose_up`.\nDoes not raise on a non-zero CLI exit: on a failed render `config` is None - inspect `raw.stderr`, and\n`raw.stdout`, which is present only then.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    profiles: Profiles to activate before rendering\n    services_only: List service names only (`--services`)\n    format: Render as YAML (default) or JSON\n\nReturns:\n    dict: {\"config\": str|dict|None, \"raw\": {\"returncode\", \"stderr\", \"truncated\"}}; `config` is a parsed dict when\n        format=\"json\" and parsing succeeds, otherwise the rendered text from stdout; on a non-zero exit `config`\n        is None and `raw` also carries \"stdout\"\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "services_only",
+          "description": null
+        },
+        {
+          "name": "format",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_start",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_start",
+      "title": null,
+      "description": "\nStart existing (stopped) containers of a compose project.\n\nCounterpart to `compose_stop`: starts existing containers without recreating them. Use\n`compose_up` to (re)create containers from the compose file.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd; copied to the target host if no local plugin)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to start (default: all)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "undo",
+      "title": "Undo",
+      "description": "Revert create, edit, replace_text, patch, move, or delete calls by undo id or the newest N calls. Use when a change made by this server must be reverted. Do not use for outside changes or expired ids; rewrite those with `edit` or `create`. Preview with dryRun, which lists ids. A path changed since that call is skipped while the rest revert; it stays under its id for a retry. The in-memory journal keeps up to 64 calls for 30 minutes, fewer when FS_MAX_UNDO_BYTES fills. No redo. Unknown ids fail NOT_FOUND. Returns steps[] of {id, tool, results[]}, each path restored or with an error code. A long list is cut (failures kept), marked truncated with totalResults. Errors only if every path fails.",
+      "parameters": [
+        {
+          "name": "id",
+          "description": "Undo id from a mutating tool result. Required over HTTP, where all clients share the journal."
+        },
+        {
+          "name": "steps",
+          "description": "Revert the newest N calls, newest first. Not with id; rejected over HTTP. Omit both to revert the newest call."
+        },
+        {
+          "name": "dryRun",
+          "description": "Preview without changing anything. With no id or steps, previews every journaled call and lists their ids."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::search_text",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "search_text",
+      "title": "Search Content",
+      "description": "Search file contents under the roots for literal text or an RE2 regex. Use when you need the files and lines that contain some text. Do not use it to find files by name; use `find_files` instead. A regex may span lines; the hit is on its first line. Skips hidden entries, .gitignore matches, and build folders unless includeHidden or includeIgnored. Lines over 1000 chars are clipped around the match. Stops early at 10000 matching lines or the timeout, setting stoppedReason. Returns root, `file:line: text` rows (a named file prints its path once), matches with column and context, totals, skip counts, nextCursor (expires after about 60 s), and resourceUri for a multi-page or stopped first page.",
+      "parameters": [
+        {
+          "name": "path",
+          "description": "File or directory to search (default: the only root). A named file is searched alone: pattern, maxDepth, and hidden/ignored filtering do not apply. Result paths are relative to the root, not to path."
+        },
+        {
+          "name": "pattern",
+          "description": "Glob limiting which files are searched: *.ts matches names at any depth, src/**/*.ts matches paths relative to path. Default: all files."
+        },
+        {
+          "name": "searchPattern",
+          "description": "Text to find, literal unless isRegex is true. RE2 has no lookahead, lookbehind, or backreferences."
+        },
+        {
+          "name": "isRegex",
+          "description": "Treat searchPattern as an RE2 regex"
+        },
+        {
+          "name": "includeHidden",
+          "description": "Include hidden items (starting with .)"
+        },
+        {
+          "name": "includeIgnored",
+          "description": "Include ignored items (node_modules, .git, etc)."
+        },
+        {
+          "name": "caseSensitive",
+          "description": "Match case exactly. replace_text matches case by default, so pass true to preview what it will replace."
+        },
+        {
+          "name": "maxResults",
+          "description": "Matching lines per page; context lines do not count. Later pages come via cursor."
+        },
+        {
+          "name": "context",
+          "description": "Lines shown before and after each match, like grep -C."
+        },
+        {
+          "name": "maxDepth",
+          "description": "Max directory depth. 0 scans only the base directory. Omit for no limit."
+        },
+        {
+          "name": "cursor",
+          "description": "Opaque pagination cursor. Pass it unchanged for the next page. Pages come from one snapshot taken on the first call. It expires after ~60s; if rejected, retry without a cursor."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::read",
+      "server_id": "io.github.j0hanz/filesystem-mcp",
+      "server_name": "filesystem-mcp",
+      "tool_name": "read",
+      "title": "Read File",
+      "description": "Read one file or up to 1000, whole or as a line slice. Use when you know the path. Do not use it to check size or existence; use `stat` instead. To locate content, use `search_text`, `find_files`, or `list`. Only whole reads return images and audio as media; other binary files fail with BINARY_FILE unless binary: true. Past the size limit, a whole read fails with TOO_LARGE; a single-path head or range is truncated. A batch shares a 512 KiB budget: an overflowing file is skipped and later files still read. isError means every path failed. Pick one slice (head, tail, or startLine/endLine); it applies to every batch file. Returns text plus per-path results[]: an error, or linesRead, hasMoreLines, continuation args, modified, optional contentHash. Full reads add totalLines; a tail gets no continuation.",
+      "parameters": [
+        {
+          "name": "includeHash",
+          "description": "Include SHA-256 of the returned content (the slice for a partial read)."
+        },
+        {
+          "name": "binary",
+          "description": "Return a non-image, non-audio binary file as a base64 resource. Whole reads only. Without it, such a file fails with BINARY_FILE."
+        },
+        {
+          "name": "lineNumbers",
+          "description": "Prefix each line with its number and a tab. Not with tail. Leave the prefix out of edit text."
+        },
+        {
+          "name": "head",
+          "description": "First N lines. Not with tail or startLine/endLine."
+        },
+        {
+          "name": "tail",
+          "description": "Last N lines. Not with head, startLine/endLine, or lineNumbers."
+        },
+        {
+          "name": "startLine",
+          "description": "First line, 1-based. Without endLine, reads to the end."
+        },
+        {
+          "name": "endLine",
+          "description": "Last line, inclusive. Requires startLine."
+        },
+        {
+          "name": "path",
+          "description": "Single file path; mutually exclusive with paths"
+        },
+        {
+          "name": "paths",
+          "description": "Array of file paths for batch mode (max 1000); mutually exclusive with path"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "compose_up",
+      "title": null,
+      "description": "\nBring up a Docker Compose project, detached.\n\nAlways runs detached (`-d`), so it returns once the containers are started. To wait for them, call\n`system_wait(kind=\"compose\", target=<project name>, until=\"healthy\")` (or `until=\"running\"`);\n`compose_ps` shows their state without waiting.\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    project_dir: Dir with the compose file (default: server cwd, copied to the target host if no local plugin; paths\n        verbatim, no shell expansion)\n    files: Explicit compose file paths (repeatable, `-f`)\n    services: Specific services to bring up (default: all)\n    build: Build images before starting\n    pull: Pull strategy; omit to use each service's own `pull_policy`\n    remove_orphans: Remove containers for services not in the compose file\n    vars: `${VAR}` values for the compose file, kept off the command line (use for credentials)\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "project_dir",
+          "description": null
+        },
+        {
+          "name": "files",
+          "description": null
+        },
+        {
+          "name": "project_name",
+          "description": null
+        },
+        {
+          "name": "profiles",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "build",
+          "description": null
+        },
+        {
+          "name": "pull",
+          "description": null
+        },
+        {
+          "name": "remove_orphans",
+          "description": null
+        },
+        {
+          "name": "vars",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_pull_requests",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_pull_requests",
+      "title": null,
+      "description": "Search for pull requests in GitHub repositories using issues search syntax already scoped to is:pr",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each pull request result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only pull requests for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Search query using GitHub pull request search syntax"
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only pull requests for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_diff",
+      "title": null,
+      "description": "\nList filesystem changes a container has made relative to its image.\n\nUse it to audit what a container wrote before `container_commit` or `container_archive_get`,\nor to debug unexpected writes. Only the writable container layer is compared - files in\nvolumes and bind mounts never show up.\n\nReturns:\n    list: Dicts of {\"Path\", \"Kind\"}; Kind 0=modified, 1=added, 2=deleted\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_issues",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_issues",
+      "title": null,
+      "description": "Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (e.g. \"login fails after password reset\"). Already scoped to is:issue.",
+      "parameters": [
+        {
+          "name": "fields",
+          "description": "Subset of fields to return for each issue result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "owner",
+          "description": "Optional repository owner. If provided with repo, only issues for this repository are listed."
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "The search query, as natural language. When the user gives alternative wordings, include them as plain words rather than joining them with OR."
+        },
+        {
+          "name": "repo",
+          "description": "Optional repository name. If provided with owner, only issues for this repository are listed."
+        },
+        {
+          "name": "sort",
+          "description": "Sort field by number of matches of categories, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::config_inspect",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "config_inspect",
+      "title": null,
+      "description": "\nGet a swarm config's full inspect payload by id or name.\n\nRequires a swarm manager. Unlike a secret, a config's payload IS readable after creation:\n`Spec.Data` in the result holds the base64-encoded contents. Use `config_list` to enumerate\nconfigs; use this to read one config's contents and metadata.\n\nReturns:\n    dict: The config's full document (ID, CreatedAt, UpdatedAt, Spec{Name, Labels, Data base64})\n",
+      "parameters": [
+        {
+          "name": "id_or_name",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.upstash/context7::query-docs",
+      "server_id": "io.github.upstash/context7",
+      "server_name": "Context7",
+      "tool_name": "query-docs",
+      "title": "Query Documentation",
+      "description": "Use this whenever you write code that uses a library, framework, SDK, API, CLI tool, or cloud service, or answer a question about one, even when you are confident: your training data can be out of date. Skip it for general concepts, edits that use only the library APIs already in the user's code, and docs the user pasted. Retrieves up-to-date documentation and code examples from Context7.\n\nYou must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nDo not call this tool more than 3 times per question.\n\nIf you know the programming language the user is working in, pass it as `language` so the results match their setup.\n\nIf the user's project or question names a version of the library (package.json, a lockfile, \"Next.js 14\"), pass it as `version`. Context7 serves that version's documentation, or the closest version it has, and says which one it served.",
+      "parameters": [
+        {
+          "name": "libraryId",
+          "description": "Exact Context7-compatible library ID (e.g., '/mongodb/docs', '/vercel/next.js', '/supabase/supabase') retrieved from 'resolve-library-id' or directly from user query in the format '/org/project' or '/org/project/version'."
+        },
+        {
+          "name": "query",
+          "description": "What to look up in the library's documentation, scoped to a single concept. Be specific and include relevant details, but keep each query to one topic — if the user's question spans multiple distinct concepts, make a separate call per concept instead of combining them, unless the question is about how the concepts interact. Good: 'How to set up authentication with JWT in Express.js' or 'React useEffect cleanup function examples'. Bad (too vague): 'auth' or 'hooks'. Bad (too broad): 'routing and auth and caching in Next.js'. The query is sent to the Context7 API for processing. Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query."
+        },
+        {
+          "name": "language",
+          "description": "Programming language the user is writing code in, such as 'Python', 'TypeScript', 'Go', or 'C#'. Ranks code examples in that language first. Leave it out when the language is unknown or does not apply."
+        },
+        {
+          "name": "version",
+          "description": "Version of the library the user's project uses or the question names, as written there, such as '15.4.3', '^15.4.3' or '14'. Pass it here, not as a suffix of libraryId. Leave it out for the latest documentation."
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.github/github-mcp-server::search_repositories",
+      "server_id": "io.github.github/github-mcp-server",
+      "server_name": "github-mcp-server",
+      "tool_name": "search_repositories",
+      "title": null,
+      "description": "Find GitHub repositories by name, description, readme, topics, or other metadata. Perfect for discovering projects, finding examples, or locating specific repositories across GitHub.",
+      "parameters": [
+        {
+          "name": "minimal_output",
+          "description": "Return minimal repository information (default: true). When false, modern clients receive additional curated repository details, not the complete GitHub API object. Legacy clients retain full GitHub API repository objects."
+        },
+        {
+          "name": "order",
+          "description": "Sort order"
+        },
+        {
+          "name": "page",
+          "description": "Page number for pagination (min 1)"
+        },
+        {
+          "name": "perPage",
+          "description": "Results per page for pagination (min 1, max 100)"
+        },
+        {
+          "name": "query",
+          "description": "Repository search query. Examples: 'machine learning in:name stars:>1000 language:python', 'topic:react', 'user:facebook'. Supports advanced search syntax for precise filtering."
+        },
+        {
+          "name": "sort",
+          "description": "Sort repositories by field, defaults to best match"
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_create",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "context_create",
+      "title": null,
+      "description": "\nCreate a new Docker CLI context pointing at a daemon endpoint.\n\nRegisters a named endpoint for the CLI; switch with `context_use`, enumerate with\n`context_list`. It does not retarget this server's docker-py client (pinned at startup).\nDoes not raise on a non-zero CLI exit - inspect `returncode`/`stderr`.\n\nArgs:\n    name: Name for the new context (must not already exist)\n    docker_host: Daemon URL, e.g. \"tcp://10.0.0.5:2376\" or \"unix:///var/run/docker.sock\"; no commas\n    description: Human description shown in `context ls`\n    tls_ca: Path on the local host to the CA cert (for TLS daemons); no commas\n    tls_cert: Path on the local host to the client cert; no commas\n    tls_key: Path on the local host to the client key; no commas\n    skip_tls_verify: Disable TLS verification (insecure; for testing only). The only way to set it: it cannot be\n        smuggled through `docker_host`\n\nReturns:\n    dict: {\"returncode\": int, \"stdout\": str, \"stderr\": str, \"truncated\": bool}\n",
+      "parameters": [
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "docker_host",
+          "description": null
+        },
+        {
+          "name": "description",
+          "description": null
+        },
+        {
+          "name": "tls_ca",
+          "description": null
+        },
+        {
+          "name": "tls_cert",
+          "description": null
+        },
+        {
+          "name": "tls_key",
+          "description": null
+        },
+        {
+          "name": "skip_tls_verify",
+          "description": null
+        }
+      ]
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "server_id": "io.github.L337-org/docker-mcp-server",
+      "server_name": "docker-mcp-server",
+      "tool_name": "container_run",
+      "title": null,
+      "description": "\nRun a container from an image (create and start in one call, like `docker run`).\n\nReturns once the container has started. For a one-shot command set `timeout_seconds` (with `auto_remove`,\nlike `docker run --rm`) to wait for it to exit and get its exit code and output; one still running then\nis reported `timed_out` and left, never auto-removed: remove it with `container_remove(force=True)`. For\na long job, wait with `system_wait` instead. `container_create` prepares one without starting it;\n`container_exec` runs a command in an existing one. Created containers get provenance labels.\n\nArgs:\n    environment: Environment variables, as `{\"KEY\": \"value\"}` or a list of \"KEY=value\" strings\n    ports: Port mappings, e.g. {'2222/tcp': 3333}\n    volumes: Volumes to mount, as `{\"/host/path\": {\"bind\": \"/in/container\", \"mode\": \"rw\"}}`\n        or a list of \"host:container:mode\" strings\n    user: Username or UID to run as\n    restart_policy: Restart policy, e.g. {'Name': 'on-failure', 'MaximumRetryCount': 3}\n    labels: Labels to set on the container\n    auto_remove: Delete the container on exit, logs and exit code included; with `timeout_seconds`, after\n        they are read. Not with a restart policy\n    privileged: Give extended privileges to the container\n    mem_limit: Memory limit: bytes as an int, or a units string (\"100000b\", \"1000k\", \"128m\", \"1g\")\n    cpu_count: Usable CPUs, on a Windows daemon only\n    timeout_seconds: Seconds to wait for exit before returning with timed_out=true\n    extra_kwargs: Additional keyword arguments forwarded to ContainerCollection.run (call\n        `docs_lookup(section=\"containers\")` for the full accepted set)\n\nReturns:\n    dict: Without `timeout_seconds`, the started container's full inspect payload; an `auto_remove` container\n        already gone returns the payload from before the start, with `removed_on_exit: true`. With it,\n        {\"id\", \"name\", \"exit_code\", \"stdout\", \"stderr\", \"timed_out\", \"truncated\", \"removed\", \"error\"}: each\n        stream cut at 32 MiB (truncated=true); tty=True puts all in stdout; exit_code null if timed_out;\n        error says why a stream is null or why a requested removal did not happen\n",
+      "parameters": [
+        {
+          "name": "image",
+          "description": null
+        },
+        {
+          "name": "command",
+          "description": null
+        },
+        {
+          "name": "name",
+          "description": null
+        },
+        {
+          "name": "environment",
+          "description": null
+        },
+        {
+          "name": "ports",
+          "description": null
+        },
+        {
+          "name": "volumes",
+          "description": null
+        },
+        {
+          "name": "network",
+          "description": null
+        },
+        {
+          "name": "hostname",
+          "description": null
+        },
+        {
+          "name": "user",
+          "description": null
+        },
+        {
+          "name": "working_dir",
+          "description": null
+        },
+        {
+          "name": "entrypoint",
+          "description": null
+        },
+        {
+          "name": "restart_policy",
+          "description": null
+        },
+        {
+          "name": "labels",
+          "description": null
+        },
+        {
+          "name": "auto_remove",
+          "description": null
+        },
+        {
+          "name": "privileged",
+          "description": null
+        },
+        {
+          "name": "tty",
+          "description": null
+        },
+        {
+          "name": "stdin_open",
+          "description": null
+        },
+        {
+          "name": "mem_limit",
+          "description": null
+        },
+        {
+          "name": "cpu_count",
+          "description": null
+        },
+        {
+          "name": "timeout_seconds",
+          "description": null
+        },
+        {
+          "name": "extra_kwargs",
+          "description": null
+        }
+      ]
+    }
+  ]
+}

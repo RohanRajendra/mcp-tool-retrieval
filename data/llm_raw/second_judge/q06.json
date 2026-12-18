@@ -1,0 +1,229 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_create",
+      "grade": 0,
+      "reason": "Creating a Docker network is not relevant to running tests in an isolated container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_compare",
+      "grade": 0,
+      "reason": "Scout image vulnerability comparison does not run containers or tests."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_images",
+      "grade": 0,
+      "reason": "Listing Compose images does not run test suites or retrieve results."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::scout_cves",
+      "grade": 0,
+      "reason": "Scanning images for CVEs is unrelated to running the test suite."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "grade": 3,
+      "reason": "Can start a container running the test command and return its exit code/output."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_unpause",
+      "grade": 0,
+      "reason": "Unpausing a container does not run a fresh test container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "grade": 3,
+      "reason": "Directly reads test output and failures from a container (step 2)."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::start_container",
+      "grade": 2,
+      "reason": "Starts an existing stopped container; can run tests when combined with container creation."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "grade": 0,
+      "reason": "Extracting archive files does not run tests or retrieve test output."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_ps",
+      "grade": 0,
+      "reason": "Listing compose containers does not help per narrative."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_pull",
+      "grade": 0,
+      "reason": "Pre-fetching images does not run tests."
+    },
+    {
+      "tool_id": "io.github.microsoft/playwright-mcp::browser_tabs",
+      "grade": 0,
+      "reason": "Browser tab management is unrelated to running containerized tests."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_inspect",
+      "grade": 0,
+      "reason": "Inspecting container metadata does not run tests or show command logs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_commit",
+      "grade": 0,
+      "reason": "Committing container filesystem changes does not run tests."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_exec",
+      "grade": 2,
+      "reason": "Runs commands in an existing container and shows output, covering part of the job."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_run",
+      "grade": 3,
+      "reason": "Starts a new container to run a one-off command like the test suite."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::move",
+      "grade": 0,
+      "reason": "Moving files does not run tests in an isolated container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::image_history",
+      "grade": 0,
+      "reason": "Auditing image layers does not run containers or test suites."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "grade": 2,
+      "reason": "Starts an existing stopped container, needing creation as an extra step."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_upgrade",
+      "grade": 0,
+      "reason": "Upgrading Docker plugins does not help run test suites."
+    },
+    {
+      "tool_id": "io.github.j0hanz/filesystem-mcp::undo",
+      "grade": 0,
+      "reason": "Reverting filesystem changes is not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_top",
+      "grade": 0,
+      "reason": "Listing container processes does not run tests or view test output."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_exec",
+      "grade": 2,
+      "reason": "Runs commands in an existing compose container, covering part of the job."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::plugin_install",
+      "grade": 0,
+      "reason": "Installing plugins does not help per narrative."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_wait",
+      "grade": 2,
+      "reason": "Waits for a container to exit and gets status codes, aiding the workflow."
+    },
+    {
+      "tool_id": "io.github.ChromeDevTools/chrome-devtools-mcp::new_page",
+      "grade": 0,
+      "reason": "Opening a web browser tab is unrelated to Docker containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "grade": 0,
+      "reason": "Listing containers does not help per narrative."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_remove",
+      "grade": 0,
+      "reason": "Removing containers is cleanup, not running tests or reading output."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::context_create",
+      "grade": 0,
+      "reason": "Creating a Docker context does not run tests."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_ps",
+      "grade": 0,
+      "reason": "Listing swarm service tasks is not relevant."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_create",
+      "grade": 0,
+      "reason": "Creates a Swarm service rather than an isolated, fresh throwaway container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "grade": 0,
+      "reason": "Copying files between service containers does not run tests."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::remove_container",
+      "grade": 0,
+      "reason": "Removing containers does not run tests or retrieve test failure outputs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_create",
+      "grade": 2,
+      "reason": "Creates a container with the test command, but needs an extra step to start."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_logs",
+      "grade": 1,
+      "reason": "Reads logs from Swarm services, not standalone containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "grade": 3,
+      "reason": "Reads container logs to inspect test failures for compose containers (step 2)."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "grade": 0,
+      "reason": "Showing compose processes does not run tests or view test failures."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::exec_command",
+      "grade": 2,
+      "reason": "Executes commands inside a running container, partially covering the request."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_logs",
+      "grade": 3,
+      "reason": "Directly reads test output and failures from a container (step 2)."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_up",
+      "grade": 2,
+      "reason": "Starts compose containers, but requires extra configuration to run one-off test suites."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 0,
+      "reason": "Diffing files does not help per narrative."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_stats",
+      "grade": 0,
+      "reason": "Resource stats do not show test failures or run tests."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get_to_file",
+      "grade": 0,
+      "reason": "Archiving files from container does not run tests or read failure outputs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_kill",
+      "grade": 0,
+      "reason": "Killing containers does not run tests or show test outputs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_export",
+      "grade": 0,
+      "reason": "Exporting container filesystem does not run tests."
+    }
+  ]
+}

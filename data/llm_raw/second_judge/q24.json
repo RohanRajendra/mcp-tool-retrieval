@@ -1,0 +1,209 @@
+{
+  "judgments": [
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_kill",
+      "grade": 0,
+      "reason": "Force kills a container; not used for standard restart."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::stop_container",
+      "grade": 2,
+      "reason": "Stops the container; can restart it when paired with start_container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_logs",
+      "grade": 0,
+      "reason": "Fetches logs for compose projects, not individual containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_events",
+      "grade": 0,
+      "reason": "Streams system events, not container logs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_unpause",
+      "grade": 0,
+      "reason": "Unpauses a paused container, does not restart."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_wait",
+      "grade": 0,
+      "reason": "Waits for container states; does not restart or retrieve logs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_logs",
+      "grade": 3,
+      "reason": "Directly retrieves logs from a container, supporting the since timestamp parameter."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::start_container",
+      "grade": 2,
+      "reason": "Starts a stopped container; can complete restart when paired with stop_container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get",
+      "grade": 0,
+      "reason": "Retrieves files/directories from a container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_unlock_key",
+      "grade": 0,
+      "reason": "Retrieves swarm unlock key; unrelated to container restart or logs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_run",
+      "grade": 0,
+      "reason": "Runs a new container; does not restart existing containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_archive_get_to_file",
+      "grade": 0,
+      "reason": "Extracts files from container to host."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_run",
+      "grade": 0,
+      "reason": "Runs one-off compose service command."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stats",
+      "grade": 0,
+      "reason": "Fetches resource usage stats, not logs or restart."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_unpause",
+      "grade": 0,
+      "reason": "Unpauses compose services."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_create",
+      "grade": 0,
+      "reason": "Creates Swarm services."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_logs",
+      "grade": 0,
+      "reason": "Fetches logs for swarm services, not standalone containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_rollback",
+      "grade": 0,
+      "reason": "Rolls back a swarm service."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_logs",
+      "grade": 3,
+      "reason": "Directly gets logs from a Docker container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::network_inspect",
+      "grade": 0,
+      "reason": "Inspects Docker networks."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_restart",
+      "grade": 0,
+      "reason": "Restarts compose services rather than standalone containers."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::service_ps",
+      "grade": 0,
+      "reason": "Lists swarm tasks."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_version",
+      "grade": 0,
+      "reason": "Returns Docker server version."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::swarm_unlock",
+      "grade": 0,
+      "reason": "Unlocks swarm manager nodes."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_top",
+      "grade": 0,
+      "reason": "Lists running processes inside a container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_update",
+      "grade": 0,
+      "reason": "Updates container resource limits."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_reconnect",
+      "grade": 0,
+      "reason": "Rebuilds Docker client connection."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::system_info",
+      "grade": 0,
+      "reason": "Returns system-wide Docker information."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_cp",
+      "grade": 0,
+      "reason": "Copies files between compose service container and host."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::container_stats",
+      "grade": 0,
+      "reason": "Fetches resource stats for a container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::registry_tags",
+      "grade": 0,
+      "reason": "Lists registry image tags."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_remove",
+      "grade": 0,
+      "reason": "Removes a container; narrative notes removal does not help."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::compose_top",
+      "grade": 0,
+      "reason": "Shows processes in compose services."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_diff",
+      "grade": 0,
+      "reason": "Lists filesystem changes in a container."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::restart_container",
+      "grade": 3,
+      "reason": "Restarts a container in one step."
+    },
+    {
+      "tool_id": "io.github.ofershap/docker::exec_command",
+      "grade": 0,
+      "reason": "Executes a command inside a running container."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_inspect",
+      "grade": 2,
+      "reason": "Retrieves container details, such as restart time needed to filter logs."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_restart",
+      "grade": 3,
+      "reason": "Restarts a container in one call."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_list",
+      "grade": 0,
+      "reason": "Lists containers on the daemon."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_stop",
+      "grade": 2,
+      "reason": "Stops a container; restart can be achieved by stopping and then starting."
+    },
+    {
+      "tool_id": "io.github.L337-org/docker-mcp-server::container_start",
+      "grade": 2,
+      "reason": "Starts a container; restart can be achieved by stopping and then starting."
+    }
+  ]
+}

@@ -223,4 +223,5 @@ __marimo__/
 reqs/
 logs/
 
-
+.DS_Store
+runs/embeddings/
