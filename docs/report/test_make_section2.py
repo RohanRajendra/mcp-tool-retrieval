@@ -24,19 +24,20 @@ def test_escaping():
     assert ms2.esc("I\u2019m \u201ctagged\u201d") == "I'm ``tagged''"
 
 
-def test_q01_grade3_tools_match_judgments():
+def test_grade3_tools_match_judgments():
     tex = ms2.build(ROOT)
     judgments = [json.loads(line) for line in (ROOT / "data/judgments/claude.jsonl").open()]
-    expected = sorted(j["tool_id"].split("::", 1)[1] for j in judgments if j["query_id"] == "q01" and j["grade"] == 3)
-    block = _section(tex, "q01")
-    line = next(l for l in block.splitlines() if r"\textbf{Grade 3:}" in l)
-    found = sorted(n.replace(r"\_", "_") for n in re.findall(r"\\texttt\{([^}]*)\}", line))
-    assert found == expected
+    for qid in ms2.SAMPLE:
+        expected = sorted(j["tool_id"].split("::", 1)[1] for j in judgments if j["query_id"] == qid and j["grade"] == 3)
+        block = _section(tex, qid)
+        line = next(l for l in block.splitlines() if r"\textbf{Grade 3:}" in l)
+        found = sorted(n.replace(r"\_", "_") for n in re.findall(r"\\texttt\{([^}]*)\}", line))
+        assert found == expected, qid
 
 
-def test_every_query_appears_once():
+def test_only_the_sample_appears_once_each():
     tex = ms2.build(ROOT)
     queries = [json.loads(line) for line in (ROOT / "data/queries.jsonl").open()]
-    assert len(queries) == 40
+    assert len(queries) == 40 and len(ms2.SAMPLE) == 8
     for q in queries:
-        assert tex.count(r"\qhead{" + q["query_id"] + "}") == 1
+        assert tex.count(r"\qhead{" + q["query_id"] + "}") == (1 if q["query_id"] in ms2.SAMPLE else 0)
